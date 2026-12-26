@@ -104,7 +104,22 @@ int main(int argc, char **argv) {
     gboolean active = !strcmp(mode, "active"),
              wayland = !strcmp(g_getenv("GDK_BACKEND"), "wayland");
     md_session *s = NULL, *other = NULL;
-    int r = ready(pid, W, active ? MD_ALLOW_FOREGROUND : 0, &s);
+    int r;
+    if (!strcmp(mode, "explicit-dialog")) {
+        CHECK(ready(pid, "Foreground", MD_ALLOW_FOREGROUND, &s), MD_OK);
+        CHECK(md_open(pid, W, MD_ALLOW_FOREGROUND, &other), MD_REFUSED);
+        CHECK(md_open(pid, "Foreground", 0, &other), MD_REFUSED);
+        CHECK(md_probe(s, "dialog-closed", "Foreground", NULL), MD_UNMET);
+        CHECK(md_probe(s, "dialog-closed", W, NULL), MD_REFUSED);
+        CHECK(md_probe(s, "textbox", "Decoy", ""), MD_OK);
+        CHECK(send(s, MD_KEY, NULL, NULL, "Enter", 0, 0, 0, 0), MD_REFUSED);
+        CHECK(send(s, MD_TEXT, NULL, NULL, "no", 0, 0, 0, 0), MD_REFUSED);
+        CHECK(send(s, MD_SET, "textbox", "Decoy", "no", 0, 0, 0, 0), MD_REFUSED);
+        CHECK(POINTER(MD_CLICK), MD_REFUSED);
+        CHECK(md_probe(s, "textbox", "Decoy", ""), MD_OK);
+        goto done;
+    }
+    r = ready(pid, W, active ? MD_ALLOW_FOREGROUND : 0, &s);
     if (!strcmp(mode, "modal") || !strcmp(mode, "twin")) {
         CHECK(r, MD_REFUSED);
         CHECK(s == NULL, 1);
@@ -120,6 +135,26 @@ int main(int argc, char **argv) {
     } else if (!strcmp(mode, "disabled") || !strcmp(mode, "duplicate")) {
         CHECK(PRESS, MD_REFUSED);
         CHECK(md_probe(s, "label", "Count", "0"), MD_OK);
+    } else if (!strcmp(mode, "toggle")) {
+        char tree[4096];
+        uint32_t used;
+        CHECK(md_tree(s, tree, sizeof tree, &used), MD_OK);
+        CHECK(used < sizeof tree, 1);
+        tree[used] = 0;
+        CHECK(strstr(tree, "togglebutton") != NULL, 1);
+        CHECK(md_probe(s, "button", "Switch", NULL), MD_UNMET);
+        CHECK(md_probe(s, "togglebutton", "Switch", "unchecked"), MD_OK);
+        CHECK(md_probe(s, "togglebutton", "Switch", "checked"), MD_UNMET);
+        CHECK(md_probe(s, "toggle-cycle", "Switch", NULL), MD_UNMET);
+        CHECK(send(s, MD_PRESS, "button", "Switch", NULL, 0, 0, 0, 0), MD_REFUSED);
+        CHECK(send(s, MD_PRESS, "togglebutton", "Disabled", NULL, 0, 0, 0, 0), MD_REFUSED);
+        CHECK(send(s, MD_PRESS, "togglebutton", "Duplicate", NULL, 0, 0, 0, 0), MD_REFUSED);
+        CHECK(md_probe(s, "label", "Count", "0"), MD_OK);
+        CHECK(send(s, MD_PRESS, "togglebutton", "Switch", NULL, 0, 0, 0, 0), MD_OK);
+        CHECK(await_value(s, "label", "Count", "1"), MD_OK);
+        CHECK(md_probe(s, "togglebutton", "Switch", "checked"), MD_OK);
+        CHECK(md_probe(s, "toggle-cycle", "Switch", NULL), MD_UNMET);
+        CHECK(md_probe(s, "window-title", W, NULL), MD_REFUSED);
     } else if (!strcmp(mode, "readonly")) {
         CHECK(SET("bad"), MD_REFUSED);
         CHECK(md_probe(s, "textbox", "Input", ""), MD_OK);
@@ -205,6 +240,10 @@ int main(int argc, char **argv) {
         CHECK(md_open(2147483647, W, 0, &other), MD_UNMET);
         CHECK(md_open(pid, W, 2, &other), MD_REFUSED);
         CHECK(md_open(pid, W, MD_ALLOW_FOREGROUND, &other), MD_OK);
+        CHECK(md_probe(other, "window-title", W, NULL), MD_OK);
+        CHECK(md_probe(other, "window-title", "Foreground", NULL), MD_REFUSED);
+        CHECK(md_probe(other, "window-title", "Unrelated", NULL), MD_UNMET);
+        CHECK(md_probe(other, "dialog-closed", W, NULL), MD_REFUSED);
         CHECK(send(other, MD_KEY, NULL, NULL, "Enter", 0, 0, 0, 0), MD_REFUSED);
         md_close(other);
         CHECK(md_open(pid, "Foreground", 0, &other), MD_OK);

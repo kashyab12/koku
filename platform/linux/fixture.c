@@ -104,6 +104,13 @@ int main(int argc, char **argv) {
             add(box, gtk_label_new("filler"), "Filler");
         add(box, gtk_button_new_with_label("Add"), "Add");
     }
+    if (!strcmp(mode, "toggle")) {
+        GtkWidget *toggle = add(box, gtk_toggle_button_new_with_label("Switch"), "Switch");
+        g_signal_connect(toggle, "clicked", G_CALLBACK(clicked), NULL);
+        gtk_widget_set_sensitive(add(box, gtk_toggle_button_new(), "Disabled"), FALSE);
+        add(box, gtk_toggle_button_new(), "Duplicate");
+        add(box, gtk_toggle_button_new(), "Duplicate");
+    }
     if (!strcmp(mode, "disabled"))
         gtk_widget_set_sensitive(button, FALSE);
     if (!strcmp(mode, "readonly"))
@@ -113,7 +120,10 @@ int main(int argc, char **argv) {
     gboolean twin = !strcmp(mode, "twin") || !strcmp(mode, "late-twin");
     other = window(twin ? "Mako fixture" : "Foreground");
     add(other, gtk_entry_new(), "Decoy");
-    if (!strcmp(mode, "modal") || !strcmp(mode, "late-modal")) {
+    gboolean dialog = !strcmp(mode, "explicit-dialog");
+    if (dialog)
+        atk_object_set_role(gtk_widget_get_accessible(other), ATK_ROLE_DIALOG);
+    if (!strcmp(mode, "modal") || !strcmp(mode, "late-modal") || dialog) {
         gtk_window_set_transient_for(GTK_WINDOW(other), GTK_WINDOW(w));
         gtk_window_set_modal(GTK_WINDOW(other), TRUE);
     }
@@ -121,6 +131,8 @@ int main(int argc, char **argv) {
         gtk_widget_show_all(other);
         if (gdk_display_get_default_seat(gdk_display_get_default()))
             gtk_window_present(GTK_WINDOW(other));
+        if (dialog && GDK_IS_X11_DISPLAY(gdk_display_get_default()))
+            gdk_window_focus(gtk_widget_get_window(other), GDK_CURRENT_TIME);
     }
     if (late || !strcmp(mode, "resize") || !strcmp(mode, "replace-control") ||
         !strcmp(mode, "add-twin") || !strcmp(mode, "role-twin"))

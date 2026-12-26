@@ -11,6 +11,8 @@ struct md_session {
     guint subscription, owner_watch;
     gboolean lost;
     char *owner, *window, *title;
+    char *parent, *parent_title, *toggle_path;
+    int toggle_phase;
     uint64_t generation;
     uint32_t flags;
     gint64 deadline;

@@ -19,7 +19,10 @@ if [ "${1:-}" = suite ]; then
         export WAYLAND_DISPLAY="$XDG_RUNTIME_DIR/md-test"
         timeout 5 sh -c 'until [ -S "$WAYLAND_DISPLAY" ]; do sleep .02; done'
     fi
-    for mode in normal disabled readonly duplicate twin modal resize replace-control add-twin role-twin late-modal late-twin active; do
+    if [ "$GDK_BACKEND" = x11 ]; then
+        dbus-run-session -- sh ./run.sh case explicit-dialog
+    fi
+    for mode in normal toggle disabled readonly duplicate twin modal resize replace-control add-twin role-twin late-modal late-twin active; do
         dbus-run-session -- sh ./run.sh case "$mode"
     done
     exit

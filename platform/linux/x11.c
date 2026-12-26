@@ -28,18 +28,23 @@ static gboolean equal(XTarget *x, xcb_window_t w, xcb_atom_t prop, xcb_atom_t ty
            !memcmp(xcb_get_property_value(r), data, n);
 }
 // _NET_WM_PID is a hint. Require the server to corroborate the owning local client.
-static gboolean matches(XTarget *x, xcb_window_t w, const char *title) {
-    if (!equal(x, w, x->pid, XCB_ATOM_CARDINAL, &x->process, 4) ||
-        !equal(x, w, x->title, x->utf8, title, strlen(title)))
-        return FALSE;
+static gboolean owned(XTarget *x, xcb_window_t w, uint32_t *client) {
     xcb_res_client_id_spec_t spec = {w, XCB_RES_CLIENT_ID_MASK_LOCAL_CLIENT_PID};
     g_autofree xcb_res_query_client_ids_reply_t *r =
         xcb_res_query_client_ids_reply(x->c, xcb_res_query_client_ids(x->c, 1, &spec), NULL);
     if (!r || r->num_ids != 1)
         return FALSE;
     xcb_res_client_id_value_t *v = xcb_res_query_client_ids_ids_iterator(r).data;
+    if (client)
+        *client = v->spec.client;
     return xcb_res_client_id_value_value_length(v) == 1 &&
            *xcb_res_client_id_value_value(v) == x->process;
+}
+static gboolean matches(XTarget *x, xcb_window_t w, const char *title) {
+    if (!equal(x, w, x->pid, XCB_ATOM_CARDINAL, &x->process, 4) ||
+        !equal(x, w, x->title, x->utf8, title, strlen(title)))
+        return FALSE;
+    return owned(x, w, NULL);
 }
 static gboolean find(XTarget *x, xcb_window_t parent, const char *title, int depth, int *budget) {
     g_autofree xcb_query_tree_reply_t *tree =
@@ -50,6 +55,13 @@ static gboolean find(XTarget *x, xcb_window_t parent, const char *title, int dep
     for (int i = 0; i < tree->children_len; i++) {
         xcb_window_t w = children[i];
         if (matches(x, w, title)) {
+            // GTK also names an unmapped group leader after the application.
+            g_autofree xcb_get_window_attributes_reply_t *a =
+                xcb_get_window_attributes_reply(x->c, xcb_get_window_attributes(x->c, w), NULL);
+            if (!a)
+                return FALSE;
+            if (a->override_redirect || a->map_state != XCB_MAP_STATE_VIEWABLE)
+                continue;
             if (x->id)
                 return FALSE;
             x->id = w;
@@ -114,6 +126,22 @@ static gboolean destroyed(XTarget *x) {
     }
     return x->dead || xcb_connection_has_error(x->c);
 }
+// GTK may delegate focus to a mapped input-only child. Never redirect
+// events to the child or accept a foreign client embedded in the window.
+static gboolean proxy(XTarget *x, xcb_window_t w) {
+    if (w == XCB_NONE || w == XCB_INPUT_FOCUS_POINTER_ROOT)
+        return FALSE;
+    g_autofree xcb_query_tree_reply_t *tree =
+        xcb_query_tree_reply(x->c, xcb_query_tree(x->c, w), NULL);
+    if (!tree || tree->parent != x->id)
+        return FALSE;
+    g_autofree xcb_get_window_attributes_reply_t *a =
+        xcb_get_window_attributes_reply(x->c, xcb_get_window_attributes(x->c, w), NULL);
+    uint32_t parent, child;
+    return a && a->_class == XCB_WINDOW_CLASS_INPUT_ONLY &&
+           a->map_state == XCB_MAP_STATE_VIEWABLE && owned(x, x->id, &parent) &&
+           owned(x, w, &child) && parent && parent == child;
+}
 int x_validate(md_session *s, gboolean foreground) {
     XTarget *x = s->x;
     if (!x)
@@ -122,7 +150,7 @@ int x_validate(md_session *s, gboolean foreground) {
         return MD_STALE;
     g_autofree xcb_get_window_attributes_reply_t *a =
         xcb_get_window_attributes_reply(x->c, xcb_get_window_attributes(x->c, x->id), NULL);
-    if (!a || a->map_state != XCB_MAP_STATE_VIEWABLE)
+    if (!a || a->override_redirect || a->map_state != XCB_MAP_STATE_VIEWABLE)
         return MD_REFUSED;
     xcb_screen_iterator_t screens = xcb_setup_roots_iterator(xcb_get_setup(x->c));
     gboolean bgra = FALSE;
@@ -145,7 +173,7 @@ int x_validate(md_session *s, gboolean foreground) {
     if (foreground) {
         g_autofree xcb_get_input_focus_reply_t *f =
             xcb_get_input_focus_reply(x->c, xcb_get_input_focus(x->c), NULL);
-        if (!f || f->focus != x->id)
+        if (!f || (f->focus != x->id && !proxy(x, f->focus)))
             return MD_REFUSED;
     }
     return destroyed(x) ? MD_STALE : MD_OK;

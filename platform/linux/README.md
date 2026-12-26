@@ -120,3 +120,44 @@ and start a new observation before planning. Never repeat a send. Recheck
 the outcome independently. The native suite exercises resizing, same-name
 replacement, duplicates and late modal windows with a live binding. Run the
 comparison launcher to test both default and experimental settings.
+
+## GTK transitions through the v1 worker
+
+The Linux adapter adds probe roles. The C++ worker already submits both
+predicates through md_probe, rejects an already satisfied postcondition,
+requires a stable generation after the match and blocks further sends on an
+uncertain outcome. The ABI, flags, opcodes, client, worker and wire stay the
+same. Use these roles only with this adapter revision. Older adapters can
+report an unknown role as unmet, which is unsafe as a capability test.
+
+* A toggle button now has role `togglebutton` and value `checked`, `unchecked`
+  or `mixed`. Press by exact nonempty name with the usual two live resolutions,
+  state checks and single click or press action. For a momentary control,
+  `toggle-cycle` with the same name and null expectation requires both checked
+  and unchecked events from the pressed accessible path and a fresh unchecked
+  match. This proves the control cycled. Check downstream effects separately.
+  A later dispatch clears the event record. Use a state predicate for a
+  persistent switch.
+* With foreground permission, `window-title` takes the exact desired title
+  as name and null expectation. It checks the original accessible path. A
+  changed title still invalidates normal operations. Close and explicitly
+  bind the new title before sending further input.
+* `active-dialog` takes the exact dialog title and null expectation. It checks
+  the bound frame and a single visible active modal dialog or file chooser in
+  the same application. The original binding cannot act through the modal.
+  Close it and bind the dialog by PID and exact title with foreground
+  permission. The dialog binding requires the same two accessible paths and
+  titles on subsequent reads. Only unmodified Escape is permitted for input.
+  `dialog-closed` takes the bound dialog title and null expectation and
+  requires that only the original active frame remains. These probes rely on
+  AT-SPI window identity and state, not a filesystem or compositor event.
+* X11 binding excludes unmapped and override-redirect windows, including
+  group leaders and tooltips. Foreground validation accepts focus on the bound
+  window or a viewable, direct input-only child whose XRes client and PID
+  match. Input still targets the bound window alone. No global input,
+  focus change, activation or fallback to another window occurs.
+
+The checks and dispatch are separate calls. Toolkit events can arrive late,
+and an application can change state after validation. A stale result ends
+the action. Never infer success from generation movement or replay uncertain
+input. See the [disposable comparison](../../local/real-apps/README.md).

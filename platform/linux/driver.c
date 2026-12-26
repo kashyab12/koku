@@ -207,7 +207,7 @@ static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, cha
     if (n < 2)
         return MD_UNKNOWN;
     *state = p[0] | ((guint64)p[1] << 32);
-    if (HAS(*state, MODAL) || HAS(*state, DEFUNCT) || HAS(*state, STALE))
+    if (HAS(*state, DEFUNCT) || HAS(*state, STALE))
         return MD_REFUSED;
     if (*role == ATSPI_ROLE_PASSWORD_TEXT) {
         *name = g_strdup("");
@@ -245,7 +245,10 @@ static int enumerate(md_session *s, Batch *batch, gboolean descend, GVariant **l
     *list = g_variant_get_child_value(reply, 0);
     return MD_OK;
 }
-static int window(md_session *s, gboolean bind, gboolean foreground) {
+// Transition probes only observe top-level metadata. They cannot retarget
+// a binding, grant input or read another window's children.
+enum Top { BIND, CURRENT, TITLE, OPENED, CLOSED };
+static int top(md_session *s, enum Top mode, gboolean foreground, const char *expected) {
     g_auto(Batch) batch = {0};
     g_autoptr(GVariant) list = NULL;
     if (s->pipeline && s->single_window) {
@@ -268,10 +271,27 @@ static int window(md_session *s, gboolean bind, gboolean foreground) {
         return failure(s);
     if (g_variant_n_children(list) > 256)
         return MD_REFUSED;
+    // The disappearing dialog may already be defunct. Until the parent is
+    // alone there is no positive close result, so don't query dying objects.
+    if (mode == CLOSED && g_variant_n_children(list) == 2) {
+        gboolean parent = FALSE, dialog = FALSE;
+        for (int i = 0; i < 2; ++i) {
+            const char *owner, *path;
+            g_variant_get_child(list, i, "(&s&o)", &owner, &path);
+            if (strcmp(owner, s->owner))
+                return MD_REFUSED;
+            parent |= !strcmp(path, s->parent);
+            dialog |= !strcmp(path, s->window);
+        }
+        return parent && dialog ? MD_UNMET : MD_STALE;
+    }
     GVariantIter it;
     g_variant_iter_init(&it, list);
     s->single_window = g_variant_n_children(list) == 1;
     g_autofree char *found = NULL;
+    g_autofree char *frame = NULL, *title = NULL, *dialog = NULL;
+    gboolean active = FALSE, dialog_active = FALSE, original = FALSE;
+    const gboolean pair = mode == OPENED || mode == CLOSED || s->parent;
     for (;;) {
         if (batch.index == batch.count) {
             int status = fetch(s, &batch, &it, FALSE);
@@ -288,17 +308,76 @@ static int window(md_session *s, gboolean bind, gboolean foreground) {
         int r = inspect(s, node, &role, &state, &name);
         if (r != MD_OK)
             return r;
-        if (strcmp(name, s->title))
+        gboolean modal = HAS(state, MODAL) != 0;
+        gboolean is_dialog = role == ATSPI_ROLE_DIALOG || role == ATSPI_ROLE_FILE_CHOOSER;
+        gboolean is_frame = role == ATSPI_ROLE_FRAME || role == ATSPI_ROLE_WINDOW;
+        if (modal) {
+            if (!is_dialog || dialog || !(s->flags & MD_ALLOW_FOREGROUND) ||
+                (!pair && (mode != BIND || strcmp(name, s->title))))
+                return MD_REFUSED;
+            dialog = g_strdup(path);
+            dialog_active = HAS(state, ACTIVE) && HAS(state, VISIBLE) && HAS(state, SHOWING);
+        } else if (is_frame && HAS(state, VISIBLE)) {
+            if (!frame) {
+                frame = g_strdup(path);
+                title = g_strdup(name);
+                active = HAS(state, ACTIVE) && HAS(state, SHOWING);
+            } else if (pair)
+                return MD_REFUSED;
+        }
+        if (mode == TITLE && !strcmp(name, s->title)) {
+            if (strcmp(path, s->window) || !is_frame || !HAS(state, VISIBLE))
+                return MD_REFUSED;
+            original = TRUE;
+        }
+        const char *target = mode == TITLE || mode == OPENED ? expected : s->title;
+        if (strcmp(name, target))
             continue;
-        if (found || (role != ATSPI_ROLE_FRAME && role != ATSPI_ROLE_WINDOW) ||
-            !HAS(state, VISIBLE) || (foreground && !HAS(state, ACTIVE)))
+        if (found || (!is_frame && !modal) || !HAS(state, VISIBLE) ||
+            (foreground && !HAS(state, ACTIVE)))
             return MD_REFUSED;
         found = g_strdup(path);
     }
-    if (!bind)
+    if (mode == TITLE) {
+        if (dialog || s->parent)
+            return MD_REFUSED;
+        if (found && strcmp(found, s->window))
+            return MD_REFUSED;
+        return found ? MD_OK : original ? MD_UNMET : MD_STALE;
+    }
+    if (mode == OPENED) {
+        if (s->parent || g_strcmp0(frame, s->window) || g_strcmp0(title, s->title))
+            return MD_STALE;
+        if (!dialog)
+            return MD_UNMET;
+        if (g_strcmp0(found, dialog) || g_variant_n_children(list) != 2)
+            return MD_REFUSED;
+        return dialog_active && !active ? MD_OK : MD_UNMET;
+    }
+    if (s->parent) {
+        if (g_strcmp0(frame, s->parent) || g_strcmp0(title, s->parent_title))
+            return MD_STALE;
+        if (mode == CLOSED) {
+            if (found || dialog || g_variant_n_children(list) != 1)
+                return MD_REFUSED;
+            return active ? MD_OK : MD_UNMET;
+        }
+        if (g_strcmp0(dialog, s->window) || g_variant_n_children(list) != 2)
+            return MD_STALE;
+        if (!dialog_active || active)
+            return MD_REFUSED;
+    }
+    if (mode != BIND)
         return found && !strcmp(found, s->window) ? MD_OK : MD_STALE;
     if (!found)
         return MD_UNMET;
+    if (dialog) {
+        if (!frame || !dialog_active || active || g_variant_n_children(list) != 2 ||
+            strcmp(dialog, found))
+            return MD_REFUSED;
+        s->parent = g_steal_pointer(&frame);
+        s->parent_title = g_steal_pointer(&title);
+    }
     s->window = g_steal_pointer(&found);
     return MD_OK;
 }
@@ -308,13 +387,22 @@ static void event(GDBusConnection *bus, const char *sender, const char *path, co
                   const char *signal, GVariant *params, gpointer data) {
     (void)bus;
     (void)sender;
-    (void)params;
     md_session *s = data;
     if (!strcmp(iface, BUS))
         s->lost = TRUE;
     if (!g_str_has_prefix(iface, SPI "Event."))
         return;
     ++s->generation;
+    if (s->toggle_path && !strcmp(path, s->toggle_path) &&
+        !strcmp(iface, SPI "Event.Object") && !strcmp(signal, "StateChanged") &&
+        g_variant_is_of_type(params, G_VARIANT_TYPE("(siiva{sv})"))) {
+        const char *detail;
+        gint32 checked;
+        g_variant_get_child(params, 0, "&s", &detail);
+        g_variant_get_child(params, 1, "i", &checked);
+        if (!strcmp(detail, "checked"))
+            s->toggle_phase = checked ? 1 : s->toggle_phase == 1 ? 2 : 0;
+    }
     if (!s->track_layout || strcmp(iface, SPI "Event.Object"))
         return;
     if (!strcmp(signal, "TextChanged")) {
@@ -364,6 +452,9 @@ void md_close(md_session *s) {
     x_close(s->x);
     g_clear_pointer(&s->paths, free_plan);
     g_free(s->changed_path);
+    g_free(s->parent);
+    g_free(s->parent_title);
+    g_free(s->toggle_path);
     g_free(s->window);
     g_free(s->title);
     g_free(s->owner);
@@ -403,7 +494,7 @@ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out
         }
     }
     if (r == MD_OK)
-        r = window(s, TRUE, FALSE);
+        r = top(s, BIND, FALSE, NULL);
     g_main_context_pop_thread_default(s->context);
     if (r != MD_OK) {
         md_close(s);
@@ -447,6 +538,8 @@ int32_t md_wait(md_session *s, uint64_t after, uint32_t ms, uint64_t *generation
 
 static const char *kind(guint32 role) {
     switch (role) {
+    case ATSPI_ROLE_TOGGLE_BUTTON:
+        return "togglebutton";
     case ATSPI_ROLE_PUSH_BUTTON:
         return "button";
     case ATSPI_ROLE_LABEL:
@@ -483,6 +576,12 @@ typedef struct {
     Batch *plan;
     PathPlan *visited;
 } Query;
+
+static const char *toggle_value(guint64 state) {
+    if (HAS(state, INDETERMINATE))
+        return "mixed";
+    return HAS(state, CHECKED) ? "checked" : "unchecked";
+}
 
 static int read_text(md_session *s, const char *path, char **value) {
     g_autoptr(GVariant) r =
@@ -543,6 +642,8 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
         int r = inspect(s, node, &id, &state, &name);
         if (r != MD_OK)
             return r;
+        if (HAS(state, MODAL) && (!s->parent || HAS(state, SHOWING) || HAS(state, VISIBLE)))
+            return MD_REFUSED;
         const char *role = kind(id);
         if (q->visited && s->role_hints)
             q->visited->roles[q->visited->count - 1] = role;
@@ -557,6 +658,8 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
                 if (r != MD_OK)
                     return r;
             }
+            if (id == ATSPI_ROLE_TOGGLE_BUTTON)
+                value = g_strdup(toggle_value(state));
             q->bytes += strlen(name) + (value ? strlen(value) : 0);
             if (q->bytes > 1024 * 1024)
                 return MD_REFUSED;
@@ -593,7 +696,7 @@ int begin_read(md_session *s, uint64_t gen, gboolean foreground) {
     if (foreground && !(s->flags & MD_ALLOW_FOREGROUND))
         return MD_REFUSED;
     s->deadline = g_get_monotonic_time() + 5 * G_TIME_SPAN_SECOND;
-    return window(s, FALSE, foreground);
+    return top(s, CURRENT, foreground, NULL);
 }
 // Borrow a small previous traversal only to schedule requests. Rebuild the
 // traversal from fresh replies and check every edge before using a result.
@@ -687,14 +790,34 @@ static int resolve(md_session *s, Query *q) {
 int32_t md_probe(md_session *s, const char *role, const char *name, const char *expected) {
     if (!valid(role) || !*role || !valid(name) || (expected && !valid(expected)))
         return MD_REFUSED;
+    if (!strcmp(role, "window-title") || !strcmp(role, "active-dialog") ||
+        !strcmp(role, "dialog-closed")) {
+        int r = guard(s, 0);
+        if (r != MD_OK)
+            return r;
+        if (!*name || expected || !(s->flags & MD_ALLOW_FOREGROUND))
+            return MD_REFUSED;
+        enum Top mode = !strcmp(role, "window-title") ? TITLE :
+                        !strcmp(role, "active-dialog") ? OPENED : CLOSED;
+        if (mode == CLOSED && (!s->parent || strcmp(name, s->title)))
+            return MD_REFUSED;
+        s->deadline = g_get_monotonic_time() + 5 * G_TIME_SPAN_SECOND;
+        return top(s, mode, FALSE, name);
+    }
     int r = begin_read(s, 0, FALSE);
     if (r != MD_OK)
         return r;
-    Query q = {.role = role, .name = name};
+    gboolean cycle = !strcmp(role, "toggle-cycle");
+    Query q = {.role = cycle ? "togglebutton" : role, .name = name};
     r = resolve(s, &q);
     g_autofree char *path = q.hit;
+    if (cycle && r == MD_OK)
+        return !expected && !g_strcmp0(path, s->toggle_path) && s->toggle_phase == 2 &&
+               !HAS(q.state, CHECKED) && !HAS(q.state, INDETERMINATE);
     if (r != MD_OK || !expected)
         return r;
+    if (!strcmp(role, "togglebutton"))
+        return !strcmp(toggle_value(q.state), expected);
     if (strcmp(role, "textbox") && strcmp(role, "label"))
         return !strcmp(name, expected);
     g_autofree char *actual = NULL;
@@ -725,12 +848,19 @@ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const
     gboolean press = op == MD_PRESS, insert = op == MD_TEXT;
     if ((op == MD_SET || insert || op == MD_KEY) && !valid(value))
         return MD_REFUSED;
-    if ((press || op == MD_SET) &&
-        (!valid(role) || !valid(name) || !*name || strcmp(role, press ? "button" : "textbox")))
+    if (s && s->parent && (op != MD_KEY || strcmp(value, "Escape")))
         return MD_REFUSED;
+    if (press || op == MD_SET) {
+        if (!valid(role) || !valid(name) || !*name)
+            return MD_REFUSED;
+        if (press ? strcmp(role, "button") && strcmp(role, "togglebutton") : strcmp(role, "textbox"))
+            return MD_REFUSED;
+    }
     int r = begin_read(s, gen, !press && op != MD_SET);
     if (r != MD_OK)
         return r;
+    g_clear_pointer(&s->toggle_path, g_free);
+    s->toggle_phase = 0;
     if (!press && !insert && op != MD_SET) {
         r = guard(s, gen);
         return r == MD_OK ? x_send(s, gen, op, value, x, y, x2, y2) : r;
@@ -759,7 +889,7 @@ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const
         if (n)
             return MD_UNSUPPORTED;
     }
-    r = window(s, FALSE, insert);
+    r = top(s, CURRENT, insert, NULL);
     if (r != MD_OK)
         return r;
     q.hit = NULL;
@@ -779,6 +909,8 @@ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const
     }
     if (g_get_monotonic_time() + 1000 >= s->deadline)
         return MD_TIMEOUT;
+    if (press && !strcmp(role, "togglebutton") && !HAS(q.state, CHECKED))
+        s->toggle_path = g_strdup(path);
     // GTK's EditableText bridge takes a byte count for InsertText, even for Unicode.
     g_autoptr(GVariant) reply =
         call(s, s->owner, path, press ? SPI "Action" : SPI "EditableText",
