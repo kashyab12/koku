@@ -19,6 +19,7 @@ timing boundary. None measures an entire model-driven desktop task.
 
 | Question | Evidence | Remaining gap |
 |---|---|---|
+| Can we reduce GTK name lookups? | [Role hints](gtk-cpu/) measures driver, app, client and bus CPU. | The X11 saving did not generalize to Weston. |
 | Can both finish real workflows? | [Mousepad and Galculator](real-apps/) test editing, dialogs, buttons and keyboard correction. | Baseline Mako 0/8, CUA 8/8. No latency comparison on failed tasks. |
 | Can we run CUA's own tests? | [Linux GTK smoke checks](conformance/) run two unchanged helpers plus one adapted scenario in both orders. | The transport supplies tokens. Full upstream coverage remains open. |
 | Does richer observation still save time? | [Mac AX](mac-cpp/) returned disabled state and action hints. Median ledger time rose from 3.27 to 4.83 ms, versus 8.47 ms for compact CUA. | Geometry, hierarchy and persistent handles differ. |
