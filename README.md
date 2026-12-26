@@ -19,11 +19,20 @@ sh engine/check.sh "$out/check"
 Building the worker does not start a session. The check uses a fake adapter.
 Each real session requires a trusted, matching native library.
 
+## Architecture
+
+The [architecture](docs/architecture.md) separates the C++20 worker,
+OS-specific libraries and [optional frame comparison](graphics/).
+Mako Control integration remains separate. The worker does not link the
+graphics module or initialize a GPU.
+
 ## Local comparisons
 
 The [manual suite](local/) records paired timings, failures and negative controls.
 Run `python3 -B local/report.py` to summarize the archived measurements offline.
-The live benchmarks are opt-in and have no CI job.
+The live benchmarks are opt-in and have no CI job. The
+[upstream GTK smoke comparison](local/conformance/) identifies the exact
+upstream functions exercised and where the adapter translates requests.
 
 ## Implementation and measurements
 
