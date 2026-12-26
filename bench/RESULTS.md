@@ -1,5 +1,20 @@
 # Offscreen Mac measurements, 2026-12-25
 
+## CUA 0.86.1 nightly
+
+Against [0.86.1-nightly.20261225.51723782266](https://github.com/trycua/cua/releases/tag/nightly-cua-driver-rs-v0.86.1-nightly.20261225.51723782266), the Blood worker passed all 120 paired reads alongside CUA. Each row gives 30 alternating pairs, p50 / p95 in milliseconds and the median of per-pair speedups. The Darwin ARM64 binary archive had SHA-256 `d70c5ecccaa7e9a51b8410fba67b3a36842373b70c84b6d6440ebbe73cec14d5`.
+
+| Workflow | Seed | CUA nightly | Mako worker | Paired speedup |
+|---|---|---:|---:|---:|
+| Verify two fields | [47](measurements/nightly-47.jsonl) | 5.57 / 45.46 | 1.01 / 10.11 | 5.83× |
+| Maximum of 40 rows | 47 | 11.17 / 59.06 | 4.11 / 18.48 | 2.92× |
+| Verify two fields | [193](measurements/nightly-193.jsonl) | 5.49 / 26.88 | 1.06 / 4.56 | 5.36× |
+| Maximum of 40 rows | 193 | 14.23 / 74.76 | 4.81 / 50.14 | 2.81× |
+
+These offscreen AppKit reads include transport, parsing and independent verification. CUA returns full output over MCP and Mako sends a compact tree over pipes. The comparison leaves visual inference, input delivery and full tasks unmeasured. [Reproduction commands](README.md#compare-a-nightly).
+
+## CUA 0.86.0
+
 **The Blood worker with the native Mac adapter was 4.5–4.7× faster on the form and 2.9–3.0× faster on the ledger than CUA 0.86.0.** These are paired median speedups on offscreen AppKit reads. No 10× result, model inference or production application performance is established.
 
 ## Paired Mac driver reads
