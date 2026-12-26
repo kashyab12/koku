@@ -195,6 +195,17 @@ static void regress(std::unique_ptr<WindowStream> stream,Map out,WindowStream::G
     assert(Clock::now()-start<1s);
     cancel.join();
     stream.reset();
+    // Admit open and entry to read, then revoke before the pixel predicate.
+    __block int checks = 0;
+    __block bool exposed = false;
+    stream=WindowStream::open(target,dims,^bool{ return guard() && ++checks <= 2; });
+    assert(stream);
+    auto denied=stream->read(0,2s,out,^bool(CVPixelBufferRef) {
+        exposed = true;
+        return true;
+    });
+    assert(denied.state==Observation::stale && !exposed);
+    stream.reset();
     stream=WindowStream::open(target,dims,guard);
     assert(stream && stream->read(0,2s,out,last).state==Observation::initial);
     // Resize during acceptance. The second identity check must invalidate it.

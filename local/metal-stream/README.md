@@ -113,3 +113,8 @@ sample across twenty draws, cancellation from another thread, teardown
 and reopen, resize during acceptance, stale rejection after restoration
 and closure. Stream shutdown is asynchronous. No assertion about the
 exact moment the OS releases its own resources.
+
+The recorded timing series predates one additional guard check after the
+frame wait and before the pixel predicate. A separate stream regression
+revokes authorization at that point and verifies that no pixels reach the
+predicate. Include the cost of the caller's guard when retiming this path.

@@ -123,6 +123,11 @@ public:
             id candidate = box.latest;
             fence = box.display;
             lock.unlock();
+            // Authorization can lapse while waiting for the next frame.
+            if (!valid()) {
+                box.stop(Observation::stale);
+                return {Observation::stale};
+            }
             auto sample = (__bridge CMSampleBufferRef)candidate;
             auto pixel = CMSampleBufferGetImageBuffer(sample);
             if (CVPixelBufferGetWidth(pixel) != size.width || CVPixelBufferGetHeight(pixel) != size.height ||
