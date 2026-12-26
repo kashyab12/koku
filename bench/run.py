@@ -133,7 +133,7 @@ def run(args):
         if args.render:
             require(set(args.tasks) <= {"board", "chart", "advance"}, "render_pixels_only")
             drivers.append(Render())
-        for version, path in [("0.28.0", args.old), ("0.86.0", args.current)]:
+        for version, path in [("0.28.0", args.old), (args.current_version, args.current)]:
             if path:
                 drivers.append(stack.enter_context(embedded(path.resolve(strict=True), version, scratch)))
         if args.worker:
@@ -188,6 +188,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--current-version", default="0.86.0")
     for option in ("old", "current", "md", "worker"):
         parser.add_argument("--" + option, type=Path)
     parser.add_argument("--render", action="store_true")

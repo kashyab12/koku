@@ -93,6 +93,11 @@ class Benchmark(unittest.TestCase):
     def test_pairing(self):
         first = dict(run="a", i=0, order=0, seed=3, ok=True, fixture_safe=True, total=4)
         second = dict(first, order=1, total=2)
+        rows = [dict(first, task="read", driver="nightly"), dict(second, task="read", driver="md")]
+        self.assertNotIn("current_over_driver", list(summarize(rows))[1])
+        result = list(summarize(rows, "nightly"))[1]
+        self.assertEqual(result["baseline_version"], "nightly")
+        self.assertEqual(result["current_over_driver"]["p50"], 2)
         self.assertEqual(paired([first], [second])["p50"], 2)
         for change in (dict(order=0), dict(ok=False), dict(fixture_safe=False), dict(seed=4),
                        dict(run="b"), dict(dimensions=[1, 1]), dict(image_identity=False)):

@@ -118,7 +118,7 @@ class Cua:
         self.lines = Lines(process)
         self.name = version
         self.seq = 0
-        self.modern = version == "0.86.0"
+        self.modern = version != "0.28.0"
 
     def rpc(self, row, method, params):
         self.seq += 1

@@ -1,4 +1,5 @@
 """Read JSONL trials. Missing stages stay absent. Never combine tasks."""
+import argparse
 import collections
 import json
 import math
@@ -46,7 +47,7 @@ def paired(baseline, candidate):
     return summary
 
 
-def summarize(rows):
+def summarize(rows, current_version="0.86.0"):
     groups = collections.defaultdict(list)
     failed_warmups = collections.defaultdict(list)
     for row in rows:
@@ -64,13 +65,16 @@ def summarize(rows):
                       failed_warmups=failed_warmups[task, driver],
                       errors=dict(collections.Counter(r["error"] for r in group if not r["ok"])),
                       metrics=metrics)
-        baseline = groups.get((task, "0.86.0"))
-        if (baseline and driver not in ("0.86.0", "render")
-                and not failed_warmups[task, driver] and not failed_warmups[task, "0.86.0"]):
+        baseline = groups.get((task, current_version))
+        if (baseline and driver not in (current_version, "render")
+                and not failed_warmups[task, driver] and not failed_warmups[task, current_version]):
+            result["baseline_version"] = current_version
             result["current_over_driver"] = paired(baseline, group)
         yield result
 
 
 if __name__ == "__main__":
-    for result in summarize(map(json.loads, sys.stdin)):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--current-version", default="0.86.0")
+    for result in summarize(map(json.loads, sys.stdin), parser.parse_args().current_version):
         print(json.dumps(result))

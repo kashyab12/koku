@@ -56,3 +56,15 @@ python3 -B bench/report.py < "$S/worker.jsonl"
 ```
 
 Repeat with seed 193 and a separate output path. The worker mode is restricted to reading accessibility trees. Each application has its own worker process. The timer includes the private pipe request, both generation reads around the tree, data transfer, decoding, decision and fixture audit. Binding, worker startup and shutdown are outside the timer.
+
+## Compare a nightly
+
+Set CURRENT to the verified nightly binary. With the worker and library built as above, pass the exact version to both commands so the comparison has the correct baseline.
+
+```sh
+v=0.86.1-nightly.20261225.51723782266
+for seed in 47 193; do
+  PYTHONPATH=. python3 -B bench/run.py --current "$CURRENT" --current-version "$v" --md "$MD" --worker "$WORKER" --rounds 30 --seed "$seed" --tasks read ledger > "$S/nightly-$seed.jsonl" || exit 1
+  python3 -B bench/report.py --current-version "$v" < "$S/nightly-$seed.jsonl"
+done
+```
