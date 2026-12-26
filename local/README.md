@@ -29,6 +29,7 @@ timing boundary. None measures an entire model-driven desktop task.
 | Can requests overlap without reusing stale values? | [Linux](linux-cpp/) schedules metadata requests using previous paths and verifies the fresh tree. | X11 reliability and press CPU costs constrain adoption. |
 | Should a frame go to the GPU? | [Metal](gpu-cpp/) and [Vulkan](vulkan-cpp/) compare CPU and GPU costs for identical tile maps, including transfer costs. | Copying both frames can eliminate the gain. |
 | How much does action discovery cost? | [Mac AX reads](ax-cost/) measures full and values-only reads on four layouts. | Readers that need action hints must keep discovery enabled. |
+| What caused the WPF delay? | [Windows query and focus tests](windows-query/) isolate automatic focus on private desktops. | CUA still leads the comparable edits and presses. |
 | Does batching Windows properties help? | [Fresh UIA validation](windows-cache/) compares Win32 and popup operations with UIA8 and CUA. | CUA still leads writes. WPF calls stalled on a private desktop. |
 | Does keeping a Mac window stream open help? | [Stream versus one-shot](metal-stream/) includes initial frames and verified transitions. | The existing adapter also streams. No CUA comparison. |
 | Does direct texture access help live capture? | [ScreenCaptureKit and Metal](metal-surface/) measures both comparison and fresh window capture. | Capture dominates single requests. Stream throughput is unmeasured. |
