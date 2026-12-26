@@ -97,3 +97,7 @@ The [Linux resource study](linux-efficiency/) counts process and reaped
 child CPU separately. Waiting for possible layout changes improved X11
 press reliability on the GTK fixture but increased latency. That pacing
 experiment stays outside the production driver.
+
+The [Mako Control startup study](control-startup/RESULTS.md) uses a synthetic
+daemon to isolate session startup and request routing. Compare first and
+repeat calls separately. The measurements exclude native driver execution.
