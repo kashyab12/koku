@@ -1,0 +1,7 @@
+PASS guards, all ops, sequences, observations, bounds, faults, deadlines, cancellation
+wait n=5000 p50=11.79 p95=61.50 p99=135.59 us
+tree n=5000 p50=9.71 p95=369.06 p99=842.10 us
+verified n=5000 p50=15.92 p95=41.55 p99=69.63 us
+1080p n=100 p50=2548.21 p95=18697.85 p99=26419.69 us
+PASS EOF interrupts active wait
+PASS header bounds, malformed final step, 32 verified sends, request ID ceiling
