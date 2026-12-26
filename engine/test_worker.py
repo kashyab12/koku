@@ -1,5 +1,6 @@
 """Run with worker and fake adapter paths. Never point at an actual adapter."""
 import json
+from pathlib import Path
 import statistics
 import subprocess
 import sys
@@ -102,7 +103,7 @@ def check(w):
             rid = w.start(RUN, words(1)+text(G, "noop"), 10000)
         else:
             rid = w.start(WAIT, words(1, 0x200000), 10000)
-        assert w.proc.stderr.readline() == b"waiting\n"
+        assert w.proc.stderr.readline() in (b"waiting\n", b"waiting\r\n")
         w.cancel(rid)
         r = w.receive()
         assert (r.status, r.cause) == ((-2, -5) if post else (-5, 0)), r
@@ -158,11 +159,20 @@ if __name__ == "__main__":
         bench(worker)
     assert worker.proc.returncode == 0
 
+    # Only one child has run so far. Include startup, guards and warmups in
+    # process totals. macOS reports bytes, Linux reports KiB.
+    if sys.platform in ("darwin", "linux"):
+        import resource
+        usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+        rss = usage.ru_maxrss * (1 if sys.platform == "darwin" else 1024)
+        print(f"worker user_s={usage.ru_utime:.6f} system_s={usage.ru_stime:.6f} "
+              f"peak_rss_bytes={rss} executable_bytes={Path(sys.argv[1]).stat().st_size}")
+
     # Parent loss while waiting must wake md_wait and release the binding.
     with Worker(*sys.argv[1:], stderr=subprocess.PIPE) as worker:
         assert worker.bind(42, "Fixture").status == 1
         worker.start(WAIT, words(1, 0x200000), 10000)
-        assert worker.proc.stderr.readline() == b"waiting\n"
+        assert worker.proc.stderr.readline() in (b"waiting\n", b"waiting\r\n")
         worker.proc.stdin.close()
         worker.proc.wait(timeout=3)
         assert worker.receive().status == -5

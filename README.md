@@ -4,6 +4,21 @@ An experimental native desktop driver for [Mako](https://github.com/Verbiflow/ma
 
 **Status** — The [C interface](include/md_driver.h) is a draft. Platform support and performance are under development. There is no production release yet.
 
+## Build the worker
+
+From the repository root on macOS or Linux, use Clang and a C++20 standard
+library. The [worker guide](engine/) covers the native adapter, Windows
+builds, session protocol and local tests.
+
+```sh
+out=$(mktemp -d)
+sh engine/build.sh "$out"
+sh engine/check.sh "$out/check"
+```
+
+Building the worker does not start a session. The check uses a fake adapter.
+Each real session requires a trusted, matching native library.
+
 ## Local comparisons
 
 The [manual suite](local/) records paired timings, failures and negative controls.
@@ -12,7 +27,7 @@ The live benchmarks are opt-in and have no CI job.
 
 ## Implementation and measurements
 
-The [Blood worker](engine/) loads one native library and checks each action against the observed state. The reference client uses private local pipes. An accessible postcondition is required for worker actions, so purely visual tasks still need a verification path.
+The [C++20 worker](engine/) loads one native library and checks each action against the observed state. The reference client uses private local pipes. An accessible postcondition is required for worker actions, so purely visual tasks still need a verification path.
 
 | Platform | Tested | Still open |
 |---|---|---|
@@ -41,5 +56,5 @@ Run these checks from the repository root with a C and C++ compiler installed.
 
 ```sh
 cc -std=c11 -x c -fsyntax-only include/md_driver.h
-c++ -std=c++17 -x c++ -fsyntax-only include/md_driver.h
+c++ -std=c++20 -x c++ -fsyntax-only include/md_driver.h
 ```

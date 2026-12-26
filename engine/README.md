@@ -1,28 +1,45 @@
-# Local Blood worker
+# Local C++20 worker
 
 One child process owns one v1 session at a time. The parent owns permission, target selection and reconciliation after uncertainty. No network endpoint, model, shell command, autofocus or input fallback is part of this worker. A trusted adapter is native code in the worker process. The parent must pin the absolute library path and keep both pipes private. Do not pass a model-supplied path or expose this protocol to an untrusted caller.
 
-[worker.blood](worker.blood) owns request validation, binding state, observations, sequence execution and verification. [bridge.c](bridge.c) links the exact signatures from [md_driver.h](../include/md_driver.h) at startup. It handles C buffers, binary I/O, the monotonic clock and a reader thread for cancellation. Only that thread calls the cancel hook concurrently with the owner. The worker resolves all eight symbols before reading commands. The library and worker must have matching architecture and ABI. V1 has no version query.
+[worker.cpp](worker.cpp) owns request validation, binding state, observations, sequence execution and verification. [bridge.c](bridge.c) links the exact signatures from [md_driver.h](../include/md_driver.h) at startup. It handles C buffers, binary I/O, the monotonic clock and a reader thread for cancellation. Only that thread calls the cancel hook concurrently with the owner. The worker resolves all eight symbols before reading commands. The library and worker must have matching architecture and ABI. V1 has no version query.
+
+[bridge.h](bridge.h) declares the private C interface used by both translation units. A RUN uses at most 32 steps on the stack with nine borrowed string slots per step. The reader owns a fixed 1 MiB request buffer. The owner grows one reusable output buffer up to 64 MiB and retains its high-water allocation until process exit. Closing a binding does not release this allocation.
 
 ## Build and test
 
-Use Anomaly Blood 0.0.19, Clang, and Python 3 for the reference client and tests. Run from the repository root on macOS or Linux.
+Run from the repository root with Clang, a C++20 standard library and Python 3.9+ for tests. Use a private output directory. The first command after setup builds just the executable. The checks build their own worker and [fake adapter](fake.c) and touch no desktop.
 
 ```sh
-export MAKO_THREAD_SCRATCH_DIR="${MAKO_THREAD_SCRATCH_DIR:-$PWD/build}"
-export BLOOD="${BLOOD:-$HOME/.blood/bin/blood}"
-sh engine/check.sh
+export MAKO_THREAD_SCRATCH_DIR=$(mktemp -d)
+out="$MAKO_THREAD_SCRATCH_DIR"
+sh engine/build.sh "$out"
+export WORKER="$out/worker"
+sh engine/check.sh "$out/release" release
+sh engine/check.sh "$out/sanitize" sanitize
 ```
 
-This builds a release worker and the [fake](fake.c), then exercises both over real pipes. The fake touches no desktop. The benchmark times Python call through decoded reply with the request body already prepared. It includes pipe transfer, thread scheduling, the Blood worker and trivial fake calls. It excludes startup, real UI work, compression and inference. The frame case fills and transfers 8,294,400 bytes per call. Never run test_worker.py against a real adapter.
+On macOS and Linux the release build uses -O3. The sanitizer build instruments the worker, bridge and fake with AddressSanitizer and UndefinedBehaviorSanitizer at -O1 with frame pointers and recovery disabled. These checks cover exercised paths only. The reader and adapter can still race in ways a fake cannot reproduce.
 
-To build just the worker, set an absolute output directory as above and run
+On Windows use MSYS2 CLANG64 with native Windows Python 3 on PATH. Run the same release commands above and use worker.exe. The fake DLL keeps the md_fake.so filename for the tests. Alternatively, from an x64 Developer PowerShell with LLVM Clang, the MSVC C++20 library and Windows SDK, build the worker directly.
 
-```sh
-mkdir -p "$MAKO_THREAD_SCRATCH_DIR"
-(cd engine && "$BLOOD" build --release -o "$MAKO_THREAD_SCRATCH_DIR/worker")
-export WORKER="$MAKO_THREAD_SCRATCH_DIR/worker"
+```powershell
+$out = Join-Path $PWD build
+New-Item -ItemType Directory -Force $out | Out-Null
+clang -std=gnu11 -O3 -c engine/bridge.c -o "$out/bridge.obj"
+clang++ -std=c++20 -O3 engine/worker.cpp "$out/bridge.obj" -o "$out/worker.exe"
+$env:WORKER = "$out/worker.exe"
 ```
+
+### Test coverage and costs
+
+Only use the fake for these three tests.
+
+- [test_worker.py](test_worker.py) checks the reference client over real pipes, including cancellation on EOF. It times calls from prepared body through decoded reply, including scheduling, verification and fake work. Wait, tree and verified sends each use 200 warmups and 5,000 samples. The 1080p case fills and transfers 8,294,400 bytes per call with five warmups and 100 samples. On macOS and Linux the first child’s CPU and peak resident bytes include startup, correctness checks and warmups alongside timed calls. Executable size excludes linked libraries. These measurements exclude UI work and inference.
+- [test_bounds.py](test_bounds.py) truncates the last string of a 32-step batch, checks zero sends, then checks exactly 32 sends for the valid batch.
+- [test_parity.py](test_parity.py) encodes requests independently of the client. It checks all reply fields and bytes for 483 replies, pins the SHA-256 of the full request and response stream, and checks ten isolated process exits including two pipelined replies. Coverage includes ID exhaustion, malformed bodies, capacity limits, stale generations, cancellation, partial delivery and refusal to replay. Deadline tests use a 30 ms fake delay against shorter budgets. Severe scheduling stalls before dispatch can change the expected prefix.
+
+## Native adapters
 
 Choose **one** native adapter. See the platform directories for dependencies, permissions and support. On macOS use
 
@@ -38,16 +55,11 @@ sh platform/linux/build.sh
 export MD_ADAPTER="$PWD/platform/linux/libmd_linux.so"
 ```
 
-On Windows the corresponding build requires a Windows-capable Blood toolchain with Clang, CMake and the Windows SDK. These commands assume Visual Studio's x64 generator and blood on PATH. The bridge uses binary stdin/stdout and a drive-absolute DLL path.
+On Windows continue in the Developer PowerShell above with CMake and a drive-absolute DLL path.
 
 ```powershell
-$out = Join-Path $PWD build
 cmake -S platform/windows -B "$out/native" -A x64
 cmake --build "$out/native" --config Release --target md_driver
-Push-Location engine
-blood build --release -o "$out/worker.exe"
-Pop-Location
-$env:WORKER = "$out/worker.exe"
 $env:MD_ADAPTER = "$out/native/Release/md_driver.dll"
 ```
 

@@ -1,6 +1,7 @@
 // Only the owner thread calls the adapter, except for sticky md_cancel.
 // The reader holds the same lock as publication and removal of a live handle.
 #include "../include/md_driver.h"
+#include "bridge.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,7 +41,7 @@ static uint64_t now_ms(void) {
 }
 #endif
 
-// Blood uses Clang for the shim. Derive function pointers from the shared header.
+// Derive function pointers from the shared header.
 #define API(X) X(md_open) X(md_close) X(md_cancel) X(md_wait) X(md_probe) X(md_tree) X(md_frame) X(md_send)
 #define DECLARE(name) static __typeof__(&name) p_##name;
 API(DECLARE)
@@ -128,7 +129,7 @@ error:
 // A string is a byte count including the terminator. Zero is NULL.
 static uint32_t pos;
 static int invalid;
-static const char *strings[32 * 9];
+static const char *strings[MW_MAX_STEPS * MW_STEP_STRINGS];
 uint32_t mw_next(void) {
     LOCK();
     while (!active && !ended) WAIT();
