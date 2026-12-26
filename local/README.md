@@ -60,3 +60,18 @@ Keep the exact build fixed while changing one variable at a time.
   attempt verified. X11 missed 12 of 120 presses. Neither driver provided
   Weston capture. Deliberate stale and disabled cases are checked separately
   from latency. The single-send observation strategy is in the test client.
+* [Windows](windows/) ran on a private x64 desktop. Combining modal and
+  selector queries cut four tree walks to two. Prepared edit and press
+  medians fell from about 32 ms to 19 ms. CUA still completed standard
+  edits and presses more than twice as fast including lookup. Both drivers
+  rejected every stale and minimized case. Mako refused all 40 popup
+  actions. Those count as missing coverage, even when the regression
+  test correctly predicts the refusal.
+
+## Recorded comparison
+
+The [combined table](RESULTS.md) uses the checked-in samples. Regenerate
+it from the repository root with `python3 -B local/report.py > local/RESULTS.md`.
+Individual studies may use midpoint medians for even counts. Here pooled
+latency uses nearest ranks and speedups use the median of paired ratios.
+Each platform has different tasks and bindings. No row includes inference.

@@ -79,8 +79,12 @@ def summarize(pairs):
 
 
 def expected_status(platform, task):
-    if platform in {"x11", "wayland"}:
-        return {"stale": "stale", "disabled": "refused"}.get(task)
+    if task == "stale" and platform in {"windows", "x11", "wayland"}:
+        return ("stale", "stale")
+    if task == "disabled" and platform in {"x11", "wayland"}:
+        return ("refused", "refused")
+    if platform == "windows" and task == "minimized":
+        return ("stale", "refused")
     return None
 
 
@@ -101,7 +105,8 @@ def main():
     for (platform, task), pairs in sorted(tasks.items()):
         expected = expected_status(platform, task)
         if expected:
-            counts = [sum(pair[d][0] == expected for pair in pairs.values()) for d in ("mako", "cua")]
+            counts = [sum(pair[d][0] == status for pair in pairs.values())
+                      for d, status in zip(("mako", "cua"), expected)]
             controls.append((platform, task, expected, counts, len(pairs)))
             continue
         verdict, passes, times, ratios = summarize(pairs)
@@ -110,10 +115,10 @@ def main():
               f"| {len(times[0])} | {latency(times[0])} | {latency(times[1])} | {speed or '—'} | {verdict} |")
 
     if controls:
-        print("\n| Negative control | Expected | Mako correct | CUA correct |")
+        print("\n| Negative control | Expected Mako / CUA | Mako correct | CUA correct |")
         print("|---|---|---:|---:|")
         for platform, task, expected, counts, n in controls:
-            print(f"| {platform} {task} | {expected} | {counts[0]}/{n} | {counts[1]}/{n} |")
+            print(f"| {platform} {task} | {' / '.join(expected)} | {counts[0]}/{n} | {counts[1]}/{n} |")
         if any(min(counts) < n for _, _, _, counts, n in controls):
             raise SystemExit("Unexpected negative control outcome")
 

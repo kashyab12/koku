@@ -19,8 +19,10 @@ class Report(unittest.TestCase):
         self.assertEqual((verdict, counts, len(times[0])), ("incomplete", [39, 39], 38))
 
     def test_control_depends_on_task_not_outcome(self):
-        self.assertEqual(expected_status("x11", "disabled"), "refused")
-        self.assertEqual(expected_status("wayland", "stale"), "stale")
+        self.assertEqual(expected_status("x11", "disabled"), ("refused", "refused"))
+        self.assertEqual(expected_status("wayland", "stale"), ("stale", "stale"))
+        self.assertEqual(expected_status("windows", "minimized"), ("stale", "refused"))
+        self.assertIsNone(expected_status("windows", "popup-press"))
         self.assertIsNone(expected_status("x11", "press"))
 
     def test_limits(self):
