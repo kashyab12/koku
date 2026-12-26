@@ -18,10 +18,10 @@ struct md_session {
     gint64 deadline;
     XTarget *x;
     // Hints only. Never retain names, state or text across scans.
-    gboolean pipeline, single_window, track_layout, role_hints;
+    gboolean pipeline, single_window, track_layout, role_hints, transitions;
     PathPlan *paths;
     char *changed_path;
-    gint64 changed_at;
+    gint64 changed_at, bounds_at, burst_at;
 };
 
 XTarget *x_bind(int32_t pid, const char *title);

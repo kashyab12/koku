@@ -135,6 +135,10 @@ int main(int argc, char **argv) {
     } else if (!strcmp(mode, "disabled") || !strcmp(mode, "duplicate")) {
         CHECK(PRESS, MD_REFUSED);
         CHECK(md_probe(s, "label", "Count", "0"), MD_OK);
+        if (!strcmp(mode, "duplicate")) {
+            CHECK(md_probe(s, "textbox", "Input", ""), MD_REFUSED);
+            CHECK(SET("bad"), MD_REFUSED);
+        }
     } else if (!strcmp(mode, "toggle")) {
         char tree[4096];
         uint32_t used;

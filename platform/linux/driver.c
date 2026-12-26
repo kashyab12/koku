@@ -180,7 +180,8 @@ static int submit(md_session *s, Batch *batch, gboolean descend, Read *roots) {
     g_main_context_pop_thread_default(s->context);
     return MD_OK;
 }
-static int fetch(md_session *s, Batch *batch, GVariantIter *it, gboolean descend) {
+static int fetch(md_session *s, Batch *batch, GVariantIter *it, gboolean descend,
+                 const char *defer) {
     clear_batch(batch);
     if (batch->exhausted)
         return MD_UNMET;
@@ -189,6 +190,7 @@ static int fetch(md_session *s, Batch *batch, GVariantIter *it, gboolean descend
            g_variant_iter_next(it, "(&s&o)", &owner, &path)) {
         if (strcmp(owner, s->owner))
             return MD_REFUSED;
+        batch->nodes[batch->count].deferred_role = defer;
         batch->nodes[batch->count++].path = path;
     }
     batch->exhausted = batch->count < G_N_ELEMENTS(batch->nodes);
@@ -294,7 +296,7 @@ static int top(md_session *s, enum Top mode, gboolean foreground, const char *ex
     const gboolean pair = mode == OPENED || mode == CLOSED || s->parent;
     for (;;) {
         if (batch.index == batch.count) {
-            int status = fetch(s, &batch, &it, FALSE);
+            int status = fetch(s, &batch, &it, FALSE, NULL);
             if (status == MD_UNMET)
                 break;
             if (status != MD_OK)
@@ -393,15 +395,30 @@ static void event(GDBusConnection *bus, const char *sender, const char *path, co
     if (!g_str_has_prefix(iface, SPI "Event."))
         return;
     ++s->generation;
-    if (s->toggle_path && !strcmp(path, s->toggle_path) &&
+    if ((s->transitions || s->toggle_path) &&
         !strcmp(iface, SPI "Event.Object") && !strcmp(signal, "StateChanged") &&
         g_variant_is_of_type(params, G_VARIANT_TYPE("(siiva{sv})"))) {
         const char *detail;
         gint32 checked;
         g_variant_get_child(params, 0, "&s", &detail);
         g_variant_get_child(params, 1, "i", &checked);
-        if (!strcmp(detail, "checked"))
-            s->toggle_phase = checked ? 1 : s->toggle_phase == 1 ? 2 : 0;
+        if (!strcmp(detail, "checked")) {
+            if (!g_strcmp0(path, s->toggle_path))
+                s->toggle_phase = checked ? 1 : s->toggle_phase == 1 ? 2 : 0;
+            // A shortcut may release before the first layout of the
+            // unpressed state. This hint never counts as cycle evidence.
+            if (s->transitions && !checked)
+                s->bounds_at = s->burst_at = g_get_monotonic_time();
+        }
+    }
+    if (s->transitions && !strcmp(iface, SPI "Event.Object") && !strcmp(signal, "BoundsChanged")) {
+        // Count separate allocations, not the parent chain in a single burst.
+        gint64 now = g_get_monotonic_time();
+        if (now - s->bounds_at >= 4000) {
+            if (s->bounds_at && now - s->bounds_at <= 40000)
+                s->burst_at = now;
+            s->bounds_at = now;
+        }
     }
     if (!s->track_layout || strcmp(iface, SPI "Event.Object"))
         return;
@@ -501,6 +518,7 @@ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out
         return r;
     }
     s->x = x_bind(pid, title);
+    s->transitions = !g_strcmp0(g_getenv("MD_LINUX_TRANSITIONS"), "1");
     s->pipeline = !g_strcmp0(g_getenv("MD_LINUX_PIPELINE"), "1");
     s->role_hints = !g_strcmp0(g_getenv("MD_LINUX_ROLE_HINTS"), "1");
     // Back-to-back semantic presses can also race a later label allocation
@@ -573,6 +591,7 @@ typedef struct {
     char *hit;
     guint64 state;
     gboolean pending_label;
+    uint64_t tree_generation;
     Batch *plan;
     PathPlan *visited;
 } Query;
@@ -618,7 +637,10 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
                 return MD_STALE;
         } else {
             if (batch.index == batch.count) {
-                int status = fetch(s, &batch, &it, TRUE);
+                // Sparse text predicates only need names for live text roles.
+                const char *defer = s->transitions && !q->tree && !q->focused &&
+                                    !strcmp(q->role, "textbox") ? q->role : NULL;
+                int status = fetch(s, &batch, &it, TRUE, defer);
                 if (status == MD_UNMET)
                     break;
                 if (status != MD_OK)
@@ -626,6 +648,10 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
             }
             node = &batch.nodes[batch.index++];
         }
+        // Batch completion drains the event context. Discard invalidated
+        // observations before requesting any further descendants or text.
+        if (q->tree_generation && q->tree_generation != s->generation)
+            return MD_STALE;
         const char *path = node->path;
         if (q->visited) {
             if (q->visited->count == BATCH_SIZE - 1 || strlen(path) > LIMIT) {
@@ -744,12 +770,25 @@ int32_t md_tree(md_session *s, char *out, uint32_t capacity, uint32_t *used) {
     if (!used)
         return MD_REFUSED;
     *used = 0;
+    // During a layout animation, each new allocation invalidates a full
+    // traversal. Skip that traversal on notification. A timeout only
+    // permits a fresh scan and never establishes a successful predicate.
+    if (s && s->burst_at) {
+        gint64 left = s->burst_at + 40000 - g_get_monotonic_time();
+        if (left > 0) {
+            uint64_t observed;
+            int r = md_wait(s, s->generation, (left + 999) / 1000, &observed);
+            if (r != MD_TIMEOUT)
+                return r == MD_OK ? MD_STALE : r;
+        }
+        s->burst_at = 0;
+    }
     int r = begin_read(s, 0, FALSE);
     if (r != MD_OK)
         return r;
     g_autoptr(JsonBuilder) b = json_builder_new();
     uint64_t generation = s->generation;
-    Query q = {.tree = b};
+    Query q = {.tree = b, .tree_generation = s->transitions ? generation : 0};
     json_builder_begin_array(b);
     r = scan(s, &q);
     if (r != MD_OK)

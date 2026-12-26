@@ -103,6 +103,7 @@ int main(int argc, char **argv) {
         for (int i = 0; i < 16; i++)
             add(box, gtk_label_new("filler"), "Filler");
         add(box, gtk_button_new_with_label("Add"), "Add");
+        add(box, gtk_entry_new(), "Input");
     }
     if (!strcmp(mode, "toggle")) {
         GtkWidget *toggle = add(box, gtk_toggle_button_new_with_label("Switch"), "Switch");
