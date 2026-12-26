@@ -1,0 +1,7 @@
+PASS guards, all ops, sequences, observations, bounds, faults, deadlines, cancellation
+wait n=5000 p50=13.33 p95=156.55 p99=563.96 us
+tree n=5000 p50=10.83 p95=24.29 p99=346.32 us
+verified n=5000 p50=10.67 p95=52.17 p99=577.89 us
+1080p n=100 p50=2522.75 p95=31599.08 p99=49286.57 us
+PASS EOF interrupts active wait
+PASS 32-step batch, malformed last slot, exact sends
