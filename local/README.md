@@ -23,7 +23,7 @@ timing boundary. None measures an entire model-driven desktop task.
 | Does richer observation still save time? | [Mac AX](mac-cpp/) returned disabled state and action hints. Median ledger time rose from 3.27 to 4.83 ms, versus 8.47 ms for compact CUA. | Geometry, hierarchy and persistent handles differ. |
 | Can Windows accelerate actions without removing a live check? | [UI Automation](windows-cpp/) compares two COM clients with the same guards. | CUA still wins edits and presses. The new client is opt-in. |
 | Can requests overlap without reusing stale values? | [Linux](linux-cpp/) schedules metadata requests using previous paths and verifies the fresh tree. | X11 reliability and press CPU costs constrain adoption. |
-| Should a frame go to the GPU? | [CPU and Metal](gpu-cpp/) compare identical tile maps, including transfer costs. | Copying both frames can eliminate the gain. |
+| Should a frame go to the GPU? | [Metal](gpu-cpp/) and [Vulkan](vulkan-cpp/) compare CPU and GPU costs for identical tile maps, including transfer costs. | Copying both frames can eliminate the gain. |
 | What happens after closing a window? | [Worker memory](../engine/README.md#frame-memory-after-close) samples a live process after a synthetic frame. | OS capture resources are outside this test. |
 
 ## Reading the results
@@ -110,7 +110,7 @@ state at dispatch. Equal answers on a ledger do not imply equal driver capabilit
 
 The [GPU frame comparison](frame-cost/) measures synthetic tile changes on
 Apple Metal and AMD D3D11. Compare resident textures separately from uploads.
-The Vulkan probe checks capabilities only. No GPU backend is enabled by this study.
+The original Vulkan probe checked capabilities only. See [the later shader study](vulkan-cpp/) for dispatch costs. No GPU backend is enabled by this study.
 
 The [Linux resource study](linux-efficiency/) counts process and reaped
 child CPU separately. Waiting for possible layout changes improved X11

@@ -49,9 +49,12 @@ No device is created by loading this code or comparing CPU frames.
   Each input uses at most 32 MiB plus allocator rounding. The output is one
   word per tile. Driver and pipeline memory are additional.
 
-A future backend can implement the same contract if it exposes coherent
-host spans or synchronizes access and retains CPU-readable inputs after
-failure. Device-only textures would require a separate ownership contract.
+The [optional Vulkan adapter](../local/vulkan-cpp/) loads the GPU library
+only when requested. Use its packed input path for CPU-owned frames. For
+a previously uploaded pair, check that both frames are still current before
+using the resident map. Keep the original bytes for CPU fallback. The
+resident benchmark excludes uploads and repeats a fixed pair. Neither GPU
+backend imports a live capture texture here.
 
 This library neither captures nor sends input. Keep each pair within one
 authorized target, coordinate system and generation. Discard on changes in

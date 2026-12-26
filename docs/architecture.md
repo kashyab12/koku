@@ -26,6 +26,9 @@ Graphics is an independent library. Building or running the worker does
 not create a graphics workspace. An application that owns validated BGRA
 frames can use the CPU comparator directly. A producer that can fill both
 Metal buffers without staging copies can reuse an explicit workspace.
+The [Vulkan adapter](../local/vulkan-cpp/) keeps an uploaded pair on one device.
+It waits on a fence, so keep it off the input thread. Dense changes can
+make CPU comparison faster because it stops at the first difference per tile.
 Measure the whole transfer path before enabling an accelerator. A changed
 tile is a hint for what to inspect. It cannot prove the expected operation
 completed. The v1 pipe still transfers complete frames.
