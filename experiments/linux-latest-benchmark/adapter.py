@@ -9,7 +9,8 @@ import sys
 
 from PIL import Image
 
-lib = C.CDLL("./platform/linux/libmd_linux.so")
+library = "serial.so" if os.getenv("LOCAL_MODE") == "serial" else "libmd_linux.so"
+lib = C.CDLL("./platform/linux/" + library)
 handle = C.c_void_p()
 buf = C.create_string_buffer(1024 * 1024)
 n, w, h = C.c_uint(), C.c_uint(), C.c_uint()
@@ -22,6 +23,22 @@ if trace:
 def call(name, args):
     if name == "bind":
         return dict(status=lib.md_open(args["pid"], b"Matched GTK", 0, C.byref(handle)))
+    if name == "observe":
+        # Start a new observation only while still preparing. Never resubmit a send.
+        end = C.c_uint64()
+        for attempt in range(3):
+            rc = lib.md_wait(handle, C.c_uint64(0), 0, C.byref(generation))
+            if rc != 1:
+                return dict(status=rc)
+            tree = call("tree", {})
+            if tree["status"] != 1:
+                return tree
+            rc = lib.md_wait(handle, C.c_uint64(0), 0, C.byref(end))
+            if rc != 1:
+                return dict(status=rc)
+            if generation.value == end.value:
+                return dict(tree, discarded=attempt)
+        return dict(status=-3, discarded=3)
     if name == "tree":
         rc = lib.md_tree(handle, buf, len(buf), C.byref(n))
         return dict(status=rc, tree=json.loads(buf[:n.value]) if rc == 1 else [])

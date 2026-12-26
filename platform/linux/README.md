@@ -80,3 +80,10 @@ timer starts before reading the current generation and ends after a fresh exact
 value probe. It excludes the preceding fixture quiet interval. The frame timer
 includes eligibility checks, capture and pixel copy into an existing buffer.
 The measurements exclude inference, encoding and worker transport.
+
+For an opt-in [paired GTK3 suite](../../local/linux/README.md), run
+`sh local/linux/run.sh /tmp/linux-matched-new` from the repository root on
+ARM64 with Docker. It compares the previous lookup sequence with a caller
+that brackets the tree with generation reads. Discard an inconsistent tree
+before choosing a target. Keep the generation that preceded the accepted tree
+for the single send. Never advance a stale observation to a newer generation.

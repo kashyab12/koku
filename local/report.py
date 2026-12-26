@@ -78,6 +78,12 @@ def summarize(pairs):
     return verdict, passes, times, ratios
 
 
+def expected_status(platform, task):
+    if platform in {"x11", "wayland"}:
+        return {"stale": "stale", "disabled": "refused"}.get(task)
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*", type=Path)
@@ -89,13 +95,27 @@ def main():
         tasks = read(paths)
     except (OSError, ValueError, csv.Error) as exc:
         parser.error(str(exc))
+    controls = []
     print("| Platform/task | Mako OK | CUA OK | Pairs OK | Mako ms p50/p95 | CUA ms p50/p95 | Paired median by run | Target |")
     print("|---|---:|---:|---:|---:|---:|---|---|")
     for (platform, task), pairs in sorted(tasks.items()):
+        expected = expected_status(platform, task)
+        if expected:
+            counts = [sum(pair[d][0] == expected for pair in pairs.values()) for d in ("mako", "cua")]
+            controls.append((platform, task, expected, counts, len(pairs)))
+            continue
         verdict, passes, times, ratios = summarize(pairs)
         speed = ", ".join(f"{run}={statistics.median(r):.2f}×" for run, r in sorted(ratios.items()))
         print(f"| {platform} {task} | {passes[0]}/{len(pairs)} | {passes[1]}/{len(pairs)} "
               f"| {len(times[0])} | {latency(times[0])} | {latency(times[1])} | {speed or '—'} | {verdict} |")
+
+    if controls:
+        print("\n| Negative control | Expected | Mako correct | CUA correct |")
+        print("|---|---|---:|---:|")
+        for platform, task, expected, counts, n in controls:
+            print(f"| {platform} {task} | {expected} | {counts[0]}/{n} | {counts[1]}/{n} |")
+        if any(min(counts) < n for _, _, _, counts, n in controls):
+            raise SystemExit("Unexpected negative control outcome")
 
 
 if __name__ == "__main__":

@@ -31,6 +31,10 @@ docker exec "$c" sh -ec '
     sh platform/linux/build.sh
     cc -O2 experiments/linux-latest-benchmark/fixture.c $(pkg-config --cflags --libs gtk+-3.0) -o fixture
 '
+if [ "${LINUX_SUITE:-}" = 1 ]; then
+    . local/linux/sessions.sh
+    exit
+fi
 for round in 1 2 3; do
     for b in x11 wayland; do
         docker exec -e GDK_BACKEND="$b" "$c" xvfb-run -a -s '-screen 0 1280x1024x24 -noreset' \

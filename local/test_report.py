@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from report import FIELDS, latency, read, summarize
+from report import expected_status, FIELDS, latency, read, summarize
 
 
 class Report(unittest.TestCase):
@@ -17,6 +17,11 @@ class Report(unittest.TestCase):
         pairs[0, 1]["cua"] = ("error", 0)
         verdict, counts, times, _ = summarize(pairs)
         self.assertEqual((verdict, counts, len(times[0])), ("incomplete", [39, 39], 38))
+
+    def test_control_depends_on_task_not_outcome(self):
+        self.assertEqual(expected_status("x11", "disabled"), "refused")
+        self.assertEqual(expected_status("wayland", "stale"), "stale")
+        self.assertIsNone(expected_status("x11", "press"))
 
     def test_limits(self):
         pair = dict.fromkeys(("mako", "cua"), ("unsupported", 0))

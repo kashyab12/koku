@@ -1,6 +1,6 @@
 #include <gtk/gtk.h>
 
-static GtkWidget *entry, *label;
+static GtkWidget *entry, *label, *button;
 static unsigned clicks;
 
 static void clicked(GtkButton *button, gpointer data) {
@@ -23,6 +23,8 @@ static gboolean audit(GIOChannel *channel, GIOCondition condition, gpointer data
             g_error("GDK capture failed");
         g_object_unref(pixels);
     }
+    if (ch == 'd')
+        gtk_widget_set_sensitive(button, FALSE);
     if (ch == 'r') {
         static unsigned serial;
         char value[32];
@@ -49,7 +51,7 @@ int main(int argc, char **argv) {
     gtk_window_set_default_size(GTK_WINDOW(w), 640, 360);
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
     gtk_container_add(GTK_CONTAINER(w), box);
-    GtkWidget *button = gtk_button_new_with_label("Add");
+    button = gtk_button_new_with_label("Add");
     add(box, button, "Add");
     g_signal_connect(button, "clicked", G_CALLBACK(clicked), NULL);
     add(box, entry = gtk_entry_new(), "Input");
