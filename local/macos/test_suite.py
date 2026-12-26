@@ -1,7 +1,12 @@
 """Synthetic protocol and answer checks. No desktop, drivers, or network."""
+import csv
+import io
 import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
 
 from adapters import Stop
+from summary import report
 from suite import answer, cua_read, verify
 
 
@@ -26,6 +31,17 @@ class Fake:
 
 
 class Checks(unittest.TestCase):
+    def test_retired_batch(self):
+        with Path(__file__).with_name("detail.csv").open() as src:
+            historical = list(csv.DictReader(src))
+        current = [row for row in historical if row["arm"] != "batch"]
+        for rows, expected in [(historical, True), (current, False)]:
+            with redirect_stdout(io.StringIO()) as output:
+                report(rows)
+            self.assertEqual("worker/batch" in output.getvalue(), expected)
+            with self.assertRaises(ValueError):
+                report(rows[:-1])
+
     def test_same_answer(self):
         fake = Fake()
         audit = dict(Entry="🧭東京123456", Reserve="Other123456", code="Batch123456", deliveries=0)

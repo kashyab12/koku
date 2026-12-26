@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from adapters import Stop
-from parity import cua_nodes, worker_nodes
+from parity import ARMS, cua_nodes, worker_nodes
 from report import check, ranks
 from suite import answer, verify
 
@@ -19,6 +19,11 @@ class Tests(unittest.TestCase):
                     [dict(rows[0], seed="0"), *rows[1:]]]:
             with self.assertRaises(ValueError):
                 check(bad)
+        current = [dict(row, order=str(ARMS.index(row["arm"])))
+                   for row in rows if row["arm"] in ARMS]
+        self.assertEqual(len(check(current)), 2 * 31 * 3)
+        with self.assertRaises(ValueError):
+            check(current[:-1])
         self.assertEqual(ranks(range(1, 21)), "10.000/19.000")
 
     def test_compact(self):

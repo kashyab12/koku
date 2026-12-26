@@ -3,24 +3,32 @@ import csv
 import math
 import sys
 
-ARMS = ["worker", "actions", "compact", "full"]
+ARMS = ("worker", "compact", "full")
+
+
+def arms_for(data):
+    # Historical runs also timed a patched adapter.
+    if any(arm == "actions" for _, _, arm in data):
+        return ("worker", "actions", "compact", "full")
+    return ARMS
 
 
 def check(rows):
-    expected = {(str(r), str(n), a) for r in (47, 193) for n in range(31) for a in ARMS}
     data = {}
     for x in rows:
         key = x["run"], x["pair"], x["arm"]
-        if key not in expected or key in data or x["status"] != "ok":
+        if key in data or x["status"] != "ok":
             raise ValueError("invalid, failed or duplicate")
         if x["pair"] != "0" and x["rows"] != "40":
             raise ValueError("incomplete answer")
         data[key] = x
+    arms = arms_for(data)
+    expected = {(str(r), str(n), a) for r in (47, 193) for n in range(31) for a in arms}
     if data.keys() != expected:
         raise ValueError("missing")
     for run, pair, _ in expected:
-        group = [data[run, pair, a] for a in ARMS]
-        if len({x["seed"] for x in group}) != 1 or sorted(int(x["order"]) for x in group) != list(range(4)):
+        group = [data[run, pair, a] for a in arms]
+        if len({x["seed"] for x in group}) != 1 or sorted(int(x["order"]) for x in group) != list(range(len(arms))):
             raise ValueError("pair mismatch")
     return data
 
@@ -31,7 +39,8 @@ def ranks(values):
 
 
 def report(data):
-    for a in ARMS:
+    arms = arms_for(data)
+    for a in arms:
         rows = [x for x in data.values() if x["arm"] == a]
         warm = [x for x in rows if int(x["pair"]) > 1]
         print(a)
@@ -47,6 +56,8 @@ def report(data):
             print("max", k, max(int(x[k]) for x in rows))
         print("disk read/write", [sum(int(x[k]) for x in rows) for k in ("disk_read","disk_write")])
     for a, b in [("actions","worker"), ("compact","worker"), ("full","worker"), ("full","compact")]:
+        if a not in arms:
+            continue
         for k in ["total","cpu_us","fixture_us","bytes"]:
             ds = [float(x[k])-float(data[r,n,b][k]) for (r,n,t), x in data.items()
                   if int(n) > 1 and t == a]

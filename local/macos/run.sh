@@ -14,7 +14,7 @@ curl -qfsSL "https://github.com/trycua/cua/releases/download/nightly-cua-driver-
 echo "$digest  $out/cua.gz" | shasum -a 256 -c -
 tar -C "$out" -xzf "$out/cua.gz" cua-driver
 sh engine/build.sh "$out"
-sh local/macos/batch.sh
+sh platform/macos/build.sh
 for app in FORM LEDGER UNICODE; do
     swiftc -swift-version 6 -O -warnings-as-errors -module-cache-path "$out/modules" -D "$app" bench/Fixture.swift -o "$out/$app"
 done

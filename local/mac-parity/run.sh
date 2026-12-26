@@ -14,6 +14,7 @@ curl -qfsSL "https://github.com/trycua/cua/releases/download/nightly-cua-driver-
 echo "$digest  $out/cua.gz" | shasum -a 256 -c -
 tar -C "$out" -xzf "$out/cua.gz" cua-driver
 sh engine/build.sh "$out"
+sh platform/macos/build.sh
 sh local/mac-parity/extra.sh
 echo "Results in $out"
 PYTHONPATH=.:bench:local/macos python3 -B local/mac-parity/parity.py "$v" 30

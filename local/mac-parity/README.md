@@ -1,7 +1,5 @@
 # What does a Mac accessibility read buy?
 
-Both native variants use the pinned f803dce Mac adapter. Fetch that commit before running. For the current adapter use [the C++ comparison](../mac-cpp/).
-
 The checked-in measurements describe the historical Blood worker. New runs build the C++20 worker with `sh engine/build.sh "$out"`. Measure it separately before drawing performance conclusions.
 
 On this 40-field AppKit ledger the historical worker answered “which row is largest?” but its tree could not answer “is Line0 disabled?” Both CUA modes did both. All 240 reads matched all 40 exact values and the winning index. This compares a common task, **not** interchangeable snapshots. There is no language, unsafe-code or GPU experiment here.
@@ -37,7 +35,7 @@ Both CUA modes reported elements_complete=false even with truncated=false and 41
 | Full − worker | 10.32/110.43 | 47/58 | 2.503/4.620 | 4.156/12.496 |
 | Full − compact | 0.53/130.13 | 31/58 | 0.846/2.613 | 0.401/6.981 |
 
-[Actions patch](actions.patch) adds one action-name copy and release per nonsecure tree node. No returned bytes changed in any warm pair. This estimates the marginal cost on Mako only. It neither implements action semantics nor apportions CUA latency. Full added 11,978 median paired bytes over compact. Wall-time tails were large on a shared machine. Avoid ranking these modes from the small paired wall difference. CPU and elapsed time differ substantially. No tracing of Mach calls, allocator behavior, scheduling or individual AX getters. No evidence that Rust safety checks explain the gap. A useful next test would expose enabled state in the existing metadata batch and verify changes, stale identity and secure fields before considering any action shortcut.
+The historical actions patch added one action-name copy and release per nonsecure tree node. No returned bytes changed in any warm pair. This estimates the marginal cost on Mako only. It neither implements action semantics nor apportions CUA latency. Full added 11,978 median paired bytes over compact. Wall-time tails were large on a shared machine. Avoid ranking these modes from the small paired wall difference. CPU and elapsed time differ substantially. No tracing of Mach calls, allocator behavior, scheduling or individual AX getters. No evidence that Rust safety checks explain the gap. A useful next test would expose enabled state in the existing metadata batch and verify changes, stale identity and secure fields before considering any action shortcut.
 
 | Arm | Max sampled RSS B | Max sampled footprint B | Sum of process peak footprints B | Executable files logical / allocated B | Idle CPU µs in two ~1 s windows |
 |---|---:|---:|---:|---|---|
@@ -52,7 +50,7 @@ CSV total, observe, decision, oracle and server_ax_walk are ms. Total includes I
 
 ## Current checks
 
-Both the parity and startup runners accept an optional boolean `enabled` on each worker textbox. When present it must be false for Line0 and true for all other ledger fields. Missing metadata leaves the state unknown. The parity report counts reads with explicit confirmation of disabled Line0 (`disabled_seen=1`) separately from value correctness. An optional `actions` array may list `press` and `set`. The runners check its format without invoking actions. A successful read alone does not establish state parity.
+New runs compare the worker with compact and full CUA. The historical fourth arm measured an extra action query and has been retired. Both the parity and startup runners accept an optional boolean `enabled` on each worker textbox. When present it must be false for Line0 and true for all other ledger fields. Missing metadata leaves the state unknown. The parity report counts reads with explicit confirmation of disabled Line0 (`disabled_seen=1`) separately from value correctness. An optional `actions` array may list `press` and `set`. The runners check its format without invoking actions. A successful read alone does not establish state parity.
 
 ## Opt in
 

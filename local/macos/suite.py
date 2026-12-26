@@ -88,7 +88,6 @@ def pairs(root, version, run, rounds, samples, detail):
                     "full": lambda r: cua_read(cua, r, True),
                     "direct": bind(Native(lib)),
                     "compact": lambda r: cua_read(cua, r, False),
-                    "batch": bind(WorkerReads(root / "worker", root / "batch.dylib")),
                 }
                 rng = random.Random(f"{run}/{task}")
                 for pair in range(1, rounds + 1):

@@ -18,7 +18,7 @@ from engine.client import TREE, Worker, words
 from run import Fixture
 from suite import FIELDS, answer, verify
 
-ARMS = ("worker", "actions", "compact", "full")
+ARMS = ("worker", "compact", "full")
 COLUMNS = """run pair arm order seed status total observe decision oracle cpu_us fixture_us
 rss footprint peak_sum disk_read disk_write bytes server_ax_walk visited complete rows tokens
 disabled_seen executable_bytes allocated_bytes""".split()
@@ -92,8 +92,8 @@ def cua_nodes(result, target, full, row):
 
 @contextmanager
 def reader(root, version, arm, fixture):
-    if arm in ("worker", "actions"):
-        lib = (root if arm == "worker" else root / "variant") / "libmd_driver.dylib"
+    if arm == "worker":
+        lib = root / "libmd_driver.dylib"
         with Worker(root / "worker", lib) as w:
             Native.check(w.bind(fixture.pid, fixture.title).status)
             yield ([w.proc.pid], [root / "worker", lib],
