@@ -41,3 +41,14 @@ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const
     return op == MD_SET && !strcmp(role, "textbox") && !strcmp(name, "Entry") &&
         !strcmp(value, "Done7") && !x && !y && !x2 && !y2 ? MD_OK : MD_REFUSED;
 }
+
+/* The worker resolves every v1 symbol before accepting even a read-only task. */
+void md_cancel(md_session *s) { s->open = 0; }
+
+int32_t md_probe(md_session *s, const char *role, const char *name, const char *expected) {
+    (void)s;
+    (void)role;
+    (void)name;
+    (void)expected;
+    return MD_UNSUPPORTED;
+}

@@ -280,3 +280,31 @@ class Render:
                 png = self.pipe.binary(header["bytes"])
         with timed(row, "image_decode"):
             return Image.open(io.BytesIO(png)).convert("RGB")
+
+
+class WorkerReads:
+    """Include worker IPC and generation checks for read-only AX tasks."""
+    name = "worker"
+
+    def __init__(self, binary, adapter):
+        self.binary = binary
+        self.adapter = adapter
+
+    @contextmanager
+    def bind(self, fixture):
+        from engine.client import Worker
+        with Worker(self.binary, self.adapter) as worker:
+            Native.check(worker.bind(fixture.pid, fixture.title).status)
+            self.worker = worker
+            yield self
+
+    def observe(self, row, pixels=False):
+        from engine.client import TREE, words
+        require(not pixels, "worker_ax_only")
+        with timed(row, "tree"):
+            reply = self.worker.call(TREE, words(4 * 1024 * 1024))
+            Native.check(reply.status)
+        require(reply.generation > 0 and reply.data, "worker_observation")
+        with timed(row, "json_decode"):
+            nodes = json.loads(reply.data)
+        return [(x["name"], x.get("value"), None) for x in nodes]

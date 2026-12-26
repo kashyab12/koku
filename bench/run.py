@@ -9,7 +9,7 @@ import tempfile
 from contextlib import ExitStack
 from pathlib import Path
 
-from adapters import Lines, Native, Render, Stop, child, embedded, require, timed
+from adapters import Lines, Native, Render, Stop, WorkerReads, child, embedded, require, timed
 
 TASKS = {"read": "FORM", "fill": "FORM", "board": "BOARD",
          "route": "FORM", "chart": "PDF", "ledger": "LEDGER", "advance": "BOARD"}
@@ -136,7 +136,10 @@ def run(args):
         for version, path in [("0.28.0", args.old), ("0.86.0", args.current)]:
             if path:
                 drivers.append(stack.enter_context(embedded(path.resolve(strict=True), version, scratch)))
-        if args.md:
+        if args.worker:
+            require(args.md and set(args.tasks) <= {"read", "ledger"}, "worker_requires_md_and_reads")
+            drivers.append(WorkerReads(args.worker.resolve(strict=True), args.md.resolve(strict=True)))
+        elif args.md:
             drivers.append(Native(args.md.resolve(strict=True)))
         require(drivers, "no_driver")
         for app in dict.fromkeys(TASKS[t] for t in args.tasks):
@@ -185,7 +188,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for option in ("old", "current", "md"):
+    for option in ("old", "current", "md", "worker"):
         parser.add_argument("--" + option, type=Path)
     parser.add_argument("--render", action="store_true")
     parser.add_argument("--disposable", action="store_true", help="exclusive test desktop only")

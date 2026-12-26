@@ -44,3 +44,15 @@ All timings are elapsed milliseconds. Missing metrics are unobserved. Total star
 * RPC includes pipe, MCP, daemon and driver time. JSON encoding and decoding are client work. Server metrics come directly from optional CUA timings in integer milliseconds. Capture and encode zeros for AX-only calls mean those stages were unused. Native capture measures md_frame including output transfer. Tree measures md_tree including serialization.
 * Render RPC includes drawing, PNG encoding, scheduling and pipe transfer. Receive tail only measures consumption after the header, which can already buffer image bytes. The separate cat echo measures local round trips including client buffering at fixed payload sizes. It cannot isolate CUA transport. No residual is labeled inference.
 * Decision is local rule execution. Oracle is a private fixture exchange and validation. No end-to-end timing here includes an LLM. A field's live string value does not establish document persistence.
+
+## Include the Blood worker
+
+Build the [worker](../engine/README.md) and [Mac adapter](../platform/macos/README.md) first. Set WORKER to the absolute path of the worker executable and MD to the adapter library. Run the following from the repository root with the fixture binaries built above.
+
+```sh
+PYTHONPATH=. WORKER="$WORKER" python3 -B bench/test_bench.py
+PYTHONPATH=. python3 -B bench/run.py --current "$CURRENT" --md "$MD" --worker "$WORKER" --rounds 30 --tasks read ledger --seed 47 > "$S/worker.jsonl"
+python3 -B bench/report.py < "$S/worker.jsonl"
+```
+
+Repeat with seed 193 and a separate output path. The worker mode is restricted to reading accessibility trees. Each application has its own worker process. The timer includes the private pipe request, both generation reads around the tree, data transfer, decoding, decision and fixture audit. Binding, worker startup and shutdown are outside the timer.

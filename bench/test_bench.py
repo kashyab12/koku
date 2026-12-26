@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from PIL import Image
-from adapters import Native, Stop
+from adapters import Native, Stop, WorkerReads
 from report import paired, stats, summarize
 from run import classify, largest, predict, run, trial
 
@@ -29,6 +29,12 @@ class Benchmark(unittest.TestCase):
                         md.set({}, "Entry", 1, "Done7")
                     self.assertEqual(list(md.observe({}, True).get_flattened_data()),
                                      [(255, 0, 0), (0, 0, 255)])
+
+            if os.getenv("WORKER"):
+                with WorkerReads(os.environ["WORKER"], stub).bind(fixture) as reader:
+                    self.assertEqual(reader.observe({}), [("Entry", "Start7", None)])
+                    with self.assertRaisesRegex(Stop, "worker_ax_only"):
+                        reader.observe({}, True)
 
     def test_vision(self):
         for i in range(6):
