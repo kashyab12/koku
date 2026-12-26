@@ -115,3 +115,30 @@ tails were also long for CUA. Scheduling and shared load can explain
 part of the differences. The faster pipeline still refused current-looking
 presses. The extra observation cost of layout tracking bought stronger
 completion here, with no proof it will do so across applications.
+
+## Integrated C++20 rerun
+
+The full launcher at 2b782cc completed all 15 sessions and native checks
+with the switches off and on. [Build hashes](integrated/build.txt) identify
+the final worker and bridge. Reproduce the following medians in milliseconds
+with `python3 -B local/linux-cpp/report.py local/linux-cpp/integrated`.
+
+| Display and mode | Task | Matched successes | Mako | CUA |
+|---|---|---:|---:|---:|
+| Weston before | Read | 120/120 | 1.432 | 16.944 |
+| Weston pipeline | Read | 120/120 | 1.899 | 19.305 |
+| Weston pipeline | Edit | 120/120 | 7.195 | 34.996 |
+| Weston pipeline | Press | 120/120 | 14.087 | 90.843 |
+| X11 before | Press | 100/120 | 10.233 | 16.820 |
+| X11 pipeline | Press | 112/120 | 7.015 | 17.054 |
+| X11 pipeline with layout | Press | 120/120 | 14.374 | 16.067 |
+
+CUA passed all presses. Mako refused 20 and 8 stale X11 presses in the
+first two modes respectively. Layout observation discarded 62 trees during
+presses and completed all 120. The median driver CPU time per matched press
+was still higher with layout (6.255 versus 5.047 ms) and on Weston with
+pipelining (9.249 versus 7.796 ms). Both drivers declined Weston capture.
+
+The Weston read advantage exceeded 10× even before pipelining. The pipeline
+had a higher read median in this run. Separate sessions and changing CUA
+times limit attribution. Keep both options disabled by default.
