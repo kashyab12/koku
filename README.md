@@ -4,6 +4,18 @@ An experimental native desktop driver for [Mako](https://github.com/Verbiflow/ma
 
 **Status** — The [C interface](include/md_driver.h) is a draft. Platform support and performance are under development. There is no production release yet.
 
+## Implementation and measurements
+
+The [Blood worker](engine/) loads one native library and checks each action against the observed state. The reference client uses private local pipes. An accessible postcondition is required for worker actions, so purely visual tasks still need a verification path.
+
+| Platform | Tested | Still open |
+|---|---|---|
+| [macOS](platform/macos/) | Offscreen AppKit reads and edits, press, ScreenCaptureKit repaint | Foreground event delivery and real modal transitions |
+| [Linux](platform/linux/) | GTK on Xvfb and Weston, XComposite capture on X11 | Wayland capture and raw input, broader toolkit coverage |
+| [Windows](platform/windows/) | x64 and ARM64 cross-builds, portable coordinate tests | Interactive desktop validation and timings |
+
+See the [paired Mac comparison with CUA](bench/RESULTS.md), [four-language experiments](experiments/languages/) and [Skydive integration research](docs/skydive/). The Mac speedups cover reading and checking application state. Full visual task speed remains unmeasured.
+
 ## How a session works
 
 1. Bind to a process and an exact window title. Refuse ambiguous matches.
