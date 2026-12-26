@@ -11,6 +11,21 @@ python3 -B local/test_report.py
 python3 -B local/report.py /path/to/samples.csv
 ```
 
+## C++20 measurements
+
+The archived table predates the C++20 migration. Use the individual studies
+below for the current work. Each records its fixture, driver version and
+timing boundary. None measures an entire model-driven desktop task.
+
+| Question | Evidence | Remaining gap |
+|---|---|---|
+| Can we run CUA's own tests? | [Linux GTK smoke checks](conformance/) run two unchanged helpers plus one adapted scenario in both orders. | The transport supplies tokens. Full upstream coverage remains open. |
+| Does richer observation still save time? | [Mac AX](mac-cpp/) returned disabled state and action hints. Median ledger time rose from 3.27 to 4.83 ms, versus 8.47 ms for compact CUA. | Geometry, hierarchy and persistent handles differ. |
+| Can Windows accelerate actions without removing a live check? | [UI Automation](windows-cpp/) compares two COM clients with the same guards. | CUA still wins edits and presses. The new client is opt-in. |
+| Can requests overlap without reusing stale values? | [Linux](linux-cpp/) schedules metadata requests using previous paths and verifies the fresh tree. | X11 reliability and press CPU costs constrain adoption. |
+| Should a frame go to the GPU? | [CPU and Metal](gpu-cpp/) compare identical tile maps, including transfer costs. | Copying both frames can eliminate the gain. |
+| What happens after closing a window? | [Worker memory](../engine/README.md#frame-memory-after-close) samples a live process after a synthetic frame. | OS capture resources are outside this test. |
+
 ## Reading the results
 
 Each task has its own target. Each CSV row represents one measured attempt.
