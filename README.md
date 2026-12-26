@@ -4,6 +4,12 @@ An experimental native desktop driver for [Mako](https://github.com/Verbiflow/ma
 
 **Status** — The [C interface](include/md_driver.h) is a draft. Platform support and performance are under development. There is no production release yet.
 
+## Local comparisons
+
+The [manual suite](local/) records paired timings, failures and negative controls.
+Run `python3 -B local/report.py` to summarize the archived measurements offline.
+The live benchmarks are opt-in and have no CI job.
+
 ## Implementation and measurements
 
 The [Blood worker](engine/) loads one native library and checks each action against the observed state. The reference client uses private local pipes. An accessible postcondition is required for worker actions, so purely visual tasks still need a verification path.
@@ -12,7 +18,7 @@ The [Blood worker](engine/) loads one native library and checks each action agai
 |---|---|---|
 | [macOS](platform/macos/) | Offscreen AppKit reads and edits, press, ScreenCaptureKit repaint | Foreground event delivery and real modal transitions |
 | [Linux](platform/linux/) | GTK on Xvfb and Weston, XComposite capture on X11 | Wayland capture and raw input, broader toolkit coverage |
-| [Windows](platform/windows/) | x64 and ARM64 cross-builds, portable coordinate tests | Interactive desktop validation and timings |
+| [Windows](platform/windows/) | x64 and ARM64 cross-builds, [x64 private desktop UI Automation](experiments/windows-benchmark/) | Popup compatibility, foreground delivery and capture |
 
 See the [paired Mac comparison with CUA](bench/RESULTS.md), [four-language experiments](experiments/languages/) and [Skydive integration research](docs/skydive/). The Mac speedups cover reading and checking application state. Full visual task speed remains unmeasured.
 

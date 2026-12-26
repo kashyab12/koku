@@ -43,3 +43,20 @@ Optional prepare_us records the lookup portion. Exclude warmups.
 The [caller study](languages/) controls for the native implementation by
 varying only the language and where the observation loop runs. It measures
 immediate state checks, with no UI or model round trip.
+
+## Platform experiments
+
+The December 26 comparisons use CUA 0.86.1-nightly.20261225.51723782266.
+Keep the exact build fixed while changing one variable at a time.
+
+* [Mac](macos/) compared the Blood worker with full and compact CUA
+  responses on three offscreen AppKit reads. Across 60 pairs per task the
+  median paired advantage for marker, Unicode and ledger was 5.53×, 5.01×
+  and 2.69× against full output, or 3.78×, 3.11× and 2.33× against compact.
+  The shared CSV uses full output. [Detailed timings](macos/RESULTS.md)
+  show why shrinking replies alone cannot explain the gap. No input was sent.
+* [Linux](linux/) tested the native adapter on GTK with X11 and Weston.
+  Only Weston button presses cleared 10× in all three runs with every
+  attempt verified. X11 missed 12 of 120 presses. Neither driver provided
+  Weston capture. Deliberate stale and disabled cases are checked separately
+  from latency. The single-send observation strategy is in the test client.
