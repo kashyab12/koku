@@ -1,4 +1,4 @@
-# Mako Driver
+# Mako CU
 
 An experimental native desktop driver for [Mako](https://github.com/Verbiflow/mako). The goal is to let an agent work in a chosen window on macOS, Windows and Linux, including applications that draw their own controls.
 

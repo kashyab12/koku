@@ -35,10 +35,10 @@ The pattern alone cannot identify the trigger.
 
 ## Why a fresh press can be stale
 
-The [event callback and guard](https://github.com/Verbiflow/mako-driver/blob/e1148d4048759abdfeae37aae66159be546f474e/platform/linux/driver.c#L242-L270)
+The [event callback and guard](https://github.com/kashyab12/mako-cu/blob/e1148d4048759abdfeae37aae66159be546f474e/platform/linux/driver.c#L242-L270)
 advance the generation for every delivered AT-SPI event from the bound
 application. A fresh tree drains queued events but does not update the
-caller's previously sampled generation. [md_send](https://github.com/Verbiflow/mako-driver/blob/e1148d4048759abdfeae37aae66159be546f474e/platform/linux/driver.c#L554-L628)
+caller's previously sampled generation. [md_send](https://github.com/kashyab12/mako-cu/blob/e1148d4048759abdfeae37aae66159be546f474e/platform/linux/driver.c#L554-L628)
 checks that generation on entry and again before dispatch. A late event
 from a previous action can invalidate the next press even when Add is
 unchanged. The pipe query confirms GTK state but does not flush AT-SPI.
@@ -96,7 +96,7 @@ measure full agent latency.
 
 ## Native paths and bindings
 
-* [Mako at e1148d4](https://github.com/Verbiflow/mako-driver/tree/e1148d4048759abdfeae37aae66159be546f474e/platform/linux)
+* [Mako at e1148d4](https://github.com/kashyab12/mako-cu/tree/e1148d4048759abdfeae37aae66159be546f474e/platform/linux)
   builds a C11 shared library at -O2. The [adapter](adapter.py) uses Python
   ctypes and the [C ABI](../../include/md_driver.h). The [driver](../../platform/linux/driver.c)
   calls AT-SPI over GLib GDBus, including EditableText.SetTextContents and

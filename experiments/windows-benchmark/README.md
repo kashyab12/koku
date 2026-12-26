@@ -52,7 +52,7 @@ Task order is read, edit, press. Pilot sessions are excluded.
 
 ## Implementations
 
-[Mako Windows](https://github.com/Verbiflow/mako-driver/blob/40f8290a4779dc168a17c8c631c967e006feb126/platform/windows/driver.cpp)
+[Mako Windows](https://github.com/kashyab12/mako-cu/blob/40f8290a4779dc168a17c8c631c967e006feb126/platform/windows/driver.cpp)
 implements the [C ABI](../../include/md_driver.h) in C++17 using Win32,
 WRL ComPtr and COM IUIAutomation on an MTA worker. The adapter opens with
 PID, title and zero flags. md_tree uses a UIA cache request. md_send
