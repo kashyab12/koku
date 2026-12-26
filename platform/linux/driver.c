@@ -14,20 +14,24 @@
 
 static GVariant *rpc(GDBusConnection *bus, GCancellable *cancel, int timeout, const char *owner,
                      const char *path, const char *iface, const char *method, GVariant *params,
-                     const char *type) {
+                     const char *type, GError **error) {
     return g_dbus_connection_call_sync(bus, owner, path, iface, method, params,
                                        G_VARIANT_TYPE(type), G_DBUS_CALL_FLAGS_NONE, timeout,
-                                       cancel, NULL);
+                                       cancel, error);
 }
-static GVariant *call(md_session *s, const char *owner, const char *path, const char *iface,
-                      const char *method, GVariant *params, const char *type) {
+static GVariant *call_full(md_session *s, const char *owner, const char *path, const char *iface,
+                           const char *method, GVariant *params, const char *type, GError **error) {
     gint64 left = (s->deadline - g_get_monotonic_time()) / 1000;
     if (left <= 0) {
         if (params)
             g_variant_unref(g_variant_ref_sink(params));
         return NULL;
     }
-    return rpc(s->bus, s->cancel, MIN(left, 1500), owner, path, iface, method, params, type);
+    return rpc(s->bus, s->cancel, MIN(left, 1500), owner, path, iface, method, params, type, error);
+}
+static GVariant *call(md_session *s, const char *owner, const char *path, const char *iface,
+                      const char *method, GVariant *params, const char *type) {
+    return call_full(s, owner, path, iface, method, params, type, NULL);
 }
 static GVariant *children(md_session *s, const char *owner, const char *path) {
     g_autoptr(GVariant) r = call(s, owner, path, ACC, "GetChildren", NULL, "(a(so))");
@@ -46,7 +50,7 @@ static GDBusConnection *open_bus(void) {
     if (!session)
         return NULL;
     g_autoptr(GVariant) address = rpc(session, NULL, 1500, "org.a11y.Bus", "/org/a11y/bus",
-                                      "org.a11y.Bus", "GetAddress", NULL, "(s)");
+                                      "org.a11y.Bus", "GetAddress", NULL, "(s)", NULL);
     if (!address)
         return NULL;
     const char *uri;
@@ -602,13 +606,58 @@ static const char *toggle_value(guint64 state) {
     return HAS(state, CHECKED) ? "checked" : "unchecked";
 }
 
-static int read_text(md_session *s, const char *path, char **value) {
-    g_autoptr(GVariant) r =
-        call(s, s->owner, path, SPI "Text", "GetText", g_variant_new("(ii)", 0, LIMIT + 1), "(s)");
-    if (!r)
-        return failure(s);
+// A label can expose only its accessible name. Keep the common Text path to
+// one call. Some bridges report a missing interface as a missing object, so
+// require a live answer from that same object before omitting the value.
+static int read_text(md_session *s, const char *path, gboolean label_in_tree, char **value) {
+    g_autoptr(GError) error = NULL;
+    g_autoptr(GVariant) r = call_full(s, s->owner, path, SPI "Text", "GetText",
+                                      g_variant_new("(ii)", 0, LIMIT + 1), "(s)", &error);
+    if (!r) {
+        if (!label_in_tree ||
+            !(g_error_matches(error, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_OBJECT) ||
+              g_error_matches(error, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_INTERFACE) ||
+              g_error_matches(error, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD)))
+            return failure(s);
+        g_autoptr(GVariant) reply = call(s, s->owner, path, ACC, "GetInterfaces", NULL, "(as)");
+        if (!reply)
+            return failure(s);
+        g_autoptr(GVariant) interfaces = g_variant_get_child_value(reply, 0);
+        g_autofree const char **names = g_variant_get_strv(interfaces, NULL);
+        if (!g_strv_contains(names, ACC) || g_strv_contains(names, SPI "Text"))
+            return failure(s);
+        return MD_OK;
+    }
     g_variant_get(r, "(s)", value);
-    return valid(*value) ? MD_OK : MD_REFUSED;
+    if (!valid(*value))
+        return MD_REFUSED;
+    if (**value)
+        return MD_OK;
+
+    // Some bridges return empty for an end offset past the document.
+    // Bound the exact range and reject a length change during that read.
+    g_autoptr(GVariant) count =
+        property(s, path, SPI "Text", "CharacterCount", G_VARIANT_TYPE_INT32);
+    if (!count)
+        return failure(s);
+    gint32 n = g_variant_get_int32(count);
+    if (n < 0 || n > LIMIT)
+        return MD_REFUSED;
+    if (!n)
+        return MD_OK;
+    g_autoptr(GVariant) exact =
+        call(s, s->owner, path, SPI "Text", "GetText", g_variant_new("(ii)", 0, n), "(s)");
+    if (!exact)
+        return failure(s);
+    g_clear_pointer(value, g_free);
+    g_variant_get(exact, "(s)", value);
+    if (!valid(*value) || g_utf8_strlen(*value, -1) != n)
+        return MD_REFUSED;
+    g_autoptr(GVariant) after =
+        property(s, path, SPI "Text", "CharacterCount", G_VARIANT_TYPE_INT32);
+    if (!after)
+        return failure(s);
+    return g_variant_get_int32(after) == n ? MD_OK : MD_STALE;
 }
 static int walk(md_session *s, Query *q, GVariant *list, int depth) {
     if (depth > 48)
@@ -680,7 +729,7 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
                 q->pending_label = TRUE;
             g_autofree char *value = NULL;
             if (!strcmp(role, "textbox") || !strcmp(role, "label")) {
-                r = read_text(s, path, &value);
+                r = read_text(s, path, id == ATSPI_ROLE_LABEL, &value);
                 if (r != MD_OK)
                     return r;
             }
@@ -702,6 +751,8 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
         } else if (!strcmp(role, q->role) &&
                    (q->focused ? HAS(state, FOCUSED) != 0 : !strcmp(name, q->name))) {
             if (q->hit)
+                return MD_REFUSED;
+            if (q->focused && q->name && strcmp(name, q->name))
                 return MD_REFUSED;
             q->hit = g_strdup(path);
             q->state = state;
@@ -843,11 +894,15 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
         s->deadline = g_get_monotonic_time() + 5 * G_TIME_SPAN_SECOND;
         return top(s, mode, FALSE, name);
     }
-    int r = begin_read(s, 0, FALSE);
+    gboolean focused = !strcmp(role, "focused-textbox");
+    if (focused && !expected)
+        return MD_REFUSED;
+    int r = begin_read(s, 0, focused);
     if (r != MD_OK)
         return r;
     gboolean cycle = !strcmp(role, "toggle-cycle");
-    Query q = {.role = cycle ? "togglebutton" : role, .name = name};
+    Query q = {.role = focused ? "textbox" : cycle ? "togglebutton" : role,
+               .name = name, .focused = focused};
     r = resolve(s, &q);
     g_autofree char *path = q.hit;
     if (cycle && r == MD_OK)
@@ -857,10 +912,12 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
         return r;
     if (!strcmp(role, "togglebutton"))
         return !strcmp(toggle_value(q.state), expected);
-    if (strcmp(role, "textbox") && strcmp(role, "label"))
+    if (focused && (!HAS(q.state, EDITABLE) || !HAS(q.state, ENABLED) || !HAS(q.state, SENSITIVE)))
+        return MD_REFUSED;
+    if (strcmp(q.role, "textbox") && strcmp(role, "label"))
         return !strcmp(name, expected);
     g_autofree char *actual = NULL;
-    r = read_text(s, path, &actual);
+    r = read_text(s, path, FALSE, &actual);
     return r == MD_OK ? !strcmp(actual, expected) : r;
 }
 static int action(md_session *s, const char *path) {
@@ -904,7 +961,7 @@ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const
         r = guard(s, gen);
         return r == MD_OK ? x_send(s, gen, op, value, x, y, x2, y2) : r;
     }
-    Query q = {.role = insert ? "textbox" : role, .name = name, .focused = insert};
+    Query q = {.role = insert ? "textbox" : role, .name = insert ? NULL : name, .focused = insert};
     r = resolve(s, &q);
     if (r != MD_OK)
         return r == MD_UNMET ? MD_REFUSED : r;

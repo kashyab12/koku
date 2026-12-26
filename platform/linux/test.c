@@ -201,6 +201,10 @@ int main(int argc, char **argv) {
         CHECK(settled(s, 25), MD_OK);
         CHECK(send(s, MD_TEXT, NULL, NULL, "abcλ🌿", 0, 0, 0, 0), MD_OK);
         CHECK(await_value(s, "textbox", "Input", "abcλ🌿"), MD_OK);
+        CHECK(md_probe(s, "focused-textbox", "Input", "abcλ🌿"), MD_OK);
+        CHECK(md_probe(s, "focused-textbox", "Input", "abcλ"), MD_UNMET);
+        CHECK(md_probe(s, "focused-textbox", "Decoy", "abcλ🌿"), MD_REFUSED);
+        CHECK(md_probe(s, "focused-textbox", "Input", NULL), MD_REFUSED);
         uint32_t w, h;
         CHECK(settled(s, 25), MD_OK);
         CHECK(md_frame(s, NULL, 0, &w, &h), wayland ? MD_UNSUPPORTED : MD_UNMET);
@@ -240,6 +244,7 @@ int main(int argc, char **argv) {
             CHECK(await_value(s, "label", "Observed", "down"), MD_OK);
         }
     } else {
+        CHECK(md_probe(s, "focused-textbox", "Input", ""), MD_REFUSED);
         CHECK(md_open(pid, "Mako", 0, &other), MD_UNMET);
         CHECK(md_open(2147483647, W, 0, &other), MD_UNMET);
         CHECK(md_open(pid, W, 2, &other), MD_REFUSED);

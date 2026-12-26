@@ -22,7 +22,10 @@ changes such as canvas redraws. Verify results with a fresh probe or frame.
 Never replay a dispatch with a lost or negative receipt automatically.
 
 Tree reads pipeline requests for up to 16 siblings. The flat JSON array includes
-visible, showing descendants with text from labels and textboxes. Password roles
+visible, showing descendants. Textboxes require exact Text reads. For a label,
+a missing method, interface or object triggers a live GetInterfaces check on
+the same path. Only a reply advertising Accessible without Text permits a
+name-only label. Explicit value probes still require Text. Password roles
 and their descendants are omitted. Redaction depends on accurate toolkit roles.
 Treat both trees and pixels as sensitive.
 
@@ -161,3 +164,20 @@ The checks and dispatch are separate calls. Toolkit events can arrive late,
 and an application can change state after validation. A stale result ends
 the action. Never infer success from generation movement or replay uncertain
 input. See the [disposable comparison](../../local/real-apps/README.md).
+
+## Exact text reads and keyboard preconditions
+
+A nonempty bounded GetText reply needs no interface query. An empty reply
+requires CharacterCount because some bridges return empty when the requested
+end exceeds the document length. For a positive count within the limit, read
+that exact range, check the UTF-8 byte bound and character count, and verify
+the count again. A changed count invalidates the observation. Bridges that
+count UTF-16 units differently from Unicode code points can fail this check.
+These reads cannot detect every same-length concurrent edit.
+
+The Linux focused-textbox probe requires foreground permission, an active
+window and a non-null expected value. It requires exactly one focused
+visible textbox, checks its exact accessible name and enabled, sensitive
+and editable states, then compares its complete text. This lets a caller
+guard a key when several controls have the same name. It never changes
+focus. The ordinary textbox probe and input selectors remain unchanged.
