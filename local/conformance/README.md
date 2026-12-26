@@ -93,3 +93,12 @@ passed in both orders. Other work was running on the host.
 Mako had lower latency and resident memory but used more measured process
 CPU in both orders. The CPU ordering changed from the pilot. The runs
 did not isolate the cause. Keep the raw trials separate.
+
+## Compare a fresh run
+
+Run `python3 -B local/conformance/compare.py /tmp/live-smoke.jsonl` after
+the launcher completes. Without a path the command checks the integrated
+sample. It validates both orders, task outcomes, sample counts and timing
+ranks before dividing each CUA cost by the corresponding Mako cost.
+An RSS ratio above ten applies only to the sampled processes. It says
+nothing about latency or the cost of clients and system services.
