@@ -65,14 +65,20 @@ struct Scan {
     const std::wstring &title;
     HWND found = nullptr;
     bool blocked = false;
+    unsigned visible = 0;
+    HWND popup = nullptr;
 };
 
 BOOL CALLBACK visit(HWND h, LPARAM context) {
     auto &scan = *reinterpret_cast<Scan *>(context);
     DWORD pid = 0;
     GetWindowThreadProcessId(h, &pid);
+    if (scan.popup && h != scan.popup && IsWindowVisible(h) &&
+        GetAncestor(h, GA_ROOTOWNER) == scan.popup)
+        scan.blocked = true;
     if (pid != scan.pid || !IsWindowVisible(h))
         return TRUE;
+    ++scan.visible;
     wchar_t cls[256]{};
     // Conservative even for modeless popups. A disabled owner may have a
     // blocking dialog in another process.
@@ -397,6 +403,51 @@ struct Query {
     Condition selectorOrModal;
     ComPtr<IUIAutomationCacheRequest> request;
 
+    // Win32 exposes some borderless windows as panes without WindowPattern.
+    // Permit only a single nonactivating native surface with no modal indicators.
+    void requireStandalonePopup(const Element &root) const {
+        UIA_HWND native{};
+        CONTROLTYPEID kind{};
+        BOOL enabled = FALSE, hidden = TRUE;
+        check(root->get_CurrentNativeWindowHandle(&native));
+        check(root->get_CurrentControlType(&kind));
+        check(root->get_CurrentIsEnabled(&enabled));
+        check(root->get_CurrentIsOffscreen(&hidden));
+        // UIA can default unsupported properties. Treat these as vetoes only.
+        auto requireFalse = [&](PROPERTYID id) {
+            VARIANT value{};
+            check(root->GetCurrentPropertyValue(id, &value));
+            bool clear = value.vt == VT_BOOL && value.boolVal == VARIANT_FALSE;
+            VariantClear(&value);
+            if (!clear)
+                throw unsafe;
+        };
+        requireFalse(UIA_IsWindowPatternAvailablePropertyId);
+        requireFalse(UIA_WindowIsModalPropertyId);
+        VARIANT interaction{};
+        check(root->GetCurrentPropertyValue(UIA_WindowWindowInteractionStatePropertyId, &interaction));
+        bool available = interaction.vt == VT_I4 &&
+                         (interaction.lVal == WindowInteractionState_Running ||
+                          interaction.lVal == WindowInteractionState_ReadyForUserInteraction);
+        VariantClear(&interaction);
+        DWORD thread = GetWindowThreadProcessId(hwnd, nullptr);
+        GUITHREADINFO gui{};
+        gui.cbSize = sizeof(gui);
+        const std::wstring empty;
+        Scan scan{DWORD(pid), empty};
+        scan.popup = hwnd;
+        DWORD style = DWORD(GetWindowLongPtrW(hwnd, GWL_STYLE));
+        DWORD extended = DWORD(GetWindowLongPtrW(hwnd, GWL_EXSTYLE));
+        if (native != hwnd || kind != UIA_PaneControlTypeId || !enabled || hidden || !available ||
+            (style & (WS_POPUP | WS_CHILD | WS_CAPTION)) != WS_POPUP ||
+            !(extended & WS_EX_NOACTIVATE) || (extended & WS_EX_DLGMODALFRAME) ||
+            GetAncestor(hwnd, GA_ROOTOWNER) != hwnd || GetLastActivePopup(hwnd) != hwnd ||
+            IsHungAppWindow(hwnd) || !thread || !GetGUIThreadInfo(thread, &gui) ||
+            gui.flags || gui.hwndCapture ||
+            !EnumWindows(visit, reinterpret_cast<LPARAM>(&scan)) || scan.blocked || scan.visible != 1)
+            throw unsafe;
+    }
+
     Element resolve() const {
         Element root;
         check(api->ElementFromHandle(hwnd, &root));
@@ -406,14 +457,19 @@ struct Query {
         check(root->get_CurrentProcessId(&owner));
         if (owner != pid)
             throw unsafe;
-        auto window = pattern<IUIAutomationWindowPattern>(root, UIA_WindowPatternId);
-        BOOL isModal = FALSE;
-        WindowInteractionState state{};
-        check(window->get_CurrentIsModal(&isModal));
-        check(window->get_CurrentWindowInteractionState(&state));
-        if (isModal || (state != WindowInteractionState_Running &&
-                        state != WindowInteractionState_ReadyForUserInteraction))
-            throw unsafe;
+        ComPtr<IUIAutomationWindowPattern> window;
+        check(root->GetCurrentPatternAs(UIA_WindowPatternId, IID_PPV_ARGS(window.GetAddressOf())));
+        if (window) {
+            BOOL isModal = FALSE;
+            WindowInteractionState state{};
+            check(window->get_CurrentIsModal(&isModal));
+            check(window->get_CurrentWindowInteractionState(&state));
+            if (isModal || (state != WindowInteractionState_Running &&
+                            state != WindowInteractionState_ReadyForUserInteraction))
+                throw unsafe;
+        } else {
+            requireStandalonePopup(root);
+        }
         // Enumerate once per resolution. A second match of either kind is unsafe.
         // Check the sole hit too, since it can itself be modal or match both conditions.
         ComPtr<IUIAutomationElementArray> matches;

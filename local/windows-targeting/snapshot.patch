@@ -1,0 +1,76 @@
+--- driver.cpp
++++ driver.cpp
+@@ -206,2 +206,9 @@
+     int32_t result = MD_UNKNOWN;
++    struct Candidate {
++        CONTROLTYPEID type;
++        std::wstring name;
++        Element element;
++    };
++    std::vector<Candidate> candidates;
++    uint64_t stamp = 0;
+     ComPtr<IUIAutomation> api;
+@@ -306,2 +313,3 @@
+                 canvas.reset();
++                candidates.clear();
+                 api.Reset();
+@@ -451,2 +459,2 @@
+-    Element resolve() const {
++    Element resolve(Element prepared = {}) const {
+         Element root;
+@@ -471,2 +479,6 @@
+             requireStandalonePopup(root);
++        }
++        if (prepared) {
++            verify(prepared);
++            return prepared;
+         }
+@@ -495,2 +507,8 @@
+             throw unsafe;
++        verify(e);
++        return e;
++    }
++
++    void verify(const Element &e) const {
++        int owner = 0;
+         Text current;
+@@ -504,3 +522,2 @@
+             throw unsafe;
+-        return e;
+     }
+@@ -576,3 +593,17 @@
+     check(q.request->AddProperty(UIA_WindowIsModalPropertyId));
+-    Element e = q.resolve();
++    Element prepared;
++    if (send && generation == s.stamp) {
++        for (const auto &item : s.candidates) {
++            if (item.type == type && item.name == target) {
++                if (prepared)
++                    throw unsafe;
++                prepared = item.element;
++            }
++        }
++    }
++    if (send) {
++        s.stamp = 0;
++        s.candidates.clear();
++    }
++    Element e = q.resolve(prepared);
+     s.validate(generation);
+@@ -678,2 +709,5 @@
+         check(e->get_CachedName(&name.b));
++        if ((type == UIA_ButtonControlTypeId || type == UIA_EditControlTypeId) &&
++            s.candidates.size() < 64 && SysStringLen(name.b) && SysStringLen(name.b) <= 256)
++            s.candidates.push_back({type, std::wstring(name.b, SysStringLen(name.b)), e});
+         if (doc.size() > 1)
+@@ -717,2 +751,5 @@
+         s->validate();
++        s->stamp = 0;
++        s->candidates.clear();
++        auto before = s->generation.load();
+         auto doc = snapshot(*s);
+@@ -723,2 +760,4 @@
+         memcpy(out, doc.data(), *used);
++        if (before == s->generation)
++            s->stamp = before;
+         return MD_OK;

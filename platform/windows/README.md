@@ -22,7 +22,7 @@ The default test covers coordinate normalization, overflow, wheel bounds and JSO
 & "$out/Release/fixture.exe" --foreground
 ```
 
-The first fixture also registers with CTest when configured with `-DMD_INTERACTIVE_TESTS=ON`. It checks exact matching, duplicate titles and controls, observation, stale generations, cancellation, disabled and read-only controls, password omission, popup refusal, frame dimensions, edit readback, invocation counts and process exit. The foreground extension checks actual child messages and text. Run it at multiple display scales and negative monitor offsets before relying on pixel accuracy. The fixture assumes a visible unobstructed client area at least 331 pixels wide. Use an external deadline when running interactive tests.
+The first fixture also registers with CTest when configured with `-DMD_INTERACTIVE_TESTS=ON`. It checks exact matching, duplicate titles and controls, observation, stale generations, cancellation, disabled and read-only controls, password omission, owned popup refusal, frame dimensions, edit readback, invocation counts and process exit. The foreground extension checks actual child messages and text. Run it at multiple display scales and negative monitor offsets before relying on pixel accuracy. The fixture assumes a visible unobstructed client area at least 331 pixels wide. Use an external deadline when running interactive tests.
 
 ## Behavior and limits
 
@@ -37,3 +37,19 @@ The first fixture also registers with CTest when configured with `-DMD_INTERACTI
 ## Validation scope
 
 LLVM-MinGW 20261215 UCRT cross-compiled and linked the driver and both tests for x64 and ARM64 with warnings as errors. Both DLLs exported all eight ABI functions. The portable test passed under AddressSanitizer and UndefinedBehaviorSanitizer on macOS, including 267,603 coordinate round trips. Windows runtime, MSVC, CMake, mixed-DPI behavior, capture fidelity, event coverage, foreground safety and end-to-end latency remain unverified.
+
+## Standalone panes
+
+Some borderless Win32 popups expose a Pane with no UIA WindowPattern.
+A successful null pattern lookup can use the native fallback only on the
+sole visible top-level window of the process. It must be an enabled,
+on-screen, unowned WS_POPUP with WS_EX_NOACTIVATE, no caption or modal
+frame, and a matching native handle. Visible owned surfaces, a busy GUI
+thread with active flags or capture, and conflicting UIA pattern, modal or
+interaction properties veto this path. Other pattern failures still fail
+closed. Unsupported properties can return default values. Custom modal
+state that a provider hides from both Win32 and UIA cannot be detected.
+
+The [private desktop tests](../../local/windows-targeting/README.md)
+exercise this case without foreground input. Use those tests for the current
+driver. The older local Windows suite asserts historical popup refusals.

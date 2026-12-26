@@ -65,7 +65,8 @@ Keep the exact build fixed while changing one variable at a time.
   medians fell from about 32 ms to 19 ms. CUA still completed standard
   edits and presses more than twice as fast including lookup. Both drivers
   rejected every stale and minimized case. Mako refused all 40 popup
-  actions. Those count as missing coverage, even when the regression
+  actions in that historical run. The [subsequent standalone popup fix](windows-targeting/)
+  passed 60 edits and 60 presses on the same window style. Those count as missing coverage, even when the regression
   test correctly predicts the refusal.
 
 ## Recorded comparison

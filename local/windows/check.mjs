@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
+const historical = process.argv[2] === "--historical-popup-refusals";
+assert.equal(process.argv.length, historical ? 3 : 2);
 const header = "platform,task,run,pair,driver,status,total_us,prepare_us";
 const output = [header];
 for (const run of [1, 2, 3, 4]) {
@@ -27,7 +29,7 @@ for (const run of [1, 2, 3, 4]) {
               ? driver === "mako"
                 ? "stale"
                 : "refused"
-              : popup && !task.endsWith("read") && driver === "mako"
+              : historical && popup && !task.endsWith("read") && driver === "mako"
                 ? "refused"
                 : "ok";
         assert.deepEqual(

@@ -1,6 +1,7 @@
 # Local Windows comparison
 
-Manual only. On 2026-12-26 the optimized x64 C++ driver used about 13% less
+Manual only. This table predates the [standalone popup fix](../windows-targeting/).
+New runs require successful popup actions. On 2026-12-26 the optimized x64 C++ driver used about 13% less
 time for a fresh standard read (CUA took 1.14× as long). CUA still won
 edits by 2.37× and presses by 2.22× including lookup. No 10× result.
 
@@ -116,5 +117,6 @@ Each job creates a private noninteractive desktop and never switches to it.
 Three standard sessions and one popup session use 20 alternating pairs per
 positive task and four per negative task on standard windows. No warmups.
 Save samples.csv, then delete the disposable directories. The validator
-requires exact pair coverage and flags unexpected statuses. Known popup
-refusals are expected by the regression check and remain failures for coverage.
+requires exact pair coverage and flags unexpected statuses. For archived
+pre-fix sessions only, run `node check.mjs --historical-popup-refusals`
+on the four session CSVs. The current default rejects those refusals.
