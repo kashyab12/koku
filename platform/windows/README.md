@@ -53,3 +53,14 @@ state that a provider hides from both Win32 and UIA cannot be detected.
 The [private desktop tests](../../local/windows-targeting/README.md)
 exercise this case without foreground input. Use those tests for the current
 driver. The older local Windows suite asserts historical popup refusals.
+
+## Opt-in UIA client
+
+Configure with `-DMD_UIA8=ON` in CMake or define `MD_UIA8=1` when compiling
+driver.cpp directly to create CUIAutomation8 instead of CUIAutomation. The
+same worker owns the client. Every write still resolves twice, checks for
+modal or duplicate matches on both passes, compares identity and validates
+the generation before dispatch. A failed operation never switches clients.
+The default stays unchanged pending broader provider tests. See the
+[Windows comparison](../../local/windows-cpp/README.md) for measured costs
+and private desktop checks.

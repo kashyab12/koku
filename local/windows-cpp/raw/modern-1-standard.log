@@ -1,0 +1,12 @@
+read ["seed",0]
+edit ["v0080",0]
+press ["v0080",40]
+stale ["v0080",40]
+minimized ["v0080",40]
+disabled -1
+replacement -3
+disabled-root -1
+duplicate -1
+owned blocked
+sticky cancellation
+complete

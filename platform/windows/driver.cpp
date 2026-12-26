@@ -18,6 +18,12 @@
 
 namespace {
 using Microsoft::WRL::ComPtr;
+// Choose once at build time. Never retry a failed operation on another client.
+#ifdef MD_UIA8
+using AutomationClient = CUIAutomation8;
+#else
+using AutomationClient = CUIAutomation;
+#endif
 using Element = ComPtr<IUIAutomationElement>;
 using Condition = ComPtr<IUIAutomationCondition>;
 constexpr auto unsafe = MD_REFUSED, error = MD_UNKNOWN;
@@ -318,7 +324,7 @@ struct md_session {
     }
     IUIAutomation *automation() {
         if (!api)
-            check(CoCreateInstance(__uuidof(CUIAutomation), nullptr, CLSCTX_INPROC_SERVER,
+            check(CoCreateInstance(__uuidof(AutomationClient), nullptr, CLSCTX_INPROC_SERVER,
                                    IID_PPV_ARGS(api.GetAddressOf())));
         if (!api)
             throw MD_UNSUPPORTED;
