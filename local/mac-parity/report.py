@@ -35,6 +35,8 @@ def report(data):
         rows = [x for x in data.values() if x["arm"] == a]
         warm = [x for x in rows if int(x["pair"]) > 1]
         print(a)
+        reads = [x for x in rows if int(x["pair"]) > 0]
+        print("Line0 disabled", sum(int(x["disabled_seen"]) for x in reads), "of", len(reads))
         for n in ("1", "0"):
             print("first" if n == "1" else "idle", "ms,cpu_us",
                   [(x["total"], x["cpu_us"]) for x in rows if x["pair"] == n])

@@ -45,11 +45,16 @@ All timings are elapsed milliseconds. Missing metrics are unobserved. Total star
 * Render RPC includes drawing, PNG encoding, scheduling and pipe transfer. Receive tail only measures consumption after the header, which can already buffer image bytes. The separate cat echo measures local round trips including client buffering at fixed payload sizes. It cannot isolate CUA transport. No residual is labeled inference.
 * Decision is local rule execution. Oracle is a private fixture exchange and validation. No end-to-end timing here includes an LLM. A field's live string value does not establish document persistence.
 
-## Include the Blood worker
+## Include the C++20 worker
 
-Build the [worker](../engine/README.md) and [Mac adapter](../platform/macos/README.md) first. Set WORKER to the absolute path of the worker executable and MD to the adapter library. Run the following from the repository root with the fixture binaries built above.
+Use a C++20 compiler. From the repository root build the [worker](../engine/README.md) and [Mac adapter](../platform/macos/README.md) in the same private scratch directory as the fixtures. The test uses a stub adapter and needs no desktop access. The paired run needs the isolated desktop described above.
 
 ```sh
+S="$MAKO_THREAD_SCRATCH_DIR"
+sh engine/build.sh "$S"
+sh platform/macos/build.sh
+WORKER="$S/worker"
+MD="$S/libmd_driver.dylib"
 PYTHONPATH=. WORKER="$WORKER" python3 -B bench/test_bench.py
 PYTHONPATH=. python3 -B bench/run.py --current "$CURRENT" --md "$MD" --worker "$WORKER" --rounds 30 --tasks read ledger --seed 47 > "$S/worker.jsonl"
 python3 -B bench/report.py < "$S/worker.jsonl"
@@ -59,7 +64,7 @@ Repeat with seed 193 and a separate output path. The worker mode is restricted t
 
 ## Compare a nightly
 
-Set CURRENT to the verified nightly binary. With the worker and library built as above, pass the exact version to both commands so the comparison has the correct baseline.
+Set CURRENT to the verified nightly binary. The [Mac runner](../local/macos/run.sh) shows the pinned Darwin arm64 archive URL and SHA-256 check before extraction. With the worker and library built as above, pass the exact version to both commands so the comparison has the correct baseline.
 
 ```sh
 v=0.86.1-nightly.20261225.51723782266

@@ -44,8 +44,22 @@ def worker_nodes(reply, row):
     require(reply.generation > 0 and reply.data, "generation")
     data = json.loads(reply.data)
     fields = [x for x in data if x["role"] == "textbox"]
-    require(all(set(x) == {"role", "name", "value"} for x in fields), "worker_schema")
-    row.update(bytes=len(reply.data) + 36, rows=len(fields), tokens=0, disabled_seen=0)
+    disabled_seen = False
+    for field in fields:
+        require(field.keys() - {"enabled", "actions"} == {"role", "name", "value"},
+                "worker_schema")
+        if "actions" in field:
+            actions = field["actions"]
+            require(isinstance(actions, list) and all(a in ("press", "set") for a in actions),
+                    "worker_actions")
+        if "enabled" in field:
+            # Only Line0 is disabled. Integers 0 and 1 are not JSON booleans.
+            expected = field["name"] != "Line0"
+            require(field["enabled"] is expected, "worker_enabled")
+            if not expected:
+                disabled_seen = True
+    row.update(bytes=len(reply.data) + 36, rows=len(fields), tokens=0,
+               disabled_seen=int(disabled_seen))
     return [(x["name"], x["value"], None) for x in fields]
 
 

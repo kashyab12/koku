@@ -1,3 +1,4 @@
+from contextlib import chdir
 import os
 import socket
 import tempfile
@@ -13,8 +14,8 @@ from suite import answer, verify
 class Startup(unittest.TestCase):
     def test_peer(self):
         with tempfile.TemporaryDirectory(dir=os.environ["MAKO_THREAD_SCRATCH_DIR"]) as home, \
-                socket.socket(socket.AF_UNIX) as sock:
-            path = Path(home) / "s"
+                chdir(home), socket.socket(socket.AF_UNIX) as sock:
+            path = Path("s")
             sock.bind(str(path))
             sock.listen(3)
             check_peer(path, os.getpid())

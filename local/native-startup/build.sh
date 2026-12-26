@@ -3,13 +3,10 @@
 set -eu
 umask 077
 out=${MAKO_THREAD_SCRATCH_DIR:?}
-: "${BLOOD:=$HOME/.blood/bin/blood}"
 [ "$(uname -sm)" = "Darwin arm64" ]
-mkdir -p "$out/engine" "$out/include"
+mkdir -p "$out"
 export TMPDIR="$out" HOME="$out" CLANG_MODULE_CACHE_PATH="$out/modules"
-cp engine/{package.blood,worker.blood,bridge.c} "$out/engine"
-cp include/md_driver.h "$out/include"
-(cd "$out/engine" && "$BLOOD" build --release -o "$out/worker")
+sh engine/build.sh "$out"
 sh platform/macos/build.sh
 clang -Wall -Werror -O2 -dynamiclib local/mac-parity/usage.c -o "$out/usage.dylib"
 sed '/field.setAccessibilityLabel("Line/a\

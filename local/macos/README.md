@@ -1,8 +1,12 @@
 # Local Mac accessibility comparisons
 
-Apple silicon, macOS 14.2 or newer, existing Accessibility access, Xcode command line tools with Swift 6, Blood 0.0.19 and Python 3.13+ are needed. Run from a trusted checkout on an isolated test login. Leave permissions unchanged. No CI, input, screenshots, live models or external app targets. The script downloads the [nightly binary archive](https://github.com/trycua/cua/releases/tag/nightly-cua-driver-rs-v0.86.1-nightly.20261225.51723782266), verifies its pinned SHA-256 before extraction and checks the executable version. The CUA server and client communicate over a private socket with overlays and telemetry disabled.
+Both native variants use the pinned f803dce Mac adapter. Fetch that commit before running. For the current adapter use [the C++ comparison](../mac-cpp/).
 
-From the repository root, use a short, private, absolute path for scratch (at most 80 bytes for Unix sockets). Set BLOOD if the compiler isn't at ~/.blood/bin/blood.
+The checked-in measurements describe the historical Blood worker. New runs build the C++20 worker with `sh engine/build.sh "$out"`. Measure it separately before drawing performance conclusions.
+
+Apple silicon, macOS 14.2 or newer, existing Accessibility access, Xcode command line tools with Swift 6, C++20 and Python 3.13+ are needed. Run from a trusted checkout on an isolated test login. Leave permissions unchanged. No CI, input, screenshots, live models or external app targets. The script downloads the [nightly binary archive](https://github.com/trycua/cua/releases/tag/nightly-cua-driver-rs-v0.86.1-nightly.20261225.51723782266), verifies its pinned SHA-256 before extraction and checks the executable version. The CUA server and client communicate over a private socket with overlays and telemetry disabled.
+
+From the repository root, use a short, private, absolute path for scratch (at most 80 bytes for Unix sockets).
 
 ```sh
 export MAKO_THREAD_SCRATCH_DIR="$(mktemp -d /tmp/ax.XXXXXXXX)"

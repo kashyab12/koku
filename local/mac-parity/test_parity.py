@@ -1,4 +1,5 @@
 import csv
+import json
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -34,6 +35,30 @@ class Tests(unittest.TestCase):
                 cua_nodes(dict(result, structuredContent=dict(d, **change)), target, False, {})
         with self.assertRaises(Stop):
             cua_nodes(dict(result, content=[dict(type="image")]), target, False, {})
+
+    def test_worker_metadata(self):
+        def read(second=True, **metadata):
+            fields = [dict(role="textbox", name="Line0", value="3", **metadata),
+                      dict(role="textbox", name="Line1", value="5", enabled=second)]
+            reply = SimpleNamespace(status=1, generation=1, data=json.dumps(fields).encode())
+            row = {}
+            self.assertEqual(worker_nodes(reply, row), [("Line0", "3", None), ("Line1", "5", None)])
+            return row["disabled_seen"]
+
+        self.assertEqual(read(), 0)
+        self.assertEqual(read(enabled=False), 1)
+        self.assertEqual(read(actions=[]), 0)
+        self.assertEqual(read(enabled=False, actions=["press", "set"]), 1)
+        for actions in ("press", None, {}, ["click"], [1]):
+            with self.assertRaisesRegex(Stop, "worker_actions"):
+                read(actions=actions)
+        for value in (True, 0, None, "false"):
+            with self.assertRaisesRegex(Stop, "worker_enabled"):
+                read(enabled=value)
+        with self.assertRaisesRegex(Stop, "worker_enabled"):
+            read(second=False)
+        with self.assertRaisesRegex(Stop, "worker_schema"):
+            read(other=False)
 
     def test_stale(self):
         with self.assertRaises(Stop):

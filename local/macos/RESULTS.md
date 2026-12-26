@@ -1,6 +1,6 @@
 # Mac read results, 2026-12-26
 
-Apple silicon, macOS 26.6.2, Python 3.15.2, Blood 0.0.19 release, stock adapter and worker at 75dfbeb. CUA 0.86.1-nightly.20261225.51723782266 darwin-arm64 binary. [Reproduction and test mapping](README.md).
+Historical run before the C++20 migration. Apple silicon, macOS 26.6.2, Python 3.15.2, Blood 0.0.19 release, stock adapter and worker at 75dfbeb. CUA 0.86.1-nightly.20261225.51723782266 darwin-arm64 binary. [Reproduction and test mapping](README.md).
 
 All 900 observations passed across five arms. Each task has 60 matched scenes over two runs, without discarded warmups. Totals are elapsed milliseconds, p50 / nearest-rank p95. Speedups are medians of within-scene time ratios from detail.csv, before rounding to microseconds. A value above one favors the worker.
 

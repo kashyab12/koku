@@ -1,5 +1,7 @@
 # Offscreen Mac measurements, 2026-12-25
 
+These historical worker timings predate the C++20 migration. The [current commands](README.md) measure a different worker.
+
 ## CUA 0.86.1 nightly
 
 Against [0.86.1-nightly.20261225.51723782266](https://github.com/trycua/cua/releases/tag/nightly-cua-driver-rs-v0.86.1-nightly.20261225.51723782266), the Blood worker passed all 120 paired reads alongside CUA. Each row gives 30 alternating pairs, p50 / p95 in milliseconds and the median of per-pair speedups. The Darwin ARM64 binary archive had SHA-256 `d70c5ecccaa7e9a51b8410fba67b3a36842373b70c84b6d6440ebbe73cec14d5`.
