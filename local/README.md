@@ -82,3 +82,8 @@ The [Rust lookup experiment](rust-cost/) compares two safe scans, an
 unchecked variant and C++ on identical inputs. On this arm64 build the
 guarded indexing and unchecked implementations shared machine code.
 This result applies to the tested scan, not to all Rust indexing.
+
+The [Mac accessibility study](mac-parity/) compares exact ledger values,
+disabled-state visibility, extra action queries and resource use. CUA retains
+handles for later actions and exposes disabled state. The worker checks that
+state at dispatch. Equal answers on a ledger do not imply equal driver capabilities.

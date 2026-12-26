@@ -1,0 +1,15 @@
+--- Driver.m
++++ Driver.m
+@@ -173,6 +173,12 @@
+         if (!secure && (rows || (!label.length && [actual isEqual:@"label"])))
+             value = readValue(node, &rc);
+         if (rc != MD_OK) return rc;
++        if (rows && !secure) {
++            CFArrayRef names = NULL;
++            AXError e = AXUIElementCopyActionNames(AX(node), &names);
++            if (names) CFRelease(names);
++            if (e != kAXErrorSuccess && e != kAXErrorActionUnsupported) return axError(e);
++        }
+         if (!label.length && [actual isEqual:@"label"]) label = value;
+         label = label ?: @"";
+         if (rows) {
