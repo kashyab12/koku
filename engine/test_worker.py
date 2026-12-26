@@ -157,6 +157,12 @@ if __name__ == "__main__":
     with Worker(*sys.argv[1:], stderr=subprocess.PIPE) as worker:
         check(worker)
         bench(worker)
+        # Reuse the process after closing a large frame binding.
+        closed = worker.call(CLOSE)
+        assert closed.status == 1 and not closed.used and not closed.data
+        assert worker.bind(42, "Fixture").status == 1
+        assert worker.call(FRAME, words(8)).data == b"BGRA\0\r\n!"
+        assert json.loads(worker.call(TREE, words(256)).data) == [{"role": "label", "name": "op"}]
     assert worker.proc.returncode == 0
 
     # Only one child has run so far. Include startup, guards and warmups in

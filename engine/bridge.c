@@ -25,6 +25,7 @@ static uint64_t now_ms(void) {
            (ticks.QuadPart % rate.QuadPart) * 1000 / rate.QuadPart;
 }
 #else
+#include <sys/mman.h>
 #include <dlfcn.h>
 #include <pthread.h>
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
@@ -211,11 +212,25 @@ int32_t mw_open(uint32_t pid, uint32_t flags) {
     UNLOCK();
     return r;
 }
+// A frame can be tens of MiB. Return its pages on close instead of relying
+// on the heap allocator to evict them in a long-lived worker.
+static void release_output(void) {
+    if (!allocated) return;
+#ifdef _WIN32
+    if (!VirtualFree(output, 0, MEM_RELEASE)) abort();
+#else
+    if (munmap(output, allocated)) abort();
+#endif
+    output = NULL;
+    allocated = 0;
+}
+
 void mw_close(void) {
     LOCK();
     md_session *s = session;
     session = NULL;
     UNLOCK();
+    release_output();
     if (s) p_md_close(s);
 }
 static uint64_t observed;
@@ -234,8 +249,15 @@ int32_t mw_send(uint64_t gen, uint32_t op, uint32_t i,
 }
 int32_t mw_read(uint32_t frame, uint32_t cap) {
     if (cap > allocated) {
-        void *p = realloc(output, cap);
+        // The adapter rewrites the whole reply. Growing needs no copy.
+        release_output();
+#ifdef _WIN32
+        void *p = VirtualAlloc(NULL, cap, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
         if (!p) return MD_REFUSED;
+#else
+        void *p = mmap(NULL, cap, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+        if (p == MAP_FAILED) return MD_REFUSED;
+#endif
         output = p;
         allocated = cap;
     }

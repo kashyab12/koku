@@ -4,7 +4,7 @@ One child process owns one v1 session at a time. The parent owns permission, tar
 
 [worker.cpp](worker.cpp) owns request validation, binding state, observations, sequence execution and verification. [bridge.c](bridge.c) links the exact signatures from [md_driver.h](../include/md_driver.h) at startup. It handles C buffers, binary I/O, the monotonic clock and a reader thread for cancellation. Only that thread calls the cancel hook concurrently with the owner. The worker resolves all eight symbols before reading commands. The library and worker must have matching architecture and ABI. V1 has no version query.
 
-[bridge.h](bridge.h) declares the private C interface used by both translation units. A RUN uses at most 32 steps on the stack with nine borrowed string slots per step. The reader owns a fixed 1 MiB request buffer. The owner grows one reusable output buffer up to 64 MiB and retains its high-water allocation until process exit. Closing a binding does not release this allocation.
+[bridge.h](bridge.h) declares the private C interface used by both translation units. A RUN uses at most 32 steps on the stack with nine borrowed string slots per step. The reader owns a fixed 1 MiB request buffer. The owner maps one reusable reply buffer on demand, up to 64 MiB. Growing replaces the mapping without copying the last reply. Closing the binding returns those pages to the OS.
 
 ## Build and test
 
@@ -137,3 +137,17 @@ python3 -B engine/test_macos.py "$MAKO_THREAD_SCRATCH_DIR"
 ```
 
 The test alternates press and field entry for 20 measured rounds after one warmup. Each interval starts before the generation read and ends with the worker's verified reply. A separate pipe checks the application state after timing. The final duplicate button must leave the counter unchanged. This measures one small AppKit application and excludes model inference, picture capture and application startup.
+
+## Frame memory after close
+
+On macOS, run `python3 -B engine/check_residency.py "$out"` after
+`sh engine/check.sh "$out"`. Use only a private test build with the fake
+adapter. The test samples worker RSS after binding, after a synthetic 1080p
+frame and after closing the binding while the worker is still running.
+It reports eight launches and sets no performance threshold.
+
+On one arm64 Mac, eight launches per revision in alternating order gave
+median RSS of 1,504 / 9,648 / 9,648 KiB before the change (86d2f21) and
+1,488 / 9,600 / 1,488 KiB with explicit mappings. This measures release of
+one frame buffer. Other allocations and OS capture surfaces are outside
+this test.
