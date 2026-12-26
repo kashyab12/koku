@@ -2,6 +2,8 @@
 set -eu
 cd "$(dirname "$0")"
 if [ "${1:-}" = case ]; then
+    # A previous session's bus may still be unlinking its socket.
+    export XDG_RUNTIME_DIR="$(mktemp -d "$XDG_RUNTIME_DIR/case.XXXXXXXX")"
     ./fixture "$2" >/dev/null &
     fixture=$!
     trap 'kill "$fixture" 2>/dev/null || true; wait "$fixture" 2>/dev/null || true' EXIT
@@ -10,14 +12,14 @@ if [ "${1:-}" = case ]; then
 fi
 if [ "${1:-}" = suite ]; then
     if [ "$GDK_BACKEND" = wayland ]; then
-        weston --backend=x11-backend.so --socket=blood-test --idle-time=0 --log="$XDG_RUNTIME_DIR/weston.log" &
+        weston --backend=x11-backend.so --socket=md-test --idle-time=0 --log="$XDG_RUNTIME_DIR/weston.log" &
         compositor=$!
         unset DISPLAY
         trap 'kill "$compositor" || true; wait "$compositor" || true' EXIT
-        export WAYLAND_DISPLAY=blood-test
-        timeout 5 sh -c 'until [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; do sleep .02; done'
+        export WAYLAND_DISPLAY="$XDG_RUNTIME_DIR/md-test"
+        timeout 5 sh -c 'until [ -S "$WAYLAND_DISPLAY" ]; do sleep .02; done'
     fi
-    for mode in normal disabled readonly duplicate twin modal active; do
+    for mode in normal disabled readonly duplicate twin modal resize replace-control add-twin late-modal late-twin active; do
         dbus-run-session -- sh ./run.sh case "$mode"
     done
     exit

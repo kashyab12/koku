@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#define W "Blood fixture"
+#define W "Mako fixture"
 #define CHECK(expr, expected)                                                                      \
     do {                                                                                           \
         int actual = (expr);                                                                       \
@@ -123,6 +123,34 @@ int main(int argc, char **argv) {
     } else if (!strcmp(mode, "readonly")) {
         CHECK(SET("bad"), MD_REFUSED);
         CHECK(md_probe(s, "textbox", "Input", ""), MD_OK);
+    } else if (!strcmp(mode, "resize") || !strcmp(mode, "replace-control") ||
+               !strcmp(mode, "add-twin") || g_str_has_prefix(mode, "late-")) {
+        char tree[4096];
+        uint32_t used;
+        CHECK(md_tree(s, tree, sizeof tree, &used), MD_OK);
+        uint64_t gen = current(s), next;
+        CHECK(kill(pid, SIGUSR1), 0);
+        CHECK(md_wait(s, gen, 1000, &next), MD_OK);
+        CHECK(next > gen, 1);
+        CHECK(md_send(s, gen, MD_PRESS, "button", "Add", NULL, 0, 0, 0, 0), MD_STALE);
+        CHECK(settled(s, 50), MD_OK);
+        if (g_str_has_prefix(mode, "late-")) {
+            CHECK(md_tree(s, tree, sizeof tree, &used), MD_REFUSED);
+            CHECK(used, 0);
+            CHECK(PRESS, MD_REFUSED);
+            goto done;
+        }
+        uint64_t prior = current(s);
+        int changed = strcmp(mode, "resize") && !g_strcmp0(g_getenv("MD_LINUX_PIPELINE"), "1");
+        CHECK(md_tree(s, tree, sizeof tree, &used), changed ? MD_STALE : MD_OK);
+        if (changed) {
+            CHECK(used, 0);
+            CHECK(current(s) > prior, 1);
+            CHECK(md_tree(s, tree, sizeof tree, &used), MD_OK);
+        }
+        if (!strcmp(mode, "add-twin"))
+            CHECK(PRESS, MD_REFUSED);
+        CHECK(md_probe(s, "label", "Count", "0"), MD_OK);
     } else if (active) {
         CHECK(settled(s, 25), MD_OK);
         CHECK(send(s, MD_TEXT, NULL, NULL, "abcλ🌿", 0, 0, 0, 0), MD_OK);
@@ -166,7 +194,7 @@ int main(int argc, char **argv) {
             CHECK(await_value(s, "label", "Observed", "down"), MD_OK);
         }
     } else {
-        CHECK(md_open(pid, "Blood", 0, &other), MD_UNMET);
+        CHECK(md_open(pid, "Mako", 0, &other), MD_UNMET);
         CHECK(md_open(2147483647, W, 0, &other), MD_UNMET);
         CHECK(md_open(pid, W, 2, &other), MD_REFUSED);
         CHECK(md_open(pid, W, MD_ALLOW_FOREGROUND, &other), MD_OK);

@@ -2,6 +2,7 @@
 #include "md_driver.h"
 #include <gio/gio.h>
 
+typedef struct PathPlan PathPlan;
 typedef struct XTarget XTarget;
 struct md_session {
     GDBusConnection *bus;
@@ -14,6 +15,11 @@ struct md_session {
     uint32_t flags;
     gint64 deadline;
     XTarget *x;
+    // Hints only. Never retain names, state or text across scans.
+    gboolean pipeline, single_window, track_layout;
+    PathPlan *paths;
+    char *changed_path;
+    gint64 changed_at;
 };
 
 XTarget *x_bind(int32_t pid, const char *title);

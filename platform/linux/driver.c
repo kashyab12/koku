@@ -115,8 +115,20 @@ typedef struct {
     const char *path;
     Read role, state, name, children;
 } Node;
+enum { BATCH_SIZE = 16 };
+struct PathPlan {
+    guint count;
+    char *paths[BATCH_SIZE];
+    guint depth[BATCH_SIZE];
+};
+static void free_plan(PathPlan *plan) {
+    for (guint i = 0; i < plan->count; ++i)
+        g_free(plan->paths[i]);
+    g_free(plan);
+}
+G_DEFINE_AUTOPTR_CLEANUP_FUNC(PathPlan, free_plan)
 typedef struct {
-    Node nodes[16];
+    Node nodes[BATCH_SIZE];
     guint count, index, pending;
     gboolean exhausted;
 } Batch;
@@ -143,6 +155,28 @@ static void request(md_session *s, Batch *batch, Read *read, const char *path, c
     g_dbus_connection_call(s->bus, s->owner, path, iface, method, params, G_VARIANT_TYPE(type),
                            G_DBUS_CALL_FLAGS_NONE, timeout, s->cancel, receive, read);
 }
+static int submit(md_session *s, Batch *batch, gboolean descend, Read *roots) {
+    int timeout = MIN((s->deadline - g_get_monotonic_time()) / 1000, 1500);
+    if (timeout <= 0)
+        return MD_TIMEOUT;
+    g_main_context_push_thread_default(s->context);
+    if (roots)
+        request(s, batch, roots, descend ? s->window : ROOT, ACC, "GetChildren", NULL,
+                "(a(so))", timeout);
+    for (guint i = 0; i < batch->count; i++) {
+        Node *n = &batch->nodes[i];
+        request(s, batch, &n->role, n->path, ACC, "GetRole", NULL, "(u)", timeout);
+        request(s, batch, &n->state, n->path, ACC, "GetState", NULL, "(au)", timeout);
+        request(s, batch, &n->name, n->path, BUS ".Properties", "Get",
+                g_variant_new("(ss)", ACC, "Name"), "(v)", timeout);
+        if (descend)
+            request(s, batch, &n->children, n->path, ACC, "GetChildren", NULL, "(a(so))", timeout);
+    }
+    while (batch->pending)
+        g_main_context_iteration(s->context, TRUE);
+    g_main_context_pop_thread_default(s->context);
+    return MD_OK;
+}
 static int fetch(md_session *s, Batch *batch, GVariantIter *it, gboolean descend) {
     clear_batch(batch);
     if (batch->exhausted)
@@ -157,23 +191,7 @@ static int fetch(md_session *s, Batch *batch, GVariantIter *it, gboolean descend
     batch->exhausted = batch->count < G_N_ELEMENTS(batch->nodes);
     if (!batch->count)
         return MD_UNMET;
-    int timeout = MIN((s->deadline - g_get_monotonic_time()) / 1000, 1500);
-    if (timeout <= 0)
-        return MD_TIMEOUT;
-    g_main_context_push_thread_default(s->context);
-    for (guint i = 0; i < batch->count; i++) {
-        Node *n = &batch->nodes[i];
-        request(s, batch, &n->role, n->path, ACC, "GetRole", NULL, "(u)", timeout);
-        request(s, batch, &n->state, n->path, ACC, "GetState", NULL, "(au)", timeout);
-        request(s, batch, &n->name, n->path, BUS ".Properties", "Get",
-                g_variant_new("(ss)", ACC, "Name"), "(v)", timeout);
-        if (descend)
-            request(s, batch, &n->children, n->path, ACC, "GetChildren", NULL, "(a(so))", timeout);
-    }
-    while (batch->pending)
-        g_main_context_iteration(s->context, TRUE);
-    g_main_context_pop_thread_default(s->context);
-    return MD_OK;
+    return submit(s, batch, descend, NULL);
 }
 static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, char **name) {
     if (!node->role.reply || !node->state.reply || !node->name.reply)
@@ -198,16 +216,46 @@ static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, cha
     *name = g_variant_dup_string(v, NULL);
     return valid(*name) ? MD_OK : MD_REFUSED;
 }
+// Submit the enumeration first. Its reply, not the predicted paths, decides
+// which nodes belong to this scan.
+static int enumerate(md_session *s, Batch *batch, gboolean descend, GVariant **list) {
+    Read roots = {0};
+    int r = submit(s, batch, descend, &roots);
+    if (r != MD_OK)
+        return r;
+    g_autoptr(GVariant) reply = roots.reply;
+    if (!reply)
+        return failure(s);
+    *list = g_variant_get_child_value(reply, 0);
+    return MD_OK;
+}
 static int window(md_session *s, gboolean bind, gboolean foreground) {
-    g_autoptr(GVariant) list = children(s, s->owner, ROOT);
+    g_auto(Batch) batch = {0};
+    g_autoptr(GVariant) list = NULL;
+    if (s->pipeline && s->single_window) {
+        batch.nodes[batch.count++].path = s->window;
+        int r = enumerate(s, &batch, FALSE, &list);
+        if (r != MD_OK)
+            return r;
+        const char *owner, *path;
+        if (g_variant_n_children(list) == 1) {
+            g_variant_get_child(list, 0, "(&s&o)", &owner, &path);
+            batch.exhausted = !strcmp(owner, s->owner) && !strcmp(path, s->window);
+        }
+        // If any window changed, inspect the whole list including new modals.
+        if (!batch.exhausted)
+            clear_batch(&batch);
+    } else {
+        list = children(s, s->owner, ROOT);
+    }
     if (!list)
         return failure(s);
     if (g_variant_n_children(list) > 256)
         return MD_REFUSED;
     GVariantIter it;
     g_variant_iter_init(&it, list);
+    s->single_window = g_variant_n_children(list) == 1;
     g_autofree char *found = NULL;
-    g_auto(Batch) batch = {0};
     for (;;) {
         if (batch.index == batch.count) {
             int status = fetch(s, &batch, &it, FALSE);
@@ -244,14 +292,22 @@ static void event(GDBusConnection *bus, const char *sender, const char *path, co
                   const char *signal, GVariant *params, gpointer data) {
     (void)bus;
     (void)sender;
-    (void)path;
-    (void)signal;
     (void)params;
     md_session *s = data;
     if (!strcmp(iface, BUS))
         s->lost = TRUE;
-    if (g_str_has_prefix(iface, SPI "Event."))
-        ++s->generation;
+    if (!g_str_has_prefix(iface, SPI "Event."))
+        return;
+    ++s->generation;
+    if (!s->track_layout || strcmp(iface, SPI "Event.Object"))
+        return;
+    if (!strcmp(signal, "TextChanged")) {
+        g_free(s->changed_path);
+        s->changed_path = valid(path) ? g_strdup(path) : NULL;
+        s->changed_at = g_get_monotonic_time();
+    } else if (!strcmp(signal, "BoundsChanged") && !g_strcmp0(path, s->changed_path)) {
+        g_clear_pointer(&s->changed_path, g_free);
+    }
 }
 int guard(md_session *s, uint64_t gen) {
     if (!s)
@@ -290,6 +346,8 @@ void md_close(md_session *s) {
     g_object_unref(s->cancel);
     g_main_context_unref(s->context);
     x_close(s->x);
+    g_clear_pointer(&s->paths, free_plan);
+    g_free(s->changed_path);
     g_free(s->window);
     g_free(s->title);
     g_free(s->owner);
@@ -336,6 +394,8 @@ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out
         return r;
     }
     s->x = x_bind(pid, title);
+    s->pipeline = !g_strcmp0(g_getenv("MD_LINUX_PIPELINE"), "1");
+    s->track_layout = s->x && !g_strcmp0(g_getenv("MD_LINUX_LAYOUT"), "1");
     *out = s;
     return MD_OK;
 }
@@ -399,6 +459,9 @@ typedef struct {
     JsonBuilder *tree;
     char *hit;
     guint64 state;
+    gboolean pending_label;
+    Batch *plan;
+    PathPlan *visited;
 } Query;
 
 static int read_text(md_session *s, const char *path, char **value) {
@@ -422,15 +485,38 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
     g_variant_iter_init(&it, list);
     g_auto(Batch) batch = {0};
     for (;;) {
-        if (batch.index == batch.count) {
-            int status = fetch(s, &batch, &it, TRUE);
-            if (status == MD_UNMET)
+        Node *node;
+        if (q->plan) {
+            const char *owner, *path;
+            if (!g_variant_iter_next(&it, "(&s&o)", &owner, &path))
                 break;
-            if (status != MD_OK)
-                return status;
+            if (strcmp(owner, s->owner))
+                return MD_REFUSED;
+            if (q->plan->index == q->plan->count)
+                return MD_STALE;
+            node = &q->plan->nodes[q->plan->index++];
+            if (strcmp(path, node->path) || s->paths->depth[q->plan->index - 1] != (guint)depth)
+                return MD_STALE;
+        } else {
+            if (batch.index == batch.count) {
+                int status = fetch(s, &batch, &it, TRUE);
+                if (status == MD_UNMET)
+                    break;
+                if (status != MD_OK)
+                    return status;
+            }
+            node = &batch.nodes[batch.index++];
         }
-        Node *node = &batch.nodes[batch.index++];
         const char *path = node->path;
+        if (q->visited) {
+            if (q->visited->count == BATCH_SIZE - 1 || strlen(path) > LIMIT) {
+                q->visited = NULL;
+            } else {
+                guint i = q->visited->count++;
+                q->visited->paths[i] = g_strdup(path);
+                q->visited->depth[i] = depth;
+            }
+        }
         guint32 id;
         guint64 state;
         g_autofree char *name = NULL;
@@ -441,6 +527,8 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
             continue;
         const char *role = kind(id);
         if (q->tree) {
+            if (id == ATSPI_ROLE_LABEL && !g_strcmp0(path, s->changed_path))
+                q->pending_label = TRUE;
             g_autofree char *value = NULL;
             if (!strcmp(role, "textbox") || !strcmp(role, "label")) {
                 r = read_text(s, path, &value);
@@ -485,6 +573,43 @@ int begin_read(md_session *s, uint64_t gen, gboolean foreground) {
     s->deadline = g_get_monotonic_time() + 5 * G_TIME_SPAN_SECOND;
     return window(s, FALSE, foreground);
 }
+// Borrow a small previous traversal only to schedule requests. Rebuild the
+// traversal from fresh replies and check every edge before using a result.
+// No speculative text or action requests. A changed traversal retires the
+// plan and invalidates this observation, including when events arrive late.
+static int scan(md_session *s, Query *q) {
+    q->remaining = 2048;
+    if (s->paths) {
+        g_auto(Batch) batch = {0};
+        batch.count = s->paths->count;
+        for (guint i = 0; i < batch.count; ++i)
+            batch.nodes[i].path = s->paths->paths[i];
+        g_autoptr(GVariant) list = NULL;
+        int r = enumerate(s, &batch, TRUE, &list);
+        if (r != MD_OK)
+            return r;
+        q->plan = &batch;
+        r = walk(s, q, list, 0);
+        q->plan = NULL;
+        if (r == MD_OK && batch.index != batch.count)
+            r = MD_STALE;
+        if (r != MD_OK) {
+            g_clear_pointer(&s->paths, free_plan);
+            if (r == MD_STALE)
+                ++s->generation;
+        }
+        return r;
+    }
+    g_autoptr(PathPlan) paths = s->pipeline ? g_new0(PathPlan, 1) : NULL;
+    q->visited = paths;
+    g_autoptr(GVariant) list = children(s, s->owner, s->window);
+    int r = walk(s, q, list, 0);
+    if (r == MD_OK && q->visited && paths->count)
+        s->paths = g_steal_pointer(&paths);
+    q->visited = NULL;
+    return r;
+}
+
 int32_t md_tree(md_session *s, char *out, uint32_t capacity, uint32_t *used) {
     if (!used)
         return MD_REFUSED;
@@ -493,12 +618,27 @@ int32_t md_tree(md_session *s, char *out, uint32_t capacity, uint32_t *used) {
     if (r != MD_OK)
         return r;
     g_autoptr(JsonBuilder) b = json_builder_new();
-    Query q = {.remaining = 2048, .tree = b};
+    uint64_t generation = s->generation;
+    Query q = {.tree = b};
     json_builder_begin_array(b);
-    g_autoptr(GVariant) list = children(s, s->owner, s->window);
-    r = walk(s, &q, list, 0);
+    r = scan(s, &q);
     if (r != MD_OK)
         return r;
+    // A visible label can publish text before its size allocation. Spend
+    // only the remainder of the observation budget on a pending event.
+    // Never replace the caller's generation, even on identical bounds.
+    if (q.pending_label && s->changed_path && generation == s->generation) {
+        gint64 left = MIN(s->deadline, s->changed_at + 25000) - g_get_monotonic_time();
+        g_clear_pointer(&s->changed_path, g_free);
+        if (left > 0) {
+            uint64_t observed;
+            r = md_wait(s, generation, (left + 999) / 1000, &observed);
+            if (r == MD_OK)
+                return MD_STALE;
+            if (r != MD_TIMEOUT)
+                return r;
+        }
+    }
     json_builder_end_array(b);
     g_autoptr(JsonNode) root = json_builder_get_root(b);
     g_autofree char *json = json_to_string(root, FALSE);
@@ -512,9 +652,7 @@ int32_t md_tree(md_session *s, char *out, uint32_t capacity, uint32_t *used) {
     return MD_OK;
 }
 static int resolve(md_session *s, Query *q) {
-    q->remaining = 2048;
-    g_autoptr(GVariant) list = children(s, s->owner, s->window);
-    int r = walk(s, q, list, 0);
+    int r = scan(s, q);
     if (r != MD_OK)
         g_clear_pointer(&q->hit, g_free);
     return r == MD_OK && !q->hit ? MD_UNMET : r;

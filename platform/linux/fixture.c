@@ -15,7 +15,7 @@ static gboolean replace(gpointer data) {
     (void)data;
     gtk_widget_destroy(target);
     target = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(target), "Blood fixture");
+    gtk_window_set_title(GTK_WINDOW(target), "Mako fixture");
     gtk_widget_show_all(target);
     return G_SOURCE_REMOVE;
 }
@@ -59,12 +59,31 @@ static GtkWidget *window(const char *title) {
     gtk_window_set_title(GTK_WINDOW(w), title);
     return w;
 }
+static gboolean mutate(gpointer data) {
+    const char *mode = data;
+    GtkWidget *box = gtk_bin_get_child(GTK_BIN(target));
+    if (g_str_has_prefix(mode, "late-")) {
+        gtk_widget_show_all(other);
+    } else if (!strcmp(mode, "resize")) {
+        gtk_widget_set_size_request(status, 400, 90);
+    } else {
+        if (!strcmp(mode, "replace-control")) {
+            GList *children = gtk_container_get_children(GTK_CONTAINER(box));
+            gtk_widget_destroy(children->data);
+            g_list_free(children);
+        }
+        GtkWidget *button = add(box, gtk_button_new_with_label("Add"), "Add");
+        g_signal_connect(button, "clicked", G_CALLBACK(clicked), NULL);
+        gtk_widget_show_all(box);
+    }
+    return G_SOURCE_REMOVE;
+}
 int main(int argc, char **argv) {
     gtk_init(&argc, &argv);
     g_object_set(gtk_settings_get_default(), "gtk-enable-animations", FALSE, "gtk-cursor-blink",
                  FALSE, NULL);
     const char *mode = argv[1];
-    GtkWidget *w = target = window("Blood fixture");
+    GtkWidget *w = target = window("Mako fixture");
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
     gtk_container_add(GTK_CONTAINER(w), box);
     GtkWidget *button = add(box, gtk_button_new_with_label("Add"), "Add");
@@ -85,17 +104,24 @@ int main(int argc, char **argv) {
     if (!strcmp(mode, "readonly"))
         gtk_editable_set_editable(GTK_EDITABLE(entry), FALSE);
     gtk_widget_show_all(w);
-    other = window(!strcmp(mode, "twin") ? "Blood fixture" : "Foreground");
+    gboolean late = g_str_has_prefix(mode, "late-");
+    gboolean twin = !strcmp(mode, "twin") || !strcmp(mode, "late-twin");
+    other = window(twin ? "Mako fixture" : "Foreground");
     add(other, gtk_entry_new(), "Decoy");
-    if (!strcmp(mode, "modal")) {
+    if (!strcmp(mode, "modal") || !strcmp(mode, "late-modal")) {
         gtk_window_set_transient_for(GTK_WINDOW(other), GTK_WINDOW(w));
         gtk_window_set_modal(GTK_WINDOW(other), TRUE);
     }
-    if (strcmp(mode, "active"))
+    if (strcmp(mode, "active") && !late) {
         gtk_widget_show_all(other);
-    if (strcmp(mode, "active") && gdk_display_get_default_seat(gdk_display_get_default()))
-        gtk_window_present(GTK_WINDOW(other));
-    g_unix_signal_add(SIGUSR1, pulse, NULL);
+        if (gdk_display_get_default_seat(gdk_display_get_default()))
+            gtk_window_present(GTK_WINDOW(other));
+    }
+    if (late || !strcmp(mode, "resize") || !strcmp(mode, "replace-control") ||
+        !strcmp(mode, "add-twin"))
+        g_unix_signal_add(SIGUSR1, mutate, argv[1]);
+    else
+        g_unix_signal_add(SIGUSR1, pulse, NULL);
     g_unix_signal_add(SIGUSR2, replace, NULL);
     if (!strcmp(mode, "active")) {
         gtk_window_present(GTK_WINDOW(w));

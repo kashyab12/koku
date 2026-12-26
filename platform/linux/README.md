@@ -87,3 +87,36 @@ ARM64 with Docker. It compares the previous lookup sequence with a caller
 that brackets the tree with generation reads. Discard an inconsistent tree
 before choosing a target. Keep the generation that preceded the accepted tree
 for the single send. Never advance a stale observation to a newer generation.
+
+## Optional observation experiments
+
+Both switches default off and are read when opening a handle. The ABI and
+worker protocol stay the same. See the [manual comparison](../../local/linux-cpp/)
+for the measurements and limitations.
+
+* `MD_LINUX_PIPELINE=1` overlaps single-window enumeration with the bound
+  window's role, state and name. If the fresh list differs, inspect the entire
+  list as usual. A successful small descendant scan records up to 15 object
+  paths and their depths. The next scan submits fresh metadata and children
+  calls in traversal order alongside the bound window's child enumeration.
+  This costs the same number of calls on a match and fewer round trips.
+  Each edge must still match its owner, path, position and depth. A different
+  traversal discards the plan, advances the generation and returns stale.
+  Larger trees keep sibling batches. Speculation may query metadata for
+  an old path on the same bus owner. Text is requested only for freshly
+  inspected visible textboxes and labels. No action is speculative.
+* `MD_LINUX_LAYOUT=1` on a bound X11 window remembers the latest object path
+  reporting a text change. A bounds event on that path clears the hint.
+  If a stable tree finds that object as a visible label, spend at most
+  the remainder of 25 ms since event processing waiting for a notification.
+  Any generation advance during that wait rejects the tree. A timeout only
+  expires the hint. This limit bounds extra latency when no layout follows,
+  independently of the display refresh rate. The hint can miss changes,
+  and neither expiry nor a notification proves layout is complete.
+
+Every AT-SPI event still counts, including repeated bounds reports. Bracket
+the read with generation checks. A caller may discard an inconsistent tree
+and start a new observation before planning. Never repeat a send. Recheck
+the outcome independently. The native suite exercises resizing, same-name
+replacement, duplicates and late modal windows with a live binding. Run the
+comparison launcher to test both default and experimental settings.
