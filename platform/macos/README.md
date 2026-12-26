@@ -54,3 +54,9 @@ The v1 JSON rows retain `role`, `name` and optional `value`. Readers should tole
 - These hints describe one observation. They do not resolve duplicate names, establish membership or authorize dispatch. The driver checks the target, generation, window and capabilities again on send. Each window validation reads modal state, subrole, title and minimized state together. There is no cache across observations or sends.
 
 Run `sh platform/macos/test.sh --ax-only` to exercise private AX controls and the offline event planner with foreground permission disabled in the session and without screen capture. The fixture simulates AXModal and a sheet without opening either. See the [read comparison](../../local/mac-cpp/README.md) for the measured cost of the additional metadata.
+
+### Reads that do not need actions
+
+Set `MD_AX_TREE_ACTIONS=0` in a dedicated worker's environment before launching it to skip action discovery on tree reads. Only the exact value `0` opts in. Named enabled controls then omit `actions` because support is unknown. Named disabled controls still have `actions: []`. The switch does not restrict what a client can send. Dispatch still checks the requested operation against the live target. Leave the variable unset for clients using hints to plan actions.
+
+During traversal, validation of the already bound window now includes the root metadata in the same batch. Other windows receive only the usual validation queries. Nothing is cached between calls. See [AX costs](../../local/ax-cost/README.md) for the read comparison and limitations.

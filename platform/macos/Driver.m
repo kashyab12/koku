@@ -99,7 +99,9 @@ static id field(NSArray *batch, NSUInteger index, int *rc) {
     return v;
 }
 
-int validate(MDTarget *t) {
+// During a scan, fetch the bound root with its validation data. Never
+// inspect children of a competing window or reuse any data across scans.
+static int validateWindow(MDTarget *t, NSArray *scanKeys, NSArray **root) {
     int rc = [t check:0];
     if (rc != MD_OK) return rc;
     if (processStart(t->pid) != t->started) return MD_STALE;
@@ -108,27 +110,34 @@ int validate(MDTarget *t) {
     if (![windows isKindOfClass:NSArray.class] || windows.count > 128) return MD_REFUSED;
     id found = nil;
     NSArray *keys = @[@"AXModal", @"AXSubrole", @"AXTitle", @"AXMinimized"];
+    NSArray *boundKeys = [scanKeys arrayByAddingObjectsFromArray:@[@"AXModal", @"AXMinimized"]];
     for (id w in windows) {
         if (!owned(t, w)) return MD_REFUSED;
-        NSArray *batch = attributes(w, keys, &rc);
+        BOOL bound = root && [w isEqual:t->window];
+        NSArray *batch = attributes(w, bound ? boundKeys : keys, &rc);
         if (rc != MD_OK) return rc;
-        id modal = field(batch, 0, &rc);
+        id modal = field(batch, bound ? scanKeys.count : 0, &rc);
         id subrole = field(batch, 1, &rc);
-        id name = field(batch, 2, &rc);
+        id name = field(batch, bound ? 4 : 2, &rc);
         if (rc != MD_OK) return rc;
         if (![modal isEqual:@NO] || ([subrole isEqual:@"AXDialog"] && ![t->title isEqual:name]) ||
             [subrole isEqual:@"AXSystemDialog"] || [subrole isEqual:@"AXSheet"]) return MD_REFUSED;
         if ([t->title isEqual:name]) {
             if (found) return MD_REFUSED;
-            id minimized = field(batch, 3, &rc);
+            id minimized = field(batch, bound ? scanKeys.count + 1 : 3, &rc);
             if (rc != MD_OK) return rc;
             if (minimized && ![minimized isEqual:@NO]) return MD_REFUSED;
             found = w;
+            if (bound) *root = batch;
         }
     }
     if (!found || (t->window && ![found isEqual:t->window])) return MD_STALE;
     if (!t->window) t->window = found;
     return MD_OK;
+}
+
+int validate(MDTarget *t) {
+    return validateWindow(t, nil, NULL);
 }
 
 static NSString *canonical(NSString *role) {
@@ -164,10 +173,11 @@ static int capability(id node, int op) {
 }
 
 // Report only operations supported by this ABI. Never forward application-defined names.
-static int describeControl(NSMutableDictionary *row, id node, id enabled) {
+static int describeControl(NSMutableDictionary *row, id node, id enabled, BOOL discover) {
     if (!enabled || CFGetTypeID((__bridge CFTypeRef)enabled) != CFBooleanGetTypeID()) return MD_OK;
     row[@"enabled"] = enabled;
-    if (![row[@"name"] length]) return MD_OK;
+    // Missing actions means unqueried. An empty list means no operation.
+    if (![row[@"name"] length] || (!discover && [enabled boolValue])) return MD_OK;
     NSMutableArray *actions = [NSMutableArray arrayWithCapacity:2];
     if ([enabled boolValue]) {
         int press = capability(node, MD_PRESS);
@@ -184,18 +194,21 @@ static int describeControl(NSMutableDictionary *row, id node, id enabled) {
 }
 
 int scan(MDTarget *t, NSString *role, NSString *name, id *match, NSMutableArray *rows) {
-    int rc = validate(t);
-    if (rc != MD_OK) return rc;
-    NSMutableArray *queue = [NSMutableArray arrayWithObject:t->window];
     // Keep AXValue out of the batch until the protection check below.
     NSArray *keys = @[@"AXRole",@"AXSubrole",@"AXChildren",@"AXDescription",@"AXTitle"];
     if (rows) keys = [keys arrayByAddingObject:@"AXEnabled"];
+    NSArray *root = nil;
+    int rc = validateWindow(t, keys, &root);
+    if (rc != MD_OK) return rc;
+    NSMutableArray *queue = [NSMutableArray arrayWithObject:t->window];
+    const char *mode = rows ? getenv("MD_AX_TREE_ACTIONS") : NULL;
+    BOOL discover = !mode || strcmp(mode, "0") != 0;
     NSUInteger budget = 1024 * 1024;
     for (NSUInteger i = 0; i < queue.count; ++i) {
         if ([t check:0] != MD_OK) return MD_CANCELLED;
         id node = queue[i];
         if (!owned(t,node)) return MD_REFUSED;
-        NSArray *batch = attributes(node, keys, &rc);
+        NSArray *batch = i ? attributes(node, keys, &rc) : root;
         if (rc != MD_OK) return rc;
         NSString *kind = field(batch, 0, &rc);
         NSString *sub = field(batch, 1, &rc);
@@ -233,7 +246,7 @@ int scan(MDTarget *t, NSString *role, NSString *name, id *match, NSMutableArray 
             if (!secure) {
                 id enabled = field(batch, 5, &rc);
                 if (rc != MD_OK) return rc;
-                rc = describeControl(row, node, enabled);
+                rc = describeControl(row, node, enabled, discover);
                 if (rc != MD_OK) return rc;
             }
             [rows addObject:row];
