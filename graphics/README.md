@@ -53,8 +53,15 @@ The [optional Vulkan adapter](../local/vulkan-cpp/) loads the GPU library
 only when requested. Use its packed input path for CPU-owned frames. For
 a previously uploaded pair, check that both frames are still current before
 using the resident map. Keep the original bytes for CPU fallback. The
-resident benchmark excludes uploads and repeats a fixed pair. Neither GPU
-backend imports a live capture texture here.
+resident benchmark excludes uploads and repeats a fixed pair. The Vulkan adapter does
+not import live capture textures.
+
+On unified-memory Macs, [direct Metal comparison](../local/metal-surface/)
+can read two complete ScreenCaptureKit samples through Core Video texture
+views. Retain both immutable samples until the comparison finishes. Check
+the capture status, target and dimensions before comparing. Run the
+synchronous comparison off the input thread. Pass a null workspace to
+select CPU comparison.
 
 This library neither captures nor sends input. Keep each pair within one
 authorized target, coordinate system and generation. Discard on changes in
