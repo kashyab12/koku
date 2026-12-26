@@ -1,5 +1,8 @@
 # When does GPU tile comparison pay?
 
+The AMD frame tests and Windows targeting tests may have overlapped briefly.
+Treat Windows timings as shared-machine estimates. The affected samples are unknown.
+
 Manual study on 2026-12-26 against 5288d77. No driver changes, capture, UI actions,
 inference, or CI. Each implementation returns an exact row-major map of changed
 32×32 BGRA tiles, one uint32 per tile (32,640 bytes at 4K). This isolates one

@@ -1,5 +1,8 @@
 # Windows targeting on a private desktop
 
+The AMD frame tests and Windows targeting tests may have overlapped briefly.
+Treat Windows timings as shared-machine estimates. The affected samples are unknown.
+
 2026-12-26, x64 Windows build 26300. Manual local study on one three-control
 Win32 fixture. The popup fix passed 60/60 edits and 60/60 presses on the
 previously refused popup. Snapshot targeting cut median standard action
