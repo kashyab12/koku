@@ -1,0 +1,30 @@
+# Full worker comparison on Linux ARM64
+
+Manual experiment on the public driver at `38d957f8e020e6785bec1126c88c8f4f488ba38c` plus the two sibling worker sources. From the repository root on an ARM64 Docker host with curl, tar and Python 3, use a fresh destination.
+
+```sh
+python3 -B local/duel/linux/test_report.py
+sh local/duel/linux/run.sh /tmp/new-duel-linux
+python3 -B local/duel/linux/report.py local/duel/linux/raw
+```
+
+The second command builds, tests, measures and prints the tables. The third regenerates them from the included evidence without Docker. Run with assertions enabled. The launcher copies only the named public inputs. It uses the pinned Debian image and GTK installer from the Linux comparison, installs Clang and xz, then disconnects the container before copying any inputs. No host desktop, sockets or volumes are mounted. Debian packages track bookworm updates. See [build.txt](raw/build.txt) for observed versions, binary sizes, dependencies, hashes and synthetic checks. The official [Zig archive](https://ziglang.org/download/0.15.2/zig-aarch64-linux-0.15.2.tar.xz) is checked against its fixed SHA-256 before unpacking.
+
+[build.sh](build.sh) compiles the C bridge once with Clang at -O3. It links that same object into both stripped PIEs with Clang, GNU ld and glibc. The C++20 object uses clang++ -O3 and the Zig object uses 0.15.2 ReleaseFast -mcpu=baseline -j1 with libc. The two compilers use different LLVM versions and may select different CPU features. The GCC-built adapter and GTK fixture are each built once. The existing engine/test_worker.py exercises each worker against the synthetic adapter separately. Its sequential microseconds are smoke checks, excluded from the paired comparison.
+
+## Protocol
+
+* Each session has a fresh Xvfb, D-Bus, private home and one [GTK3 fixture](../../../experiments/linux-latest-benchmark/fixture.c). X11 uses Openbox. Wayland uses Weston nested under Xvfb with DISPLAY removed for the client. The second round reverses both backend and initial worker order. A registration interval of 600 ms precedes all measurements.
+* Each session runs one excluded warmup pair and twelve measured pairs. Order alternates within each session. One worker at a time binds by fixture PID and exact title with flags zero. The parent changes Input through the fixture pipe before every launch and checks the running count. The same fixture stays up across a session. The two positions have distinct serials, equal-length strings and adjacent click counts. No worker handle survives a trial.
+* Bind time starts before Python creates the process and includes OPEN. First time is cumulative through the first TREE response and JSON validation. Three warm TREE calls repeat on the same state. Every tree must return the expected Input, Count and unique Add. Two more untimed trees verify changed states. These are fresh processes with warm OS caches. The measurements include pipe and Python overhead.
+* The parent times one RUN with SET and one RUN with PRESS, including worker preconditions and postcondition verification. Before the valid PRESS it sends an old generation and requires MD_STALE. After each RUN, outside the timer, it checks the actual GTK entry and count via the fixture pipe. Each raw edit, stale or press array records status, cause, verified steps, observed text and observed count. A failure aborts the session without retrying the operation. Partial files fail validation.
+* CPU is the delta in child user plus system time through worker exit. The fixture stays alive and other services are outside the Python process tree. Idle and peak are Linux /proc worker VmRSS after the first tree and VmHWM before close. Both include shared pages, have kernel accounting error and exclude later teardown. Neither is private allocation.
+* Percentiles use linear interpolation between ordered observations. Each warm call pairs by position. Ratios below one favor C++ on that metric. The interval is a deterministic percentile bootstrap of the median paired ratio, resampling whole process pairs within each round 4,000 times. It describes this sample only. There are only two sessions per backend, shared resources and few tail observations. Intervals are exploratory and unadjusted for multiple metrics. This tests small semantic interactions, without screenshots, physical input, large trees or sustained load.
+
+## Observed 2026-12-26
+
+[Paired results](results.md) show no clear latency winner. Every timing interval includes 1. The two stripped binaries both occupy 67,816 bytes. GNU size reports 10,890 text bytes for C++ and 10,828 for Zig. The idle and peak differences are on the order of pages.
+
+The [initial pilot](raw/pilot.jsonl) ended on the fourth process in X11 when C++ returned MD_STALE on the first warm read (request 3, generation 4, no data). All pilot rows are excluded. The final harness started new sessions and allows up to five TREE attempts only for MD_STALE. First and warm timings include any discarded reads. The six discarded counts in each row correspond to first, three warm and two post-action trees. Across measured workers, 33 stale reads preceded 576 validated trees. Eight excluded warmup processes had two stale reads, 48 validated trees and all 16 positive actions verified.
+
+Across measured workers all 96 deliberately stale presses were rejected with no GTK change. All 96 current presses verified. C++ verified 44/48 edits and Zig 43/48. All nine remaining edits returned MD_STALE with no mutation. No action was repeated. No uncertain outcomes or unexpected deliveries occurred in these sessions. A fresh tree after SET supplies the generation for the independent PRESS even after a refused edit. The event source was not traced. A row marked ok means that the outcome matched the audit, including safe refusals. Action latency includes only pairs with both actions verified for that metric. CPU and memory include every measured process, including shorter refused paths. Neither this small difference in refusals nor the timing data establish a language advantage.
