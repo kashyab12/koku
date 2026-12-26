@@ -75,7 +75,11 @@ the capture status, target and dimensions before comparing. Run the
 synchronous comparison off the input thread. Pass a null workspace to
 select CPU comparison.
 
-This library neither captures nor sends input. Keep each pair within one
+The [optional window stream](../local/metal-stream/) captures a single
+authorized window and compares successive accepted frames. Use a nonzero
+display fence for fresh observations. A static window may time out.
+
+No graphics path sends input. Keep each pair within one
 authorized target, coordinate system and generation. Discard on changes in
 ownership, identity, modality, geometry or freshness. A map can narrow a
 search. It cannot prove an action succeeded or authorize a replay.
