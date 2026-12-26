@@ -72,3 +72,17 @@ driver.cpp to request fresh root and target properties together on each
 resolution. The flag defaults off. The [comparison](../../local/windows-cache/README.md)
 measured this option with UIA8. It leaves the tree, ABI, dispatch patterns,
 two independent searches and final live checks in place.
+
+## Filtered subtree and automatic focus experiments
+
+With batched validation, add `-DMD_UIA_SUBTREE=ON` to request the bound
+root and all descendants matching the selector or modal condition in
+one fresh cache. A second filtered child anywhere below the sole hit
+also vetoes dispatch. The driver checks the cached native root handle.
+The full tree and final live checks are unchanged.
+
+With UIA8, add `-DMD_UIA_NO_AUTOFOCUS=ON` to turn off UIA's automatic
+focus step. A provider can still change focus itself. Apps that rely
+on focus events may behave differently. Both options default off.
+For direct builds define the corresponding macros as 1. See the
+[private desktop measurements](../../local/windows-query/README.md).

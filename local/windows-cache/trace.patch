@@ -1,6 +1,6 @@
 --- trace.cpp
 +++ trace.cpp
-@@ -400,6 +400,20 @@
+@@ -417,6 +417,20 @@
      });
  }
  namespace {
@@ -21,15 +21,15 @@
  struct Query {
      int pid;
      HWND hwnd;
-@@ -460,6 +474,7 @@
+@@ -476,6 +490,7 @@
      }
 
      Element resolve() const {
 +        Timing timing;
          Element root;
- #ifdef MD_UIA_CACHE
-         check(api->ElementFromHandleBuildCache(hwnd, rootRequest.Get(), &root));
-@@ -498,11 +513,13 @@
+ #ifdef MD_UIA_SUBTREE
+         check(api->ElementFromHandleBuildCache(hwnd, request.Get(), &root));
+@@ -522,6 +537,7 @@
          } else {
              requireStandalonePopup(root);
          }
@@ -37,13 +37,15 @@
          // Enumerate once per resolution. A second match of either kind is unsafe.
          // Check the sole hit too, since it can itself be modal or match both conditions.
          ComPtr<IUIAutomationElementArray> matches;
-         check(root->FindAllBuildCache(TreeScope_Descendants, selectorOrModal.Get(), request.Get(),
-                                       &matches));
-+        timing.mark("find");
+@@ -537,6 +553,7 @@
          if (!matches)
              throw error;
+ #endif
++        timing.mark("find");
          int count = 0;
-@@ -537,6 +554,7 @@
+         check(matches->get_Length(&count));
+         if (count == 0)
+@@ -578,6 +595,7 @@
  #endif
          if (owner != pid || type != actual || !current.equals(name) || password)
              throw unsafe;
@@ -51,7 +53,7 @@
          return e;
      }
 
-@@ -544,11 +562,15 @@
+@@ -585,11 +603,15 @@
          Element now = resolve();
          if (!now)
              throw unsafe;
@@ -67,15 +69,15 @@
          if (!same || !enabled || offscreen)
              throw unsafe;
      }
-@@ -621,6 +643,7 @@
-     check(q.rootRequest->AddProperty(UIA_WindowIsModalPropertyId));
-     check(q.rootRequest->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
+@@ -670,6 +692,7 @@
+     check(root->AddPattern(UIA_WindowPatternId));
+     check(root->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
  #endif
 +    Timing total;
      Element e = q.resolve();
      s.validate(generation);
      if (!e)
-@@ -637,6 +660,7 @@
+@@ -686,6 +709,7 @@
              if (password)
                  throw unsafe;
              s.validate();
@@ -83,7 +85,7 @@
              return actual.equals(value) ? MD_OK : MD_UNMET;
          }
          BOOL locked = TRUE;
-@@ -649,14 +673,20 @@
+@@ -698,14 +722,20 @@
          q.revalidate(e);
          s.validate(generation);
          // After dispatch even a failed HRESULT may have had an effect.

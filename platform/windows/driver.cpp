@@ -12,9 +12,17 @@
 #include <memory>
 #include <thread>
 #include <vector>
+#include <utility>
 #include <cstring>
 #include "md_driver.h"
 #include "policy.hpp"
+
+#if defined(MD_UIA_SUBTREE) && !defined(MD_UIA_CACHE)
+#error MD_UIA_SUBTREE requires MD_UIA_CACHE
+#endif
+#if defined(MD_UIA_NO_AUTOFOCUS) && !defined(MD_UIA8)
+#error MD_UIA_NO_AUTOFOCUS requires MD_UIA8
+#endif
 
 namespace {
 using Microsoft::WRL::ComPtr;
@@ -323,11 +331,20 @@ struct md_session {
             throw md_result(result);
     }
     IUIAutomation *automation() {
-        if (!api)
+        if (!api) {
+            ComPtr<IUIAutomation> client;
             check(CoCreateInstance(__uuidof(AutomationClient), nullptr, CLSCTX_INPROC_SERVER,
-                                   IID_PPV_ARGS(api.GetAddressOf())));
-        if (!api)
-            throw MD_UNSUPPORTED;
+                                   IID_PPV_ARGS(client.GetAddressOf())));
+            if (!client)
+                throw MD_UNSUPPORTED;
+#ifdef MD_UIA_NO_AUTOFOCUS
+            // Let the provider handle focus. Publish only a fully configured client.
+            ComPtr<IUIAutomation2> settings;
+            check(client.As(&settings));
+            check(settings->put_AutoSetFocus(FALSE));
+#endif
+            api = std::move(client);
+        }
         return api.Get();
     }
 };
@@ -409,8 +426,7 @@ struct Query {
     Condition selectorOrModal;
     ComPtr<IUIAutomationCacheRequest> request;
 
-#ifdef MD_UIA_CACHE
-    // Only the request is reused. Each resolution gets a new root and descendants.
+#if defined(MD_UIA_CACHE) && !defined(MD_UIA_SUBTREE)
     ComPtr<IUIAutomationCacheRequest> rootRequest{};
 #endif
 
@@ -461,7 +477,15 @@ struct Query {
 
     Element resolve() const {
         Element root;
-#ifdef MD_UIA_CACHE
+#ifdef MD_UIA_SUBTREE
+        check(api->ElementFromHandleBuildCache(hwnd, request.Get(), &root));
+        UIA_HWND native{};
+        if (!root)
+            throw unsafe;
+        check(root->get_CachedNativeWindowHandle(&native));
+        if (native != hwnd)
+            throw unsafe;
+#elif defined(MD_UIA_CACHE)
         check(api->ElementFromHandleBuildCache(hwnd, rootRequest.Get(), &root));
 #else
         check(api->ElementFromHandle(hwnd, &root));
@@ -501,10 +525,18 @@ struct Query {
         // Enumerate once per resolution. A second match of either kind is unsafe.
         // Check the sole hit too, since it can itself be modal or match both conditions.
         ComPtr<IUIAutomationElementArray> matches;
+#ifdef MD_UIA_SUBTREE
+        // The filter promotes matches through nonmatching ancestors. A match
+        // below another match stays nested, so inspect the sole hit as well.
+        check(root->GetCachedChildren(&matches));
+        if (!matches)
+            return {};
+#else
         check(root->FindAllBuildCache(TreeScope_Descendants, selectorOrModal.Get(), request.Get(),
                                       &matches));
         if (!matches)
             throw error;
+#endif
         int count = 0;
         check(matches->get_Length(&count));
         if (count == 0)
@@ -515,6 +547,15 @@ struct Query {
         check(matches->GetElement(0, &e));
         if (!e)
             throw unsafe;
+#ifdef MD_UIA_SUBTREE
+        ComPtr<IUIAutomationElementArray> nested;
+        check(e->GetCachedChildren(&nested));
+        if (nested) {
+            check(nested->get_Length(&count));
+            if (count != 0)
+                throw unsafe;
+        }
+#endif
         VARIANT modal{};
         check(e->GetCachedPropertyValue(UIA_WindowIsModalPropertyId, &modal));
         bool clear = modal.vt == VT_BOOL && modal.boolVal == VARIANT_FALSE;
@@ -613,13 +654,21 @@ md_result query(md_session &s, uint64_t generation, int op, const char *role, co
     for (auto id : {UIA_ProcessIdPropertyId, UIA_ControlTypePropertyId, UIA_NamePropertyId,
                     UIA_IsPasswordPropertyId})
         check(q.request->AddProperty(id));
+#ifdef MD_UIA_SUBTREE
+    check(q.request->put_TreeScope(TreeScope_Subtree));
+    check(q.request->put_TreeFilter(q.selectorOrModal.Get()));
+    check(q.request->AddProperty(UIA_NativeWindowHandlePropertyId));
+    auto root = q.request.Get();
+#else
     check(api->CreateCacheRequest(&q.rootRequest));
     if (!q.rootRequest)
         throw error;
     check(q.rootRequest->AddProperty(UIA_ProcessIdPropertyId));
-    check(q.rootRequest->AddPattern(UIA_WindowPatternId));
     check(q.rootRequest->AddProperty(UIA_WindowIsModalPropertyId));
-    check(q.rootRequest->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
+    auto root = q.rootRequest.Get();
+#endif
+    check(root->AddPattern(UIA_WindowPatternId));
+    check(root->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
 #endif
     Element e = q.resolve();
     s.validate(generation);
