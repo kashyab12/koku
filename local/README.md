@@ -75,3 +75,10 @@ it from the repository root with `python3 -B local/report.py > local/RESULTS.md`
 Individual studies may use midpoint medians for even counts. Here pooled
 latency uses nearest ranks and speedups use the median of paired ratios.
 Each platform has different tasks and bindings. No row includes inference.
+
+## Cost studies
+
+The [Rust lookup experiment](rust-cost/) compares two safe scans, an
+unchecked variant and C++ on identical inputs. On this arm64 build the
+guarded indexing and unchecked implementations shared machine code.
+This result applies to the tested scan, not to all Rust indexing.
