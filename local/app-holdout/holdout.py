@@ -134,7 +134,7 @@ class Driver:
             self.generation = reply.generation
             node = unique((n for n in json.loads(reply.data)
                            if n["role"] == "textbox" and n.get("value") in (before, before.removesuffix("\n"))), "editor")
-            self.pre = condition("textbox", node["name"], node["value"])
+            self.pre = condition("focused-textbox", node["name"], node["value"])
         else:
             state = self.session.read(full_output=True)
             require(not state.is_error, "get_window_state failed")

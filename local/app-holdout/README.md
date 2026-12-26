@@ -111,3 +111,44 @@ walk calls read_text for every visible label. Check Text support before
 reading labels and preserve the accessible name for labels without it.
 Do not swallow unrelated errors or weaken textbox verification.
 Qt input, undo, redo and save remain unproven on Mako.
+
+## Follow-up on 2026-12-26
+
+Base ecbf208389316ccb701fe23d5843c1ef3d0a2661 plus the Linux text
+changes. The earlier results.jsonl stays unchanged. Run the same commands
+above and use qt-results.jsonl for the new evidence. The same pinned
+downloads passed the session hashes and version check. Package versions
+matched the earlier run. Setup and transfer ran separately before session.sh
+in a disconnected ARM64 Bookworm container. No experimental flags were set.
+
+The original driver reproduced TREE unknown. With the label fix alone,
+the editor still appeared empty. The bridge returned an empty string for
+GetText(0,65537) on a 27-character document and the full text for
+GetText(0,27). An editable search field and the active document both had
+empty accessible names. The worker now uses the Linux focused-textbox
+precondition in both editors, checking the exact name and full TREE value
+on the unique focused editable textbox. The ordinary textbox selector
+still rejects duplicate names. All title, stale, editor, decoy, disk and
+relaunch checks remain in place. No action was repeated.
+
+| Editor | Driver | Complete | Workflow ms | Total ms | Driver CPU ms | App CPU ms |
+|---|---|---:|---:|---:|---:|---:|
+| FeatherPad | Mako | 2/2 | 593, 626 | 1100, 1204 | 70, 80 | 100, 120 |
+| FeatherPad | CUA | 0/2 | — | — | — | — |
+| Pluma | Mako | 2/2 | 1352, 1382 | 1717, 1740 | 240, 220 | 170, 160 |
+| Pluma | CUA | 2/2 | 827, 1065 | 1272, 1494 | 200, 230 | 230, 280 |
+
+Both CUA FeatherPad trials stopped on the first key at the foreground
+_NET_WM_PING check. Both files and editors remained unchanged. The checker
+exits 1 and gives no FeatherPad ratio. Pluma median CUA/Mako was 0.692×
+for the workflow and 0.800× overall. CUA was faster on this sample.
+
+A separate read-only diagnostic bound two workers to the same fresh
+Pluma window. After a quiet observation on each, it timed one TREE call
+at a time with a 1 MiB buffer and a 5 s budget in base, patch, patch,
+base order for 15 rounds. See pluma-reads.json for elapsed microseconds.
+The negative entry marks a stale first baseline observation. Successful
+medians were 30.094 ms (29 baseline) and 29.755 ms (30 patched).
+Successful trees in this sample matched byte for byte. Earlier exploratory
+reads saw stale generations and differing snapshots during launch.
+This small diagnostic cannot rule out overhead on empty-field-heavy trees.

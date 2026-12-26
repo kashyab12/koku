@@ -22,7 +22,7 @@ timing boundary. None measures an entire model-driven desktop task.
 | Question | Evidence | Remaining gap |
 |---|---|---|
 | Can we reduce GTK name lookups? | [Role hints](gtk-cpu/) measures driver, app, client and bus CPU. | The X11 saving did not generalize to Weston. |
-| Can the drivers edit the right tab in another toolkit? | [Pluma and FeatherPad](app-holdout/) includes undo, redo, save, reopen and an untouched decoy. | Both passed Pluma and failed FeatherPad in the first run. |
+| Can the drivers edit the right tab in another toolkit? | [Pluma and FeatherPad](app-holdout/) includes undo, redo, save, reopen and an untouched decoy. | Both passed Pluma. Mako passed FeatherPad after the Qt fix. CUA declined the first key. |
 | Can both finish real workflows? | [Mousepad and Galculator](real-apps/) test editing, dialogs, buttons and keyboard correction. | Mako rose from 0/8 to 8/8 twice. CUA passed both reruns and led calculator timings. |
 | Can we run CUA's own tests? | [Linux GTK smoke checks](conformance/) run two unchanged helpers plus one adapted scenario in both orders. | The transport supplies tokens. Full upstream coverage remains open. |
 | Does richer observation still save time? | [Mac AX](mac-cpp/) returned disabled state and action hints. Median ledger time rose from 3.27 to 4.83 ms, versus 8.47 ms for compact CUA. | Geometry, hierarchy and persistent handles differ. |
