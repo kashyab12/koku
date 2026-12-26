@@ -114,12 +114,14 @@ typedef struct {
 typedef struct {
     const char *path;
     Read role, state, name, children;
+    const char *deferred_role;
 } Node;
 enum { BATCH_SIZE = 16 };
 struct PathPlan {
     guint count;
     char *paths[BATCH_SIZE];
     guint depth[BATCH_SIZE];
+    const char *roles[BATCH_SIZE];
 };
 static void free_plan(PathPlan *plan) {
     for (guint i = 0; i < plan->count; ++i)
@@ -167,8 +169,9 @@ static int submit(md_session *s, Batch *batch, gboolean descend, Read *roots) {
         Node *n = &batch->nodes[i];
         request(s, batch, &n->role, n->path, ACC, "GetRole", NULL, "(u)", timeout);
         request(s, batch, &n->state, n->path, ACC, "GetState", NULL, "(au)", timeout);
-        request(s, batch, &n->name, n->path, BUS ".Properties", "Get",
-                g_variant_new("(ss)", ACC, "Name"), "(v)", timeout);
+        if (!n->deferred_role)
+            request(s, batch, &n->name, n->path, BUS ".Properties", "Get",
+                    g_variant_new("(ss)", ACC, "Name"), "(v)", timeout);
         if (descend)
             request(s, batch, &n->children, n->path, ACC, "GetChildren", NULL, "(a(so))", timeout);
     }
@@ -193,8 +196,9 @@ static int fetch(md_session *s, Batch *batch, GVariantIter *it, gboolean descend
         return MD_UNMET;
     return submit(s, batch, descend, NULL);
 }
+static const char *kind(guint32 role);
 static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, char **name) {
-    if (!node->role.reply || !node->state.reply || !node->name.reply)
+    if (!node->role.reply || !node->state.reply || (!node->deferred_role && !node->name.reply))
         return failure(s);
     g_variant_get(node->role.reply, "(u)", role);
     g_autoptr(GVariant) words = g_variant_get_child_value(node->state.reply, 0);
@@ -208,6 +212,18 @@ static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, cha
     if (*role == ATSPI_ROLE_PASSWORD_TEXT) {
         *name = g_strdup("");
         return MD_OK;
+    }
+    if (node->deferred_role) {
+        // Only a fresh role can rule this node out. A changed role on the
+        // same path might introduce a second match, even without an event.
+        if (strcmp(node->deferred_role, kind(*role)))
+            return MD_OK;
+        g_autoptr(GVariant) live =
+            property(s, node->path, ACC, "Name", G_VARIANT_TYPE_STRING);
+        if (!live)
+            return failure(s);
+        *name = g_variant_dup_string(live, NULL);
+        return valid(*name) ? MD_OK : MD_REFUSED;
     }
     g_autoptr(GVariant) v = NULL;
     g_variant_get(node->name.reply, "(v)", &v);
@@ -395,7 +411,11 @@ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out
     }
     s->x = x_bind(pid, title);
     s->pipeline = !g_strcmp0(g_getenv("MD_LINUX_PIPELINE"), "1");
-    s->track_layout = s->x && !g_strcmp0(g_getenv("MD_LINUX_LAYOUT"), "1");
+    s->role_hints = !g_strcmp0(g_getenv("MD_LINUX_ROLE_HINTS"), "1");
+    // Back-to-back semantic presses can also race a later label allocation
+    // without X11. Extend the same observation hint only by explicit opt-in.
+    s->track_layout = (s->x || (s->pipeline && s->role_hints)) &&
+                      !g_strcmp0(g_getenv("MD_LINUX_LAYOUT"), "1");
     *out = s;
     return MD_OK;
 }
@@ -523,9 +543,11 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
         int r = inspect(s, node, &id, &state, &name);
         if (r != MD_OK)
             return r;
+        const char *role = kind(id);
+        if (q->visited && s->role_hints)
+            q->visited->roles[q->visited->count - 1] = role;
         if (id == ATSPI_ROLE_PASSWORD_TEXT || !HAS(state, VISIBLE) || !HAS(state, SHOWING))
             continue;
-        const char *role = kind(id);
         if (q->tree) {
             if (id == ATSPI_ROLE_LABEL && !g_strcmp0(path, s->changed_path))
                 q->pending_label = TRUE;
@@ -582,8 +604,13 @@ static int scan(md_session *s, Query *q) {
     if (s->paths) {
         g_auto(Batch) batch = {0};
         batch.count = s->paths->count;
-        for (guint i = 0; i < batch.count; ++i)
+        gboolean defer = s->role_hints && !q->tree && !q->focused &&
+                         (!strcmp(q->role, "button") || !strcmp(q->role, "label"));
+        for (guint i = 0; i < batch.count; ++i) {
             batch.nodes[i].path = s->paths->paths[i];
+            if (defer && strcmp(q->role, s->paths->roles[i]))
+                batch.nodes[i].deferred_role = q->role;
+        }
         g_autoptr(GVariant) list = NULL;
         int r = enumerate(s, &batch, TRUE, &list);
         if (r != MD_OK)

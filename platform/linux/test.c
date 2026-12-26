@@ -124,7 +124,8 @@ int main(int argc, char **argv) {
         CHECK(SET("bad"), MD_REFUSED);
         CHECK(md_probe(s, "textbox", "Input", ""), MD_OK);
     } else if (!strcmp(mode, "resize") || !strcmp(mode, "replace-control") ||
-               !strcmp(mode, "add-twin") || g_str_has_prefix(mode, "late-")) {
+               !strcmp(mode, "add-twin") || !strcmp(mode, "role-twin") ||
+               g_str_has_prefix(mode, "late-")) {
         char tree[4096];
         uint32_t used;
         CHECK(md_tree(s, tree, sizeof tree, &used), MD_OK);
@@ -138,6 +139,12 @@ int main(int argc, char **argv) {
             CHECK(md_tree(s, tree, sizeof tree, &used), MD_REFUSED);
             CHECK(used, 0);
             CHECK(PRESS, MD_REFUSED);
+            goto done;
+        }
+        if (!strcmp(mode, "role-twin")) {
+            CHECK(PRESS, MD_REFUSED);
+            CHECK(md_probe(s, "button", "Add", NULL), MD_REFUSED);
+            CHECK(md_probe(s, "label", "Count", "0"), MD_OK);
             goto done;
         }
         uint64_t prior = current(s);

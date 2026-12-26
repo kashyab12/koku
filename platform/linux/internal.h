@@ -16,7 +16,7 @@ struct md_session {
     gint64 deadline;
     XTarget *x;
     // Hints only. Never retain names, state or text across scans.
-    gboolean pipeline, single_window, track_layout;
+    gboolean pipeline, single_window, track_layout, role_hints;
     PathPlan *paths;
     char *changed_path;
     gint64 changed_at;

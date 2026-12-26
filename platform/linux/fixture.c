@@ -64,6 +64,11 @@ static gboolean mutate(gpointer data) {
     GtkWidget *box = gtk_bin_get_child(GTK_BIN(target));
     if (g_str_has_prefix(mode, "late-")) {
         gtk_widget_show_all(other);
+    } else if (!strcmp(mode, "role-twin")) {
+        // Keep the same accessible and path. Only its role and name change.
+        AtkObject *object = gtk_widget_get_accessible(observed);
+        atk_object_set_name(object, "Add");
+        atk_object_set_role(object, ATK_ROLE_PUSH_BUTTON);
     } else if (!strcmp(mode, "resize")) {
         gtk_widget_set_size_request(status, 400, 90);
     } else {
@@ -118,7 +123,7 @@ int main(int argc, char **argv) {
             gtk_window_present(GTK_WINDOW(other));
     }
     if (late || !strcmp(mode, "resize") || !strcmp(mode, "replace-control") ||
-        !strcmp(mode, "add-twin"))
+        !strcmp(mode, "add-twin") || !strcmp(mode, "role-twin"))
         g_unix_signal_add(SIGUSR1, mutate, argv[1]);
     else
         g_unix_signal_add(SIGUSR1, pulse, NULL);
