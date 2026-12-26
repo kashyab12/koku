@@ -3,7 +3,7 @@
 Run from the driver root with Docker Linux ARM64, curl, tar and Python 3.
 Each task starts its own Xvfb, Openbox, session bus, home, app and driver.
 Only the package install uses container networking. No desktop mounts, models,
-host input, clipboard, or driver changes. Screenshots stay inside the disposable
+host input or clipboard. Screenshots stay inside the disposable
 container. Results go to stdout. The checker exits 1 for incomplete parity.
 
 ```sh
@@ -51,7 +51,7 @@ same accessibility service, outside either driver's response. Only stale
 tree reads can retry. Errors stop the workflow. A fresh trial never shares
 its document or process with a previous trial.
 
-## Observations
+## Original observations before the GTK changes
 
 Both orders gave identical outcomes. Times are summed driver calls in ms
 for two trials per cell. Mako times end at the gap and cannot measure a speedup.
@@ -83,3 +83,44 @@ Observer Python, X server, bus and window manager CPU are excluded.
 Wall totals omit launch, one second for GTK registration, independent
 checks, screenshots and relaunch. No profiling of individual CPU functions,
 tail estimates, Wayland, or general performance claims.
+
+## GTK follow-up
+
+The two new runs are in `gtk-workflows.jsonl` and `gtk-workflows-repeat.jsonl`.
+Use check.py on each file separately. The historical results.jsonl is unchanged.
+The base was c7c494e with the earlier GTK CPU changes included. All optional
+Linux optimizations were off. The same pinned downloads and checks ran in
+a disposable ARM64 Bookworm container with only loopback during testing.
+The install also included GTK development headers, Weston and X11 utilities
+for native tests and diagnosis. Both runs used session.sh with the original
+order, fresh Xvfb sessions and the same independent observer and disk checks.
+
+Each arm completed 8/8 twice. Summed driver calls per trial in milliseconds
+across the four observations follow. These are small samples.
+
+| Task | CUA range | Mako range |
+|---|---:|---:|
+| edit | 148–194 | 138–248 |
+| calc | 343–378 | 1432–1474 |
+| dialog | 359–411 | 641–658 |
+| buttons | 555–609 | 1480–1753 |
+
+Mako waits for an 80 ms quiet interval on subsequent calculator reads and
+on the chooser read, and observes that calculator toggles have released.
+The wait is measured. GTK can update the display before releasing the
+corresponding key and finishing layout. A time-only wait in development
+still yielded a stale second key in one trial. Reads may repeat within
+a bounded interval. No action retries. These outcomes do not guarantee
+reliability on other desktops or show a general speed advantage.
+
+The worker verifies the display for digits, correction and equals. For
+multiplication, the display still reads 7, so it verifies a complete cycle
+of the exact toggle. The independent calculation must still yield 42.
+For insertion and save, the worker observes the modified and clean titles
+on the same accessible path, with an explicit close and rebind between
+steps. The save precondition checks the inserted text. Only the external
+file read and relaunch prove persistence. The chooser must be an active
+modal before explicit rebinding. Escape must leave just the active original
+frame. The fixture assumes English UI strings and an asterisk dirty marker.
+Those expectations belong to this test alone. See the [Linux probe
+semantics](../../platform/linux/README.md#gtk-transitions-through-the-v1-worker).

@@ -87,6 +87,8 @@ class Driver:
 
     def bind(self, pid, title):
         if self.worker:
+            if self.worker.binding:
+                require(self.worker.call(CLOSE).status == 1, "close binding failed")
             result = self.worker.bind(pid, title, 1)
             require(result.status == 1, f"bind {result.status}")
         else:
@@ -98,13 +100,29 @@ class Driver:
 
     def read(self):
         if self.worker:
-            for _ in range(5):
+            # A keyboard shortcut may animate a toggle after updating the
+            # display. Observe its release and layout before planning input.
+            settle = bool(self.row["effects"]) and self.row["task"] != "edit"
+            deadline = monotonic() + 4
+            while monotonic() < deadline:
+                if settle:
+                    event = self.worker.wait()
+                    require(event.status == 1, f"observe {event.status}")
+                    event = self.worker.wait(event.generation, budget=80)
+                    if event.status == 1:
+                        continue
+                    require(event.status == -6, f"wait {event.status}")
                 reply = self.worker.call(TREE, words(1048576), budget=5000)
-                if reply.status != -3:
-                    break
-            require(reply.status == 1, f"tree {reply.status}")
-            self.generation = reply.generation
-            return json.loads(reply.data)
+                if reply.status == -3:
+                    continue
+                require(reply.status == 1, f"tree {reply.status}")
+                tree = json.loads(reply.data)
+                if self.row["task"] in ("calc", "buttons") and any(
+                        n["role"] == "togglebutton" and n.get("value") == "checked" for n in tree):
+                    continue
+                self.generation = reply.generation
+                return tree
+            raise RuntimeError("window did not settle")
         state = self.session.read(full_output=True)
         require(not state.is_error, "get_window_state failed")
         return state
@@ -133,12 +151,13 @@ def editor_text(window):
     return node.get_text(0, -1)
 
 
-def key(driver, chord, before, after):
+def key(driver, chord, before, after, *, effect=None):
     if driver.worker:
-        if before == after:
+        if before == after and effect is None:
             raise RuntimeError("no worker predicate for external effect")
-        driver.run(step(driver.generation, 6, condition("textbox", "", before),
-                        condition("textbox", "", after), value=chord))
+        pre = condition("textbox", "", before) if before is not None else condition("button", "Cancel")
+        post = condition(*effect) if effect else condition("textbox", "", after)
+        driver.run(step(driver.generation, 6, pre, post, value=chord))
     else:
         *mods, key_name = chord.split("+")
         driver.call("press_key", delivery_mode="foreground", key=key_name, modifiers=mods, window_id=driver.session.window_id)
@@ -159,10 +178,13 @@ def edit(driver, window, document):
     row = driver.row
     state = measured(row, "read", driver.read)
 
+    clean = window.get_name()
+    dirty = "*" + clean
+
     def insert():
         if driver.worker:
             driver.run(step(driver.generation, 7, condition("textbox", "", ""),
-                            condition("textbox", "", TEXT), value=TEXT))
+                            condition("window-title", dirty), value=TEXT))
         else:
             index = smoke.find_row(smoke.tree(state), smoke.ENTRY)
             require(index is not None, "missing text")
@@ -174,8 +196,12 @@ def edit(driver, window, document):
         if editor_text(window) == TEXT:
             row["effects"].append("edited")
     require(row["effects"], "text mismatch")
+    if driver.worker:
+        require(window.get_name() == dirty, "unexpected modified title")
+        measured(row, "bind modified", lambda: driver.bind(window.get_process_id(), dirty))
     measured(row, "read", driver.read)
-    measured(row, "save", lambda: key(driver, "Control+s", TEXT, TEXT))
+    measured(row, "save", lambda: key(driver, "Control+s", TEXT, TEXT,
+                                       effect=("window-title", clean)))
     until(lambda: document.read_bytes() == TEXT.encode(), "disk mismatch")
     row["effects"].append("saved")
 
@@ -183,16 +209,16 @@ def edit(driver, window, document):
 def dialog(driver, pid, window):
     row = driver.row
     measured(row, "read", driver.read)
-    measured(row, "open", lambda: key(driver, "Control+o", "", ""))
+    measured(row, "open", lambda: key(driver, "Control+o", "", "", effect=("active-dialog", "Open File")))
     chooser = until(lambda: next((w for w in windows(pid) if w != window), None),
                     "missing dialog")
     require(chooser.get_role_name() in ("file chooser", "dialog") and "Open" in chooser.get_name(),
             "unexpected dialog")
-    subprocess.run(["scrot", "-o", "chooser.png"], check=True)
+    subprocess.run(["scrot", "-o", f'{row["arm"]}-chooser.png'], check=True)
     row["effects"].append("opened")
     measured(row, "bind dialog", lambda: driver.bind(pid, chooser.get_name()))
     measured(row, "read", driver.read)
-    measured(row, "cancel", lambda: key(driver, "Escape", None, None))
+    measured(row, "cancel", lambda: key(driver, "Escape", None, None, effect=("dialog-closed", chooser.get_name())))
     until(lambda: windows(pid) == [window], "still open")
     row["effects"].append("closed")
 
@@ -204,10 +230,11 @@ def buttons(driver, window):
         state = measured(row, "read", driver.read)
         if driver.worker:
             node = unique((n for n in state if n["name"] == label), "calculator key")
-            require(node["role"] == "button", "cannot press role " + node["role"])
-            require(after is not None, "no display predicate for operator")
+            require(node["role"] == "togglebutton", "cannot press role " + node["role"])
+            post = (condition("toggle-cycle", label) if after is None
+                    else condition("textbox", "", after))
             command = step(driver.generation, 1, condition("textbox", "", before),
-                           condition("textbox", "", after), role="button", name=label)
+                           post, role="togglebutton", name=label)
             measured(row, label, lambda: driver.run(command))
         else:
             index = unique((i for i, text in smoke.rows(smoke.tree(state))
@@ -261,7 +288,7 @@ def run(row):
             _, reopened = launch()
             until(lambda: editor_text(reopened) == TEXT, "reopen mismatch")
             row["effects"].append("reopened")
-            subprocess.run(["scrot", "-o", "reopened.png"], check=True)
+            subprocess.run(["scrot", "-o", f'{row["arm"]}-reopened.png'], check=True)
 
 
 if __name__ == "__main__":
@@ -274,7 +301,7 @@ if __name__ == "__main__":
     gi.require_version("Atspi", "2.0")
     from gi.repository import Atspi
     import smoke
-    from client import TREE, Worker, condition, step, words
+    from client import CLOSE, TREE, Worker, condition, step, words
     from suite import require, sample, stop
 
     result = dict(arm=sys.argv[1], task=sys.argv[2], passed=False, effects=[], steps_us=[])
