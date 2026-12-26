@@ -1,0 +1,167 @@
+--- trace.cpp
++++ trace.cpp
+@@ -400,6 +400,20 @@
+     });
+ }
+ namespace {
++struct Timing {
++    LARGE_INTEGER last{}, hz{};
++    Timing() {
++        QueryPerformanceFrequency(&hz);
++        QueryPerformanceCounter(&last);
++    }
++    void mark(const char *label) {
++        LARGE_INTEGER current;
++        QueryPerformanceCounter(&current);
++        fprintf(stderr, "%s %.3f\n", label,
++                (current.QuadPart - last.QuadPart) * 1000.0 / hz.QuadPart);
++        last = current;
++    }
++};
+ struct Query {
+     int pid;
+     HWND hwnd;
+@@ -460,6 +474,7 @@
+     }
+
+     Element resolve() const {
++        Timing timing;
+         Element root;
+ #ifdef MD_UIA_CACHE
+         check(api->ElementFromHandleBuildCache(hwnd, rootRequest.Get(), &root));
+@@ -498,11 +513,13 @@
+         } else {
+             requireStandalonePopup(root);
+         }
++        timing.mark("root");
+         // Enumerate once per resolution. A second match of either kind is unsafe.
+         // Check the sole hit too, since it can itself be modal or match both conditions.
+         ComPtr<IUIAutomationElementArray> matches;
+         check(root->FindAllBuildCache(TreeScope_Descendants, selectorOrModal.Get(), request.Get(),
+                                       &matches));
++        timing.mark("find");
+         if (!matches)
+             throw error;
+         int count = 0;
+@@ -537,6 +554,7 @@
+ #endif
+         if (owner != pid || type != actual || !current.equals(name) || password)
+             throw unsafe;
++        timing.mark("hit");
+         return e;
+     }
+
+@@ -544,11 +562,15 @@
+         Element now = resolve();
+         if (!now)
+             throw unsafe;
++        Timing stage;
+         BOOL same = FALSE, enabled = FALSE;
+         check(api->CompareElements(original.Get(), now.Get(), &same));
++        stage.mark("compare");
+         check(original->get_CurrentIsEnabled(&enabled));
++        stage.mark("enabled");
+         BOOL offscreen = TRUE;
+         check(original->get_CurrentIsOffscreen(&offscreen));
++        stage.mark("offscreen");
+         if (!same || !enabled || offscreen)
+             throw unsafe;
+     }
+@@ -621,6 +643,7 @@
+     check(q.rootRequest->AddProperty(UIA_WindowIsModalPropertyId));
+     check(q.rootRequest->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
+ #endif
++    Timing total;
+     Element e = q.resolve();
+     s.validate(generation);
+     if (!e)
+@@ -637,6 +660,7 @@
+             if (password)
+                 throw unsafe;
+             s.validate();
++            total.mark("probe");
+             return actual.equals(value) ? MD_OK : MD_UNMET;
+         }
+         BOOL locked = TRUE;
+@@ -649,14 +673,20 @@
+         q.revalidate(e);
+         s.validate(generation);
+         // After dispatch even a failed HRESULT may have had an effect.
+-        return edit->SetValue(replacement.b) == S_OK ? MD_OK : error;
++        total.mark("beforeSet");
++        auto result = edit->SetValue(replacement.b);
++        total.mark("edit");
++        return result == S_OK ? MD_OK : error;
+     }
+     if (!send)
+         return target == value ? MD_OK : MD_UNMET;
+     auto button = pattern<IUIAutomationInvokePattern>(e, UIA_InvokePatternId);
+     q.revalidate(e);
+     s.validate(generation);
+-    return button->Invoke() == S_OK ? MD_OK : error;
++    total.mark("beforeInvoke");
++    auto result = button->Invoke();
++    total.mark("press");
++    return result == S_OK ? MD_OK : error;
+ }
+ std::string utf8(BSTR b) {
+     UINT n = SysStringLen(b);
+--- diagnostic.mjs
++++ diagnostic.mjs
+@@ -37,7 +37,7 @@
+ export async function exercise(child, log) {
+   const folder = process.env.VARIANT;
+   assert(["legacy", "modern", "batch"].includes(folder));
+-  process.env.MD_ADAPTER = resolve(folder, "md_driver.dll");
++  process.env.MD_ADAPTER = resolve("trace.dll");
+   const bench = "./" + folder + "/bench.exe";
+   const wpf = process.env.BENCH_WPF;
+   const app = wpf ? child("./Wpf.exe", []) : child(bench, ["fixture"]);
+@@ -100,16 +100,19 @@
+   const usage = () => ask("usage " + worker.pid);
+   const idle = await usage();
+   const edit = [], press = [];
+-  for (let i = 0; i < 6; i++) {
++  for (let i = 0; i < 2; i++) {
+     for (const button of [false, true]) {
+       const to = button ? "clicked" : "value" + i;
+       const t = now();
+       const g = await tree();
++      const found = ms(t);
+       // A failed receipt aborts the entire run, including all remaining sends.
+       await call(6, step(g, button, text, to), 1, 1);
++      const sent = ms(t);
+       text = to;
+       if (button) clicks++;
+       await check();
++      log(JSON.stringify({found, run:sent - found, audit:ms(t)-sent}));
+       (button ? press : edit).push(ms(t));
+     }
+   }
+--- Proof.cs
++++ Proof.cs
+@@ -1,4 +1,7 @@
+ using System;
++using System.IO;
++using System.Windows.Media;
++using System.Windows.Media.Imaging;
+ using System.Runtime.InteropServices;
+ using System.Text;
+ using System.Threading;
+@@ -33,6 +36,16 @@
+             Title = "UIA sample", Width = 360, Height = 200, ShowActivated = false,
+             Content = new StackPanel { Children = { box, button } }
+         };
++        button.Click += delegate {
++            if (clicks != 2) return;
++            window.UpdateLayout();
++            var image = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight,
++                                               96, 96, PixelFormats.Pbgra32);
++            image.Render(window);
++            var encoder = new PngBitmapEncoder();
++            encoder.Frames.Add(BitmapFrame.Create(image));
++            using (var file = File.Create("fixture.png")) encoder.Save(file);
++        };
+         window.ContentRendered += delegate {
+             Console.WriteLine(new WindowInteropHelper(window).Handle.ToInt64());
+             new Thread(() => {

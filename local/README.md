@@ -25,6 +25,7 @@ timing boundary. None measures an entire model-driven desktop task.
 | Can requests overlap without reusing stale values? | [Linux](linux-cpp/) schedules metadata requests using previous paths and verifies the fresh tree. | X11 reliability and press CPU costs constrain adoption. |
 | Should a frame go to the GPU? | [Metal](gpu-cpp/) and [Vulkan](vulkan-cpp/) compare CPU and GPU costs for identical tile maps, including transfer costs. | Copying both frames can eliminate the gain. |
 | How much does action discovery cost? | [Mac AX reads](ax-cost/) measures full and values-only reads on four layouts. | Readers that need action hints must keep discovery enabled. |
+| Does batching Windows properties help? | [Fresh UIA validation](windows-cache/) compares Win32 and popup operations with UIA8 and CUA. | CUA still leads writes. WPF calls stalled on a private desktop. |
 | Does direct texture access help live capture? | [ScreenCaptureKit and Metal](metal-surface/) measures both comparison and fresh window capture. | Capture dominates single requests. Stream throughput is unmeasured. |
 | What happens after closing a window? | [Worker memory](../engine/README.md#frame-memory-after-close) samples a live process after a synthetic frame. | OS capture resources are outside this test. |
 

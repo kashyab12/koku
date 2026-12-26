@@ -1,0 +1,11 @@
+task,driver,cpu_100ns,peak_working_set_bytes
+read,mako,468750,15126528
+read,cua,625000,32141312
+edit,mako,1562500,16289792
+edit,cua,781250,67981312
+press,mako,2187500,16400384
+press,cua,1093750,68603904
+stale,mako,0,16461824
+stale,cua,0,68603904
+minimized,mako,0,16461824
+minimized,cua,0,68608000
