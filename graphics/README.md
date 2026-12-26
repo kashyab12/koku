@@ -25,6 +25,12 @@ writable output storage. The two inputs may overlap.
 
 ## Optional accelerator
 
+On Windows, the [D3D11 surface experiment](../local/vulkan-surface/)
+imports a pair of shared textures once on the same GPU. Ordinary D3D11
+sources still require GPU copies. Keep independent originals for fallback.
+Run outside the input thread because GPU completion can block indefinitely.
+Testing used generated textures. Windows Graphics Capture returned no frames.
+
 On unified-memory Macs, compile `metal.mm` with ARC and link Metal and
 Foundation. See [build and tests](../local/gpu-cpp/run.sh). Only call
 `make_metal(size)` when a producer explicitly wants a GPU workspace.
@@ -55,6 +61,12 @@ a previously uploaded pair, check that both frames are still current before
 using the resident map. Keep the original bytes for CPU fallback. The
 resident benchmark excludes uploads and repeats a fixed pair. The Vulkan adapter does
 not import live capture textures.
+
+On Windows, the [D3D11 surface experiment](../local/vulkan-surface/)
+imports a pair of shared textures once on the same GPU. Ordinary D3D11
+sources still require GPU copies. Keep independent originals for fallback.
+Run outside the input thread because GPU completion can block indefinitely.
+Testing used generated textures. Windows Graphics Capture returned no frames.
 
 On unified-memory Macs, [direct Metal comparison](../local/metal-surface/)
 can read two complete ScreenCaptureKit samples through Core Video texture
