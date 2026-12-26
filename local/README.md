@@ -1,5 +1,7 @@
 # Local driver comparisons
 
+Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measurement rules](scorecard/). It separates incomplete workflows, small pilots and repeated comparisons.
+
 Run these experiments manually on disposable fixtures. They have no CI job.
 The reporter uses the Python 3 standard library and never drives a desktop.
 From the repository root, use the first command to check the reporter and the
