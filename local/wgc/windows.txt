@@ -1,0 +1,73 @@
+adapter=AMD Radeon RX 9070 XT
+visible=1 rect=256x192 flush=00000000 composition=00000000/1 cloak=00000000/0 frame=00000000/256x192
+thumbnail=00000000/00000000/256x192
+supported=1
+item=0x0
+pool session probe=8007139f
+resize=1920x1080
+visible=1 rect=1920x1080 flush=00000000 composition=00000000/1 cloak=00000000/0 frame=00000000/1920x1080
+thumbnail=00000000/00000000/1920x1080
+supported=1
+item=0x0
+pool session probe=8007139f
+resize=256x192
+resize=1920x1080
+resize=256x192
+run=1 256x192 print vulkan n=100 p50=578.30 p95=805.10 us
+run=1 256x192 print cpu n=100 p50=393.80 p95=554.10 us
+run=1 256x192 client vulkan n=100 p50=203.10 p95=319.70 us
+run=1 256x192 client cpu n=100 p50=18.10 p95=18.30 us
+memory after_round private=50077696 working=43106304 handles=819 gdi=0
+run=2 256x192 client cpu n=100 p50=18.10 p95=18.30 us
+run=2 256x192 client vulkan n=100 p50=207.40 p95=296.90 us
+run=2 256x192 print cpu n=100 p50=336.50 p95=439.00 us
+run=2 256x192 print vulkan n=100 p50=541.20 p95=730.20 us
+memory after_round private=50204672 working=42815488 handles=819 gdi=0
+run=3 256x192 print vulkan n=100 p50=552.80 p95=866.20 us
+run=3 256x192 print cpu n=100 p50=336.80 p95=486.90 us
+run=3 256x192 client vulkan n=100 p50=201.30 p95=281.00 us
+run=3 256x192 client cpu n=100 p50=18.30 p95=18.40 us
+memory after_round private=51326976 working=43110400 handles=819 gdi=0
+run=4 256x192 client cpu n=100 p50=18.30 p95=18.40 us
+run=4 256x192 client vulkan n=100 p50=196.00 p95=279.60 us
+run=4 256x192 print cpu n=100 p50=330.10 p95=470.40 us
+run=4 256x192 print vulkan n=100 p50=538.70 p95=714.10 us
+memory after_round private=50438144 working=43315200 handles=819 gdi=0
+resize=1920x1080
+run=1 1920x1080 print vulkan n=100 p50=2037.90 p95=2249.40 us
+run=1 1920x1080 print cpu n=100 p50=2092.20 p95=2302.00 us
+run=1 1920x1080 client vulkan n=100 p50=923.80 p95=1006.20 us
+run=1 1920x1080 client cpu n=100 p50=280.80 p95=312.30 us
+memory after_round private=68014080 working=60264448 handles=819 gdi=0
+run=2 1920x1080 client cpu n=100 p50=298.00 p95=348.00 us
+run=2 1920x1080 client vulkan n=100 p50=945.30 p95=1071.80 us
+run=2 1920x1080 print cpu n=100 p50=2061.80 p95=2263.10 us
+run=2 1920x1080 print vulkan n=100 p50=2035.70 p95=2274.70 us
+memory after_round private=67723264 working=60174336 handles=819 gdi=0
+run=3 1920x1080 print vulkan n=100 p50=2050.20 p95=2261.00 us
+run=3 1920x1080 print cpu n=100 p50=2094.00 p95=2253.60 us
+run=3 1920x1080 client vulkan n=100 p50=922.70 p95=1018.90 us
+run=3 1920x1080 client cpu n=100 p50=291.20 p95=311.50 us
+memory after_round private=67358720 working=60055552 handles=819 gdi=0
+run=4 1920x1080 client cpu n=100 p50=289.00 p95=296.90 us
+run=4 1920x1080 client vulkan n=100 p50=920.80 p95=1062.30 us
+run=4 1920x1080 print cpu n=100 p50=2048.50 p95=2152.80 us
+run=4 1920x1080 print vulkan n=100 p50=2038.30 p95=2255.60 us
+memory after_round private=68464640 working=60198912 handles=819 gdi=0
+resize=3840x2160
+4K PrintWindow after resize missing stamp
+run=1 3840x2160 client vulkan n=100 p50=3083.30 p95=3457.80 us
+run=1 3840x2160 client cpu n=100 p50=1377.20 p95=1520.10 us
+memory after_round private=134107136 working=90169344 handles=820 gdi=0
+run=2 3840x2160 client cpu n=100 p50=1352.50 p95=1407.00 us
+run=2 3840x2160 client vulkan n=100 p50=3130.70 p95=3500.00 us
+memory after_round private=133652480 working=122458112 handles=820 gdi=0
+run=3 3840x2160 client vulkan n=100 p50=3133.10 p95=3569.60 us
+run=3 3840x2160 client cpu n=100 p50=1343.70 p95=1828.40 us
+memory after_round private=134209536 working=122523648 handles=820 gdi=0
+run=4 3840x2160 client cpu n=100 p50=1254.00 p95=1515.10 us
+run=4 3840x2160 client vulkan n=100 p50=3152.80 p95=3449.00 us
+memory after_round private=133251072 working=122269696 handles=821 gdi=0
+resize=256x192
+memory done private=121110528 working=105713664 handles=254 gdi=0
+PASS

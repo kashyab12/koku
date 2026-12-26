@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+project(window_check LANGUAGES CXX)
+if(NOT WIN32)
+    message(FATAL_ERROR "Requires Windows and C++/WinRT")
+endif()
+find_path(VK_INCLUDE vulkan/vulkan.h HINTS "$ENV{VULKAN_SDK}/Include" REQUIRED)
+set(graphics "${CMAKE_CURRENT_SOURCE_DIR}/../../graphics")
+add_executable(window_check check.cpp "${graphics}/diff.cpp" "${graphics}/vulkan/surface.cpp")
+target_compile_features(window_check PRIVATE cxx_std_20)
+target_link_libraries(window_check PRIVATE d3d11 windowsapp ole32 user32 gdi32 dwmapi)
+set(shader "${CMAKE_CURRENT_BINARY_DIR}/surface_spv.h")
+if(PRECOMPILED_HEADER_PATH)
+    configure_file("${PRECOMPILED_HEADER_PATH}" "${shader}" COPYONLY)
+else()
+    find_program(GLSLANG NAMES glslangValidator glslang HINTS "$ENV{VULKAN_SDK}/Bin" REQUIRED)
+    add_custom_command(OUTPUT "${shader}"
+        COMMAND "${GLSLANG}" -V --target-env vulkan1.0 --vn surface_spv
+            -o "${shader}" "${graphics}/vulkan/surface.comp"
+        DEPENDS "${graphics}/vulkan/surface.comp" VERBATIM)
+endif()
+target_sources(window_check PRIVATE "${shader}")
+target_include_directories(window_check PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" "${VK_INCLUDE}")
