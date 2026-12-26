@@ -134,7 +134,11 @@ enum Lab {
         deliveries = 0
         tile = seed % 6
         code = "Batch\(seed)"
+        #if UNICODE
+        first.stringValue = "🧭東京\(seed)"
+        #else
         first.stringValue = "Start\(seed)"
+        #endif
         second.stringValue = "Other\(seed)"
         status.stringValue = code
         #if LEDGER

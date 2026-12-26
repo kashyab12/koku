@@ -246,6 +246,7 @@ class Native:
         with timed(row, "tree"):
             self.check(self.lib.md_tree(self.handle, self.buffer, size, c.byref(used)))
         require(0 < used.value <= size, "tree_size")
+        row["received_bytes"] = used.value
         with timed(row, "json_decode"):
             nodes = json.loads(self.buffer[:used.value])
         return [(x["name"], x.get("value"), generation.value if x["role"] == "textbox" else None)
@@ -305,6 +306,7 @@ class WorkerReads:
             reply = self.worker.call(TREE, words(4 * 1024 * 1024))
             Native.check(reply.status)
         require(reply.generation > 0 and reply.data, "worker_observation")
+        row["received_bytes"] = len(reply.data) + 36
         with timed(row, "json_decode"):
             nodes = json.loads(reply.data)
         return [(x["name"], x.get("value"), None) for x in nodes]
