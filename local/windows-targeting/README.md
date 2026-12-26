@@ -1,7 +1,9 @@
 # Windows targeting on a private desktop
 
-The AMD frame tests and Windows targeting tests may have overlapped briefly.
-Treat Windows timings as shared-machine estimates. The affected samples are unknown.
+Windows targeting sessions finished between 10:07:06 and 10:07:56 UTC.
+A roughly ten-second AMD frame test around 10:07 may have overlapped.
+The 10:09 and 10:10 frame tests were later. Treat Windows timings as
+shared-machine estimates. The affected samples are unknown.
 
 2026-12-26, x64 Windows build 26300. Manual local study on one three-control
 Win32 fixture. The popup fix passed 60/60 edits and 60/60 presses on the
