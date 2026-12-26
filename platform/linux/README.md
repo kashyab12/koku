@@ -1,0 +1,82 @@
+# Linux driver
+
+Run `sh platform/linux/build.sh` at the repository root to build
+`platform/linux/libmd_linux.so` against [the v1 ABI](../../include/md_driver.h).
+Dependencies include a C11 compiler, pkg-config, GLib/GIO, JSON-GLib, AT-SPI headers
+and XCB with Composite, Res and Keysyms. The desktop must expose its accessibility
+bus and the app must publish a visible accessible window.
+
+## Binding and observation
+
+Each handle keeps a private accessibility bus connection. The registry supplies
+the application's unique bus name and D-Bus supplies its Unix PID. Binding requires
+one matching application and one visible frame or window with the exact title.
+Each probe, tree, capture and dispatch checks the bound accessible path. A modal,
+duplicate, missing target or foreign accessibility subtree stops the operation.
+Reopen explicitly after losing the binding.
+
+Object and window events from the application wake `md_wait`. The owning thread
+drains its private GLib context during calls. Generations include dispatches and
+can change for other windows of the application. They cannot detect unreported
+changes such as canvas redraws. Verify results with a fresh probe or frame.
+Never replay a dispatch with a lost or negative receipt automatically.
+
+Tree reads pipeline requests for up to 16 siblings. The flat JSON array includes
+visible, showing descendants with text from labels and textboxes. Password roles
+and their descendants are omitted. Redaction depends on accurate toolkit roles.
+Treat both trees and pixels as sensitive.
+
+Bounds include 256 top-level objects, 2,048 descendants, 48 nested levels, 64 KiB
+per string, 1 MiB of tree name and value data, 1.5 seconds per D-Bus method and a
+five-second scan budget. Connection setup and synchronous XCB calls can block
+outside that budget. A supervisor should bound the worker lifetime. Cancellation
+wakes waits and interrupts GIO work but cannot retract input or interrupt a
+blocked X server call.
+
+## Input and pixels
+
+- Both backends support exact button presses and textbox replacement through
+  AT-SPI without activation. The driver resolves twice and checks paths, state
+  and generation before dispatch. Insertion requires foreground permission,
+  an active window, one focused editable textbox and no selection.
+- X11 additionally requires a unique local X window found at the root or one
+  reparenting level down. XRes must corroborate the PID hint. The driver checks
+  title, map state, visual and destruction events. XComposite names the bound
+  window's own pixmap. Capture accepts little-endian 24/32-bit TrueColor in
+  32-bit pixels up to 33,554,432 pixels. There is no screen capture fallback.
+- X11 keys and pointer events require `MD_ALLOW_FOREGROUND`, AT-SPI active state
+  and exact X input focus. Capture a frame before pointer use and after resizing.
+  Core X events go directly to the owner of the target window without propagation.
+  They cannot move the physical cursor. Drag sends one held motion between press
+  and release. Scroll accepts up to 64 steps per axis. Keys include ASCII letters
+  and digits, common navigation and editing keys, Control, Shift, Alt (Mod1) and
+  Meta (Mod4) on conventional layouts. Some toolkits ignore synthetic input or
+  require child-window events. Dispatch only confirms the X request. The fixture
+  checks receipt in a GDK native event filter.
+- Wayland uses the accessibility bridge only. A Wayland display, socket or session
+  marker disables the X path even if DISPLAY exists. The ABI carries neither a
+  compositor-authorized window stream nor a verifiable association between such
+  a stream and the selected accessible window. Capture, pointer and raw key
+  operations fail closed. No portal prompt, global remote desktop injection,
+  XTest or input device is used.
+
+Identity checks and dispatch are separate calls. They cannot form an atomic
+transaction with the application or compositor. Use trusted local desktops and
+applications. X11 and toolkit metadata cannot isolate hostile clients. A toolkit
+reusing an accessible path without events can invalidate assumptions about identity.
+
+## Reproduce in isolation
+
+Run `sh platform/linux/isolated.sh` with Docker. It creates a disposable Debian
+container, copies the ABI and Linux sources and runs `sh platform/linux/run.sh`
+there. There are no desktop, bus or filesystem mounts. The harness uses Xvfb,
+a separate session bus per case and native GTK Wayland clients under Weston nested
+on Xvfb. Wayland clients have DISPLAY unset. The test writes a fixture-only
+`window.png` inside the container. For sanitizers set
+`CFLAGS="-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer"`.
+
+Each benchmark prints nearest-rank p50 and p95 for 30 operations. The verified edit
+timer starts before reading the current generation and ends after a fresh exact
+value probe. It excludes the preceding fixture quiet interval. The frame timer
+includes eligibility checks, capture and pixel copy into an existing buffer.
+The measurements exclude inference, encoding and worker transport.
