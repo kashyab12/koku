@@ -119,3 +119,7 @@ and the native adapters behind the C interface. Test a lazy first request
 and reuse only within the authorized session. Measure from the caller through
 the first verified result, including session setup. Include cancellation,
 revocation and teardown before considering shared workers.
+
+The [full C++ and Zig worker comparison](duel/) includes independent
+protocol tests and native Windows and Linux tasks. Both share the same
+C bridge and platform adapters.
