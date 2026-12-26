@@ -114,3 +114,14 @@ Before sending, the before condition must match and the after condition must be 
 Statuses follow the header. 1 means success, 0 unmet, -1 refused, -2 unknown, -3 stale, -4 unsupported, -5 cancelled and -6 timed out. RUN reports the number of verified steps even on failure. A preflight failure or explicit adapter refusal, stale or unsupported send stops before that step takes effect under the ABI. An uncertain send or incomplete verification returns -2 with the underlying result in cause and blocks more sends until close. Read state to reconcile first. No automatic replay, rollback or cross-process deduplication exists. A failed sequence can have a committed prefix.
 
 Budget is 1–60,000 ms for the entire request, starting when its body is received, except immediate WAIT. CLOSE always performs cleanup. The clock limits admission and verification, not response transfer. V1 only takes a timeout on wait. Blocking native calls can exceed the budget, including bind before a cancellable handle exists. A late dispatch cannot be reported as verified. A parent needing a hard wall-clock limit must cancel and supervise the process independently.
+
+## Offscreen macOS integration check
+
+With the macOS adapter and fixture sources present, build the release worker and native library as above. Run from an existing accessibility-authorized test environment. The fixture exits on activation. The worker receives no foreground permission.
+
+```sh
+clang -fobjc-arc -Wall -Werror -framework AppKit platform/macos/Fixture.m -o "$MAKO_THREAD_SCRATCH_DIR/lab"
+python3 -B engine/test_macos.py "$MAKO_THREAD_SCRATCH_DIR"
+```
+
+The test alternates press and field entry for 20 measured rounds after one warmup. Each interval starts before the generation read and ends with the worker's verified reply. A separate pipe checks the application state after timing. The final duplicate button must leave the counter unchanged. This measures one small AppKit application and excludes model inference, picture capture and application startup.
