@@ -92,3 +92,8 @@ state at dispatch. Equal answers on a ledger do not imply equal driver capabilit
 The [GPU frame comparison](frame-cost/) measures synthetic tile changes on
 Apple Metal and AMD D3D11. Compare resident textures separately from uploads.
 The Vulkan probe checks capabilities only. No GPU backend is enabled by this study.
+
+The [Linux resource study](linux-efficiency/) counts process and reaped
+child CPU separately. Waiting for possible layout changes improved X11
+press reliability on the GTK fixture but increased latency. That pacing
+experiment stays outside the production driver.

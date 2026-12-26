@@ -1,0 +1,8 @@
+x11 no-composite passed 5 checks
+x11 normal passed 137 checks
+x11 disabled passed 5 checks
+x11 readonly passed 5 checks
+x11 duplicate passed 5 checks
+x11 twin passed 2 checks
+x11 modal passed 2 checks
+active: send(s, MD_SCROLL, NULL, NULL, NULL, 10, 10, 0, 1) returned -3, wanted 1
