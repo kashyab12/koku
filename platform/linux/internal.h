@@ -1,0 +1,24 @@
+#pragma once
+#include "md_driver.h"
+#include <gio/gio.h>
+
+typedef struct XTarget XTarget;
+struct md_session {
+    GDBusConnection *bus;
+    GCancellable *cancel;
+    GMainContext *context;
+    guint subscription, owner_watch;
+    gboolean lost;
+    char *owner, *window, *title;
+    uint64_t generation;
+    uint32_t flags;
+    gint64 deadline;
+    XTarget *x;
+};
+
+XTarget *x_bind(int32_t pid, const char *title);
+void x_close(XTarget *x);
+int x_validate(md_session *s, gboolean foreground);
+int begin_read(md_session *s, uint64_t gen, gboolean foreground);
+int x_send(md_session *s, uint64_t gen, int op, const char *value, int a, int b, int c, int d);
+int guard(md_session *s, uint64_t generation);
