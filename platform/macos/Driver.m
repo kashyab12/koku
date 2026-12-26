@@ -77,6 +77,28 @@ uint64_t processStart(pid_t pid) {
     return info.pbi_start_tvsec * 1000000 + info.pbi_start_tvusec;
 }
 
+static NSArray *attributes(id node, NSArray *keys, int *rc) {
+    CFArrayRef raw = NULL;
+    *rc = axError(AXUIElementCopyMultipleAttributeValues(AX(node), (__bridge CFArrayRef)keys, 0, &raw));
+    NSArray *batch = CFBridgingRelease(raw);
+    if (*rc == MD_OK && batch.count != keys.count) *rc = MD_UNKNOWN;
+    return *rc == MD_OK ? batch : nil;
+}
+
+static id field(NSArray *batch, NSUInteger index, int *rc) {
+    if (*rc != MD_OK) return nil;
+    id v = batch[index];
+    if (v == NSNull.null) return nil;
+    if (CFGetTypeID((__bridge CFTypeRef)v) == AXValueGetTypeID() &&
+        AXValueGetType((__bridge AXValueRef)v) == kAXValueAXErrorType) {
+        AXError e;
+        if (!AXValueGetValue((__bridge AXValueRef)v, kAXValueAXErrorType, &e)) *rc = MD_UNKNOWN;
+        else if (e != kAXErrorNoValue && e != kAXErrorAttributeUnsupported) *rc = axError(e);
+        return nil;
+    }
+    return v;
+}
+
 int validate(MDTarget *t) {
     int rc = [t check:0];
     if (rc != MD_OK) return rc;
@@ -85,22 +107,26 @@ int validate(MDTarget *t) {
     if (rc != MD_OK) return rc;
     if (![windows isKindOfClass:NSArray.class] || windows.count > 128) return MD_REFUSED;
     id found = nil;
+    NSArray *keys = @[@"AXModal", @"AXSubrole", @"AXTitle", @"AXMinimized"];
     for (id w in windows) {
         if (!owned(t, w)) return MD_REFUSED;
-        id modal = attribute(w, @"AXModal", &rc);
-        id subrole = attribute(w, @"AXSubrole", &rc);
-        id name = attribute(w, @"AXTitle", &rc);
+        NSArray *batch = attributes(w, keys, &rc);
+        if (rc != MD_OK) return rc;
+        id modal = field(batch, 0, &rc);
+        id subrole = field(batch, 1, &rc);
+        id name = field(batch, 2, &rc);
         if (rc != MD_OK) return rc;
         if (![modal isEqual:@NO] || ([subrole isEqual:@"AXDialog"] && ![t->title isEqual:name]) ||
             [subrole isEqual:@"AXSystemDialog"] || [subrole isEqual:@"AXSheet"]) return MD_REFUSED;
         if ([t->title isEqual:name]) {
             if (found) return MD_REFUSED;
+            id minimized = field(batch, 3, &rc);
+            if (rc != MD_OK) return rc;
+            if (minimized && ![minimized isEqual:@NO]) return MD_REFUSED;
             found = w;
         }
     }
     if (!found || (t->window && ![found isEqual:t->window])) return MD_STALE;
-    if ([attribute(found, @"AXMinimized", &rc) boolValue]) return MD_REFUSED;
-    if (rc != MD_OK) return rc;
     if (!t->window) t->window = found;
     return MD_OK;
 }
@@ -116,48 +142,69 @@ static NSString *canonical(NSString *role) {
     return map[role] ?: role;
 }
 
-// Read metadata together. Never fetch AXValue until the subrole has been checked.
-static id field(NSArray *batch, NSUInteger index, int *rc) {
-    id v = batch[index];
-    if (v == NSNull.null) return nil;
-    if (CFGetTypeID((__bridge CFTypeRef)v) == AXValueGetTypeID() &&
-        AXValueGetType((__bridge AXValueRef)v) == kAXValueAXErrorType) {
-        AXError e;
-        if (!AXValueGetValue((__bridge AXValueRef)v, kAXValueAXErrorType, &e) ||
-            (e != kAXErrorNoValue && e != kAXErrorAttributeUnsupported)) *rc = MD_UNKNOWN;
-        return nil;
-    }
-    return v;
-}
-
 static NSString *readValue(id node, int *rc) {
     id value = attribute(node, @"AXValue", rc);
     if ([value isKindOfClass:NSNumber.class]) return [value stringValue];
     return [value isKindOfClass:NSString.class] ? value : nil;
 }
 
+static int capability(id node, int op) {
+    if (op == MD_SET) {
+        Boolean writable = false;
+        AXError status = AXUIElementIsAttributeSettable(AX(node), CFSTR("AXValue"), &writable);
+        if (status == kAXErrorAttributeUnsupported) return MD_UNSUPPORTED;
+        if (status != kAXErrorSuccess) return axError(status);
+        return writable ? MD_OK : MD_UNSUPPORTED;
+    }
+    CFArrayRef raw = NULL;
+    int rc = axError(AXUIElementCopyActionNames(AX(node), &raw));
+    NSArray *actions = CFBridgingRelease(raw);
+    if (rc != MD_OK) return rc;
+    return [actions containsObject:@"AXPress"] ? MD_OK : MD_UNSUPPORTED;
+}
+
+// Report only operations supported by this ABI. Never forward application-defined names.
+static int describeControl(NSMutableDictionary *row, id node, id enabled) {
+    if (!enabled || CFGetTypeID((__bridge CFTypeRef)enabled) != CFBooleanGetTypeID()) return MD_OK;
+    row[@"enabled"] = enabled;
+    if (![row[@"name"] length]) return MD_OK;
+    NSMutableArray *actions = [NSMutableArray arrayWithCapacity:2];
+    if ([enabled boolValue]) {
+        int press = capability(node, MD_PRESS);
+        if (press == MD_OK) [actions addObject:@"press"];
+        else if (press != MD_UNSUPPORTED) return press;
+        if ([row[@"role"] isEqual:@"textbox"]) {
+            int set = capability(node, MD_SET);
+            if (set == MD_OK) [actions addObject:@"set"];
+            else if (set != MD_UNSUPPORTED) return set;
+        }
+    }
+    row[@"actions"] = actions;
+    return MD_OK;
+}
+
 int scan(MDTarget *t, NSString *role, NSString *name, id *match, NSMutableArray *rows) {
     int rc = validate(t);
     if (rc != MD_OK) return rc;
     NSMutableArray *queue = [NSMutableArray arrayWithObject:t->window];
+    // Keep AXValue out of the batch until the protection check below.
     NSArray *keys = @[@"AXRole",@"AXSubrole",@"AXChildren",@"AXDescription",@"AXTitle"];
+    if (rows) keys = [keys arrayByAddingObject:@"AXEnabled"];
     NSUInteger budget = 1024 * 1024;
     for (NSUInteger i = 0; i < queue.count; ++i) {
         if ([t check:0] != MD_OK) return MD_CANCELLED;
         id node = queue[i];
         if (!owned(t,node)) return MD_REFUSED;
-        CFArrayRef raw = NULL;
-        rc = axError(AXUIElementCopyMultipleAttributeValues(AX(node), (__bridge CFArrayRef)keys, 0, &raw));
-        NSArray *batch = CFBridgingRelease(raw);
+        NSArray *batch = attributes(node, keys, &rc);
         if (rc != MD_OK) return rc;
-        if (batch.count != keys.count) return MD_UNKNOWN;
         NSString *kind = field(batch, 0, &rc);
         NSString *sub = field(batch, 1, &rc);
         NSArray *children = field(batch, 2, &rc);
         if (rc != MD_OK) return rc;
         if (![kind isKindOfClass:NSString.class] || [kind isEqual:@"AXSheet"] ||
             [kind isEqual:@"AXDialog"] || (i && [kind isEqual:@"AXWindow"])) return MD_REFUSED;
-        BOOL secure = [sub isEqual:@"AXSecureTextField"];
+        if (sub && ![sub isKindOfClass:NSString.class]) return MD_REFUSED;
+        BOOL secure = [sub isEqual:@"AXSecureTextField"] || [kind isEqual:@"AXSecureTextField"];
         if (children && !secure) {
             if (![children isKindOfClass:NSArray.class] || children.count > 4096 - queue.count)
                 return MD_REFUSED;
@@ -179,8 +226,17 @@ int scan(MDTarget *t, NSString *role, NSString *name, id *match, NSMutableArray 
             NSUInteger size = actual.length + label.length + value.length;
             if (size > budget) return MD_REFUSED;
             budget -= size;
-            [rows addObject:value ? @{@"role":actual,@"name":label,@"value":value}
-                                   : @{@"role":actual,@"name":label}];
+            NSMutableDictionary *row = [NSMutableDictionary dictionaryWithCapacity:5];
+            row[@"role"] = actual;
+            row[@"name"] = label;
+            if (value) row[@"value"] = value;
+            if (!secure) {
+                id enabled = field(batch, 5, &rc);
+                if (rc != MD_OK) return rc;
+                rc = describeControl(row, node, enabled);
+                if (rc != MD_OK) return rc;
+            }
+            [rows addObject:row];
         } else if (match && [name isEqual:label]) {
             if (*match || secure) return MD_REFUSED;
             *match = node;
@@ -328,17 +384,8 @@ int32_t md_send(md_session *s, uint64_t generation, int32_t op, const char *role
         if (rc != MD_OK) return rc == MD_UNMET ? MD_STALE : rc;
         if (![attribute(match, @"AXEnabled", &rc) isEqual:@YES] ||
             ![attribute(match, @"AXWindow", &rc) isEqual:t->window]) return MD_REFUSED;
-        if (op == MD_SET) {
-            Boolean writable = false;
-            if (AXUIElementIsAttributeSettable(AX(match), CFSTR("AXValue"), &writable) ||
-                !writable) return MD_UNSUPPORTED;
-        } else {
-            CFArrayRef raw = NULL;
-            rc = axError(AXUIElementCopyActionNames(AX(match), &raw));
-            NSArray *actions = CFBridgingRelease(raw);
-            if (rc != MD_OK) return rc;
-            if (![actions containsObject:@"AXPress"]) return MD_UNSUPPORTED;
-        }
+        rc = capability(match, op);
+        if (rc != MD_OK) return rc;
         rc = validate(t);
         if (rc != MD_OK) return rc;
         id sub = attribute(match, @"AXSubrole", &rc);

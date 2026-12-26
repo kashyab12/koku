@@ -2,6 +2,7 @@
 #import <ApplicationServices/ApplicationServices.h>
 
 @interface LabWindow : NSWindow
+@property BOOL simulatedModal;
 @property (strong) NSAccessibilityElement *simulatedSheet;
 @end
 @implementation LabWindow
@@ -10,6 +11,7 @@
     if (!self.simulatedSheet) return children;
     return [children arrayByAddingObject:self.simulatedSheet];
 }
+- (BOOL)isAccessibilityModal { return self.simulatedModal || [super isAccessibilityModal]; }
 - (BOOL)canBecomeKeyWindow { return NO; }
 - (BOOL)canBecomeMainWindow { return NO; }
 - (NSRect)constrainFrameRect:(NSRect)frame toScreen:(NSScreen *)screen { return frame; }
@@ -77,6 +79,8 @@ static LabWindow *makeWindow(void) {
     if ([cmd isEqual:@"reset"]) [duplicate removeFromSuperview];
     if ([cmd isEqual:@"disable"]) button.enabled = NO;
     if ([cmd isEqual:@"enable"]) button.enabled = YES;
+    if ([cmd isEqual:@"modal"]) window.simulatedModal = YES;
+    if ([cmd isEqual:@"dismiss"]) window.simulatedModal = NO;
     if ([cmd isEqual:@"other"]) other = makeWindow();
     if ([cmd isEqual:@"close"]) { [other close]; other = nil; }
     if ([cmd isEqual:@"replace"]) {

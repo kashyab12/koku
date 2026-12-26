@@ -5,6 +5,7 @@ import os
 import select
 import statistics
 import subprocess
+import sys
 import threading
 import time
 
@@ -50,10 +51,27 @@ def send(action, g=None):
     return lib.md_send(s, wait() if g is None else g, *action, 10, 10, 12, 12)
 
 
+def tree():
+    used = u32()
+    buf = c.create_string_buffer(65536)
+    assert lib.md_tree(s, buf, len(buf), c.byref(used)) == OK
+    return json.loads(buf.raw[:used.value])
+
+
+def check_controls(rows, enabled):
+    assert [r for r in rows if r["name"] == "Advance"] == [
+        dict(name="Advance", role="button", enabled=enabled, actions=["press"] if enabled else [])]
+    entry, = [r for r in rows if r["name"] == "Entry"]
+    assert entry["enabled"] is True and "set" in entry["actions"]
+    assert [r for r in rows if r["role"] == "textbox" and r["name"] != "Entry"] == [
+        dict(name="", role="textbox")]
+
+
 def run():
+    ax_only = "--ax-only" in sys.argv
     assert state()["count"] == 0
     assert lib.md_open(proc.pid, title, 2, c.byref(s)) == REFUSED
-    rc = lib.md_open(proc.pid, title, 1, c.byref(s))
+    rc = lib.md_open(proc.pid, title, 0 if ax_only else 1, c.byref(s))
     assert rc == OK, ("open failed, check existing AX access", rc)
     background = ptr()
     assert lib.md_open(proc.pid,title,0,c.byref(background)) == OK
@@ -74,6 +92,7 @@ def run():
     assert lib.md_tree(s, buf, len(buf)-1, c.byref(used)) == UNMET and not any(buf.raw)
     assert lib.md_tree(s, buf, len(buf), c.byref(used)) == OK
     rows = json.loads(buf.raw)
+    check_controls(rows, True)
     assert b"omit-this-marker" not in buf.raw
     assert any(r.get("name") == "Entry" and r.get("value") == "Empty" for r in rows)
     assert send((2,b"textbox",b"Protected",b"no")) < 0
@@ -101,8 +120,15 @@ def run():
     assert send(button) == REFUSED
     state("reset")
     state("disable")
+    check_controls(tree(), False)
     assert send(button) == REFUSED
     state("enable")
+    check_controls(tree(), True)
+    state("modal")
+    assert lib.md_tree(s, buf, len(buf), c.byref(used)) == REFUSED and not used.value
+    assert send(button) == REFUSED
+    state("dismiss")
+    check_controls(tree(), True)
     state("other")
     tmp = ptr()
     assert lib.md_open(proc.pid,title,0,c.byref(tmp)) == REFUSED and not tmp.value
@@ -110,6 +136,33 @@ def run():
     state("close")
     assert lib.md_probe(s,b"button",b"Advance",None) == OK
     w, h = u32(), u32()
+    if not ax_only:
+        check_capture(w, h)
+    assert state("sheet")["sheet"]
+    assert lib.md_probe(s,b"button",b"Advance",None) == REFUSED
+    assert lib.md_tree(s, buf, len(buf), c.byref(used)) == REFUSED and not used.value
+    assert send(button) in (REFUSED,STALE)
+    assert state("read")["count"] == 1
+    state("replace")
+    assert lib.md_probe(s,b"button",b"Advance",None) == STALE
+    assert lib.md_tree(s, buf, len(buf), c.byref(used)) == STALE and not used.value
+    assert send(button) == STALE
+    results = []
+    def blocked():
+        results.append(lib.md_wait(s, 2**63, 5000, c.byref(u64())))
+    worker = threading.Thread(target=blocked)
+    worker.start()
+    lib.md_cancel(s)
+    worker.join(1)
+    assert results == [CANCELLED]
+    wait(expected=CANCELLED)
+    assert lib.md_tree(s, buf, len(buf), c.byref(used)) == CANCELLED and not used.value
+    assert send(button,1) == CANCELLED
+    assert lib.md_frame(s,None,0,c.byref(w),c.byref(h)) == CANCELLED
+    print("AX, observer, cancellation, refusal tests passed. One press, one Unicode edit, zero activations.")
+
+
+def check_capture(w, h):
     rc = lib.md_frame(s,None,0,c.byref(w),c.byref(h))
     print("frame query",rc,w.value,h.value)
     if rc == UNMET:
@@ -147,25 +200,6 @@ def run():
         preflight.restype = c.c_bool
         assert not preflight() and rc in (REFUSED, STALE), rc
         print("SKIP capture unavailable or identity unprovable")
-    assert state("sheet")["sheet"]
-    assert lib.md_probe(s,b"button",b"Advance",None) == REFUSED
-    assert send(button) in (REFUSED,STALE)
-    assert state("read")["count"] == 1
-    state("replace")
-    assert lib.md_probe(s,b"button",b"Advance",None) == STALE
-    assert send(button) == STALE
-    results = []
-    def blocked():
-        results.append(lib.md_wait(s, 2**63, 5000, c.byref(u64())))
-    worker = threading.Thread(target=blocked)
-    worker.start()
-    lib.md_cancel(s)
-    worker.join(1)
-    assert results == [CANCELLED]
-    wait(expected=CANCELLED)
-    assert send(button,1) == CANCELLED
-    assert lib.md_frame(s,None,0,c.byref(w),c.byref(h)) == CANCELLED
-    print("AX, observer, cancellation, refusal tests passed. One press, one Unicode edit, zero activations.")
 
 
 s = ptr()

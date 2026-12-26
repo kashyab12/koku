@@ -39,3 +39,18 @@ All event operations require `MD_ALLOW_FOREGROUND`, the already frontmost proces
 ## Test scope
 
 The fixture reports its own counter, field value, activation and sheet state through a pipe. Tests check an independent Unicode edit and press, duplicate controls and windows, disabled controls, same-title replacement, secure omission, stale generations, size negotiation, timeout, cancellation and a red-to-blue repaint. The sheet is a synthetic AX child so AppKit cannot place a real sheet on the desktop. Capture is skipped when screen recording is unavailable. Offline tests inspect actual CGEvent objects including Retina coordinates, scroll axes, drag, chord and Unicode data. They never post them. Foreground delivery, live modal transitions, protected content, scale changes across displays and performance relative to other drivers need a separate isolated interactive test.
+
+## Tree metadata
+
+The v1 JSON rows retain `role`, `name` and optional `value`. Readers should tolerate additional keys. For example, a button can change between these observations.
+
+```jsonl
+{"role":"button","name":"Advance","enabled":true,"actions":["press"]}
+{"role":"button","name":"Advance","enabled":false,"actions":[]}
+```
+
+- A boolean `enabled` comes from AXEnabled in the metadata batch. Absence means unknown. Named controls with a known enabled state include `actions`. An empty list means no currently advertised driver operation. Disabled controls always get an empty list when named.
+- Only `press` (AXPress) and `set` (writable textbox value) can appear. Custom action names stay private. Secure fields have an empty name and no value, enabled state or action list. AXValue remains a separate request after the protection check.
+- These hints describe one observation. They do not resolve duplicate names, establish membership or authorize dispatch. The driver checks the target, generation, window and capabilities again on send. Each window validation reads modal state, subrole, title and minimized state together. There is no cache across observations or sends.
+
+Run `sh platform/macos/test.sh --ax-only` to exercise private AX controls and the offline event planner with foreground permission disabled in the session and without screen capture. The fixture simulates AXModal and a sheet without opening either. See the [read comparison](../../local/mac-cpp/README.md) for the measured cost of the additional metadata.
