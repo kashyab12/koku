@@ -1,6 +1,23 @@
 # Offscreen Mac measurements, 2026-12-25
 
-**No 10× result has been demonstrated.** The baseline for the next paired experiment is CUA 0.86.0. The ABI adapter passed a test double. These measurements do not include the new platform implementation, a model call, or production applications. They use real AppKit, SwiftUI and PDFKit controls in disposable test processes.
+**The Blood worker with the native Mac adapter was 4.5–4.7× faster on the form and 2.9–3.0× faster on the ledger than CUA 0.86.0.** These are paired median speedups on offscreen AppKit reads. No 10× result, model inference or production application performance is established.
+
+## Paired Mac driver reads
+
+Each row covers 30 pairs in alternating order. Both paths passed all 180 measured comparisons, including the application's independent audit. Times are p50 / p95 in milliseconds. Speedup is the median of per-round CUA time divided by Mako time. It can differ from the ratio of the two medians.
+
+| Workflow | Mako path and seed | CUA 0.86.0 | Mako | Paired speedup |
+|---|---|---:|---:|---:|
+| Verify two fields | [Direct library, 47](measurements/run.jsonl) | 5.88 / 15.04 | 1.21 / 3.54 | 4.70× |
+| Maximum of 40 rows | Direct library, 47 | 12.54 / 48.83 | 4.55 / 16.87 | 3.10× |
+| Verify two fields | [Worker, 47](measurements/worker.jsonl) | 5.64 / 26.60 | 1.18 / 10.27 | 4.65× |
+| Maximum of 40 rows | Worker, 47 | 11.33 / 76.91 | 4.32 / 34.04 | 2.88× |
+| Verify two fields | [Worker, 193](measurements/repeat.jsonl) | 5.07 / 32.51 | 0.96 / 11.63 | 4.50× |
+| Maximum of 40 rows | Worker, 193 | 15.25 / 88.84 | 5.60 / 32.42 | 3.01× |
+
+Each path answered the same question. CUA uses embedded MCP with structured full output. Mako returns a compact tree through a local library or a private worker pipe. This is a comparison of usable paths, with different payloads and transports. It does not isolate language performance. Load varied between runs. No input or screenshot was needed for these two tasks.
+
+## Earlier CUA version comparison
 
 The installed 0.28.0 and upstream 0.86.0 executables passed strict signature verification with matching signing teams. The [0.86.0 Darwin ARM64 binary archive](https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.86.0) SHA-256 was `412c00fce748136335e64c15fc71fa333bf4233a9cdbfce57e8ffbc4270057ce`. See [protocol and commands](README.md). Times are milliseconds with one warmup excluded per driver and workflow. Both runs used seed 47, 30 alternating pairs per workflow, separate embedded servers and an independent fixture audit. No personal windows were targeted.
 
