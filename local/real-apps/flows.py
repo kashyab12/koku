@@ -75,6 +75,12 @@ def connect(stack, log):
     return session, [rpc.proc, daemon]
 
 
+def released(tree):
+    states = [node.get("value") for node in tree if node["role"] == "togglebutton"]
+    require(states, "missing controls")
+    return all(state == "unchecked" for state in states)
+
+
 class Driver:
     def __init__(self, stack, row, log):
         self.row = row
@@ -100,32 +106,31 @@ class Driver:
 
     def read(self):
         if self.worker:
-            # A keyboard shortcut may animate a toggle after updating the
-            # display. Observe its release and layout before planning input.
-            settle = bool(self.row["effects"]) and self.row["task"] != "edit"
-            deadline = monotonic() + 4
-            while monotonic() < deadline:
-                if settle:
-                    event = self.worker.wait()
-                    require(event.status == 1, f"observe {event.status}")
-                    event = self.worker.wait(event.generation, budget=80)
-                    if event.status == 1:
-                        continue
-                    require(event.status == -6, f"wait {event.status}")
-                reply = self.worker.call(TREE, words(1048576), budget=5000)
-                if reply.status == -3:
-                    continue
-                require(reply.status == 1, f"tree {reply.status}")
-                tree = json.loads(reply.data)
-                if self.row["task"] in ("calc", "buttons") and any(
-                        n["role"] == "togglebutton" and n.get("value") == "checked" for n in tree):
-                    continue
-                self.generation = reply.generation
-                return tree
-            raise RuntimeError("window did not settle")
+            return self.read_until(released if self.row["task"] in ("calc", "buttons")
+                                   else lambda tree: True)
         state = self.session.read(full_output=True)
         require(not state.is_error, "get_window_state failed")
         return state
+
+    def read_until(self, ready):
+        deadline = monotonic() + 4
+        while (left := int((deadline - monotonic()) * 1000)) > 0:
+            reply = self.worker.call(TREE, words(1048576), budget=left)
+            if reply.status == -3:
+                continue  # A generation changed during this read.
+            require(reply.status == 1, f"tree {reply.status}")
+            tree = json.loads(reply.data)
+            if ready(tree):
+                self.generation = reply.generation
+                return tree
+            # Wait from the observed generation so a release between TREE
+            # and WAIT is never lost. Only a new tree can prove readiness.
+            left = int((deadline - monotonic()) * 1000)
+            if left <= 0:
+                break
+            event = self.worker.wait(reply.generation, budget=left)
+            require(event.status == 1, f"wait {event.status}")
+        raise RuntimeError("window did not settle")
 
     def run(self, command):
         reply = self.worker.run(command, budget=5000)

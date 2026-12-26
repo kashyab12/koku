@@ -27,6 +27,12 @@ docker network disconnect bridge "$container"
 docker cp "$tmp/." "$container:/work/"
 COPYFILE_DISABLE=1 tar -cf "$tmp/source.tar" include/md_driver.h platform/linux/driver.c \
     platform/linux/x11.c platform/linux/internal.h platform/linux/build.sh engine/build.sh \
-    engine/bridge.c engine/bridge.h engine/worker.cpp engine/client.py local/conformance/suite.py "$here/flows.py" "$here/session.sh"
+    engine/bridge.c engine/bridge.h engine/worker.cpp engine/client.py local/conformance/suite.py "$here/flows.py" "$here/paired.py" "$here/session.sh"
 docker exec -i "$container" tar xf - < "$tmp/source.tar"
-docker exec "$container" sh "$here/session.sh"
+if [ "${1:-}" = --paired ]; then
+    git archive --prefix=reference/ f9ba8a76639e4ddc5efb17778b07a8a7b840b18c \
+        include/md_driver.h platform/linux/driver.c platform/linux/x11.c \
+        platform/linux/internal.h platform/linux/build.sh "$here/flows.py" > "$tmp/reference.tar"
+    docker exec -i "$container" tar xf - < "$tmp/reference.tar"
+fi
+docker exec "$container" sh "$here/session.sh" "$@"

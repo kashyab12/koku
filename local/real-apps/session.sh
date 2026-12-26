@@ -14,6 +14,11 @@ export GDK_BACKEND=x11 XDG_SESSION_TYPE=x11 NO_AT_BRIDGE=0 GTK_A11Y=always LANG=
 export CUA_DRIVER_RS_TELEMETRY_ENABLED=false CUA_DRIVER_RS_UPDATE_CHECK=0
 export PYTHONPATH=/work:/work/engine:/work/local/conformance
 dpkg-query -W mousepad galculator >&2
+if [ "${1:-}" = --paired ]; then
+    sh reference/platform/linux/build.sh >&2
+    exec python3 "$PWD/local/real-apps/paired.py" "${2:-4}"
+fi
+export MD_LINUX_TRANSITIONS=1
 : >results.jsonl
 for arm in cua mako mako cua; do
     for task in edit calc dialog buttons; do

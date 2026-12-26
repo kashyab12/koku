@@ -124,3 +124,118 @@ modal before explicit rebinding. Escape must leave just the active original
 frame. The fixture assumes English UI strings and an asterisk dirty marker.
 Those expectations belong to this test alone. See the [Linux probe
 semantics](../../platform/linux/README.md#gtk-transitions-through-the-v1-worker).
+
+## Event-driven GTK comparison
+
+From the driver root, with the baseline commit available locally, run
+
+```sh
+python3 -B local/real-apps/test_flows.py
+sh local/real-apps/run.sh --paired 4 > /tmp/paired.jsonl
+python3 -B local/real-apps/report.py < /tmp/paired.jsonl
+```
+
+The optional pair count defaults to four. Use at least two for reporting.
+Each pair shuffles the task order and the three arms with a fixed seed,
+then reverses each task's arm order. Every observation gets a fresh home,
+session bus, Xvfb, Openbox, app and driver. Even pairs use the original
+inputs. Odd pairs substitute a different multiline document and filename,
+8 → 83 → 8 → 89 by keyboard and 9 × 8 = 72 by button. The chooser opens
+from the alternate document but uses the same English title and shortcut.
+The exact same fixture substitutions apply to both workflow revisions.
+
+The baseline uses the archived workflow and adapter from
+`f9ba8a76639e4ddc5efb17778b07a8a7b840b18c`. The worker, client and
+conformance helpers are shared and unchanged at that revision. The candidate
+enables only `MD_LINUX_TRANSITIONS=1`. CUA uses the same pinned binary and
+smoke helpers as before. Reproduce on this revision, since later worker or
+helper changes can change the baseline. The recorded run staged the same
+source and verified downloads separately in a disposable ARM64 container,
+also installing GTK headers and Weston for native tests. The package
+installer used libeatmydata during installation only. Runtime was disconnected
+with only loopback. No toolkit animations were disabled.
+
+### Why wait on events
+
+The original reader restarted an 80 ms timer for every notification. A
+development trace with the timer removed showed a key release 103 ms after
+dispatch entry. Bounds reports on that very control followed at 110, 128,
+144 and 163 ms. The tree read that began at 130 ms finished at generation
+45. More events arrived during validation and the next send refused that
+generation. In a second pilot, coalescing recurring allocations alone still
+missed the pause before release. Both experiments stopped on stale dispatch.
+
+The new reader accepts a fresh worker tree immediately when the task's
+predicate holds. Calculator controls must be present and all unchecked.
+If a control is still down, WAIT starts from that tree's generation and
+the reader takes another tree on change. A timeout fails the predicate.
+The chooser still needs the exact active modal, explicit rebind, fresh tree,
+Cancel precondition, verified transition and independent window check.
+No input is repeated. Only an observation can retry, within four seconds.
+
+The adapter schedules tree reads around observed bounds bursts and releases.
+It counts allocations separated by 4–40 ms to avoid treating a single chain
+of parent allocations as an animation. During a burst or after an unchecked
+event it waits at most the remainder of 40 ms from that hint, about two
+observed frame intervals with margin. An event invalidates the read. An
+expired hint permits a fresh scan. Unrelated events still invalidate every
+generation but cannot extend this hint. A batch that sees the tree generation
+change can stop before visiting more descendants. A sparse textbox probe
+reads names only for fresh matching roles while still checking every edge,
+state and duplicate. No role or path prediction is enabled here. Exact
+toggle-cycle evidence still requires both events on the pressed path and
+a live unchecked match. A release hint cannot satisfy a predicate.
+
+These hints can miss late frames, and unrelated animations from the same
+owner can delay a read. The worker rejects stale dispatches. There is no
+portable animation-complete signal here. Independent display and document
+checks prove the tested effects only. CUA and Mako differ in tree projection
+and verification cost. A matched effect does not imply identical internal
+guarantees. See the CPU and timing exclusions above.
+
+### Recorded comparison
+
+[Raw trials](gtk-transitions.jsonl). The report validates the matrix and
+the independent effects. Cells show nearest-rank p50 / p95 milliseconds,
+using only complete three-way matches. Pass counts include all trials.
+With eight observations, p95 is the maximum. The driver and application
+CPU estimates use 10 ms ticks. Calls sum the instrumented operations,
+including waits. They exclude setup, independent checks and relaunch.
+
+| Task | Arm | Passed | Matched | Calls | Reads | Driver CPU | App CPU |
+|---|---|---:|---:|---:|---:|---:|---:|
+| edit | base | 8/8 | 8 | 206.4 / 337.4 | 50.4 / 79.1 | 100 / 130 | 50 / 100 |
+| edit | mako | 8/8 | 8 | 158.4 / 385.0 | 50.3 / 62.5 | 70 / 90 | 50 / 130 |
+| edit | cua | 8/8 | 8 | 254.7 / 350.0 | 150.8 / 270.2 | 70 / 160 | 50 / 250 |
+| calc | base | 7/8 | 7 | 1547.9 / 2052.0 | 1131.7 / 1255.9 | 380 / 670 | 210 / 390 |
+| calc | mako | 8/8 | 7 | 1330.2 / 1522.2 | 1074.4 / 1131.6 | 250 / 420 | 190 / 240 |
+| calc | cua | 8/8 | 7 | 395.3 / 517.7 | 366.2 / 485.0 | 100 / 150 | 90 / 180 |
+| dialog | base | 8/8 | 8 | 669.6 / 769.0 | 484.7 / 547.0 | 150 / 270 | 160 / 280 |
+| dialog | mako | 8/8 | 8 | 604.0 / 721.9 | 470.0 / 532.1 | 180 / 300 | 140 / 260 |
+| dialog | cua | 8/8 | 8 | 407.3 / 516.0 | 281.4 / 362.5 | 100 / 170 | 170 / 230 |
+| buttons | base | 8/8 | 8 | 1575.5 / 2018.4 | 943.4 / 1143.1 | 390 / 940 | 170 / 440 |
+| buttons | mako | 8/8 | 8 | 1476.1 / 1690.4 | 927.4 / 1033.6 | 410 / 660 | 220 / 370 |
+| buttons | cua | 8/8 | 8 | 578.6 / 769.0 | 352.0 / 526.3 | 110 / 180 | 90 / 170 |
+
+The candidate and pinned CUA each finished 32/32. Baseline finished 31/32.
+In pair 2, forward order, the second keyboard step returned stale after the
+display reached 7. No replay. All three timings for that trial are excluded.
+The report intentionally exits 1 after printing this matrix because one
+trial failed. Original samples remain unchanged.
+
+Median calls improved over baseline in all four tasks. Only edit beat CUA
+at the median (1.61×), and its p95 was worse. Calculator correction, dialog
+and button multiplication still took 3.36×, 1.48× and 2.55× the CUA median.
+Driver CPU improved on edit and keyboard correction versus baseline but
+rose on dialog and buttons. The opt-in experiment does not achieve 10×.
+The dominant remaining cost for correction is rereading between actions
+during animation. The observer still rejects every overlapping generation.
+These are small samples on one synthetic desktop configuration.
+
+On the same isolated container, the worker tests (`CC=gcc CXX=g++ sh
+engine/check.sh /work/check`) passed. The Linux native tests (`sh
+platform/linux/run.sh`) passed both with the flag unset and with
+`MD_LINUX_TRANSITIONS=1`, including X11 and nested Weston. The duplicate
+fixture now repeats a textbox across sibling batches and requires refusal
+for both probe and set. These native fixtures do not establish real-app
+Wayland parity.
