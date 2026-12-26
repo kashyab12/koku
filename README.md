@@ -35,7 +35,7 @@ The [C++20 worker](engine/) loads one native library and checks each action agai
 | [Linux](platform/linux/) | GTK on Xvfb and Weston, XComposite capture on X11 | Wayland capture and raw input, broader toolkit coverage |
 | [Windows](platform/windows/) | x64 and ARM64 cross-builds, [x64 private desktop UI Automation](experiments/windows-benchmark/) | Popup compatibility, foreground delivery and capture |
 
-See the [paired Mac comparison with CUA](bench/RESULTS.md), [four-language experiments](experiments/languages/) and [Skydive integration research](docs/skydive/). The Mac speedups cover reading and checking application state. Full visual task speed remains unmeasured.
+See the [paired Mac comparison with CUA](bench/RESULTS.md), [four-language experiments](https://github.com/kashyab12/mako-cu/tree/f803dcee07f77670885789136c55a82be4f05cb3/experiments/languages) and [Skydive integration research](docs/skydive/). The Mac speedups cover reading and checking application state. Full visual task speed remains unmeasured.
 
 ## How a session works
 

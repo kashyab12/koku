@@ -1,5 +1,4 @@
 .DS_Store
-.blood/
 build/
 __pycache__/
 *.pyc

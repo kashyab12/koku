@@ -40,11 +40,15 @@ Optional prepare_us records the lookup portion. Exclude warmups.
   revision, rerun the negative cases, then repeat with a different workload.
   A lower median can hide a slower tail or a lost safety check.
 
-The [caller study](languages/) controls for the native implementation by
+The [caller study](https://github.com/kashyab12/mako-cu/tree/f803dcee07f77670885789136c55a82be4f05cb3/local/languages) controls for the native implementation by
 varying only the language and where the observation loop runs. It measures
 immediate state checks, with no UI or model round trip.
 
 ## Platform experiments
+
+Earlier results describe the implementations at the linked revisions.
+The C++20 worker is now the default. The language comparisons are archived
+in Git and are not build dependencies.
 
 The December 26 comparisons use CUA 0.86.1-nightly.20261225.51723782266.
 Keep the exact build fixed while changing one variable at a time.
@@ -79,7 +83,7 @@ Each platform has different tasks and bindings. No row includes inference.
 
 ## Cost studies
 
-The [Rust lookup experiment](rust-cost/) compares two safe scans, an
+The [Rust lookup experiment](https://github.com/kashyab12/mako-cu/tree/f803dcee07f77670885789136c55a82be4f05cb3/local/rust-cost) compares two safe scans, an
 unchecked variant and C++ on identical inputs. On this arm64 build the
 guarded indexing and unchecked implementations shared machine code.
 This result applies to the tested scan, not to all Rust indexing.
@@ -104,11 +108,11 @@ repeat calls separately. The measurements exclude native driver execution.
 
 ## Startup and reuse
 
-* The [language experiment](startup-languages/) measures a shared fake adapter
+* The [language experiment](https://github.com/kashyab12/mako-cu/tree/f803dcee07f77670885789136c55a82be4f05cb3/local/startup-languages) measures a shared fake adapter
   and byte-checked requests. Zig had the lowest median in both runs. The
   variation between runs exceeded the spread between minimal implementations.
 * The [native startup experiment](native-startup/) uses fresh processes and
-  two verified AppKit reads per launch. The existing worker beat the CUA
+  two verified AppKit reads per launch. The historical worker beat the CUA
   nightly in 10 of 12 pairs. Its very first launch was the slowest of the three.
   CUA had a version preflight and returned richer metadata.
 * The [control study](control-startup/RESULTS.md) measures a separate path
@@ -120,6 +124,6 @@ and reuse only within the authorized session. Measure from the caller through
 the first verified result, including session setup. Include cancellation,
 revocation and teardown before considering shared workers.
 
-The [full C++ and Zig worker comparison](duel/) includes independent
+The [full C++ and Zig worker comparison](https://github.com/kashyab12/mako-cu/tree/f803dcee07f77670885789136c55a82be4f05cb3/local/duel) includes independent
 protocol tests and native Windows and Linux tasks. Both share the same
 C bridge and platform adapters.
