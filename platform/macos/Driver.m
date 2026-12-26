@@ -1,0 +1,354 @@
+#import "Native.h"
+#include <unistd.h>
+#include <libproc.h>
+
+static void changed(AXObserverRef observer, AXUIElementRef item, CFStringRef event, void *context) {
+    [(__bridge MDTarget *)context change];
+}
+
+@implementation MDTarget
+- (void)listen {
+    @autoreleasepool {
+        CFRunLoopSourceRef source = AXObserverGetRunLoopSource((__bridge AXObserverRef)observer);
+        CFRunLoopAddSource(CFRunLoopGetCurrent(), source, kCFRunLoopDefaultMode);
+        [condition lock];
+        ready = YES;
+        [condition broadcast];
+        [condition unlock];
+        while (!NSThread.currentThread.cancelled) {
+            @autoreleasepool { CFRunLoopRunInMode(kCFRunLoopDefaultMode, 60, true); }
+        }
+        CFRunLoopRemoveSource(CFRunLoopGetCurrent(), source, kCFRunLoopDefaultMode);
+        [condition lock];
+        stopped = YES;
+        [condition broadcast];
+        [condition unlock];
+    }
+}
+- (void)finishListening { [NSThread.currentThread cancel]; }
+- (void)change {
+    [condition lock];
+    generation++;
+    [condition broadcast];
+    [condition unlock];
+}
+- (int)check:(uint64_t)expected {
+    [condition lock];
+    int rc = cancelled ? MD_CANCELLED : expected && generation != expected ? MD_STALE : MD_OK;
+    [condition unlock];
+    return rc;
+}
+@end
+
+static NSString *decode(const char *p) {
+    if (!p) return nil;
+    size_t n = strnlen(p, 65537);
+    if (!n || n > 65536) return nil;
+    return [[NSString alloc] initWithBytes:p length:n encoding:NSUTF8StringEncoding];
+}
+
+static int axError(AXError rc) {
+    if (rc == kAXErrorSuccess) return MD_OK;
+    if (rc == kAXErrorInvalidUIElement) return MD_STALE;
+    if (rc == kAXErrorAPIDisabled) return MD_REFUSED;
+    return MD_UNKNOWN;
+}
+
+id attribute(id node, NSString *key, int *error) {
+    if (*error != MD_OK) return nil;
+    CFTypeRef raw = NULL;
+    AXError rc = AXUIElementCopyAttributeValue(AX(node), (__bridge CFStringRef)key, &raw);
+    if (rc != kAXErrorNoValue && rc != kAXErrorAttributeUnsupported) *error = axError(rc);
+    return CFBridgingRelease(raw);
+}
+
+static BOOL owned(MDTarget *t, id node) {
+    pid_t owner;
+    return node && CFGetTypeID((__bridge CFTypeRef)node) == AXUIElementGetTypeID() &&
+           AXUIElementGetPid(AX(node), &owner) == kAXErrorSuccess && owner == t->pid;
+}
+
+// Launch Services may drop a live, prohibited-activation process from its
+// application list. Compare the kernel birth timestamp instead.
+uint64_t processStart(pid_t pid) {
+    struct proc_bsdinfo info;
+    if (proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &info, sizeof(info)) != sizeof(info) ||
+        info.pbi_pid != pid) return 0;
+    return info.pbi_start_tvsec * 1000000 + info.pbi_start_tvusec;
+}
+
+int validate(MDTarget *t) {
+    int rc = [t check:0];
+    if (rc != MD_OK) return rc;
+    if (processStart(t->pid) != t->started) return MD_STALE;
+    NSArray *windows = attribute(t->app, @"AXWindows", &rc);
+    if (rc != MD_OK) return rc;
+    if (![windows isKindOfClass:NSArray.class] || windows.count > 128) return MD_REFUSED;
+    id found = nil;
+    for (id w in windows) {
+        if (!owned(t, w)) return MD_REFUSED;
+        id modal = attribute(w, @"AXModal", &rc);
+        id subrole = attribute(w, @"AXSubrole", &rc);
+        id name = attribute(w, @"AXTitle", &rc);
+        if (rc != MD_OK) return rc;
+        if (![modal isEqual:@NO] || ([subrole isEqual:@"AXDialog"] && ![t->title isEqual:name]) ||
+            [subrole isEqual:@"AXSystemDialog"] || [subrole isEqual:@"AXSheet"]) return MD_REFUSED;
+        if ([t->title isEqual:name]) {
+            if (found) return MD_REFUSED;
+            found = w;
+        }
+    }
+    if (!found || (t->window && ![found isEqual:t->window])) return MD_STALE;
+    if ([attribute(found, @"AXMinimized", &rc) boolValue]) return MD_REFUSED;
+    if (rc != MD_OK) return rc;
+    if (!t->window) t->window = found;
+    return MD_OK;
+}
+
+static NSString *canonical(NSString *role) {
+    static NSDictionary *map;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        map = @{@"AXButton":@"button", @"AXTextField":@"textbox", @"AXTextArea":@"textbox",
+                @"AXStaticText":@"label", @"AXCheckBox":@"checkbox", @"AXRadioButton":@"radio",
+                @"AXLink":@"link", @"AXWindow":@"window", @"AXGroup":@"group"};
+    });
+    return map[role] ?: role;
+}
+
+// Read metadata together. Never fetch AXValue until the subrole has been checked.
+static id field(NSArray *batch, NSUInteger index, int *rc) {
+    id v = batch[index];
+    if (v == NSNull.null) return nil;
+    if (CFGetTypeID((__bridge CFTypeRef)v) == AXValueGetTypeID() &&
+        AXValueGetType((__bridge AXValueRef)v) == kAXValueAXErrorType) {
+        AXError e;
+        if (!AXValueGetValue((__bridge AXValueRef)v, kAXValueAXErrorType, &e) ||
+            (e != kAXErrorNoValue && e != kAXErrorAttributeUnsupported)) *rc = MD_UNKNOWN;
+        return nil;
+    }
+    return v;
+}
+
+static NSString *readValue(id node, int *rc) {
+    id value = attribute(node, @"AXValue", rc);
+    if ([value isKindOfClass:NSNumber.class]) return [value stringValue];
+    return [value isKindOfClass:NSString.class] ? value : nil;
+}
+
+int scan(MDTarget *t, NSString *role, NSString *name, id *match, NSMutableArray *rows) {
+    int rc = validate(t);
+    if (rc != MD_OK) return rc;
+    NSMutableArray *queue = [NSMutableArray arrayWithObject:t->window];
+    NSArray *keys = @[@"AXRole",@"AXSubrole",@"AXChildren",@"AXDescription",@"AXTitle"];
+    NSUInteger budget = 1024 * 1024;
+    for (NSUInteger i = 0; i < queue.count; ++i) {
+        if ([t check:0] != MD_OK) return MD_CANCELLED;
+        id node = queue[i];
+        if (!owned(t,node)) return MD_REFUSED;
+        CFArrayRef raw = NULL;
+        rc = axError(AXUIElementCopyMultipleAttributeValues(AX(node), (__bridge CFArrayRef)keys, 0, &raw));
+        NSArray *batch = CFBridgingRelease(raw);
+        if (rc != MD_OK) return rc;
+        if (batch.count != keys.count) return MD_UNKNOWN;
+        NSString *kind = field(batch, 0, &rc);
+        NSString *sub = field(batch, 1, &rc);
+        NSArray *children = field(batch, 2, &rc);
+        if (rc != MD_OK) return rc;
+        if (![kind isKindOfClass:NSString.class] || [kind isEqual:@"AXSheet"] ||
+            [kind isEqual:@"AXDialog"] || (i && [kind isEqual:@"AXWindow"])) return MD_REFUSED;
+        BOOL secure = [sub isEqual:@"AXSecureTextField"];
+        if (children && !secure) {
+            if (![children isKindOfClass:NSArray.class] || children.count > 4096 - queue.count)
+                return MD_REFUSED;
+            [queue addObjectsFromArray:children];
+        }
+        NSString *actual = canonical(kind);
+        if (!rows && ![actual isEqual:role]) continue;
+        NSString *label = secure ? @"" : field(batch, 3, &rc);
+        if (label && ![label isKindOfClass:NSString.class]) return MD_REFUSED;
+        if (!secure && !label.length) label = field(batch, 4, &rc);
+        if (label && ![label isKindOfClass:NSString.class]) return MD_REFUSED;
+        NSString *value = nil;
+        if (!secure && (rows || (!label.length && [actual isEqual:@"label"])))
+            value = readValue(node, &rc);
+        if (rc != MD_OK) return rc;
+        if (!label.length && [actual isEqual:@"label"]) label = value;
+        label = label ?: @"";
+        if (rows) {
+            NSUInteger size = actual.length + label.length + value.length;
+            if (size > budget) return MD_REFUSED;
+            budget -= size;
+            [rows addObject:value ? @{@"role":actual,@"name":label,@"value":value}
+                                   : @{@"role":actual,@"name":label}];
+        } else if (match && [name isEqual:label]) {
+            if (*match || secure) return MD_REFUSED;
+            *match = node;
+        }
+    }
+    return match && !*match ? MD_UNMET : MD_OK;
+}
+
+int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out) {
+    @autoreleasepool {
+        if (!out) return MD_REFUSED;
+        *out = NULL;
+        if (pid <= 0 || pid == getpid() || flags & ~MD_ALLOW_FOREGROUND || !decode(title) ||
+            !AXIsProcessTrusted()) return MD_REFUSED;
+        MDTarget *t = [MDTarget new];
+        t->title = decode(title);
+        t->pid = pid;
+        t->flags = flags;
+        t->generation = 1;
+        t->condition = [NSCondition new];
+        t->started = processStart(pid);
+        if (!t->started) return MD_STALE;
+        t->app = CFBridgingRelease(AXUIElementCreateApplication(pid));
+        AXUIElementSetMessagingTimeout(AX(t->app), 1.0);
+        int rc = validate(t);
+        if (rc != MD_OK) return rc;
+        AXObserverRef observer = NULL;
+        rc = axError(AXObserverCreate(pid, changed, &observer));
+        if (rc != MD_OK) return rc;
+        t->observer = CFBridgingRelease(observer);
+        int registered = 0;
+        for (NSString *event in @[@"AXWindowCreated",@"AXFocusedWindowChanged",@"AXFocusedUIElementChanged",
+                @"AXUIElementDestroyed",@"AXMoved",@"AXResized",@"AXTitleChanged",@"AXValueChanged",
+                @"AXLayoutChanged",@"AXSelectedChildrenChanged",@"AXSelectedTextChanged",@"AXSheetCreated",
+                @"AXApplicationActivated",@"AXApplicationDeactivated",@"AXWindowMiniaturized",
+                @"AXWindowDeminiaturized",@"AXCreated"]) {
+            if (AXObserverAddNotification(observer, AX(t->app), (__bridge CFStringRef)event,
+                                          (__bridge void *)t) == kAXErrorSuccess) registered++;
+        }
+        if (!registered) return MD_UNSUPPORTED;
+        rc = validate(t);
+        if (rc != MD_OK) return rc;
+        t->exitSource = dispatch_source_create(DISPATCH_SOURCE_TYPE_PROC, pid, DISPATCH_PROC_EXIT,
+                                               dispatch_get_global_queue(QOS_CLASS_DEFAULT,0));
+        if (!t->exitSource) return MD_UNSUPPORTED;
+        __weak MDTarget *weak = t;
+        dispatch_source_set_event_handler(t->exitSource, ^{ [weak change]; });
+        dispatch_activate(t->exitSource);
+        t->thread = [[NSThread alloc] initWithTarget:t selector:@selector(listen) object:nil];
+        [t->condition lock];
+        [t->thread start];
+        while (!t->ready) [t->condition wait];
+        [t->condition unlock];
+        *out = (__bridge_retained md_session *)t;
+        return MD_OK;
+    }
+}
+
+void md_cancel(md_session *s) {
+    if (!s) return;
+    MDTarget *t = targetOf(s);
+    [t->condition lock];
+    t->cancelled = YES;
+    [t->condition broadcast];
+    [t->condition unlock];
+}
+
+void md_close(md_session *s) {
+    if (!s) return;
+    @autoreleasepool {
+        MDTarget *t = (__bridge_transfer MDTarget *)s;
+        md_cancel(s);
+        dispatch_source_cancel(t->exitSource);
+        stopPixels(t);
+        [t performSelector:@selector(finishListening) onThread:t->thread withObject:nil waitUntilDone:NO];
+        [t->condition lock];
+        while (!t->stopped) [t->condition wait];
+        [t->condition unlock];
+        t->thread = nil;
+    }
+}
+
+int32_t md_wait(md_session *s, uint64_t after, uint32_t ms, uint64_t *generation) {
+    @autoreleasepool {
+        if (!s || !generation) return MD_REFUSED;
+        MDTarget *t = targetOf(s);
+        NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:ms / 1000.0];
+        [t->condition lock];
+        while (!t->cancelled && t->generation <= after && ms)
+            if (![t->condition waitUntilDate:deadline]) break;
+        *generation = t->generation;
+        int rc = t->cancelled ? MD_CANCELLED : t->generation > after ? MD_OK : MD_TIMEOUT;
+        [t->condition unlock];
+        return rc;
+    }
+}
+
+int32_t md_probe(md_session *s, const char *role, const char *name, const char *expected) {
+    @autoreleasepool {
+        if (!s || !decode(role) || !decode(name)) return MD_REFUSED;
+        id match = nil;
+        int rc = scan(targetOf(s), decode(role), decode(name), &match, nil);
+        if (rc != MD_OK || !expected) return rc;
+        NSString *want = *expected ? decode(expected) : @"";
+        if (!want) return MD_REFUSED;
+        NSString *v = readValue(match, &rc);
+        return rc != MD_OK ? rc : [want isEqual:v] ? MD_OK : MD_UNMET;
+    }
+}
+
+int32_t md_tree(md_session *s, char *out, uint32_t capacity, uint32_t *used) {
+    @autoreleasepool {
+        if (!s || !used) return MD_REFUSED;
+        *used = 0;
+        NSMutableArray *rows = [NSMutableArray array];
+        int rc = scan(targetOf(s), nil, nil, NULL, rows);
+        if (rc != MD_OK) return rc;
+        NSData *data = [NSJSONSerialization dataWithJSONObject:rows options:0 error:nil];
+        if (!data || data.length > UINT32_MAX) return MD_UNKNOWN;
+        *used = (uint32_t)data.length;
+        if (!out || capacity < *used) return MD_UNMET;
+        memcpy(out, data.bytes, *used);
+        return MD_OK;
+    }
+}
+
+int32_t md_send(md_session *s, uint64_t generation, int32_t op, const char *role,
+                const char *name, const char *value, int32_t x, int32_t y, int32_t x2, int32_t y2) {
+    @autoreleasepool {
+        if (!s || !generation) return MD_REFUSED;
+        MDTarget *t = targetOf(s);
+        int rc = [t check:generation];
+        if (rc != MD_OK) return rc;
+        NSString *v = value && !*value ? @"" : decode(value);
+        if (op < MD_PRESS || op > MD_MOVE) return MD_UNSUPPORTED;
+        if (op >= MD_CLICK) {
+            if (!(t->flags & MD_ALLOW_FOREGROUND)) return MD_REFUSED;
+            return postInput(t, generation, op, v, x, y, x2, y2);
+        }
+        NSString *r = decode(role);
+        if (!r || !decode(name) || (op == MD_SET && !v)) return MD_REFUSED;
+        if (op == MD_SET && ![r isEqual:@"textbox"]) return MD_UNSUPPORTED;
+        id match = nil;
+        rc = scan(t, r, decode(name), &match, nil);
+        if (rc != MD_OK) return rc == MD_UNMET ? MD_STALE : rc;
+        if (![attribute(match, @"AXEnabled", &rc) isEqual:@YES] ||
+            ![attribute(match, @"AXWindow", &rc) isEqual:t->window]) return MD_REFUSED;
+        if (op == MD_SET) {
+            Boolean writable = false;
+            if (AXUIElementIsAttributeSettable(AX(match), CFSTR("AXValue"), &writable) ||
+                !writable) return MD_UNSUPPORTED;
+        } else {
+            CFArrayRef raw = NULL;
+            rc = axError(AXUIElementCopyActionNames(AX(match), &raw));
+            NSArray *actions = CFBridgingRelease(raw);
+            if (rc != MD_OK) return rc;
+            if (![actions containsObject:@"AXPress"]) return MD_UNSUPPORTED;
+        }
+        rc = validate(t);
+        if (rc != MD_OK) return rc;
+        id sub = attribute(match, @"AXSubrole", &rc);
+        if (rc != MD_OK) return rc;
+        if ([sub isEqual:@"AXSecureTextField"]) return MD_REFUSED;
+        rc = [t check:generation];
+        if (rc != MD_OK) return rc;
+        AXError result = op == MD_PRESS ? AXUIElementPerformAction(AX(match), CFSTR("AXPress"))
+            : AXUIElementSetAttributeValue(AX(match), CFSTR("AXValue"), (__bridge CFStringRef)v);
+        [t change];
+        return result == kAXErrorSuccess ? MD_OK : MD_UNKNOWN;
+    }
+}
