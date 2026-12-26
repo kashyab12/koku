@@ -409,6 +409,11 @@ struct Query {
     Condition selectorOrModal;
     ComPtr<IUIAutomationCacheRequest> request;
 
+#ifdef MD_UIA_CACHE
+    // Only the request is reused. Each resolution gets a new root and descendants.
+    ComPtr<IUIAutomationCacheRequest> rootRequest{};
+#endif
+
     // Win32 exposes some borderless windows as panes without WindowPattern.
     // Permit only a single nonactivating native surface with no modal indicators.
     void requireStandalonePopup(const Element &root) const {
@@ -456,20 +461,37 @@ struct Query {
 
     Element resolve() const {
         Element root;
+#ifdef MD_UIA_CACHE
+        check(api->ElementFromHandleBuildCache(hwnd, rootRequest.Get(), &root));
+#else
         check(api->ElementFromHandle(hwnd, &root));
+#endif
         if (!root)
             throw unsafe;
         int owner = 0;
+#ifdef MD_UIA_CACHE
+        check(root->get_CachedProcessId(&owner));
+#else
         check(root->get_CurrentProcessId(&owner));
+#endif
         if (owner != pid)
             throw unsafe;
         ComPtr<IUIAutomationWindowPattern> window;
+#ifdef MD_UIA_CACHE
+        check(root->GetCachedPatternAs(UIA_WindowPatternId, IID_PPV_ARGS(window.GetAddressOf())));
+#else
         check(root->GetCurrentPatternAs(UIA_WindowPatternId, IID_PPV_ARGS(window.GetAddressOf())));
+#endif
         if (window) {
             BOOL isModal = FALSE;
             WindowInteractionState state{};
+#ifdef MD_UIA_CACHE
+            check(window->get_CachedIsModal(&isModal));
+            check(window->get_CachedWindowInteractionState(&state));
+#else
             check(window->get_CurrentIsModal(&isModal));
             check(window->get_CurrentWindowInteractionState(&state));
+#endif
             if (isModal || (state != WindowInteractionState_Running &&
                             state != WindowInteractionState_ReadyForUserInteraction))
                 throw unsafe;
@@ -502,10 +524,17 @@ struct Query {
         Text current;
         CONTROLTYPEID actual{};
         BOOL password = FALSE;
+#ifdef MD_UIA_CACHE
+        check(e->get_CachedProcessId(&owner));
+        check(e->get_CachedControlType(&actual));
+        check(e->get_CachedName(&current.b));
+        check(e->get_CachedIsPassword(&password));
+#else
         check(e->get_CurrentProcessId(&owner));
         check(e->get_CurrentControlType(&actual));
         check(e->get_CurrentName(&current.b));
         check(e->get_CurrentIsPassword(&password));
+#endif
         if (owner != pid || type != actual || !current.equals(name) || password)
             throw unsafe;
         return e;
@@ -580,6 +609,18 @@ md_result query(md_session &s, uint64_t generation, int op, const char *role, co
     if (!q.selectorOrModal || !q.request)
         throw error;
     check(q.request->AddProperty(UIA_WindowIsModalPropertyId));
+#ifdef MD_UIA_CACHE
+    for (auto id : {UIA_ProcessIdPropertyId, UIA_ControlTypePropertyId, UIA_NamePropertyId,
+                    UIA_IsPasswordPropertyId})
+        check(q.request->AddProperty(id));
+    check(api->CreateCacheRequest(&q.rootRequest));
+    if (!q.rootRequest)
+        throw error;
+    check(q.rootRequest->AddProperty(UIA_ProcessIdPropertyId));
+    check(q.rootRequest->AddPattern(UIA_WindowPatternId));
+    check(q.rootRequest->AddProperty(UIA_WindowIsModalPropertyId));
+    check(q.rootRequest->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
+#endif
     Element e = q.resolve();
     s.validate(generation);
     if (!e)

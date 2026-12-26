@@ -64,3 +64,11 @@ the generation before dispatch. A failed operation never switches clients.
 The default stays unchanged pending broader provider tests. See the
 [Windows comparison](../../local/windows-cpp/README.md) for measured costs
 and private desktop checks.
+
+## Batched validation
+
+Add `-DMD_UIA_CACHE=ON` in CMake or define `MD_UIA_CACHE=1` when compiling
+driver.cpp to request fresh root and target properties together on each
+resolution. The flag defaults off. The [comparison](../../local/windows-cache/README.md)
+measured this option with UIA8. It leaves the tree, ABI, dispatch patterns,
+two independent searches and final live checks in place.
