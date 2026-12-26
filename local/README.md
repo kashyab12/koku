@@ -1,0 +1,45 @@
+# Local driver comparisons
+
+Run these experiments manually on disposable fixtures. They have no CI job.
+The reporter uses the Python 3 standard library and never drives a desktop.
+From the repository root, use the first command to check the reporter and the
+second to compare fresh samples. Omit the paths to read all archived platform
+samples under this folder.
+
+```sh
+python3 -B local/test_report.py
+python3 -B local/report.py /path/to/samples.csv
+```
+
+## Reading the results
+
+Each task has its own target. Each CSV row represents one measured attempt.
+Keep both attempts even if one driver refuses. Use the same driver versions,
+fixture, workload, machine and order balancing when comparing revisions.
+Never pool revisions or machines into one report.
+
+```csv
+platform,task,run,pair,driver,status,total_us,prepare_us
+macos,read,1,1,mako,ok,1200,
+macos,read,1,1,cua,ok,5300,
+```
+
+Use macos, windows, x11 or wayland. Pair numbers are scoped to platform,
+task and run. Use ok only after independent verification. Other outcomes
+are refused, stale, unsupported and error. Include lookup in total_us.
+Optional prepare_us records the lookup portion. Exclude warmups.
+
+* Pass counts include every measured attempt. Timing columns use only
+  pairs where both succeeded. The pooled p50 and p95 use nearest ranks.
+* Speed is the median of CUA time divided by Mako time within each pair,
+  reported separately for each run. The target requires every attempt to
+  succeed, at least two runs of 20 or more pairs each and an unrounded
+  median of at least 10 in every run. This is a local engineering target.
+  It does not estimate performance across apps or model inference.
+* Before keeping an optimization, compare failures and p95 with the prior
+  revision, rerun the negative cases, then repeat with a different workload.
+  A lower median can hide a slower tail or a lost safety check.
+
+The [caller study](languages/) controls for the native implementation by
+varying only the language and where the observation loop runs. It measures
+immediate state checks, with no UI or model round trip.
