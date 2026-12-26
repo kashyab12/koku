@@ -88,3 +88,7 @@ The [Mac accessibility study](mac-parity/) compares exact ledger values,
 disabled-state visibility, extra action queries and resource use. CUA retains
 handles for later actions and exposes disabled state. The worker checks that
 state at dispatch. Equal answers on a ledger do not imply equal driver capabilities.
+
+The [GPU frame comparison](frame-cost/) measures synthetic tile changes on
+Apple Metal and AMD D3D11. Compare resident textures separately from uploads.
+The Vulkan probe checks capabilities only. No GPU backend is enabled by this study.

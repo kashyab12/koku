@@ -1,0 +1,32 @@
+2026-12-26, synthetic fixtures only. Selected fields.
+
+macOS 26.6.2 arm64, Apple clang 21.0.0
+Chipset Model: Apple M3 Max
+Total Number of Cores: 30
+Metal Support: Metal 4
+Metal Apple M3 Max unified
+bench 73400 bytes
+adapter index 31, exit 3
+GPU unavailable, CPU fallback verified
+
+Windows 10.0.26300 x64, MSVC 19.44.35230
+AMD Radeon RX 9070 XT 32.0.32015.12012
+D3D11 AMD Radeon RX 9070 XT 1002:7550 hardware
+64 hardware device selections per matrix, 2166 ok rows each
+d3d staged 188416 bytes, original driver upload 187392 bytes, textures 188928 bytes
+adapter index 31, exit 3
+D3D failure 0x887a0002
+GPU unavailable, CPU fallback verified
+
+vulkaninfo (selected fields only)
+apiVersion = 1.4.359 (4211047)
+deviceType = PHYSICAL_DEVICE_TYPE_DISCRETE_GPU
+deviceName = AMD Radeon RX 9070 XT
+deviceLUIDValid = true
+VK_KHR_external_memory_win32 : extension revision 1
+VK_KHR_external_semaphore_win32 : extension revision 1
+VK_KHR_win32_keyed_mutex : extension revision 1
+
+probe 153088 bytes, exit 0
+BGRA8 sampled transfer-dst D3D11-NT import=1 dedicated=1 max=32768x32768
+D3D11 fence import (default binary query)=1
