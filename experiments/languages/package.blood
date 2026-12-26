@@ -1,0 +1,5 @@
+Package {
+    name: "kernels"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["tiles", "lookup", "dispatch_one", "md_wait", "md_send", "md_probe"] }
+}
