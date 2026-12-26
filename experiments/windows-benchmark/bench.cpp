@@ -42,10 +42,22 @@ static int launch() {
 static const char title[] = "UIA sample";
 static int presses;
 static LRESULT CALLBACK proc(HWND w, UINT msg, WPARAM a, LPARAM b) {
-    if (msg == WM_COMMAND && LOWORD(a) == 12 && HIWORD(a) == BN_CLICKED)
+    if (msg == WM_COMMAND && (LOWORD(a) == 12 || LOWORD(a) == 13) && HIWORD(a) == BN_CLICKED)
         ++presses;
     if (msg == WM_APP)
         return presses;
+    if (msg == WM_APP + 1) {
+        NotifyWinEvent(EVENT_OBJECT_NAMECHANGE, w, OBJID_WINDOW, CHILDID_SELF);
+        return 1;
+    }
+    if (msg == WM_APP + 2) {
+        ShowWindow(w, a ? SW_SHOWMINNOACTIVE : SW_SHOWNOACTIVATE);
+        return IsIconic(w) == BOOL(a);
+    }
+    if (msg == WM_APP + 3)
+        return CreateWindowW(L"BUTTON", L"Add", WS_VISIBLE | WS_CHILD | BS_PUSHBUTTON,
+                             12, 110, 300, 24, w, reinterpret_cast<HMENU>(13),
+                             GetModuleHandleW(nullptr), nullptr) != nullptr;
     if (msg == WM_DESTROY)
         PostQuitMessage(0);
     return DefWindowProcW(w, msg, a, b);
@@ -107,6 +119,20 @@ static int adapter(int pid, HWND root) {
                 printf("%.*s\n", int(used), tree);
             else
                 printf("%d\n", rc);
+        } else if (!strcmp(cmd, "duplicate")) {
+            if (!SendMessageW(root, WM_APP + 3, 0, 0))
+                return 14;
+            printf("%d\n", md_probe(s, "button", "Add", nullptr));
+        } else if (!strcmp(cmd, "invalidate")) {
+            uint64_t observed{};
+            if (!SendMessageW(root, WM_APP + 1, 0, 0) ||
+                md_wait(s, gen, 2000, &observed) != MD_OK || observed <= gen)
+                return 12;
+            puts("true");
+        } else if (!strcmp(cmd, "minimize") || !strcmp(cmd, "restore")) {
+            if (!SendMessageW(root, WM_APP + 2, cmd[0] == 'm', 0))
+                return 13;
+            puts("true");
         } else if (!strcmp(cmd, "press")) {
             printf("%d\n", md_send(s, gen, MD_PRESS, "button", "Add", nullptr, 0, 0, 0, 0));
         } else if (!strncmp(cmd, "edit ", 5)) {

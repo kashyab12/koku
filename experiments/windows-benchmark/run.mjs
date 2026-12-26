@@ -67,12 +67,17 @@ async function main() {
     await delay(25);
   }
   const replies = lines(socket);
-  async function cua(name, args) {
+  async function cua(name, args, refusal) {
     socket.write(
       JSON.stringify({ method: "call", name, args: { ...target, ...args } }) +
         "\n",
     );
     const reply = JSON.parse(await next(replies));
+    if (refusal) {
+      assert(reply.ok && reply.result.isError, JSON.stringify(reply));
+      assert.equal(reply.result.structuredContent.refusal.code, refusal);
+      return;
+    }
     if (!reply.ok || reply.result.isError)
       throw Error(JSON.stringify(reply).slice(0, 800));
     return reply.result.structuredContent;
@@ -120,9 +125,21 @@ async function main() {
   const clock = process.hrtime.bigint;
   let expected = ["seed", 0];
   let sequence = 0;
-  const rows = ["task,pair,position,driver,outcome,total_ns,prepared_ns"];
-  for (const task of ["read", "edit", "press"]) {
-    for (let pair = -6; pair < 60; pair++) {
+  const run = Number(process.env.BENCH_LOCAL || 0);
+  assert(Number.isSafeInteger(run) && run >= 0);
+  const popup = Boolean(process.env.BENCH_POPUP);
+  const rows = run
+    ? ["platform,task,run,pair,driver,status,total_us,prepare_us"]
+    : ["task,pair,position,driver,outcome,total_ns,prepared_ns"];
+  const tasks = ["read", "edit", "press"];
+  if (run && !popup) tasks.push("stale", "minimized");
+  for (const task of tasks) {
+    const negative = task === "stale" || task === "minimized";
+    for (
+      let pair = run ? 0 : -6;
+      pair < (negative ? 4 : run ? 20 : 60);
+      pair++
+    ) {
       const order = pair % 2 ? ["md", "cua"] : ["cua", "md"];
       for (const [position, driver] of order.entries()) {
         const before = await call("audit");
@@ -131,6 +148,11 @@ async function main() {
         const start = clock();
         const tokens = await read(driver, before[0], task !== "read");
         let outcome = "ok";
+        if (task === "stale") {
+          if (driver === "md") assert(await call("invalidate"));
+          else await read(driver, before[0], false);
+        }
+        if (task === "minimized") assert(await call("minimize"));
         const prepared = clock();
         if (task !== "read") {
           if (driver === "md") {
@@ -142,12 +164,22 @@ async function main() {
             else assert.equal(status, 1);
           } else {
             const args = task === "edit" ? { value } : {};
-            await cua(task === "edit" ? "set_value" : "click", {
-              element_token: tokens[task],
-              delivery_mode: "background",
-              ...args,
-            });
+            await cua(
+              task === "edit" ? "set_value" : "click",
+              {
+                element_token: tokens[negative ? "press" : task],
+                delivery_mode: "background",
+                ...args,
+              },
+              negative
+                ? task === "stale"
+                  ? "stale_element_token"
+                  : "window_minimized"
+                : undefined,
+            );
+            if (negative) outcome = task === "stale" ? "stale" : "refused";
           }
+          if (negative && driver === "md") assert.equal(outcome, "stale");
           if (outcome === "ok")
             expected =
               task === "edit" ? [value, before[1]] : [before[0], before[1] + 1];
@@ -162,7 +194,22 @@ async function main() {
           actual = await call("audit");
         const end = clock();
         assert.deepEqual(actual, expected);
-        if (pair >= 0)
+        if (task === "minimized") assert(await call("restore"));
+        if (run) {
+          const us = (ns) => Number(ns) / 1000;
+          rows.push(
+            [
+              "windows",
+              popup ? "popup-" + task : task,
+              run,
+              pair,
+              driver === "md" ? "mako" : "cua",
+              outcome,
+              us(end - start),
+              task === "read" ? "" : us(prepared - start),
+            ].join(","),
+          );
+        } else if (pair >= 0)
           rows.push(
             [
               task,
@@ -177,6 +224,16 @@ async function main() {
       }
     }
     log(task + " " + JSON.stringify(expected));
+  }
+  if (run && !popup) {
+    assert.equal(await call("duplicate"), -1);
+    const tree = await call("prepare");
+    assert.equal(
+      tree.filter((e) => e.role === "button" && e.name === "Add").length,
+      2,
+    );
+    assert.equal(await call("press"), -1);
+    log("duplicate refused");
   }
   assert.deepEqual(await call("audit"), expected);
   writeFileSync("samples.csv", rows.join("\n") + "\n");

@@ -7,6 +7,7 @@ if not exist cua.zip (
 )
 if exist verified exit /b 1
 powershell -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if ((Get-FileHash cua.zip).Hash -ne '%digest%') {throw 'Digest mismatch'}; Expand-Archive cua.zip verified" || exit /b 1
+if /i "%~1"=="verify" exit /b 0
 set "BENCH_POPUP="
 for %%i in (standard1 standard2 standard3) do call :session %%i || exit /b 1
 set "BENCH_POPUP=1"

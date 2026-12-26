@@ -394,7 +394,8 @@ struct Query {
     const std::wstring &name;
     CONTROLTYPEID type;
     IUIAutomation *api;
-    Condition selector, modal;
+    Condition selectorOrModal;
+    ComPtr<IUIAutomationCacheRequest> request;
 
     Element resolve() const {
         Element root;
@@ -413,13 +414,11 @@ struct Query {
         if (isModal || (state != WindowInteractionState_Running &&
                         state != WindowInteractionState_ReadyForUserInteraction))
             throw unsafe;
-        Element dialog;
-        check(root->FindFirst(TreeScope_Descendants, modal.Get(), &dialog));
-        if (dialog)
-            throw unsafe;
-
+        // Enumerate once per resolution. A second match of either kind is unsafe.
+        // Check the sole hit too, since it can itself be modal or match both conditions.
         ComPtr<IUIAutomationElementArray> matches;
-        check(root->FindAll(TreeScope_Descendants, selector.Get(), &matches));
+        check(root->FindAllBuildCache(TreeScope_Descendants, selectorOrModal.Get(), request.Get(),
+                                      &matches));
         if (!matches)
             throw error;
         int count = 0;
@@ -431,6 +430,12 @@ struct Query {
         Element e;
         check(matches->GetElement(0, &e));
         if (!e)
+            throw unsafe;
+        VARIANT modal{};
+        check(e->GetCachedPropertyValue(UIA_WindowIsModalPropertyId, &modal));
+        bool clear = modal.vt == VT_BOOL && modal.boolVal == VARIANT_FALSE;
+        VariantClear(&modal);
+        if (!clear)
             throw unsafe;
         Text current;
         CONTROLTYPEID actual{};
@@ -502,10 +507,17 @@ md_result query(md_session &s, uint64_t generation, int op, const char *role, co
     auto named = property(api, UIA_NamePropertyId, v);
     v.vt = VT_BOOL;
     v.boolVal = VARIANT_TRUE;
-    Query q{pid, hwnd, target, type, api, {}, property(api, UIA_WindowIsModalPropertyId, v)};
-    check(api->CreateAndCondition(kind.Get(), named.Get(), &q.selector));
-    if (!q.selector)
+    auto modal = property(api, UIA_WindowIsModalPropertyId, v);
+    Condition selector;
+    check(api->CreateAndCondition(kind.Get(), named.Get(), &selector));
+    if (!selector)
         throw error;
+    Query q{pid, hwnd, target, type, api, {}, {}};
+    check(api->CreateOrCondition(modal.Get(), selector.Get(), &q.selectorOrModal));
+    check(api->CreateCacheRequest(&q.request));
+    if (!q.selectorOrModal || !q.request)
+        throw error;
+    check(q.request->AddProperty(UIA_WindowIsModalPropertyId));
     Element e = q.resolve();
     s.validate(generation);
     if (!e)
