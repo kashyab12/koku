@@ -1,0 +1,116 @@
+# Local Blood worker
+
+One child process owns one v1 session at a time. The parent owns permission, target selection and reconciliation after uncertainty. No network endpoint, model, shell command, autofocus or input fallback is part of this worker. A trusted adapter is native code in the worker process. The parent must pin the absolute library path and keep both pipes private. Do not pass a model-supplied path or expose this protocol to an untrusted caller.
+
+[worker.blood](worker.blood) owns request validation, binding state, observations, sequence execution and verification. [bridge.c](bridge.c) links the exact signatures from [md_driver.h](../include/md_driver.h) at startup. It handles C buffers, binary I/O, the monotonic clock and a reader thread for cancellation. Only that thread calls the cancel hook concurrently with the owner. The worker resolves all eight symbols before reading commands. The library and worker must have matching architecture and ABI. V1 has no version query.
+
+## Build and test
+
+Use Anomaly Blood 0.0.19, Clang, and Python 3 for the reference client and tests. Run from the repository root on macOS or Linux.
+
+```sh
+export MAKO_THREAD_SCRATCH_DIR="${MAKO_THREAD_SCRATCH_DIR:-$PWD/build}"
+export BLOOD="${BLOOD:-$HOME/.blood/bin/blood}"
+sh engine/check.sh
+```
+
+This builds a release worker and the [fake](fake.c), then exercises both over real pipes. The fake touches no desktop. The benchmark times Python call through decoded reply with the request body already prepared. It includes pipe transfer, thread scheduling, the Blood worker and trivial fake calls. It excludes startup, real UI work, compression and inference. The frame case fills and transfers 8,294,400 bytes per call. Never run test_worker.py against a real adapter.
+
+To build just the worker, set an absolute output directory as above and run
+
+```sh
+mkdir -p "$MAKO_THREAD_SCRATCH_DIR"
+(cd engine && "$BLOOD" build --release -o "$MAKO_THREAD_SCRATCH_DIR/worker")
+export WORKER="$MAKO_THREAD_SCRATCH_DIR/worker"
+```
+
+Choose **one** native adapter. See the platform directories for dependencies, permissions and support. On macOS use
+
+```sh
+sh platform/macos/build.sh
+export MD_ADAPTER="$MAKO_THREAD_SCRATCH_DIR/libmd_driver.dylib"
+```
+
+On Linux use
+
+```sh
+sh platform/linux/build.sh
+export MD_ADAPTER="$PWD/platform/linux/libmd_linux.so"
+```
+
+On Windows the corresponding build requires a Windows-capable Blood toolchain with Clang, CMake and the Windows SDK. These commands assume Visual Studio's x64 generator and blood on PATH. The bridge uses binary stdin/stdout and a drive-absolute DLL path.
+
+```powershell
+$out = Join-Path $PWD build
+cmake -S platform/windows -B "$out/native" -A x64
+cmake --build "$out/native" --config Release --target md_driver
+Push-Location engine
+blood build --release -o "$out/worker.exe"
+Pop-Location
+$env:WORKER = "$out/worker.exe"
+$env:MD_ADAPTER = "$out/native/Release/md_driver.dll"
+```
+
+Launch the worker directly with MD_ADAPTER set and stdin/stdout connected to binary pipes, or use [client.py](client.py). This example reads an authorized test window. Set FIXTURE_PID and FIXTURE_TITLE first.
+
+```sh
+PYTHONPATH=engine python3 -B - <<'PY'
+import os
+from client import Worker, TREE, words
+with Worker(os.environ["WORKER"], os.environ["MD_ADAPTER"]) as w:
+    opened = w.bind(int(os.environ["FIXTURE_PID"]), os.environ["FIXTURE_TITLE"])
+    if opened.status != 1:
+        raise SystemExit(f"bind failed {opened.status}")
+    tree = w.call(TREE, words(1024 * 1024))
+    print(tree.status, tree.generation, tree.used)
+PY
+```
+
+For a fixture with a known Ready → Done transition, after inspecting a successful tree in the same session, a guarded press looks like
+
+```python
+from client import condition, step
+press = step(tree.generation, 1, condition("label", "Status", "Ready"),
+             condition("label", "Status", "Done"), role="button", name="Go")
+result = w.run(press, budget=2000)
+print(result.status, result.cause, result.verified)
+```
+
+## Pipe protocol v1
+
+All fields are little endian, packed without alignment. Numbers default to unsigned 32-bit. A string is a byte count followed by that many bytes of UTF-8 including one final NUL. Zero count means NULL. Empty text has count one. Embedded NUL is invalid. A condition is three strings in order, role, name and expected value. NULL expected checks presence. An observation generation is an unsigned **64-bit** number. Preserve all bits, including in JavaScript.
+
+Send one request at a time. Write body length in bytes (1 to 1,048,576), then a nonzero strictly increasing request ID, then the body. The length excludes both header fields. IDs never wrap within a process. The body starts with command, budget in milliseconds and binding ID. OPEN uses binding zero. Other requests use the successful OPEN request ID. Keep stdin open until the last reply arrives. Truncation, invalid framing, pipelining or EOF can end the worker and cancel work. Treat any lost reply to RUN as uncertain.
+
+| Command | Remaining body | Successful result |
+| --- | --- | --- |
+| 1 OPEN | PID, flags, exact title string | Bind once and observe current generation. Flags 0 by default, 1 permits foreground operations if supported. |
+| 2 WAIT | after (u64) | Current generation if after is zero, otherwise first available generation greater than after. Notifications may coalesce. Zero budget polls. |
+| 3 TREE | capacity in bytes, at most 4 MiB | UTF-8 JSON array. |
+| 4 FRAME | capacity in bytes, at most 64 MiB | Window-local, tightly packed BGRA8 from the top left. |
+| 5 PROBE | condition | Current match. |
+| 6 RUN | count 1–32, then exactly that many steps | All steps verified in order. |
+| 7 CLOSE | none | Release session. OPEN with a new ID to bind again. |
+
+For cancellation, write **zero length and the outstanding request ID** instead of a request. No separate response. Cancel is sticky on the adapter until CLOSE. A late cancel may lose the race to completion. Use Worker.start, Worker.cancel and Worker.receive for split calls. Keep draining stdout. A wedged process requires an external supervisor. Termination cannot establish whether input was delivered.
+
+Each reply starts with **36 bytes** in Python struct format `<IiiIQIII`. Fields are request ID, signed status, signed cause, verified prefix length, latest generation (u64), used bytes, width and height. Read exactly used bytes **only on status 1**. Only TREE and FRAME return bytes. Capacity zero is a size query. For insufficient capacity, status 0 reports required TREE bytes or FRAME width and height. Never infer data from failed reads. Reads bracket the result with generation checks. A change returns stale without payload. Only use a successful observation to plan input.
+
+A step is generation (u64), operation, four signed 32-bit coordinates x, y, x2, y2, then three strings role, name, value, then the before and after conditions. Unused strings must be NULL and unused numbers zero.
+
+| Op | Fields |
+| --- | --- |
+| 1 PRESS | role, name |
+| 2 SET | role, name, value (may be empty) |
+| 3 CLICK, 8 MOVE | x, y |
+| 4 DRAG | x, y, x2, y2 |
+| 5 SCROLL | x, y, signed horizontal and vertical steps in x2, y2 (positive right and down) |
+| 6 KEY, 7 TEXT | nonempty chord or text in value |
+
+All steps are parsed before any input. Each generation must equal both the worker’s last observation and a fresh immediate read. The adapter gets that exact supplied generation for its own final check. No generation wildcard or increment assumption exists. Later steps must match the generation observed at the preceding verification. When a successor generation is unpredictable, issue one step, inspect the result, then plan the next.
+
+Before sending, the before condition must match and the after condition must be unmet. A single dispatch is followed by a fresh probe. An unmet probe waits for generation changes within the same budget. A match must remain in one generation across the probe. This checks observable state, not causality or durability. V1 cannot verify a purely visual effect without an accessible postcondition. Do not issue input when the desired effect cannot be checked. A changed generation alone never verifies a step.
+
+Statuses follow the header. 1 means success, 0 unmet, -1 refused, -2 unknown, -3 stale, -4 unsupported, -5 cancelled and -6 timed out. RUN reports the number of verified steps even on failure. A preflight failure or explicit adapter refusal, stale or unsupported send stops before that step takes effect under the ABI. An uncertain send or incomplete verification returns -2 with the underlying result in cause and blocks more sends until close. Read state to reconcile first. No automatic replay, rollback or cross-process deduplication exists. A failed sequence can have a committed prefix.
+
+Budget is 1–60,000 ms for the entire request, starting when its body is received, except immediate WAIT. CLOSE always performs cleanup. The clock limits admission and verification, not response transfer. V1 only takes a timeout on wait. Blocking native calls can exceed the budget, including bind before a cancellable handle exists. A late dispatch cannot be reported as verified. A parent needing a hard wall-clock limit must cancel and supervise the process independently.
