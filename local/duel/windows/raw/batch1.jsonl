@@ -1,0 +1,2 @@
+{"batch":1,"sizes":{"cpp.exe":27648,"zig.exe":29696,"md_driver.dll":294912,"bench.exe":26112},"os":"10.0.26300","node":"v24.22.3"}
+{"pair":0,"lang":"cpp","phase":"press","error":"ERR_ASSERTION","actual":[-2,-1,0],"expected":[1,0,1]}

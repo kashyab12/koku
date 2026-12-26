@@ -1,0 +1,72 @@
+--- bench.cpp
++++ bench.cpp
+@@ -46,3 +46,6 @@
+     if (msg == WM_COMMAND && (LOWORD(a) == 12 || LOWORD(a) == 13) && HIWORD(a) == BN_CLICKED)
++    {
+         ++presses;
++        SetDlgItemTextW(w, 11, L"clicked");
++    }
+     if (msg == WM_APP)
+@@ -133,15 +136,9 @@
+     GetWindowThreadProcessId(root, &owner);
+-    md_session *s = nullptr;
+-    if (owner != DWORD(pid) || md_open(pid, title, 0, &s) != MD_OK)
++    if (owner != DWORD(pid) || !owner)
+         return 8;
+     puts("ready");
+-    char cmd[128], tree[65536];
+-    uint64_t gen{};
++    char cmd[128];
+     while (fgets(cmd, sizeof(cmd), stdin)) {
+         cmd[strcspn(cmd, "\r\n")] = 0;
+-        if (!strncmp(cmd, "mutate ", 7)) {
+-            if (!SendMessageW(root, WM_APP + 4, atoi(cmd + 7), 0))
+-                return 15;
+-            puts("true");
+-        } else if (!strncmp(cmd, "usage ", 6)) {
++        if (!strncmp(cmd, "usage ", 6)) {
+             DWORD target = DWORD(atoi(cmd + 6));
+@@ -158,4 +155,4 @@
+             };
+-            printf("[%llu,%llu]\n", ticks(kernel) + ticks(user),
+-                   uint64_t(mem.PeakWorkingSetSize));
++            printf("[%llu,%llu,%llu]\n", ticks(kernel) + ticks(user),
++                   uint64_t(mem.PeakWorkingSetSize), uint64_t(mem.WorkingSetSize));
+         } else if (!strcmp(cmd, "audit")) {
+@@ -165,33 +162,7 @@
+             printf("[\"%s\",%d]\n", value, int(SendMessageW(root, WM_APP, 0, 0)));
+-        } else if (!strcmp(cmd, "tree") || !strcmp(cmd, "prepare")) {
+-            uint32_t used{};
+-            int rc = cmd[0] == 'p' ? md_wait(s, 0, 0, &gen) : MD_OK;
+-            if (rc == MD_OK)
+-                rc = md_tree(s, tree, sizeof(tree), &used);
+-            if (rc == MD_OK)
+-                printf("%.*s\n", int(used), tree);
+-            else
+-                printf("%d\n", rc);
+-        } else if (!strcmp(cmd, "duplicate")) {
+-            if (!SendMessageW(root, WM_APP + 3, 0, 0))
+-                return 14;
+-            printf("%d\n", md_probe(s, "button", "Add", nullptr));
+-        } else if (!strcmp(cmd, "invalidate")) {
+-            uint64_t observed{};
+-            if (!SendMessageW(root, WM_APP + 1, 0, 0) ||
+-                md_wait(s, gen, 2000, &observed) != MD_OK || observed <= gen)
+-                return 12;
+-            puts("true");
+-        } else if (!strcmp(cmd, "minimize") || !strcmp(cmd, "restore")) {
+-            if (!SendMessageW(root, WM_APP + 2, cmd[0] == 'm', 0))
+-                return 13;
+-            puts("true");
+-        } else if (!strcmp(cmd, "press")) {
+-            printf("%d\n", md_send(s, gen, MD_PRESS, "button", "Add", nullptr, 0, 0, 0, 0));
+-        } else if (!strncmp(cmd, "edit ", 5)) {
+-            printf("%d\n", md_send(s, gen, MD_SET, "textbox", "Entry", cmd + 5, 0, 0, 0, 0));
+-        } else
++        } else if (!strcmp(cmd, "quit")) {
++            PostMessageW(root, WM_CLOSE, 0, 0);
+             break;
++        } else return 12;
+     }
+-    md_close(s);
+     return 0;

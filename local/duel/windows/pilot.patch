@@ -1,0 +1,64 @@
+--- run.mjs
++++ run.mjs
+@@ -12,3 +12,3 @@
+ const batch = Number(process.env.BATCH);
+-assert([2, 3].includes(batch));
++assert([0, 1, 2].includes(batch));
+ const log = openSync("batch" + batch + ".jsonl", "wx");
+@@ -69,3 +69,2 @@
+   await check();
+-  let failure;
+   phase = "launch";
+@@ -122,3 +121,3 @@
+   const afterRead = await usage();
+-  actions: for (let i = 0; i < 3; i++) {
++  for (let i = 0; i < 3; i++) {
+     for (const button of [false, true]) {
+@@ -128,11 +127,3 @@
+       const g = await tree();
+-      try {
+-        await call(6, step(g, button, text, to), 1, 1);
+-      } catch (e) {
+-        // A complete negative receipt ends this fixture's action series.
+-        // No more sends even when the native audit sees the expected effect.
+-        if (!Array.isArray(e.actual) || e.actual.length !== 3 || e.actual[0] >= 0) throw e;
+-        failure = { phase, i, receipt: e.actual, audit: await ask("audit") };
+-        break actions;
+-      }
++      await call(6, step(g, button, text, to), 1, 1);
+       text = to;
+@@ -144,11 +135,9 @@
+   const end = await usage();
+-  if (!failure) {
+-    phase = "generation";
+-    const g = await tree();
+-    await call(6, step(g + 1n, false, text, "forbidden"), -3);
+-    await check();
+-    phase = "already met";
+-    await call(6, step(await tree(), true, text, text), -1);
+-    await check();
+-  }
++  phase = "generation";
++  const g = await tree();
++  await call(6, step(g + 1n, false, text, "forbidden"), -3);
++  await check();
++  phase = "already met";
++  await call(6, step(await tree(), true, text, text), -1);
++  await check();
+   phase = "close";
+@@ -161,4 +150,3 @@
+   await finish(worker);
+-  if (failure) failure.final = await ask("audit");
+-  else await check();
++  await check();
+   const closed = once(app, "exit");
+@@ -167,3 +155,3 @@
+   record({ pair, lang, order, open, launch, readMs, edit, press, idle, afterRead, end,
+-           checks: failure ? [] : [-3, -1], clicks, failure });
++           checks: [-3, -1], clicks });
+ }
+@@ -171,3 +159,3 @@
+ process.env.MD_ADAPTER = resolve("md_driver.dll");
+-for (let pair = 0; pair < 14; pair++) {
++for (let pair = 0; pair < (batch ? 12 : 1); pair++) {
+   const order = (pair + batch) % 2 ? ["cpp", "zig"] : ["zig", "cpp"];

@@ -1,0 +1,14 @@
+10.0.26300 v24.22.3 bytes {'cpp.exe': 27648, 'zig.exe': 29696, 'md_driver.dll': 294912, 'bench.exe': 26112}
+Per worker: 28 launches, 168 warm reads, 84 edits, 84 presses, 56 negative checks.
+No measured failures. See README for the separate aborted first attempt.
+Metric                 n   C++ p50/p95    Zig p50/p95   Zig/C++ median [95%]   batches
+Open ms               28   12.65/ 14.22   12.53/ 14.35    0.999 [0.980,1.007]  1.000 0.995
+Launch ms             28   38.40/ 44.42   38.33/ 40.21    1.001 [0.982,1.014]  1.006 0.994
+Warm tree ms         168    9.20/  9.94    9.22/  9.96    0.998 [0.984,1.008]  0.998 0.998
+Edit ms               84   54.92/ 58.89   55.07/ 60.55    1.002 [0.995,1.006]  1.007 0.998
+Press ms              84   63.73/ 73.19   64.09/ 72.85    1.003 [0.997,1.009]  0.999 1.006
+CPU total ms          28  156.25/187.50  148.44/218.75    1.045 [0.894,1.236]  0.955 1.108
+Idle MiB              28   14.74/ 14.79   14.74/ 14.76    1.000 [0.999,1.000]  1.000 1.000
+Peak MiB              28   16.01/ 16.11   16.01/ 16.11    1.000 [0.997,1.001]  1.000 1.000
+cpp aggregate CPU ms: launch 515.62, reads 609.38, actions 2953.12, total 4078.12
+zig aggregate CPU ms: launch 500.00, reads 687.50, actions 3250.00, total 4437.50
