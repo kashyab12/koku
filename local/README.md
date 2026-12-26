@@ -101,3 +101,21 @@ experiment stays outside the production driver.
 The [Mako Control startup study](control-startup/RESULTS.md) uses a synthetic
 daemon to isolate session startup and request routing. Compare first and
 repeat calls separately. The measurements exclude native driver execution.
+
+## Startup and reuse
+
+* The [language experiment](startup-languages/) measures a shared fake adapter
+  and byte-checked requests. Zig had the lowest median in both runs. The
+  variation between runs exceeded the spread between minimal implementations.
+* The [native startup experiment](native-startup/) uses fresh processes and
+  two verified AppKit reads per launch. The existing worker beat the CUA
+  nightly in 10 of 12 pairs. Its very first launch was the slowest of the three.
+  CUA had a version preflight and returned richer metadata.
+* The [control study](control-startup/RESULTS.md) measures a separate path
+  with a stub daemon. Do not add its timings to the native results.
+
+For a first integration, keep the worker replaceable behind the private pipe
+and the native adapters behind the C interface. Test a lazy first request
+and reuse only within the authorized session. Measure from the caller through
+the first verified result, including session setup. Include cancellation,
+revocation and teardown before considering shared workers.
