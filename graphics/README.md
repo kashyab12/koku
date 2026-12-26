@@ -1,0 +1,59 @@
+# Comparing two BGRA8 frames
+
+Build `diff.cpp` as C++20. It needs no platform libraries and allocates no
+memory. For each 32×32 tile in row-major order it writes a uint32_t equal to
+1 if any channel changed, including alpha, or 0 otherwise. It stops at the
+first differing row in each tile. Edges are clipped. Strides are positive
+byte counts and can differ. Only visible bytes must exist in the last row.
+
+```cpp
+#include "diff.hpp"
+#include <vector>
+
+bool build_map(md::graphics::Size size, md::graphics::Frame a,
+             md::graphics::Frame b, std::vector<std::uint32_t>& map) {
+    map.resize(size.tiles());
+    return md::graphics::compare(size, a, b, map) == md::graphics::Result::cpu;
+}
+```
+
+Here the return value means a valid map was produced. An empty dimension,
+a side over 8192, more than 8,388,608 pixels, truncated storage, short stride
+or short output returns `invalid`. Ignore the map on error. Extra output
+words stay untouched. Supply readable stable input spans and separate
+writable output storage. The two inputs may overlap.
+
+## Optional accelerator
+
+On unified-memory Macs, compile `metal.mm` with ARC and link Metal and
+Foundation. See [build and tests](../local/gpu-cpp/run.sh). Only call
+`make_metal(size)` when a producer explicitly wants a GPU workspace.
+No device is created by loading this code or comparing CPU frames.
+
+* On null, keep using CPU frames and the free function. The factory checks
+  device, shader, SIMD width, queue and allocations before returning.
+* Fill `before()` and `after()` with packed top-down BGRA8. Each span holds
+  exactly width × height × 4 bytes. A producer can write straight into these
+  spans. For padded frames copy only the visible row bytes or use the CPU.
+  Check both writes completed at the expected dimensions before comparing.
+* Call `workspace->compare(map)` synchronously. Both `accelerated` and
+  `fallback` produce a complete map. On a dispatch failure the workspace
+  recomputes from the two stable spans on CPU and retires acceleration for
+  the rest of its lifetime. Release it when convenient. No action is retried.
+* Keep one workspace per active pair. Serialize access, including filling
+  the buffers and destroying the workspace. One command can run at a time.
+  Waits include GPU completion and result copying. No timeout or cancellation
+  inside a dispatch. Use a worker thread, check cancellation on both sides,
+  and discard late results. Destroy the workspace to release the queue,
+  pipeline and three buffers. Destroy before resizing to bound peak storage.
+  Each input uses at most 32 MiB plus allocator rounding. The output is one
+  word per tile. Driver and pipeline memory are additional.
+
+A future backend can implement the same contract if it exposes coherent
+host spans or synchronizes access and retains CPU-readable inputs after
+failure. Device-only textures would require a separate ownership contract.
+
+This library neither captures nor sends input. Keep each pair within one
+authorized target, coordinate system and generation. Discard on changes in
+ownership, identity, modality, geometry or freshness. A map can narrow a
+search. It cannot prove an action succeeded or authorize a replay.
