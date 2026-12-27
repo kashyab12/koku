@@ -112,3 +112,10 @@ mesa-vulkan-drivers. The example passes generated, host-resident
 sequence, dimensions, truncation, edge tiles and output bounds. It assumes
 the caller already verified both frames belong to the same authorized
 window generation. Live callbacks and direct DMA-BUF import remain untested.
+
+A [later hardware run](../gpu-devices/) tested the private Windows DXGI
+producer on a Radeon RX 9070 XT. The median of four 4K round medians fell
+from 9.820 ms on CPU to 0.979 ms with routing. The corresponding p95
+figures were 12.069 and 1.475 ms. Setup cost about 45 ms with routing.
+Windows Graphics Capture returned no frame. No NVIDIA or Intel device was
+available. These measurements cover generated frames before presentation.

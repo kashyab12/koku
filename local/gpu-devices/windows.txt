@@ -1,0 +1,21 @@
+DXGI vendor=1002 model=AMD Radeon RX 9070 XT
+present=087a0001
+WGC item=0x0
+WGC open=0
+setup_us=305.80 batch_cpu_us=1718750.0 peak_ws=857522176 bgra_bytes=33177600 round=0 crop=0 accel=0 gpu=0 p50=10359.80 p95=17908.70
+setup_us=201.10 batch_cpu_us=953125.0 peak_ws=857579520 bgra_bytes=132612 round=0 crop=1 accel=0 gpu=0 p50=467.40 p95=19543.80
+setup_us=90719.90 batch_cpu_us=765625.0 peak_ws=880766976 bgra_bytes=33177600 round=0 crop=0 accel=1 gpu=99 p50=966.90 p95=1524.10
+setup_us=43926.60 batch_cpu_us=531250.0 peak_ws=880766976 bgra_bytes=132612 round=0 crop=1 accel=1 gpu=16 p50=428.20 p95=959.80
+setup_us=41910.80 batch_cpu_us=562500.0 peak_ws=881061888 bgra_bytes=132612 round=1 crop=1 accel=1 gpu=4 p50=397.00 p95=554.00
+setup_us=44000.60 batch_cpu_us=671875.0 peak_ws=881102848 bgra_bytes=33177600 round=1 crop=0 accel=1 gpu=99 p50=971.70 p95=1288.10
+setup_us=262.40 batch_cpu_us=687500.0 peak_ws=881102848 bgra_bytes=132612 round=1 crop=1 accel=0 gpu=0 p50=431.90 p95=612.30
+setup_us=291.10 batch_cpu_us=1609375.0 peak_ws=881102848 bgra_bytes=33177600 round=1 crop=0 accel=0 gpu=0 p50=9836.80 p95=11718.20
+setup_us=340.30 batch_cpu_us=1359375.0 peak_ws=881102848 bgra_bytes=33177600 round=2 crop=0 accel=0 gpu=0 p50=9429.20 p95=10822.20
+setup_us=282.00 batch_cpu_us=656250.0 peak_ws=881102848 bgra_bytes=132612 round=2 crop=1 accel=0 gpu=0 p50=401.70 p95=570.50
+setup_us=40044.10 batch_cpu_us=687500.0 peak_ws=881102848 bgra_bytes=33177600 round=2 crop=0 accel=1 gpu=99 p50=987.00 p95=1426.00
+setup_us=44151.50 batch_cpu_us=546875.0 peak_ws=881102848 bgra_bytes=132612 round=2 crop=1 accel=1 gpu=4 p50=414.10 p95=744.50
+setup_us=38123.60 batch_cpu_us=515625.0 peak_ws=881102848 bgra_bytes=132612 round=3 crop=1 accel=1 gpu=4 p50=415.60 p95=689.20
+setup_us=45523.40 batch_cpu_us=500000.0 peak_ws=881143808 bgra_bytes=33177600 round=3 crop=0 accel=1 gpu=99 p50=997.20 p95=1913.90
+setup_us=218.00 batch_cpu_us=437500.0 peak_ws=881143808 bgra_bytes=132612 round=3 crop=1 accel=0 gpu=0 p50=419.80 p95=878.00
+setup_us=305.90 batch_cpu_us=1171875.0 peak_ws=881143808 bgra_bytes=33177600 round=3 crop=0 accel=0 gpu=0 p50=9803.60 p95=12419.90
+PASS
