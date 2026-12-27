@@ -2,6 +2,7 @@
 #include "md_driver.h"
 #include <gio/gio.h>
 
+typedef struct WindowGraph WindowGraph;
 typedef struct PathPlan PathPlan;
 typedef struct XTarget XTarget;
 struct md_session {
@@ -20,10 +21,11 @@ struct md_session {
     uint32_t flags;
     gint64 deadline;
     XTarget *x;
-    // Hints only. Never retain names, state or text across scans.
+    // The opt-in graph retains a caller selector and digests, never editable text.
     gboolean pipeline, single_window, track_layout, role_hints, transitions;
     GHashTable *edges;
     PathPlan *paths;
+    WindowGraph *graph;
     char *changed_path;
     gint64 changed_at, bounds_at, burst_at;
 };

@@ -1,0 +1,22 @@
+zero writes, no redaction leak
+silent chooser duplicate refused before Escape, zero keys
+x11 no-composite passed 5 checks
+x11 explicit-dialog passed 11 checks
+x11 set n=30 p50=2917us p95=11810us
+x11 probe n=30 p50=1444us p95=3374us
+x11 verified edit n=30 p50=4244us p95=13579us
+x11 normal passed 142 checks
+x11 toggle passed 19 checks
+x11 disabled passed 5 checks
+x11 readonly passed 5 checks
+x11 duplicate passed 7 checks
+x11 twin passed 2 checks
+x11 modal passed 2 checks
+x11 resize passed 11 checks
+x11 replace-control passed 11 checks
+x11 add-twin passed 12 checks
+x11 role-twin passed 12 checks
+x11 late-modal passed 12 checks
+x11 late-twin passed 12 checks
+x11 frame n=30 p50=266us p95=330us
+x11 active passed 62 checks

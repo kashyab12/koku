@@ -1,0 +1,20 @@
+x11 no-composite passed 5 checks
+x11 explicit-dialog passed 11 checks
+x11 set n=30 p50=3228us p95=5508us
+x11 probe n=30 p50=1325us p95=2230us
+x11 verified edit n=30 p50=4603us p95=7522us
+x11 normal passed 142 checks
+x11 toggle passed 19 checks
+x11 disabled passed 5 checks
+x11 readonly passed 5 checks
+x11 duplicate passed 7 checks
+x11 twin passed 2 checks
+x11 modal passed 2 checks
+x11 resize passed 11 checks
+x11 replace-control passed 11 checks
+x11 add-twin passed 12 checks
+x11 role-twin passed 12 checks
+x11 late-modal passed 12 checks
+x11 late-twin passed 12 checks
+x11 frame n=30 p50=287us p95=449us
+x11 active passed 62 checks

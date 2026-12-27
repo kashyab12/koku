@@ -1,0 +1,42 @@
+cua.gz: OK
+smoke.py: OK
+libatk-bridge2.0-0:arm64	2.46.0-5
+mousepad	0.5.10-2
+scan modal=0 start=579916095658 cost_us=6439 snapshot_us=4570 rows=322 visited=92 children=15 async=3 sync=16 reply_bytes=102155 signals=0 status=1
+scan modal=1 start=579916187640 cost_us=35384 snapshot_us=5617 rows=400 visited=153 children=27 async=427 sync=28 reply_bytes=127168 signals=908 status=1
+scan modal=1 start=579916457748 cost_us=27232 snapshot_us=4524 rows=400 visited=153 children=6 async=427 sync=7 reply_bytes=125876 signals=1154 status=1
+scan modal=0 start=579917707109 cost_us=5960 snapshot_us=4114 rows=322 visited=92 children=15 async=3 sync=16 reply_bytes=102155 signals=0 status=1
+scan modal=0 start=579917725939 cost_us=5048 snapshot_us=3639 rows=322 visited=92 children=15 async=3 sync=16 reply_bytes=102188 signals=57 status=1
+scan modal=0 start=579917731328 cost_us=4477 snapshot_us=3618 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=57 status=1
+scan modal=0 start=579917737582 cost_us=4896 snapshot_us=3796 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=72 status=1
+scan modal=0 start=579917742989 cost_us=4854 snapshot_us=3585 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=72 status=1
+scan modal=0 start=579917753714 cost_us=5335 snapshot_us=3972 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=72 status=1
+scan modal=0 start=579917759511 cost_us=4771 snapshot_us=3397 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=72 status=1
+scan modal=0 start=579917765779 cost_us=5717 snapshot_us=4474 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=87 status=1
+scan modal=0 start=579917771946 cost_us=4570 snapshot_us=3700 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=87 status=1
+scan modal=0 start=579917782426 cost_us=4286 snapshot_us=3388 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=87 status=1
+scan modal=0 start=579917787255 cost_us=4916 snapshot_us=3632 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=87 status=1
+scan modal=0 start=579917793965 cost_us=5450 snapshot_us=4576 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=102 status=1
+scan modal=0 start=579917799771 cost_us=4359 snapshot_us=3502 rows=322 visited=92 children=7 async=3 sync=8 reply_bytes=101531 signals=102 status=1
+scan modal=0 start=579919009601 cost_us=5731 snapshot_us=4037 rows=322 visited=92 children=15 async=3 sync=16 reply_bytes=102155 signals=0 status=1
+scan modal=0 start=579919016100 cost_us=2639 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=0 status=1
+scan modal=1 start=579919108901 cost_us=13471 snapshot_us=5540 rows=400 visited=0 children=4 async=36 sync=7 reply_bytes=120248 signals=893 status=1
+scan modal=1 start=579919379886 cost_us=2689 snapshot_us=0 rows=0 visited=0 children=4 async=36 sync=6 reply_bytes=896 signals=1169 status=1
+scan modal=1 start=579919383353 cost_us=2468 snapshot_us=0 rows=0 visited=0 children=4 async=36 sync=6 reply_bytes=896 signals=1169 status=1
+scan modal=0 start=579920658083 cost_us=6163 snapshot_us=4151 rows=322 visited=92 children=15 async=3 sync=16 reply_bytes=102155 signals=0 status=1
+scan modal=0 start=579920664927 cost_us=2316 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=0 status=1
+scan modal=0 start=579920681970 cost_us=6952 snapshot_us=3865 rows=322 visited=92 children=15 async=3 sync=16 reply_bytes=102188 signals=57 status=1
+scan modal=0 start=579920689569 cost_us=3150 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=57 status=1
+scan modal=0 start=579920693298 cost_us=3117 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=57 status=1
+scan modal=0 start=579920698402 cost_us=3297 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=72 status=1
+scan modal=0 start=579920702313 cost_us=3601 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=72 status=1
+scan modal=0 start=579920712244 cost_us=3377 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=72 status=1
+scan modal=0 start=579920716339 cost_us=2793 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=72 status=1
+scan modal=0 start=579920719733 cost_us=2622 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=72 status=1
+scan modal=0 start=579920724224 cost_us=3747 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=87 status=1
+scan modal=0 start=579920728508 cost_us=2843 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=87 status=1
+scan modal=0 start=579920738069 cost_us=2534 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=87 status=1
+scan modal=0 start=579920741186 cost_us=2306 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=87 status=1
+scan modal=0 start=579920744137 cost_us=2396 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=87 status=1
+scan modal=0 start=579920748475 cost_us=2965 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=102 status=1
+scan modal=0 start=579920751896 cost_us=2682 snapshot_us=0 rows=0 visited=0 children=5 async=18 sync=7 reply_bytes=564 signals=102 status=1

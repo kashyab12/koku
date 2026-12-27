@@ -394,12 +394,141 @@ static int top(md_session *s, enum Top mode, gboolean foreground, const char *ex
     return MD_OK;
 }
 
+// One graph per bound GTK window. Its owner and window path are immutable
+// for the life of the handle. Index only digests, never text or passwords.
+// A digest can schedule a read or invalidate a plan, never prove a match.
+typedef struct {
+    char *path, *parent, *selector;
+    guint slot, role;
+    gboolean dirty, subtree;
+} Vertex;
+
+struct WindowGraph {
+    GHashTable *nodes, *selectors;
+    gboolean reset;
+    guint hits;
+    uint64_t generation;
+    char *key_role, *key_name, *key_path, *key_value;
+    uint64_t key_generation;
+};
+
+static void free_vertex(gpointer data) {
+    Vertex *v = data;
+    g_free(v->path);
+    g_free(v->parent);
+    g_free(v->selector);
+    g_free(v);
+}
+
+static GHashTable *vertices(void) {
+    return g_hash_table_new_full(g_str_hash, g_str_equal, NULL, free_vertex);
+}
+
+static WindowGraph *new_graph(void) {
+    WindowGraph *g = g_new0(WindowGraph, 1);
+    g->nodes = vertices();
+    g->selectors = g_hash_table_new_full(g_str_hash, g_str_equal, g_free,
+                                          (GDestroyNotify)g_ptr_array_unref);
+    return g;
+}
+
+static void free_graph(WindowGraph *g) {
+    g_hash_table_unref(g->selectors);
+    g_hash_table_unref(g->nodes);
+    g_free(g->key_role);
+    g_free(g->key_name);
+    g_free(g->key_path);
+    g_free(g->key_value);
+    g_free(g);
+}
+
+static void invalidate(WindowGraph *g, const char *path, const char *iface, const char *signal) {
+    if (strcmp(iface, SPI "Event.Object")) {
+        if (!strcmp(iface, SPI "Cache") || !strcmp(iface, SPI "Event.Window") ||
+            !strcmp(iface, BUS))
+            g->reset = TRUE;
+        return;
+    }
+    // Coalesce repeated notifications. Bounds still invalidate the action
+    // generation. Text and names are always checked against live replies.
+    if (!strcmp(signal, "BoundsChanged") || !strcmp(signal, "TextChanged") ||
+        !strcmp(signal, "TextCaretMoved"))
+        return;
+    Vertex *v = g_hash_table_lookup(g->nodes, path);
+    if (v) {
+        v->dirty = TRUE;
+        if (!strcmp(signal, "ChildrenChanged"))
+            v->subtree = TRUE;
+    }
+}
+
+static char *selector_key(const char *role, const char *name) {
+    g_autofree char *hash = g_compute_checksum_for_string(G_CHECKSUM_SHA256, name, -1);
+    return g_strconcat(role, "/", hash, NULL);
+}
+
+static void unindex(WindowGraph *g, Vertex *v) {
+    if (!v->selector)
+        return;
+    GPtrArray *matches = g_hash_table_lookup(g->selectors, v->selector);
+    g_ptr_array_remove_fast(matches, v);
+    if (!matches->len)
+        g_hash_table_remove(g->selectors, v->selector);
+}
+
+// Commit only completed traversals. Preserve unaffected vertices and
+// selector buckets. Missing paths include descendants of hidden branches.
+static void reconcile(md_session *s, GHashTable *seen, GHashTable *changes) {
+    WindowGraph *g = s->graph;
+    gboolean changed = FALSE;
+    GHashTableIter it;
+    gpointer data;
+    g_hash_table_iter_init(&it, g->nodes);
+    while (g_hash_table_iter_next(&it, NULL, &data)) {
+        Vertex *v = data;
+        if (!g_hash_table_contains(seen, v->path)) {
+            changed = TRUE;
+            unindex(g, v);
+            g_hash_table_remove(s->edges, v->path);
+            g_hash_table_iter_remove(&it);
+        }
+    }
+    g_hash_table_iter_init(&it, changes);
+    while (g_hash_table_iter_next(&it, NULL, &data)) {
+        Vertex *v = data;
+        Vertex *old = g_hash_table_lookup(g->nodes, v->path);
+        if (!old || old->slot != v->slot || old->role != v->role ||
+            strcmp(old->parent, v->parent) ||
+            (old->selector && v->selector && strcmp(old->selector, v->selector)))
+            changed = TRUE;
+        if (old)
+            unindex(g, old);
+        g_hash_table_iter_steal(&it);
+        g_hash_table_replace(g->nodes, v->path, v);
+        if (v->selector) {
+            GPtrArray *matches = g_hash_table_lookup(g->selectors, v->selector);
+            if (!matches) {
+                matches = g_ptr_array_new();
+                g_hash_table_insert(g->selectors, g_strdup(v->selector), matches);
+            }
+            g_ptr_array_add(matches, v);
+        }
+    }
+    if (changed && g->generation == s->generation)
+        ++s->generation;
+    g->generation = s->generation;
+    g->reset = FALSE;
+    g->hits = 0;
+}
+
 // Only this session's owner drains the private context, including on shutdown.
 static void event(GDBusConnection *bus, const char *sender, const char *path, const char *iface,
                   const char *signal, GVariant *params, gpointer data) {
     (void)bus;
     (void)sender;
     md_session *s = data;
+    if (s->graph)
+        invalidate(s->graph, path, iface, signal);
     if (!strcmp(iface, BUS))
         s->lost = TRUE;
     if (s->edges) {
@@ -485,6 +614,7 @@ void md_close(md_session *s) {
     g_object_unref(s->cancel);
     g_main_context_unref(s->context);
     x_close(s->x);
+    g_clear_pointer(&s->graph, free_graph);
     g_clear_pointer(&s->paths, free_plan);
     g_clear_pointer(&s->edges, g_hash_table_unref);
     g_free(s->changed_path);
@@ -546,13 +676,16 @@ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out
     // without X11. Extend the same observation hint only by explicit opt-in.
     s->track_layout = (s->x || (s->pipeline && s->role_hints)) &&
                       !g_strcmp0(g_getenv("MD_LINUX_LAYOUT"), "1");
-    if (!g_strcmp0(g_getenv("MD_LINUX_DELTA"), "1")) {
+    gboolean graph = !g_strcmp0(g_getenv("MD_LINUX_GRAPH"), "1");
+    if (graph || !g_strcmp0(g_getenv("MD_LINUX_DELTA"), "1")) {
         g_autoptr(GVariant) toolkit =
             property(s, ROOT, SPI "Application", "ToolkitName", G_VARIANT_TYPE_STRING);
         if (toolkit && !g_ascii_strcasecmp(g_variant_get_string(toolkit, NULL), "gtk")) {
             s->edges = g_hash_table_new_full(g_str_hash, g_str_equal, g_free,
                                              (GDestroyNotify)g_variant_unref);
             s->transitions = TRUE;
+            if (graph)
+                s->graph = new_graph();
         }
     }
     *out = s;
@@ -630,6 +763,11 @@ typedef struct {
     Batch *plan;
     PathPlan *visited;
     GHashTable *items;
+    GHashTable *seen, *changes;
+    const char *parents[49];
+    gboolean repair[49];
+    Vertex *predicted;
+    gboolean ambiguous;
 } Query;
 
 static const char *toggle_value(guint64 state) {
@@ -835,6 +973,34 @@ static gboolean collapsed_popover(md_session *s, Node *node, guint32 role,
     return x == G_MININT && y == G_MININT && w == 1 && h == 1;
 }
 
+static int observe_vertex(md_session *s, Query *q, int depth, guint slot, const char *path,
+                          guint32 role, guint64 state, const char *name, gboolean *repair) {
+    if (strlen(path) > 1024 || !strcmp(path, s->window) ||
+        !g_hash_table_add(q->seen, g_strdup(path)))
+        return MD_REFUSED;
+    Vertex *old = g_hash_table_lookup(s->graph->nodes, path);
+    const char *parent = q->parents[depth];
+    gboolean moved = !old || old->slot != slot || strcmp(old->parent, parent);
+    *repair = q->repair[depth] || moved || old->subtree;
+    g_autofree char *key = NULL;
+    if (role != ATSPI_ROLE_PASSWORD_TEXT && HAS(state, VISIBLE) && HAS(state, SHOWING)) {
+        if (name)
+            key = selector_key(kind(role), name);
+        else if (old && old->role == role && !old->dirty && !*repair)
+            return MD_OK; // No name requested for this freshly excluded role.
+    }
+    if (!*repair && !old->dirty && old->role == role && !g_strcmp0(old->selector, key))
+        return MD_OK;
+    Vertex *v = g_new0(Vertex, 1);
+    v->path = g_strdup(path);
+    v->parent = g_strdup(parent);
+    v->slot = slot;
+    v->role = role;
+    v->selector = g_steal_pointer(&key);
+    g_hash_table_insert(q->changes, v->path, v);
+    return MD_OK;
+}
+
 // Only observation may cross a web dialog boundary. Keep scanning siblings
 // to reject ambiguous focus and additional modals, but expose only the dialog.
 static int walk(md_session *s, Query *q, GVariant *list, int depth, guint32 parent,
@@ -850,6 +1016,7 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth, guint32 pare
     GVariantIter it;
     g_variant_iter_init(&it, list);
     g_auto(Batch) batch = {0};
+    guint slot = 0;
     for (;;) {
         Node *node;
         GVariant *row = NULL;
@@ -863,13 +1030,29 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth, guint32 pare
             row = g_hash_table_lookup(q->items, item.path);
             node = &item;
             if (!row) {
-                clear_batch(&batch);
-                batch.count = 1;
-                batch.nodes[0].path = item.path;
-                int status = submit(s, &batch, TRUE, NULL);
-                if (status != MD_OK)
-                    return status;
-                node = &batch.nodes[0];
+                if (batch.index == batch.count) {
+                    clear_batch(&batch);
+                    // Pipeline only siblings already enumerated in this
+                    // window. Never speculate into a detached subtree.
+                    GVariantIter next = it;
+                    const char *candidate = item.path;
+                    do {
+                        if (strcmp(owner, s->owner))
+                            return MD_REFUSED;
+                        if (g_hash_table_contains(q->items, candidate))
+                            continue;
+                        Node *n = &batch.nodes[batch.count++];
+                        n->path = candidate;
+                        if (s->graph && depth && !q->tree && !q->focused &&
+                            (!q->predicted || strcmp(q->predicted->path, candidate)))
+                            n->deferred_role = q->role;
+                    } while (s->graph && batch.count < BATCH_SIZE &&
+                             g_variant_iter_next(&next, "(&s&o)", &owner, &candidate));
+                    int status = submit(s, &batch, TRUE, NULL);
+                    if (status != MD_OK)
+                        return status;
+                }
+                node = &batch.nodes[batch.index++];
             }
         } else if (q->plan) {
             const char *owner, *path;
@@ -922,6 +1105,12 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth, guint32 pare
                     : inspect(s, node, &id, &state, &name);
         if (r != MD_OK)
             return r;
+        gboolean repair = FALSE;
+        if (s->graph) {
+            r = observe_vertex(s, q, depth, slot++, path, id, state, name, &repair);
+            if (r != MD_OK)
+                return r;
+        }
         gboolean dialog = FALSE;
         if (HAS(state, MODAL) && (!s->parent || HAS(state, SHOWING) || HAS(state, VISIBLE)) &&
             (row || depth || !collapsed_popover(s, node, id, state, name))) {
@@ -985,6 +1174,14 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth, guint32 pare
         }
         if (!row && !node->children.reply)
             return failure(s);
+        if (s->graph) {
+            if (repair)
+                g_hash_table_remove(s->edges, path);
+            if (depth < 48) {
+                q->parents[depth + 1] = path;
+                q->repair[depth + 1] = repair;
+            }
+        }
         g_autoptr(GVariant) nested = row ? branch(s, q->items, path)
                                          : g_variant_get_child_value(node->children.reply, 0);
         r = walk(s, q, nested, depth + 1, id, web || id == ATSPI_ROLE_DOCUMENT_WEB,
@@ -1007,7 +1204,7 @@ int begin_read(md_session *s, uint64_t gen, gboolean foreground) {
 // traversal from fresh replies and check every edge before using a result.
 // No speculative text or action requests. A changed traversal retires the
 // plan and invalidates this observation, including when events arrive late.
-static int scan(md_session *s, Query *q) {
+static int traverse(md_session *s, Query *q) {
     q->remaining = 2048;
     // A chooser's full tree is usually read once while its contents load.
     // Avoid building an application index for that transient observation.
@@ -1055,6 +1252,243 @@ static int scan(md_session *s, Query *q) {
     if (r == MD_OK && q->visited && paths->count)
         s->paths = g_steal_pointer(&paths);
     q->visited = NULL;
+    return r;
+}
+
+// GTK implements canonical Collection matching by traversing the current
+// accessible children, including those absent from Cache.GetItems. Ask
+// for every visible candidate, including newly renamed siblings. A separate
+// traversal looks for unsafe states regardless of visibility or role.
+static GVariant *collection(md_session *s, gboolean candidates) {
+    guint64 mask = candidates ? HAS(UINT64_MAX, VISIBLE) | HAS(UINT64_MAX, SHOWING)
+                              : HAS(UINT64_MAX, MODAL) | HAS(UINT64_MAX, DEFUNCT) |
+                                HAS(UINT64_MAX, STALE);
+    gint32 states[] = {(gint32)mask, (gint32)(mask >> 32)};
+    gint32 roles[4] = {0};
+    if (candidates) {
+        if (s->parent)
+            roles[ATSPI_ROLE_PUSH_BUTTON / 32] = 1u << (ATSPI_ROLE_PUSH_BUTTON % 32);
+        else {
+            roles[ATSPI_ROLE_TEXT / 32] |= 1u << (ATSPI_ROLE_TEXT % 32);
+            roles[ATSPI_ROLE_ENTRY / 32] |= 1u << (ATSPI_ROLE_ENTRY % 32);
+        }
+    }
+    GVariant *params = g_variant_new("((@aiia{ss}i@aiiasib)uib)",
+        g_variant_new_fixed_array(G_VARIANT_TYPE_INT32, states, 2, sizeof(gint32)),
+        candidates ? ATSPI_Collection_MATCH_ALL : ATSPI_Collection_MATCH_ANY,
+        NULL, ATSPI_Collection_MATCH_ALL,
+        g_variant_new_fixed_array(G_VARIANT_TYPE_INT32, roles, 4, sizeof(gint32)),
+        ATSPI_Collection_MATCH_ANY, NULL, ATSPI_Collection_MATCH_ALL, FALSE,
+        ATSPI_Collection_SORT_ORDER_CANONICAL, BATCH_SIZE + 1, TRUE);
+    g_autoptr(GVariant) reply = call(s, s->owner, s->window, SPI "Collection", "GetMatches",
+                                     params, "(a(so))");
+    return reply ? g_variant_get_child_value(reply, 0) : NULL;
+}
+
+// Bootstrap a chooser selector from the fresh GTK rows instead of walking
+// the file list. These paths are provisional until Collection, live edges,
+// metadata and the final target check all agree.
+static Vertex *seed_chooser(md_session *s, Query *q) {
+    g_autoptr(GHashTable) items = snapshot(s);
+    if (!items)
+        return NULL;
+    const char *path = NULL;
+    GHashTableIter it;
+    gpointer key, row;
+    g_hash_table_iter_init(&it, items);
+    while (g_hash_table_iter_next(&it, &key, &row)) {
+        guint32 role;
+        g_variant_get_child(row, 7, "u", &role);
+        if (role != ATSPI_ROLE_PUSH_BUTTON)
+            continue;
+        const char *name;
+        g_variant_get_child(row, 6, "&s", &name);
+        if (!strcmp(name, q->name)) {
+            if (path)
+                return NULL;
+            path = key;
+        }
+    }
+    Vertex *target = NULL;
+    while (path && strcmp(path, s->window)) {
+        row = g_hash_table_lookup(items, path);
+        if (!row || strlen(path) > 1024 || g_hash_table_size(q->changes) >= 49 ||
+            !g_hash_table_add(q->seen, g_strdup(path)))
+            return NULL;
+        const char *owner, *parent;
+        gint32 slot;
+        g_variant_get_child(row, 2, "(&s&o)", &owner, &parent);
+        g_variant_get_child(row, 3, "i", &slot);
+        if (slot < 0 || strcmp(owner, s->owner) || strlen(parent) > 1024)
+            return NULL;
+        Vertex *v = g_new0(Vertex, 1);
+        v->path = g_strdup(path);
+        v->parent = g_strdup(parent);
+        v->slot = slot;
+        g_variant_get_child(row, 7, "u", &v->role);
+        if (!target) {
+            v->selector = selector_key(q->role, q->name);
+            target = v;
+        }
+        g_hash_table_insert(q->changes, v->path, v);
+        path = parent;
+    }
+    return target;
+}
+
+// Return FALSE to repair with the ordinary traversal. No action, text or
+// cached positive result is used in this path. Recheck each ancestor
+// through live child lists, not a parent pointer from a detached widget.
+static gboolean indexed_hit(md_session *s, Query *q) {
+    if (!q->predicted || strcmp(q->role, s->parent ? "button" : "textbox"))
+        return FALSE;
+    g_autoptr(GVariant) candidates = collection(s, TRUE);
+    if (!candidates || !g_variant_n_children(candidates) ||
+        g_variant_n_children(candidates) > BATCH_SIZE)
+        return FALSE;
+    GVariantIter it;
+    g_variant_iter_init(&it, candidates);
+    g_auto(Batch) batch = {0};
+    if (fetch(s, &batch, &it, FALSE, NULL) != MD_OK)
+        return FALSE;
+    const char *found = NULL;
+    guint64 state = 0;
+    for (guint i = 0; i < batch.count; ++i) {
+        Node *n = &batch.nodes[i];
+        guint32 role;
+        guint64 bits;
+        g_autofree char *name = NULL;
+        if (inspect(s, n, &role, &bits, &name) != MD_OK ||
+            strcmp(kind(role), q->role) || HAS(bits, MODAL) ||
+            !HAS(bits, VISIBLE) || !HAS(bits, SHOWING))
+            return FALSE;
+        if (!strcmp(name, q->name)) {
+            if (found) {
+                q->ambiguous = TRUE;
+                return FALSE;
+            }
+            found = n->path;
+            state = bits;
+        }
+    }
+    if (!found || strcmp(found, q->predicted->path) ||
+        strcmp(kind(q->predicted->role), q->role))
+        return FALSE;
+    Vertex *chain[49];
+    guint depth = 0;
+    Vertex *v = q->predicted;
+    for (;;) {
+        if (!v || v->subtree || depth == G_N_ELEMENTS(chain))
+            return FALSE;
+        chain[depth++] = v;
+        if (!strcmp(v->parent, s->window))
+            break;
+        v = g_hash_table_lookup(g_hash_table_size(q->changes) ? q->changes : s->graph->nodes,
+                                v->parent);
+    }
+    while (depth) {
+        v = chain[--depth];
+        g_autoptr(GVariant) list = children(s, s->owner, v->parent);
+        if (!list || v->slot >= g_variant_n_children(list))
+            return FALSE;
+        const char *owner, *path;
+        g_variant_get_child(list, v->slot, "(&s&o)", &owner, &path);
+        if (strcmp(owner, s->owner) || strcmp(path, v->path))
+            return FALSE;
+        if (!depth)
+            break;
+        g_auto(Batch) parent = {.count = 1};
+        parent.nodes[0].path = v->path;
+        guint32 role;
+        guint64 bits;
+        g_autofree char *name = NULL;
+        if (submit(s, &parent, FALSE, NULL) != MD_OK ||
+            inspect(s, &parent.nodes[0], &role, &bits, &name) != MD_OK ||
+            role != v->role || role == ATSPI_ROLE_PASSWORD_TEXT ||
+            HAS(bits, MODAL) || !HAS(bits, VISIBLE) || !HAS(bits, SHOWING))
+            return FALSE;
+    }
+    g_autoptr(GVariant) unsafe = collection(s, FALSE);
+    if (!unsafe || g_variant_n_children(unsafe) > BATCH_SIZE)
+        return FALSE;
+    if (g_variant_n_children(unsafe)) {
+        // The chooser contains collapsed modal panels. As in walk(),
+        // only a panel with neither visibility bit can be ignored.
+        g_variant_iter_init(&it, unsafe);
+        if (!s->parent)
+            return FALSE;
+        batch.exhausted = FALSE;
+        if (fetch(s, &batch, &it, FALSE, NULL) != MD_OK)
+            return FALSE;
+        for (guint i = 0; i < batch.count; ++i) {
+            guint32 role;
+            guint64 bits;
+            g_autofree char *name = NULL;
+            if (inspect(s, &batch.nodes[i], &role, &bits, &name) != MD_OK ||
+                role != ATSPI_ROLE_PANEL || !HAS(bits, MODAL) ||
+                HAS(bits, VISIBLE) || HAS(bits, SHOWING))
+                return FALSE;
+        }
+    }
+    q->remaining = 2048;
+    q->hit = g_strdup(q->predicted->path);
+    q->state = state;
+    return TRUE;
+}
+
+static int scan(md_session *s, Query *q) {
+    WindowGraph *g = s->graph;
+    if (!g)
+        return traverse(s, q);
+    g_autoptr(GHashTable) changes = vertices();
+    g_autoptr(GHashTable) seen = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+    q->changes = changes;
+    q->seen = seen;
+    q->parents[0] = s->window;
+    q->repair[0] = g->reset;
+    q->predicted = NULL;
+    q->ambiguous = FALSE;
+    // Reconcile peripheral branches too, even without a single signal.
+    if (!g->reset && g->hits < 16 && q->name && !q->focused) {
+        g_autofree char *key = selector_key(q->role, q->name);
+        GPtrArray *matches = g_hash_table_lookup(g->selectors, key);
+        if (matches && matches->len == 1) {
+            Vertex *v = g_ptr_array_index(matches, 0);
+            if (!v->dirty)
+                q->predicted = v;
+        }
+    }
+    uint64_t generation = s->generation;
+    gboolean seed = s->parent && !q->tree && !q->focused && q->name &&
+                    !strcmp(q->role, "button") && !g_hash_table_size(g->nodes);
+    if (seed)
+        q->predicted = seed_chooser(s, q);
+    if (indexed_hit(s, q)) {
+        if (seed)
+            reconcile(s, seen, changes);
+        ++g->hits;
+        q->changes = q->seen = NULL;
+        q->predicted = NULL;
+        return MD_OK;
+    }
+    if (seed) {
+        q->predicted = NULL;
+        g_hash_table_remove_all(seen);
+        g_hash_table_remove_all(changes);
+    }
+    int r = q->ambiguous ? MD_REFUSED : traverse(s, q);
+    gboolean replaced = q->predicted && q->hit && strcmp(q->predicted->path, q->hit);
+    if (r == MD_OK) {
+        reconcile(s, seen, changes);
+        if (replaced) {
+            if (generation == s->generation)
+                ++s->generation;
+            r = MD_STALE;
+        }
+    } else if (generation == s->generation)
+        ++s->generation;
+    q->changes = q->seen = NULL;
+    q->predicted = NULL;
     return r;
 }
 
@@ -1151,6 +1585,47 @@ static int button_pixels(md_session *s, const char *path, const char *expected) 
     return x_pixels(s, x, y, w, h, expected);
 }
 
+// The worker checks a positive selector, then a negative effect before
+// sending a foreground key. Preserve the positive dependency across that
+// second probe. Never use this record to grant foreground access.
+static void key_dependency(md_session *s, Query *q, const char *path, const char *value) {
+    WindowGraph *g = s->graph;
+    if (!g || q->focused || (strcmp(q->role, "textbox") && strcmp(q->role, "button")))
+        return;
+    g_free(g->key_role);
+    g_free(g->key_name);
+    g_free(g->key_path);
+    g_free(g->key_value);
+    g->key_role = g_strdup(q->role);
+    g->key_name = g_strdup(q->name);
+    g->key_path = g_strdup(path);
+    g->key_value = value ? g_compute_checksum_for_string(G_CHECKSUM_SHA256, value, -1) : NULL;
+    g->key_generation = q->observed;
+}
+
+static int validate_key(md_session *s, uint64_t generation) {
+    WindowGraph *g = s->graph;
+    if (g->key_generation != generation)
+        return s->parent ? MD_REFUSED : MD_OK;
+    Query q = {.role = g->key_role, .name = g->key_name};
+    int r = resolve(s, &q);
+    g_autofree char *path = q.hit;
+    if (r != MD_OK)
+        return r == MD_UNMET ? MD_STALE : r;
+    if (strcmp(path, g->key_path) || !HAS(q.state, ENABLED) || !HAS(q.state, SENSITIVE))
+        return MD_STALE;
+    if (g->key_value) {
+        g_autofree char *value = NULL;
+        r = read_text(s, path, FALSE, &value);
+        if (r != MD_OK)
+            return r;
+        g_autofree char *hash = g_compute_checksum_for_string(G_CHECKSUM_SHA256, value, -1);
+        if (strcmp(hash, g->key_value))
+            return MD_STALE;
+    }
+    return top(s, CURRENT, TRUE, NULL);
+}
+
 int32_t md_probe(md_session *s, const char *role, const char *name, const char *expected) {
     if (!valid(role) || !*role || !valid(name) || (expected && !valid(expected)))
         return MD_REFUSED;
@@ -1201,8 +1676,12 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
     if (cycle && r == MD_OK)
         return !expected && !g_strcmp0(path, s->toggle_path) && s->toggle_phase == 2 &&
                !HAS(q.state, CHECKED) && !HAS(q.state, INDETERMINATE);
-    if (r != MD_OK || !expected)
+    if (r != MD_OK)
         return r;
+    if (!expected) {
+        key_dependency(s, &q, path, NULL);
+        return MD_OK;
+    }
     if (pixels)
         return button_pixels(s, path, expected);
     if (!strcmp(role, "togglebutton"))
@@ -1220,6 +1699,7 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
         return r;
     if (strcmp(actual, expected))
         return MD_UNMET;
+    key_dependency(s, &q, path, actual);
     if (q.observe_focus) {
         s->web_modal = q.modal;
         g_free(s->dialog_path);
@@ -1283,6 +1763,11 @@ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const
     }
     g_clear_pointer(&s->toggle_path, g_free);
     s->toggle_phase = 0;
+    if (s->graph && op == MD_KEY) {
+        r = validate_key(s, gen);
+        if (r != MD_OK)
+            return r;
+    }
     if (!press && !insert && op != MD_SET) {
         r = guard(s, gen);
         return r == MD_OK ? x_send(s, gen, op, value, x, y, x2, y2) : r;
