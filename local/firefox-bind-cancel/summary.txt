@@ -1,0 +1,12 @@
+Wrong PID and title refused
+serial bound 4 audited [4, 3, 2, 2, 2] passed 2
+7624 620488 audit pass ['edited', 'intact', 'closed']
+3815 939665 audit pass ['edited', 'intact', 'closed']
+9246 574278 Enter RUN unknown, cause refused, verified 0 ['edited', 'intact', 'memo']
+6538 637538 x RUN unknown, cause stale, verified 0 ['edited', 'intact', 'closed']
+candidate bound 3 audited [3, 2, 1, 1, 1] passed 1
+7624 615611 Enter RUN unknown, cause stale, verified 0 ['edited', 'intact', 'memo']
+3815 1009038 bind bind timeout ['first', 'intact', 'closed']
+9246 716255 audit pass ['edited', 'intact', 'closed']
+6538 722830 x RUN unknown, cause stale, verified 0 ['edited', 'intact', 'closed']
+Unique PNGs 34
