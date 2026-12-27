@@ -1,0 +1,18 @@
+adapter ready ms 9.7926
+server connected ms 45.1352
+read ["seed",0,0] cuaBytes 18179
+edit ["v0040",0,20] cuaBytes 24733
+press ["v0040",20,20] cuaBytes 26192
+stale ["v0040",20,20] cuaBytes 18428
+minimized ["v0040",20,20] cuaBytes 12928
+exact probes
+hidden -1
+bounds
+read-only
+disabled -1
+replacement -3
+disabled-root -1
+duplicate -1
+owned blocked
+sticky cancellation
+complete

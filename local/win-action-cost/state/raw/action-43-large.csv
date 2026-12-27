@@ -1,0 +1,7 @@
+platform,task,run,pair,driver,status,total_us,prepare_us,order
+windows,read,43,0,mako,ok,624379.1,,1
+windows,read,43,1,mako,ok,446891.6,,1
+windows,edit,43,0,mako,ok,774167.9,562359.2,1
+windows,edit,43,1,mako,ok,620217.8,445393.4,1
+windows,press,43,0,mako,ok,647861.1,463518.3,1
+windows,press,43,1,mako,ok,656984.9,466891.6,1

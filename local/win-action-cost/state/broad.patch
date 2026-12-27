@@ -1,0 +1,55 @@
+--- state.cpp
++++ state.cpp
+@@ -242,7 +242,7 @@
+ };
+ #endif
+ // Owned by one bound window's MTA. Keep only compiled selectors and
+-// identity hints. Never reuse a property result or pattern across calls.
++// identity hints. No property result or action pattern survives a call.
+ using Request = ComPtr<IUIAutomationCacheRequest>;
+ struct Plan {
+     Request search;
+@@ -252,7 +252,7 @@
+ struct WindowIndex {
+     using Key = std::pair<CONTROLTYPEID, std::wstring>;
+     std::map<Key, Plan> plans;
+-    Request edit, press;
++    Request edit, press, tree;
+     Plan &lookup(CONTROLTYPEID type, const std::wstring &name, Plan &temporary) {
+         if (name.size() > 256)
+             return temporary;
+@@ -918,13 +918,18 @@
+     check(root->get_CurrentProcessId(&rootPid));
+     if (DWORD(rootPid) != s.pid)
+         throw unsafe;
+-    ComPtr<IUIAutomationCacheRequest> request;
+-    check(api->CreateCacheRequest(&request));
+-    if (!request)
+-        throw error;
+-    for (auto id : {UIA_ControlTypePropertyId, UIA_NamePropertyId, UIA_ProcessIdPropertyId,
+-                    UIA_IsPasswordPropertyId})
+-        check(request->AddProperty(id));
++    auto &request = s.index.tree;
++    if (!request) {
++        Request r;
++        check(api->CreateCacheRequest(&r));
++        if (!r)
++            throw error;
++        for (auto id : {UIA_ControlTypePropertyId, UIA_NamePropertyId, UIA_ProcessIdPropertyId,
++                        UIA_IsPasswordPropertyId})
++            check(r->AddProperty(id));
++        check(r->AddPattern(UIA_ValuePatternId));
++        request = r;
++    }
+     Condition all;
+     check(api->get_ControlViewCondition(&all));
+     if (!all)
+@@ -969,7 +974,7 @@
+         doc += "\",\"name\":" + policy::quote(utf8(name.b));
+         if (type == UIA_EditControlTypeId) {
+             ComPtr<IUIAutomationValuePattern> value;
+-            if (e->GetCurrentPatternAs(UIA_ValuePatternId, IID_PPV_ARGS(value.GetAddressOf())) == S_OK &&
++            if (e->GetCachedPatternAs(UIA_ValuePatternId, IID_PPV_ARGS(value.GetAddressOf())) == S_OK &&
+                 value) {
+                 check(e->get_CurrentIsPassword(&password));
+                 if (password)

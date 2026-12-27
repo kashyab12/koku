@@ -1,0 +1,253 @@
+--- driver.cpp
++++ driver.cpp
+@@ -12,6 +12,10 @@
+ #include <memory>
+ #include <thread>
+ #include <vector>
++#include <map>
++#ifndef MD_UIA_ACTION
++#error This disposable experiment requires the action configuration
++#endif
+ #include <utility>
+ #include <cstring>
+ #include "md_driver.h"
+@@ -124,7 +128,7 @@
+
+ template <class T> ComPtr<T> pattern(const Element &e, PATTERNID id) {
+     ComPtr<T> result;
+-    check(e->GetCurrentPatternAs(id, IID_PPV_ARGS(result.GetAddressOf())));
++    check(e->GetCachedPatternAs(id, IID_PPV_ARGS(result.GetAddressOf())));
+     if (!result)
+         throw unsafe;
+     return result;
+@@ -237,6 +241,30 @@
+     }
+ };
+ #endif
++// Owned by one bound window's MTA. Keep only compiled selectors and
++// identity hints. Never reuse a property result or pattern across calls.
++using Request = ComPtr<IUIAutomationCacheRequest>;
++struct Plan {
++    Request search;
++    Element anchor;
++    uint64_t epoch = 0;
++};
++struct WindowIndex {
++    using Key = std::pair<CONTROLTYPEID, std::wstring>;
++    std::map<Key, Plan> plans;
++    Request edit, press;
++    Plan &lookup(CONTROLTYPEID type, const std::wstring &name, Plan &temporary) {
++        if (name.size() > 256)
++            return temporary;
++        Key key{type, name};
++        auto known = plans.find(key);
++        if (known != plans.end())
++            return known->second;
++        if (plans.size() == 32)
++            return temporary;
++        return plans[key];
++    }
++};
+ struct Hook {
+     HWINEVENTHOOK hook;
+     Hook(DWORD low, DWORD high, DWORD pid)
+@@ -264,6 +292,7 @@
+     ComPtr<IUIAutomation> api;
+ #ifdef MD_UIA_DELTA
+     Targets targets;
++    WindowIndex index;
+ #endif
+     std::unique_ptr<Canvas> canvas;
+     SIZE allocation{}, lastFrame{};
+@@ -365,6 +394,7 @@
+                 }
+ #ifdef MD_UIA_DELTA
+                 targets = {};
++                index = {};
+ #endif
+                 canvas.reset();
+                 api.Reset();
+@@ -697,53 +727,68 @@
+     const auto before = send ? Focus::read(s.tid) : Focus{};
+ #endif
+     int pid = int(s.pid);
+-    VARIANT v{};
+-    v.vt = VT_I4;
+-    v.lVal = type;
+-    auto kind = property(api, UIA_ControlTypePropertyId, v);
+-    Text key{SysAllocString(target.c_str())};
+-    if (!key.b)
+-        throw error;
+-    v.vt = VT_BSTR;
+-    v.bstrVal = key.b;
+-    auto named = property(api, UIA_NamePropertyId, v);
+-    v.vt = VT_BOOL;
+-    v.boolVal = VARIANT_TRUE;
+-    auto modal = property(api, UIA_WindowIsModalPropertyId, v);
+-    Condition selector;
+-    check(api->CreateAndCondition(kind.Get(), named.Get(), &selector));
+-    if (!selector)
+-        throw error;
+-    Query q{pid, hwnd, target, type, api, {}, {}};
+-    check(api->CreateOrCondition(modal.Get(), selector.Get(), &q.selectorOrModal));
+-    check(api->CreateCacheRequest(&q.request));
+-    if (!q.selectorOrModal || !q.request)
+-        throw error;
+-    check(q.request->AddProperty(UIA_WindowIsModalPropertyId));
+-#ifdef MD_UIA_CACHE
+-    for (auto id : {UIA_ProcessIdPropertyId, UIA_ControlTypePropertyId, UIA_NamePropertyId,
+-                    UIA_IsPasswordPropertyId})
+-        check(q.request->AddProperty(id));
+-#ifdef MD_UIA_SUBTREE
+-    check(q.request->put_TreeScope(TreeScope_Subtree));
+-    check(q.request->put_TreeFilter(q.selectorOrModal.Get()));
+-    check(q.request->AddProperty(UIA_NativeWindowHandlePropertyId));
+-    auto root = q.request.Get();
+-#else
+-    check(api->CreateCacheRequest(&q.rootRequest));
+-    if (!q.rootRequest)
+-        throw error;
+-    check(q.rootRequest->AddProperty(UIA_ProcessIdPropertyId));
+-    check(q.rootRequest->AddProperty(UIA_WindowIsModalPropertyId));
+-    auto root = q.rootRequest.Get();
+-#endif
+-    check(root->AddPattern(UIA_WindowPatternId));
+-    check(root->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
++    Plan temporary;
++    auto &plan = s.index.lookup(type, target, temporary);
++    const auto epoch = s.generation.load();
++    if (plan.epoch != epoch)
++        plan.anchor.Reset();
++    Query q{pid, hwnd, target, type, api, {}, plan.search};
++    if (!q.request) {
++        VARIANT v{};
++        v.vt = VT_I4;
++        v.lVal = type;
++        auto kind = property(api, UIA_ControlTypePropertyId, v);
++        Text key{SysAllocString(target.c_str())};
++        if (!key.b)
++            throw error;
++        v.vt = VT_BSTR;
++        v.bstrVal = key.b;
++        auto named = property(api, UIA_NamePropertyId, v);
++        v.vt = VT_BOOL;
++        v.boolVal = VARIANT_TRUE;
++        auto modal = property(api, UIA_WindowIsModalPropertyId, v);
++        Condition selector;
++        check(api->CreateAndCondition(kind.Get(), named.Get(), &selector));
++        if (!selector)
++            throw error;
++        check(api->CreateOrCondition(modal.Get(), selector.Get(), &q.selectorOrModal));
++        check(api->CreateCacheRequest(&q.request));
++        if (!q.selectorOrModal || !q.request)
++            throw error;
++        check(q.request->AddProperty(UIA_WindowIsModalPropertyId));
++#ifdef MD_UIA_CACHE
++        for (auto id : {UIA_ProcessIdPropertyId, UIA_ControlTypePropertyId, UIA_NamePropertyId,
++                        UIA_IsPasswordPropertyId})
++            check(q.request->AddProperty(id));
++#ifdef MD_UIA_SUBTREE
++        check(q.request->put_TreeScope(TreeScope_Subtree));
++        check(q.request->put_TreeFilter(q.selectorOrModal.Get()));
++        check(q.request->AddProperty(UIA_NativeWindowHandlePropertyId));
++        auto root = q.request.Get();
++#else
++        check(api->CreateCacheRequest(&q.rootRequest));
++        if (!q.rootRequest)
++            throw error;
++        check(q.rootRequest->AddProperty(UIA_ProcessIdPropertyId));
++        check(q.rootRequest->AddProperty(UIA_WindowIsModalPropertyId));
++        auto root = q.rootRequest.Get();
+ #endif
++        check(root->AddPattern(UIA_WindowPatternId));
++        check(root->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
++#endif
++        if (type == UIA_EditControlTypeId)
++            check(q.request->AddPattern(UIA_ValuePatternId));
++        plan.search = q.request;
++    }
+ #ifdef MD_UIA_DELTA
+     // A hint only selects where to acquire the pattern. Never infer
+     // uniqueness, modal state or the outcome of a probe from event silence.
+     auto e = send ? s.targets.find(generation, type, target) : Element{};
++    // A current snapshot always takes priority, including its duplicate
++    // veto. A probe can also seed a later action without a second tree.
++    if (!e && send && generation == epoch)
++        e = plan.anchor;
++    Element fresh;
+     if (e) {
+         int owner = 0;
+         CONTROLTYPEID actual{};
+@@ -752,17 +797,25 @@
+ #ifdef MD_UIA_ACTION
+         // One element-only refresh. Do not use the snapshot properties,
+         // fetch values, or replace the original identity for comparison.
+-        ComPtr<IUIAutomationCacheRequest> live;
+-        check(api->CreateCacheRequest(&live));
+-        if (!live)
+-            throw error;
+-        for (auto id : {UIA_ProcessIdPropertyId, UIA_ControlTypePropertyId,
+-                        UIA_NamePropertyId, UIA_IsPasswordPropertyId})
+-            check(live->AddProperty(id));
+-        Element fresh;
++        auto &live = op == MD_SET ? s.index.edit : s.index.press;
++        if (!live) {
++            Request r;
++            check(api->CreateCacheRequest(&r));
++            if (!r)
++                throw error;
++            for (auto id : {UIA_ProcessIdPropertyId, UIA_ControlTypePropertyId,
++                            UIA_NamePropertyId, UIA_IsPasswordPropertyId})
++                check(r->AddProperty(id));
++            check(r->AddPattern(op == MD_SET ? UIA_ValuePatternId : UIA_InvokePatternId));
++            live = r;
++        }
+         check(e->BuildUpdatedCache(live.Get(), &fresh));
+         if (!fresh)
+             throw unsafe;
++        BOOL same = FALSE;
++        check(api->CompareElements(e.Get(), fresh.Get(), &same));
++        if (!same)
++            throw unsafe;
+         check(fresh->get_CachedProcessId(&owner));
+         check(fresh->get_CachedControlType(&actual));
+         check(fresh->get_CachedName(&current.b));
+@@ -776,7 +829,13 @@
+         if (owner != pid || type != actual || !current.equals(target) || password)
+             throw unsafe;
+     } else {
++        plan.anchor.Reset();
+         e = q.resolve();
++        if (!send && e && epoch == s.generation &&
++            (type == UIA_EditControlTypeId || type == UIA_ButtonControlTypeId)) {
++            plan.anchor = e;
++            plan.epoch = epoch;
++        }
+     }
+ #else
+     Element e = q.resolve();
+@@ -787,7 +846,7 @@
+     if (!send && !data)
+         return MD_OK;
+     if (type == UIA_EditControlTypeId) {
+-        auto edit = pattern<IUIAutomationValuePattern>(e, UIA_ValuePatternId);
++        auto edit = pattern<IUIAutomationValuePattern>(fresh ? fresh : e, UIA_ValuePatternId);
+         if (!send) {
+             Text actual;
+             check(edit->get_CurrentValue(&actual.b));
+@@ -815,7 +874,14 @@
+     }
+     if (!send)
+         return target == value ? MD_OK : MD_UNMET;
+-    auto button = pattern<IUIAutomationInvokePattern>(e, UIA_InvokePatternId);
++    ComPtr<IUIAutomationInvokePattern> button;
++    if (fresh)
++        button = pattern<IUIAutomationInvokePattern>(fresh, UIA_InvokePatternId);
++    else {
++        check(e->GetCurrentPatternAs(UIA_InvokePatternId, IID_PPV_ARGS(button.GetAddressOf())));
++        if (!button)
++            throw unsafe;
++    }
+     q.revalidate(e);
+ #ifdef MD_UIA_ACTION
+     before.verify(s.tid);

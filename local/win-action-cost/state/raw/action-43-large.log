@@ -1,0 +1,6 @@
+adapter ready ms 36.7944
+server connected ms 92.645
+read ["seed",0,0] cuaBytes 0
+edit ["v0004",0,2] cuaBytes 0
+press ["clicked",2,3] cuaBytes 0
+complete
