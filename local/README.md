@@ -4,6 +4,23 @@ Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measureme
 
 For new comparisons, use the [paired performance gate](cu-perf-gate/). A sustained 10× result requires at least three independent sessions of 20 or more verified pairs each. Both median and p95 must clear 10× in every session under isolated, equivalent, end-to-end conditions with passing controls. Evaluate CPU and memory separately.
 
+## Verified workflow pilots
+
+The [GTK study](gtk-workflow-cost/) timed nine pairs per task on a shared Linux ARM64 host. All final pairs passed. Two earlier button trials stopped on stale plans. The new burst handling ran only in a unit test. The edit control includes saving to disk and requires a successful reopen outside the timed interval.
+
+| Task | Mako median / p95 ms | CUA median / p95 ms | Mako / CUA median driver CPU ms |
+| --- | ---: | ---: | ---: |
+| Galculator keys | 491 / 610 | 480 / 495 | 20 / 40 |
+| Galculator buttons | 514 / 533 | 784 / 799 | 40 / 80 |
+| Mousepad chooser | 448 / 664 | 165 / 175 | 220 / 30 |
+| Mousepad edit control | 65 / 135 | 150 / 174 | 20 / 40 |
+
+The chooser is the largest CPU regression. Cancellation alone took 342 ms at the median. In the key sequence both drivers spent more than 390 ms waiting for independently verified releases. A 48 ms target for that workflow would require changing how quickly the application completes its transitions. Dropping the release checks would change the task.
+
+The [Mac study](mac-verified-cost/) verifies four values from one fresh tree. All 2,250 settled attempts passed across five methods. Immediate reads passed 96 of 120 attempts. All 24 stale results occurred on SwiftUI. The indexed reader missed a silent sibling rename, so keep indexed probes out of action verification.
+
+## Other comparisons
+
 The [X11 capture study](linux-gpu/) compares elapsed time for forced reads and damage-driven observation on a private display. Vulkan ran in software. Hardware modes require a matching device.
 
 The [editor startup study](task-startup/) compares readiness events with full observations. Inspect the incomplete sessions before interpreting timing differences.
