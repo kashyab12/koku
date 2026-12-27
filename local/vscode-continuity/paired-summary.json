@@ -1,0 +1,133 @@
+{
+  "vscode cua": {
+    "passed": {
+      "n": 1,
+      "total_us": [
+        114264338,
+        114264338
+      ],
+      "workflow_us": [
+        53137041,
+        53137041
+      ],
+      "driver_cpu_ms": [
+        16130,
+        16130
+      ],
+      "rss_start_kib": [
+        43364,
+        43364
+      ],
+      "rss_end_kib": [
+        83720,
+        83720
+      ],
+      "tree_bytes": [
+        1556,
+        1556
+      ],
+      "startup_us": [
+        1681814,
+        1681814
+      ],
+      "launch_us": [
+        39827739,
+        39827739
+      ],
+      "read_us": [
+        7196397,
+        7196397
+      ]
+    },
+    "failed": {
+      "n": 1,
+      "total_us": [
+        102991170,
+        102991170
+      ],
+      "workflow_us": [
+        38672305,
+        38672305
+      ],
+      "driver_cpu_ms": [
+        11560,
+        11560
+      ],
+      "rss_start_kib": [
+        47540,
+        47540
+      ],
+      "rss_end_kib": [
+        85712,
+        85712
+      ],
+      "tree_bytes": [
+        2927,
+        2927
+      ],
+      "startup_us": [
+        1633080,
+        1633080
+      ],
+      "launch_us": [
+        39455452,
+        39455452
+      ],
+      "read_us": [
+        7402190,
+        7402190
+      ]
+    },
+    "errors": {
+      "title mismatch": 1
+    }
+  },
+  "vscode mako": {
+    "passed": {
+      "n": 0
+    },
+    "failed": {
+      "n": 2,
+      "total_us": [
+        86815025,
+        113227167
+      ],
+      "workflow_us": [
+        23159384,
+        32708394
+      ],
+      "driver_cpu_ms": [
+        1230,
+        2200
+      ],
+      "rss_start_kib": [
+        3628,
+        3628
+      ],
+      "rss_end_kib": [
+        6144,
+        8232
+      ],
+      "tree_bytes": [
+        32991,
+        65983
+      ],
+      "startup_us": [
+        8645,
+        9249
+      ],
+      "launch_us": [
+        43558923,
+        51229319
+      ],
+      "read_us": [
+        1706263,
+        2993368
+      ]
+    },
+    "errors": {
+      "RUN stale, cause none, verified 0": 1,
+      "AttributeError": 1
+    }
+  }
+}

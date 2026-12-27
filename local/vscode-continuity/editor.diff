@@ -1,0 +1,220 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -134,7 +134,7 @@
+ }
+ G_DEFINE_AUTOPTR_CLEANUP_FUNC(PathPlan, free_plan)
+ typedef struct {
+-    Node nodes[BATCH_SIZE];
++    Node nodes[48];
+     guint count, index, pending;
+     gboolean exhausted;
+ } Batch;
+@@ -190,14 +190,14 @@
+     if (batch->exhausted)
+         return MD_UNMET;
+     const char *owner, *path;
+-    while (batch->count < G_N_ELEMENTS(batch->nodes) &&
++    while (batch->count < BATCH_SIZE &&
+            g_variant_iter_next(it, "(&s&o)", &owner, &path)) {
+         if (strcmp(owner, s->owner))
+             return MD_REFUSED;
+         batch->nodes[batch->count].deferred_role = defer;
+         batch->nodes[batch->count++].path = path;
+     }
+-    batch->exhausted = batch->count < G_N_ELEMENTS(batch->nodes);
++    batch->exhausted = batch->count < BATCH_SIZE;
+     if (!batch->count)
+         return MD_UNMET;
+     return submit(s, batch, descend, NULL);
+@@ -622,6 +622,7 @@
+     g_free(s->parent_title);
+     g_free(s->toggle_path);
+     g_free(s->dialog_path);
++    g_strfreev(s->editor);
+     g_free(s->focus_path);
+     g_free(s->window);
+     g_free(s->title);
+@@ -1490,6 +1491,153 @@
+     q->changes = q->seen = NULL;
+     q->predicted = NULL;
+     return r;
++}
++
++static GVariant *editor_set(md_session *s) {
++    guint64 mask = HAS(UINT64_MAX, FOCUSED) | HAS(UINT64_MAX, MODAL) |
++                   HAS(UINT64_MAX, DEFUNCT) | HAS(UINT64_MAX, STALE);
++    gint32 states[] = {(gint32)mask, (gint32)(mask >> 32)};
++    gint32 roles[4] = {0};
++    GVariant *params = g_variant_new("((@aiia{ss}i@aiiasib)uib)",
++        g_variant_new_fixed_array(G_VARIANT_TYPE_INT32, states, 2, sizeof(gint32)),
++        ATSPI_Collection_MATCH_ANY, NULL, ATSPI_Collection_MATCH_ALL,
++        g_variant_new_fixed_array(G_VARIANT_TYPE_INT32, roles, 4, sizeof(gint32)),
++        ATSPI_Collection_MATCH_ANY, NULL, ATSPI_Collection_MATCH_ALL, FALSE,
++        ATSPI_Collection_SORT_ORDER_CANONICAL, 2, TRUE);
++    g_autoptr(GVariant) reply = call(s, s->owner, s->window, SPI "Collection", "GetMatches",
++                                     params, "(a(so))");
++    return reply ? g_variant_get_child_value(reply, 0) : NULL;
++}
++
++static int editor_edge(md_session *s, GVariant *list, const char *child) {
++    if (!list)
++        return failure(s);
++    if (g_variant_n_children(list) > 2048)
++        return MD_REFUSED;
++    GVariantIter it;
++    const char *owner, *path;
++    guint count = 0;
++    g_variant_iter_init(&it, list);
++    while (g_variant_iter_next(&it, "(&s&o)", &owner, &path)) {
++        if (strcmp(owner, s->owner))
++            return MD_REFUSED;
++        if (!strcmp(path, child))
++            ++count;
++    }
++    return count == 1 ? MD_OK : MD_STALE;
++}
++
++// The disposable editor build supports one web textbox with no modal.
++// Only paths schedule requests. Every observation checks the live set,
++// every ancestor and reverse edge, and the entire virtual page.
++static int editor_read(md_session *s, JsonBuilder *tree, const char *name, const char *value) {
++    uint64_t gen = s->generation;
++    if (!s->single_window || s->parent || !s->x)
++        return MD_REFUSED;
++    g_autoptr(GVariant) list = editor_set(s);
++    if (!list)
++        return failure(s);
++    if (g_variant_n_children(list) != 1)
++        return MD_REFUSED;
++    const char *owner, *path;
++    g_variant_get_child(list, 0, "(&s&o)", &owner, &path);
++    if (strcmp(owner, s->owner) || strlen(path) > 1024)
++        return MD_REFUSED;
++    if (s->editor && strcmp(s->editor[0], path))
++        return MD_STALE;
++    if (!tree && (!s->editor || gen != s->editor_gen))
++        return MD_STALE;
++    g_auto(GStrv) chain = s->editor ? g_strdupv(s->editor) : g_new0(char *, 50);
++    if (!s->editor)
++        chain[0] = g_strdup(path);
++    g_auto(Batch) batch = {0};
++    while (strcmp(chain[batch.count], s->window)) {
++        if (batch.count == G_N_ELEMENTS(batch.nodes))
++            return MD_REFUSED;
++        Node *node = &batch.nodes[batch.count];
++        node->path = chain[batch.count++];
++        if (batch.count > 1)
++            node->deferred_role = "";
++        if (s->editor)
++            continue;
++        g_autoptr(GVariant) parent = property(s, node->path, ACC, "Parent", G_VARIANT_TYPE("(so)"));
++        if (!parent)
++            return failure(s);
++        const char *up;
++        g_variant_get(parent, "(&s&o)", &owner, &up);
++        if (strcmp(owner, s->owner) || strlen(up) > 1024 ||
++            g_strv_contains((const char *const *)chain, up))
++            return MD_REFUSED;
++        chain[batch.count] = g_strdup(up);
++    }
++    if (!batch.count)
++        return MD_REFUSED;
++    g_autoptr(GVariant) roots = NULL;
++    int r = enumerate(s, &batch, TRUE, &roots);
++    if (r != MD_OK)
++        return r;
++    r = editor_edge(s, roots, chain[batch.count - 1]);
++    if (r != MD_OK)
++        return r;
++    gboolean document = FALSE;
++    g_autofree char *label = NULL;
++    for (guint i = 0; i < batch.count; ++i) {
++        Node *node = &batch.nodes[i];
++        guint32 id;
++        guint64 state;
++        g_autofree char *actual = NULL;
++        r = inspect(s, node, &id, &state, &actual);
++        if (r != MD_OK)
++            return r;
++        if (!HAS(state, SHOWING) || !HAS(state, VISIBLE) || HAS(state, MODAL) ||
++            !!HAS(state, FOCUSED) != (i == 0) || id == ATSPI_ROLE_PASSWORD_TEXT)
++            return MD_REFUSED;
++        if (!i) {
++            if (strcmp(kind(id), "textbox") || !HAS(state, EDITABLE) ||
++                !HAS(state, ENABLED) || !HAS(state, SENSITIVE))
++                return MD_REFUSED;
++            if (s->editor && s->editor_role != id)
++                return MD_STALE;
++            s->editor_role = id;
++            label = g_steal_pointer(&actual);
++        } else {
++            if (!node->children.reply)
++                return failure(s);
++            g_autoptr(GVariant) children_now = g_variant_get_child_value(node->children.reply, 0);
++            r = editor_edge(s, children_now, chain[i - 1]);
++            if (r != MD_OK)
++                return r;
++            document |= id == ATSPI_ROLE_DOCUMENT_WEB;
++        }
++    }
++    if (!document || (name && strcmp(name, label)))
++        return MD_REFUSED;
++    g_autofree char *page = NULL;
++    r = read_text(s, path, FALSE, &page);
++    if (r != MD_OK)
++        return r;
++    g_autoptr(GVariant) confirm = editor_set(s);
++    if (!confirm)
++        return failure(s);
++    if (!g_variant_equal(list, confirm))
++        return MD_STALE;
++    r = guard(s, gen);
++    if (r != MD_OK)
++        return r;
++    if (!tree)
++        return !strcmp(value, page) ? MD_OK : MD_UNMET;
++    json_builder_begin_object(tree);
++    json_builder_set_member_name(tree, "role");
++    json_builder_add_string_value(tree, "textbox");
++    json_builder_set_member_name(tree, "name");
++    json_builder_add_string_value(tree, label);
++    json_builder_set_member_name(tree, "value");
++    json_builder_add_string_value(tree, page);
++    json_builder_end_object(tree);
++    if (!s->editor)
++        s->editor = g_steal_pointer(&chain);
++    s->editor_gen = gen;
++    return MD_OK;
+ }
+
+ int32_t md_tree(md_session *s, char *out, uint32_t capacity, uint32_t *used) {
+@@ -1516,7 +1664,7 @@
+     uint64_t generation = s->generation;
+     Query q = {.tree = b, .tree_generation = s->transitions ? generation : 0};
+     json_builder_begin_array(b);
+-    r = scan(s, &q);
++    r = !g_strcmp0(g_getenv("MD_EDITOR_PILOT"), "1") ? editor_read(s, b, NULL, NULL) : scan(s, &q);
+     if (r != MD_OK)
+         return r;
+     s->web_modal = q.modal;
+@@ -1656,6 +1804,8 @@
+     int r = begin_read(s, 0, focused || pixels);
+     if (r != MD_OK)
+         return r;
++    if (!g_strcmp0(g_getenv("MD_EDITOR_PILOT"), "1") && !strcmp(role, "focused-textbox"))
++        return editor_read(s, NULL, name, expected);
+     gboolean cycle = !strcmp(role, "toggle-cycle");
+     const char *target = pixels ? "button" : paragraph ? "paragraph" :
+                          focused ? "textbox" : cycle ? "togglebutton" : role;
+--- a/platform/linux/internal.h
++++ b/platform/linux/internal.h
+@@ -26,6 +26,9 @@
+     GHashTable *edges;
+     PathPlan *paths;
+     WindowGraph *graph;
++    char **editor;
++    guint32 editor_role;
++    uint64_t editor_gen;
+     char *changed_path;
+     gint64 changed_at, bounds_at, burst_at;
+ };
