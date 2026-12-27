@@ -1,0 +1,94 @@
+{
+  "firefox cua": {
+    "passed": {
+      "n": 2,
+      "total_us": [
+        45583144,
+        45968063
+      ],
+      "workflow_us": [
+        17529136,
+        18809222
+      ],
+      "driver_cpu_ms": [
+        9640,
+        9750
+      ],
+      "rss_start_kib": [
+        47436,
+        47444
+      ],
+      "rss_end_kib": [
+        102768,
+        104736
+      ],
+      "tree_bytes": [
+        895,
+        895
+      ],
+      "startup_us": [
+        1568477,
+        1622503
+      ],
+      "launch_us": [
+        24134840,
+        25162497
+      ],
+      "read_us": [
+        10534792,
+        11636893
+      ]
+    },
+    "failed": {
+      "n": 0
+    },
+    "errors": {}
+  },
+  "firefox mako": {
+    "passed": {
+      "n": 0
+    },
+    "failed": {
+      "n": 2,
+      "total_us": [
+        37890945,
+        47641426
+      ],
+      "workflow_us": [
+        11017107,
+        20000886
+      ],
+      "driver_cpu_ms": [
+        2960,
+        4950
+      ],
+      "rss_start_kib": [
+        3632,
+        3640
+      ],
+      "rss_end_kib": [
+        5764,
+        8064
+      ],
+      "tree_bytes": [
+        3447,
+        5567
+      ],
+      "startup_us": [
+        7970,
+        8063
+      ],
+      "launch_us": [
+        25711604,
+        26698641
+      ],
+      "read_us": [
+        4859702,
+        6956855
+      ]
+    },
+    "errors": {
+      "RUN stale, cause none, verified 0": 2
+    }
+  }
+}

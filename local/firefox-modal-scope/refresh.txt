@@ -1,0 +1,392 @@
+cua.gz: OK
+smoke.py: OK
+firefox-esr	153.9.0esr-1~deb12u1
+linux-image-cloud-arm64	6.1.195-1
+qemu-system-arm	1:7.2+dfsg-7+deb12u18+b3
+2204684 blocks
+OBS proof cua:4172 e6b42f3ff606a4cddec969e360936b58fa55b08ac4c5ee40a0665ac534b583b0
+OBS event StateChanged other
+OBS scope End None 85 71 68 65 84 83 82 2
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS approved End 83
+OBS probe 83 0 1
+OBS probe 83 0 0
+OBS dispatch 84 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 116 1 1
+OBS probe 116 1 1
+OBS scope x None 85 71 68 65 84 83 82 2
+OBS approved x 116
+OBS probe 116 0 1
+OBS probe 116 0 0
+OBS dispatch 117 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 119 1 1
+OBS probe 119 1 1
+OBS scope Enter None 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS approved Enter 122
+OBS probe 122 0 1
+OBS probe 122 0 0
+OBS enter :1.1 /org/a11y/atspi/accessible/85 /org/a11y/atspi/accessible/65 /org/a11y/atspi/accessible/2
+OBS dispatch 123 1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/64 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/70 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/72 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/67 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/85 target=1 page=1 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/71 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/68 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 136 1 1
+OBS probe 136 1 1
+OBS scope opened None 104 102 101 65 84 83 82 2
+OBS scope y None 104 102 101 65 84 83 82 2
+OBS event StateChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS approved y 195
+OBS probe 195 0 1
+OBS probe 195 0 0
+OBS dispatch 196 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 198 1 1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/90 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/91 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/92 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/93 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/94 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/95 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/96 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/97 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/98 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/69 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/66 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS probe 198 1 1
+OBS scope Escape None 104 102 101 65 84 83 82 2
+OBS approved Escape 198
+OBS probe 198 0 1
+OBS probe 198 0 0
+OBS dispatch 199 1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 225 1 1
+OBS probe 225 1 1
+OBS scope returned None 160 157 155 65 84 83 82 2
+OBS after :1.1 /org/a11y/atspi/accessible/85 org.freedesktop.DBus.Error.UnknownObject
+OBS after :1.1 /org/a11y/atspi/accessible/65 document web
+OBS after :1.1 /org/a11y/atspi/accessible/2 frame
+OBS proof mako:4172 300f6086b36308b1f389f05288b31ed3e86ee2c5687483071c3c8b1fc9500dde
+OBS scope End None 85 71 68 65 84 83 82 2
+OBS event StateChanged other
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS approved End 84
+OBS probe 84 0 1
+OBS probe 84 0 0
+OBS dispatch 85 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 117 1 1
+OBS probe 117 1 1
+OBS scope x None 85 71 68 65 84 83 82 2
+OBS approved x 117
+OBS probe 117 0 1
+OBS probe 117 0 0
+OBS dispatch 118 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 120 1 1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/36 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS probe 120 1 1
+OBS scope Enter None 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS approved Enter 123
+OBS probe 123 0 1
+OBS probe 123 0 0
+OBS enter :1.1 /org/a11y/atspi/accessible/85 /org/a11y/atspi/accessible/65 /org/a11y/atspi/accessible/2
+OBS dispatch 124 1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/64 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/70 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/72 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/67 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/85 target=1 page=1 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/71 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/68 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 137 1 1
+OBS probe 137 1 1
+OBS scope opened None 104 102 101 65 84 83 82 2
+OBS scope y None 104 102 101 65 84 83 82 2
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/90 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/91 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/92 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/93 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/94 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/95 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/96 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/97 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/98 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/69 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/66 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event StateChanged other
+OBS event PropertyChange other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS approved y 195
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS after :1.1 /org/a11y/atspi/accessible/85 org.freedesktop.DBus.Error.UnknownObject
+OBS after :1.1 /org/a11y/atspi/accessible/65 document web
+OBS after :1.1 /org/a11y/atspi/accessible/2 frame
+OBS proof mako:8236 df86f142a6bb3f26e9401f3e7802855582671ddd0920139bcf8e221b86346407
+OBS proof cua:8236 343933c3457e037665d845b699bd01d538bf6096d72da52d81b0463d31746621

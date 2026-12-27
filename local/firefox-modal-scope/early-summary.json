@@ -1,0 +1,129 @@
+{
+  "firefox cua": {
+    "passed": {
+      "n": 1,
+      "total_us": [
+        49771206,
+        49771206
+      ],
+      "workflow_us": [
+        19035800,
+        19035800
+      ],
+      "driver_cpu_ms": [
+        9610,
+        9610
+      ],
+      "rss_start_kib": [
+        43340,
+        43340
+      ],
+      "rss_end_kib": [
+        89512,
+        89512
+      ],
+      "tree_bytes": [
+        738,
+        738
+      ],
+      "startup_us": [
+        3988504,
+        3988504
+      ],
+      "launch_us": [
+        25528698,
+        25528698
+      ],
+      "read_us": [
+        11474518,
+        11474518
+      ]
+    },
+    "failed": {
+      "n": 1,
+      "total_us": [
+        44530555,
+        44530555
+      ],
+      "workflow_us": [
+        10348730,
+        10348730
+      ],
+      "driver_cpu_ms": [
+        5890,
+        5890
+      ],
+      "rss_start_kib": [
+        43356,
+        43356
+      ],
+      "rss_end_kib": [
+        79092,
+        79092
+      ],
+      "tree_bytes": [
+        358,
+        358
+      ],
+      "startup_us": [
+        2063856,
+        2063856
+      ],
+      "launch_us": [
+        30467166,
+        30467166
+      ],
+      "read_us": [
+        6345582,
+        6345582
+      ]
+    },
+    "errors": {
+      "press_key failed": 1
+    }
+  },
+  "firefox mako": {
+    "passed": {
+      "n": 0
+    },
+    "failed": {
+      "n": 2,
+      "total_us": [
+        47971873,
+        60143100
+      ],
+      "workflow_us": [
+        1712793,
+        21471472
+      ],
+      "driver_cpu_ms": [
+        600,
+        5790
+      ],
+      "rss_start_kib": [
+        3624,
+        3640
+      ],
+      "rss_end_kib": [
+        5640,
+        6004
+      ],
+      "tree_bytes": [
+        0,
+        5386
+      ],
+      "startup_us": [
+        9527,
+        14277
+      ],
+      "launch_us": [
+        37421643,
+        43272256
+      ]
+    },
+    "errors": {
+      "bind timeout": 1,
+      "RUN stale, cause none, verified 0": 1
+    }
+  }
+}

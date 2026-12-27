@@ -1,0 +1,138 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -1,3 +1,4 @@
++#include <stdio.h>
+ #include <atspi/atspi-constants.h>
+ #include "internal.h"
+ #include <json-glib/json-glib.h>
+@@ -524,6 +525,7 @@
+ // A foreground-only Gecko experiment. TREE pins one path. A successful
+ // probe followed by a fresh mismatch is required for exactly one key.
+ typedef struct WebFocus {
++    guint step;
+     char *target, *document, *dialog, *name, *value, *page;
+     char **chain, **verified;
+     char *verified_modal, *verified_value;
+@@ -548,6 +550,14 @@
+     f->change = SAME_FIELD;
+ }
+
++// Only the subtree below the web document can change across a modal boundary.
++static char **anchor(char **chain, const char *doc) {
++    for (; chain && *chain; ++chain)
++        if (!strcmp(*chain, doc))
++            return chain;
++    return NULL;
++}
++
+ static void focus_event(WebFocus *f, const char *iface, const char *signal,
+                         const char *path, GVariant *params) {
+     // Do not start a verification traversal on the old page during
+@@ -582,7 +592,9 @@
+     g_variant_get(params, "((&s&o))", &owner, &removed);
+     if ((f->verified && g_strv_contains((const char *const *)f->verified, removed)) ||
+         (f->validating && g_strv_contains(f->validating, removed)) ||
+-        !g_strcmp0(removed, f->document) || !g_strcmp0(removed, f->page) ||
++        !g_strcmp0(removed, f->document) ||
++        (anchor(f->chain, f->document) &&
++         g_strv_contains((const char *const *)anchor(f->chain, f->document), removed)) ||
+         (f->change == SAME_FIELD && f->chain &&
+          g_strv_contains((const char *const *)f->chain, removed)))
+         f->lost = TRUE;
+@@ -650,6 +662,13 @@
+                        w->chain && g_strv_contains((const char *const *)w->chain, item),
+                        w->verified && g_strv_contains((const char *const *)w->verified, item),
+                        w->validating && g_strv_contains(w->validating, item), w->change, w->sent);
++        }
++        if (!strcmp(iface, SPI "Cache") && !strcmp(signal, "RemoveAccessible") &&
++            g_variant_is_of_type(params, G_VARIANT_TYPE("((so))"))) {
++            const char *owner;
++            g_variant_get(params, "((&s&o))", &owner, NULL);
++            if (strcmp(owner, s->owner))
++                w->lost = TRUE;
+         }
+         focus_event(s->web, iface, signal, path, params);
+         if (s->web->lost) {
+@@ -1693,8 +1712,11 @@
+     int r = begin_read(s, 0, FALSE);
+     if (r != MD_OK)
+         return r;
+-    if (s->web)
++    if (s->web) {
++        if (s->web->step >= 5 || (s->web->sent && !s->web->verified))
++            return MD_STALE;
+         clear_focus(s->web);
++    }
+     g_autoptr(JsonBuilder) b = json_builder_new();
+     uint64_t generation = s->generation;
+     Query q = {.tree = b, .tree_generation = (s->web || s->transitions) ? generation : 0};
+@@ -1882,10 +1904,14 @@
+     if (strcmp(owner, s->owner) || !g_strcmp0(path, modal))
+         return MD_REFUSED;
+     gboolean same = !strcmp(path, f->target) && !g_strcmp0(modal, f->dialog);
++    // Enter retires the page path even if every removal hint was missed.
++    // Escape can observe a new page field but can never authorize a sixth key.
++    if (f->page && !g_strcmp0(f->page, path))
++        return MD_STALE;
+     if (!same && !((f->change == OPEN_MODAL && !f->dialog && modal &&
+                     strcmp(path, f->target)) ||
+                    (f->change == CLOSE_MODAL && f->dialog && !modal &&
+-                    !g_strcmp0(path, f->page))))
++                    f->page && strcmp(path, f->target))))
+         return MD_STALE;
+
+     // Discover only the parent chain, then independently verify each
+@@ -1916,6 +1942,9 @@
+             return MD_REFUSED;
+         chain[batch.count] = g_strdup(up);
+     }
++    char **before = anchor(f->chain, f->document), **now = anchor(chain, f->document);
++    if (!before || !now || !g_strv_equal((const char *const *)before, (const char *const *)now))
++        return MD_STALE;
+     if (f->verified && g_strcmp0(f->verified_modal, modal))
+         return MD_STALE;
+     if (!batch.count)
+@@ -2134,6 +2163,25 @@
+     g_variant_get(id, "(&s)", &a);
+     return g_ascii_strcasecmp(a, "click") && g_ascii_strcasecmp(a, "press") ? MD_REFUSED : MD_OK;
+ }
++// Disposable guest only. Consume the harness decision before the final live read.
++// The private home is trusted fixture storage, not an application security boundary.
++static gboolean approved(md_session *s, const char *key) {
++    static const char *keys[] = {"End", "x", "Enter", "y", "Escape"};
++    WebFocus *f = s->web;
++    if (!f->chain || f->step >= G_N_ELEMENTS(keys) || strcmp(key, keys[f->step]) ||
++        (f->dialog != NULL) != (f->step >= 3) || (f->step && !f->verified))
++        return FALSE;
++    g_autofree char *file = g_build_filename(g_get_home_dir(), "decision", NULL);
++    g_autofree char *decision = NULL;
++    gsize size;
++    if (!g_file_get_contents(file, &decision, &size, NULL) || remove(file))
++        return FALSE;
++    g_autofree char *chain = g_strjoinv(" ", f->chain);
++    g_autofree char *expected = g_strdup_printf("%s %" G_GUINT64_FORMAT " %s %s %s",
++        key, f->generation, s->owner, f->dialog ? f->dialog : "-", chain);
++    return strlen(expected) == size && !memcmp(decision, expected, size);
++}
++
+ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const char *name,
+                 const char *value, int32_t x, int32_t y, int32_t x2, int32_t y2) {
+     if (!gen)
+@@ -2158,7 +2206,7 @@
+         if (op != MD_KEY)
+             return MD_UNSUPPORTED;
+         WebFocus *f = s->web;
+-        r = focus_read(s, NULL, NULL, TRUE);
++        r = approved(s, value) ? focus_read(s, NULL, NULL, TRUE) : MD_REFUSED;
+         f->matched = f->negative = FALSE;
+         if (r == MD_OK) {
+             g_clear_pointer(&f->verified, g_strfreev);
+@@ -2166,6 +2214,8 @@
+             g_clear_pointer(&f->verified_modal, g_free);
+             r = x_send(s, gen, op, value, x, y, x2, y2);
+             f->sent = r == MD_OK;
++            if (f->sent)
++                ++f->step;
+             if (r == MD_UNKNOWN)
+                 f->lost = TRUE;
+             if (f->sent && !strcmp(value, "Enter") && !f->dialog) {

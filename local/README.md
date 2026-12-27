@@ -8,10 +8,11 @@ For new comparisons, use the [paired performance gate](cu-perf-gate/). A sustain
 
 The [Firefox and VS Code matrix](desktop-matrix/) and [follow-up investigation](desktop-verification/) use offline guest sessions. In the three complete follow-up matrices, Mako verified 0/6 tasks in each application and CUA verified 6/6 in each. One additional container was lost and its outcomes are unknown. A separate Firefox trace completed once. Keep the verification experiments isolated. A visible edit alone cannot confirm which target received the action.
 
-Two later studies kept the adapter changes in disposable builds.
+Later studies kept the adapter changes in disposable builds.
 
 * [Firefox](firefox-continuity/) completed 0/10 Mako workflows against 10/10 CUA across five paired pilots. In the last two attempts, Enter opened the dialog, but the worker could not verify continuity of the original page. It stopped without replaying Enter.
 * A separate [Firefox lifetime trace](firefox-lifetime/) confirmed that opening the dialog removed the original textbox from AT-SPI in one trial. The document and frame remained accessible. In the other trial, the worker stopped before sending Enter. Mako completed 0/2 and CUA 1/2. These observations do not establish the cause of the earlier failures.
+* The [Firefox dialog experiment](firefox-modal-scope/) retired the original textbox and separately approved the dialog in a trusted fixture. Mako completed 1/6 workflows and CUA 4/6 across three variants. In the last variant each completed one case on opposite seeds. The other Mako case stopped before typing into the dialog. The fixture cannot distinguish an identical substitute already present at first observation.
 * [VS Code](vscode-continuity/) verified both Mako edits in the final pair of cases. Mako and CUA each saved one file correctly on opposite seeds. The other Mako save stopped on stale state. No seed yielded a matched completion time.
 
 * In the [VS Code Save follow-up](vscode-save-proof/), both drivers completed two fresh cases with exact file checks. Neither paired run needed a refresh during Save. A separate controlled trial showed that refreshing a stale observation before dispatch allowed exactly one Save. This experiment recognizes two fixture titles. The initial diagnostic failed its focus audit and remains in the record.
