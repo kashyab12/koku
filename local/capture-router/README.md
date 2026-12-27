@@ -102,3 +102,13 @@ portable checks under ASan/UBSan. Also verified GCC 12, Xvfb and software
 Vulkan. Windows, live ScreenCaptureKit, hardware Vulkan and PipeWire were
 not exercised. This is a shared-host kernel pilot with no comparable agent
 task or CUA measurement. It cannot establish end-to-end speedup.
+
+## PipeWire frame example
+
+Run `sh local/capture-router/pipewire.sh` in disposable Debian Linux with
+g++, libspa-0.2-dev, libdrm-dev, libvulkan-dev, glslang-tools and
+mesa-vulkan-drivers. The example passes generated, host-resident
+[PipeWire frames](../pipewire-capture/) through the router and checks
+sequence, dimensions, truncation, edge tiles and output bounds. It assumes
+the caller already verified both frames belong to the same authorized
+window generation. Live callbacks and direct DMA-BUF import remain untested.
