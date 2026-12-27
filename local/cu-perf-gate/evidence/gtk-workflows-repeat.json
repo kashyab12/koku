@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "tasks": [
+    "edit",
+    "calc",
+    "dialog",
+    "buttons"
+  ],
+  "kind": "real",
+  "scope": "component",
+  "source": "local/real-apps/gtk-workflows-repeat.jsonl sha256 778f1c624d4033bf479ee4ca93a2833549dd77bd8d8bddc504b2ed459c87e90f",
+  "revision": "c7c494e plus GTK CPU changes, archived at f9ba8a7",
+  "fixture": "Mousepad and Galculator on private ARM64 Debian Xvfb",
+  "method": "real-apps/session.sh and flows.py, independent app effects, ABBA",
+  "cua_version": "0.86.1-nightly.20261225.51723782266",
+  "pin_verified": true,
+  "cua_sha256": "b1250a39e215b1cce2c0cfe7c6c310e8db33b91ada12e353d49ed12a97348790",
+  "rows_sha256": "d7dba393eff36711669370fb2b6a2dd8ef7c63ef5328806ab29fff1e624b31fd",
+  "controls": "absent",
+  "load": "unknown",
+  "equivalent": true,
+  "independent": true,
+  "units": {
+    "wall_ms": "sum of driver calls excluding setup and effect checks",
+    "cpu_ms": "driver processes through effect checks, 10 ms ticks",
+    "final_rss_bytes": "driver RSS at final sample, shared pages may overlap"
+  },
+  "sessions": [
+    {
+      "id": "AB",
+      "pairs": 1,
+      "first": "cua"
+    },
+    {
+      "id": "BA",
+      "pairs": 1,
+      "first": "mako"
+    }
+  ]
+}

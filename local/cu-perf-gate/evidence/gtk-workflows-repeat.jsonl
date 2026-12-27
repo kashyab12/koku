@@ -1,0 +1,16 @@
+{"v":1,"task":"edit","session":"AB","pair":1,"arm":"cua","order":1,"status":"verified","wall_ms":190.808,"cpu_ms":50,"final_rss_bytes":77967360}
+{"v":1,"task":"calc","session":"AB","pair":1,"arm":"cua","order":1,"status":"verified","wall_ms":343.248,"cpu_ms":70,"final_rss_bytes":75218944}
+{"v":1,"task":"dialog","session":"AB","pair":1,"arm":"cua","order":1,"status":"verified","wall_ms":359.396,"cpu_ms":90,"final_rss_bytes":86499328}
+{"v":1,"task":"buttons","session":"AB","pair":1,"arm":"cua","order":1,"status":"verified","wall_ms":567.417,"cpu_ms":100,"final_rss_bytes":75821056}
+{"v":1,"task":"edit","session":"AB","pair":1,"arm":"mako","order":2,"status":"verified","wall_ms":210.547,"cpu_ms":60,"final_rss_bytes":6291456}
+{"v":1,"task":"calc","session":"AB","pair":1,"arm":"mako","order":2,"status":"verified","wall_ms":1432.275,"cpu_ms":250,"final_rss_bytes":6287360}
+{"v":1,"task":"dialog","session":"AB","pair":1,"arm":"mako","order":2,"status":"verified","wall_ms":640.623,"cpu_ms":130,"final_rss_bytes":8003584}
+{"v":1,"task":"buttons","session":"AB","pair":1,"arm":"mako","order":2,"status":"verified","wall_ms":1531.998,"cpu_ms":340,"final_rss_bytes":6299648}
+{"v":1,"task":"edit","session":"BA","pair":1,"arm":"mako","order":1,"status":"verified","wall_ms":152.419,"cpu_ms":60,"final_rss_bytes":6266880}
+{"v":1,"task":"calc","session":"BA","pair":1,"arm":"mako","order":1,"status":"verified","wall_ms":1473.366,"cpu_ms":290,"final_rss_bytes":6299648}
+{"v":1,"task":"dialog","session":"BA","pair":1,"arm":"mako","order":1,"status":"verified","wall_ms":654.478,"cpu_ms":140,"final_rss_bytes":7974912}
+{"v":1,"task":"buttons","session":"BA","pair":1,"arm":"mako","order":1,"status":"verified","wall_ms":1753.323,"cpu_ms":710,"final_rss_bytes":6279168}
+{"v":1,"task":"edit","session":"BA","pair":1,"arm":"cua","order":2,"status":"verified","wall_ms":193.558,"cpu_ms":70,"final_rss_bytes":76693504}
+{"v":1,"task":"calc","session":"BA","pair":1,"arm":"cua","order":2,"status":"verified","wall_ms":378.06,"cpu_ms":100,"final_rss_bytes":76398592}
+{"v":1,"task":"dialog","session":"BA","pair":1,"arm":"cua","order":2,"status":"verified","wall_ms":411.363,"cpu_ms":110,"final_rss_bytes":83922944}
+{"v":1,"task":"buttons","session":"BA","pair":1,"arm":"cua","order":2,"status":"verified","wall_ms":608.857,"cpu_ms":110,"final_rss_bytes":74469376}

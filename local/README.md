@@ -2,6 +2,8 @@
 
 Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measurement rules](scorecard/). It separates incomplete workflows, small pilots and repeated comparisons.
 
+For new comparisons, use the [paired performance gate](cu-perf-gate/). A sustained 10× result requires at least three independent sessions of 20 or more verified pairs each. Both median and p95 must clear 10× in every session under isolated, equivalent, end-to-end conditions with passing controls. Evaluate CPU and memory separately.
+
 The [X11 capture study](linux-gpu/) compares elapsed time for forced reads and damage-driven observation on a private display. Vulkan ran in software. Hardware modes require a matching device.
 
 The [editor startup study](task-startup/) compares readiness events with full observations. Inspect the incomplete sessions before interpreting timing differences.
