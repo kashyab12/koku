@@ -2,6 +2,8 @@
 
 Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measurement rules](scorecard/). It separates incomplete workflows, small pilots and repeated comparisons.
 
+The [office application tests](office-matrix/) check saved and reopened documents in Writer and jEdit. The separate Swing Notes fixture tests a standard text control. Both batches include unsuccessful trials.
+
 The [Windows stream experiment](windows-stream/README.md) compares CPU and Vulkan processing on a cooperating renderer before presentation. Windows Graphics Capture did not provide a usable frame on the private desktop.
 
 The [macOS incremental probe study](mac-delta/README.md) measures repeated checks of one field. The opt-in reader can miss silent sibling changes until refresh. Keep it disabled for action workflows.
