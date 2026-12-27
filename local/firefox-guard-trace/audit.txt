@@ -1,0 +1,25 @@
+screens 22 distinct slips 6
+launch 6 / 6
+bind 6 / 6
+End 6 / 6
+x 4 / 6
+Enter 2 / 4
+y 2 / 2
+Escape 2 / 2
+final 2 / 6
+exit decoy Counter({'intact': 6})
+events in failed call Counter({('PropertyChange', '000', 'generation'): 2, ('other', '000', '-'): 2, ('ChildrenChanged', '111', 'validating'): 1})
+8763 RUN unknown, cause stale, verified 0 audits 1 events 52 first action failure ['32', '2', 'verify', '2', '118', '121', '-3', 'final', '0', 'invalidated']
+events in failed call Counter({('PropertyChange', '000', 'generation'): 1})
+2459 RUN unknown, cause stale, verified 0 audits 2 events 87 first action failure ['53', '3', 'verify', '2', '136', '137', '-3', 'final', '0', 'confirm.count']
+events in failed call Counter({('PropertyChange', '000', 'generation'): 43})
+7146 RUN stale, cause none, verified 0 audits 2 events 108 first action failure ['44', '3', 'send', '0', '123', '166', '-3', 'final.guard', '0', 'guard.generation']
+OBS stop phase=send issued=123 latest=123 result=-3
+4938 pass audits 5 events 202 first action failure None
+OBS discarded y 147 192 approved True
+events in failed call Counter({('PropertyChange', '000', 'generation'): 2, ('other', '000', '-'): 2, ('ChildrenChanged', '111', 'validating'): 1})
+3629 RUN stale, cause none, verified 0 audits 1 events 51 first action failure ['37', '2', 'send', '0', '116', '119', '-3', 'final.guard', '0', 'guard.generation']
+OBS stop phase=send issued=116 latest=116 result=-3
+5814 pass audits 5 events 192 first action failure None
+OBS discarded Enter 118 121 approved True
+Counter({'events': 692, 'wait': 260, 'verify': 36, 'pre': 20, 'negative': 20, 'send': 20, 'delivered': 18})

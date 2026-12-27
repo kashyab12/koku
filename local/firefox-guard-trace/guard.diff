@@ -1,0 +1,943 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -12,6 +12,79 @@
+ #define REG SPI "Registry"
+ #define HAS(bits, state) ((bits) & (UINT64_C(1) << ATSPI_STATE_##state))
+ #define LIMIT 65536
++
++#define bad guard_failure
++// Single disposable worker. Only fixed labels and counters survive a callback.
++typedef struct {
++    guint64 entry, exit;
++    const char *phase, *site, *reason;
++    guint key, ordinal, depth;
++    int result;
++} Sample;
++typedef struct {
++    guint64 generation;
++    guint sample, issued, verified, validating, key;
++    const char *kind, *cause;
++} Notice;
++static struct {
++    Sample samples[256], *active;
++    Notice events[4096], *current;
++    guint n, m, excess, dropped, probe[6][3];
++} logbook;
++
++__attribute__((visibility("hidden"))) gboolean guard_failure(const char *label) {
++    Sample *a = logbook.active;
++    if (a && !a->reason)
++        a->reason = label;
++    return TRUE;
++}
++#define FAIL(label, expr) ((expr) && bad(label))
++static void site(const char *label, guint depth) {
++    Sample *a = logbook.active;
++    if (a && !a->reason) {
++        a->site = label;
++        a->depth = depth;
++    }
++}
++static gboolean cause(const char *label) {
++    if (logbook.current && strcmp(logbook.current->cause, "loss.owner"))
++        logbook.current->cause = label;
++    return TRUE;
++}
++#define SOURCE(label, expr) ((expr) && cause(label))
++
++static gboolean mismatch(GVariant *a, GVariant *b) {
++    gsize n = g_variant_n_children(a);
++    if (n != g_variant_n_children(b))
++        return bad("confirm.count");
++    for (gsize i = 0; i < n; ++i) {
++        const char *x, *y, *p, *q;
++        g_variant_get_child(a, i, "(&s&o)", &x, &p);
++        g_variant_get_child(b, i, "(&s&o)", &y, &q);
++        if (strcmp(x, y))
++            return bad(i+1 == n ? "confirm.target.owner" : "confirm.modal.owner");
++        if (strcmp(p, q))
++            return bad(i+1 == n ? "confirm.target.path" : "confirm.modal.path");
++    }
++    return bad("confirm.encoding");
++}
++
++static void flush_log(void) {
++    for (guint i = 0; i < logbook.n; ++i) {
++        Sample *a = &logbook.samples[i];
++        fprintf(stderr, "OBS G %u %u %s %u %lu %lu %d %s %u %s\n",
++                i+1, a->key, a->phase, a->ordinal, a->entry, a->exit, a->result,
++                a->site, a->depth, a->reason ? a->reason : "-");
++    }
++    for (guint i = 0; i < logbook.m; ++i) {
++        Notice *e = &logbook.events[i];
++        fprintf(stderr, "OBS E %u %u %lu %s %u%u%u %s\n",
++                e->sample, e->key, e->generation, e->kind, e->issued,
++                e->verified, e->validating, e->cause);
++    }
++    fprintf(stderr, "OBS overflow %u %u\n", logbook.excess, logbook.dropped);
++    memset(&logbook, 0, sizeof logbook);
++}
+
+ // Disposable, single worker. Only trace from md_open to its return.
+ static _Thread_local gint64 start;
+@@ -207,7 +280,7 @@
+     const char *owner, *path;
+     while (batch->count < G_N_ELEMENTS(batch->nodes) &&
+            g_variant_iter_next(it, "(&s&o)", &owner, &path)) {
+-        if (strcmp(owner, s->owner))
++        if (FAIL("fetch.owner", strcmp(owner, s->owner)))
+             return MD_REFUSED;
+         batch->nodes[batch->count].deferred_role = defer;
+         batch->nodes[batch->count++].path = path;
+@@ -221,15 +294,18 @@
+ static int decode_state(GVariant *words, guint64 *state) {
+     gsize n;
+     const guint32 *p = g_variant_get_fixed_array(words, &n, sizeof *p);
+-    if (n < 2)
++    if (FAIL("state.short", n < 2))
+         return MD_UNKNOWN;
+     *state = p[0] | ((guint64)p[1] << 32);
+-    if (HAS(*state, DEFUNCT) || HAS(*state, STALE))
++    if (FAIL("defunct", HAS(*state, DEFUNCT)) ||
++        FAIL("stale", HAS(*state, STALE)))
+         return MD_REFUSED;
+     return MD_OK;
+ }
+ static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, char **name) {
+-    if (!node->role.reply || !node->state.reply || (!node->deferred_role && !node->name.reply))
++    if (FAIL("role.reply", !node->role.reply) ||
++        FAIL("state.reply", !node->state.reply) ||
++        FAIL("name.reply", (!node->deferred_role && !node->name.reply)))
+         return failure(s);
+     g_variant_get(node->role.reply, "(u)", role);
+     g_autoptr(GVariant) words = g_variant_get_child_value(node->state.reply, 0);
+@@ -247,14 +323,14 @@
+             return MD_OK;
+         g_autoptr(GVariant) live =
+             property(s, node->path, ACC, "Name", G_VARIANT_TYPE_STRING);
+-        if (!live)
++        if (FAIL("live.name", !live))
+             return failure(s);
+         *name = g_variant_dup_string(live, NULL);
+         return valid(*name) ? MD_OK : MD_REFUSED;
+     }
+     g_autoptr(GVariant) v = NULL;
+     g_variant_get(node->name.reply, "(v)", &v);
+-    if (!g_variant_is_of_type(v, G_VARIANT_TYPE_STRING))
++    if (FAIL("name.type", !g_variant_is_of_type(v, G_VARIANT_TYPE_STRING)))
+         return MD_UNKNOWN;
+     *name = g_variant_dup_string(v, NULL);
+     return valid(*name) ? MD_OK : MD_REFUSED;
+@@ -267,7 +343,7 @@
+     if (r != MD_OK)
+         return r;
+     g_autoptr(GVariant) reply = roots.reply;
+-    if (!reply)
++    if (FAIL("roots.reply", !reply))
+         return failure(s);
+     *list = g_variant_get_child_value(reply, 0);
+     return MD_OK;
+@@ -294,9 +370,9 @@
+     } else {
+         list = children(s, s->owner, ROOT);
+     }
+-    if (!list)
++    if (FAIL("top.list", !list))
+         return failure(s);
+-    if (g_variant_n_children(list) > 256)
++    if (FAIL("top.limit", g_variant_n_children(list) > 256))
+         return MD_REFUSED;
+     // The disappearing dialog may already be defunct. Until the parent is
+     // alone there is no positive close result, so don't query dying objects.
+@@ -341,8 +417,9 @@
+         gboolean is_dialog = role == ATSPI_ROLE_DIALOG || role == ATSPI_ROLE_FILE_CHOOSER;
+         gboolean is_frame = role == ATSPI_ROLE_FRAME || role == ATSPI_ROLE_WINDOW;
+         if (modal) {
+-            if (!is_dialog || dialog || !(s->flags & MD_ALLOW_FOREGROUND) ||
+-                (!pair && (mode != BIND || strcmp(name, s->title))))
++            if (FAIL("top.dialog", !is_dialog) || FAIL("top.duplicate", dialog) ||
++                FAIL("top.flags", !(s->flags & MD_ALLOW_FOREGROUND)) ||
++                (!pair && (FAIL("top.mode", mode != BIND) || FAIL("top.title", strcmp(name, s->title)))))
+                 return MD_REFUSED;
+             dialog = g_strdup(path);
+             dialog_active = HAS(state, ACTIVE) && HAS(state, VISIBLE) && HAS(state, SHOWING);
+@@ -362,8 +439,10 @@
+         const char *target = mode == TITLE || mode == OPENED ? expected : s->title;
+         if (strcmp(name, target))
+             continue;
+-        if (found || (!is_frame && !modal) || !HAS(state, VISIBLE) ||
+-            (foreground && !HAS(state, ACTIVE)))
++        if (FAIL("window.duplicate", found) ||
++            FAIL("window.role", (!is_frame && !modal)) ||
++            FAIL("window.visible", !HAS(state, VISIBLE)) ||
++            FAIL("window.active", (foreground && !HAS(state, ACTIVE))))
+             return MD_REFUSED;
+         found = g_strdup(path);
+     }
+@@ -397,7 +476,7 @@
+             return MD_REFUSED;
+     }
+     if (mode != BIND)
+-        return found && !strcmp(found, s->window) ? MD_OK : MD_STALE;
++    return !FAIL("window.missing", !found) && !FAIL("window.path", strcmp(found, s->window)) ? MD_OK : MD_STALE;
+     if (!found)
+         return MD_UNMET;
+     if (dialog) {
+@@ -553,6 +632,64 @@
+     gboolean matched, negative, sent, trace, lost;
+     enum { SAME_FIELD, OPEN_MODAL, CLOSE_MODAL } change;
+ } WebFocus;
++static guint key_number(WebFocus *f) {
++    return MIN(5u, f->step + !f->sent);
++}
++static Sample *begin_sample(md_session *s, const char *phase) {
++    if (!s || !s->web || logbook.active)
++        return NULL;
++    if (logbook.n == G_N_ELEMENTS(logbook.samples)) {
++        ++logbook.excess;
++        return NULL;
++    }
++    WebFocus *f = s->web;
++    guint key = key_number(f), ordinal = 0;
++    if (!strcmp(phase, "probe")) {
++        guint index = f->sent ? 2 : !!f->matched;
++        phase = index == 2 ? "verify" : index ? "negative" : "pre";
++        ordinal = ++logbook.probe[key][index];
++    }
++    Sample *a = &logbook.samples[logbook.n++];
++    *a = (Sample){.key=key, .entry=s->generation, .phase=phase, .ordinal=ordinal, .site="entry"};
++    logbook.active = a;
++    return a;
++}
++static int end_sample(md_session *s, Sample *a, int result) {
++    if (a) {
++        a->exit = s->generation;
++        a->result = result;
++        logbook.active = NULL;
++    }
++    return result;
++}
++
++static void notice(md_session *s, const char *iface, const char *signal,
++                   const char *path, GVariant *params, gboolean outside) {
++    logbook.current = NULL;
++    if (logbook.m == G_N_ELEMENTS(logbook.events)) {
++        ++logbook.dropped;
++        return;
++    }
++    WebFocus *f = s->web;
++    static const char *const known[] = {"PropertyChange", "ChildrenChanged", "StateChanged",
++        "TextChanged", "TextCaretMoved", "BoundsChanged", "RemoveAccessible"};
++    const char *kind = "other";
++    for (guint i = 0; i < G_N_ELEMENTS(known); ++i)
++        if (!strcmp(signal, known[i]))
++            kind = known[i];
++    if (!strcmp(iface, SPI "Cache") && !strcmp(signal, "RemoveAccessible") &&
++        g_variant_is_of_type(params, G_VARIANT_TYPE("((so))")))
++        g_variant_get(params, "((&s&o))", NULL, &path);
++    Notice *e = &logbook.events[logbook.m++];
++    *e = (Notice){s->generation, logbook.active ? logbook.n : 0,
++        f->chain && g_strv_contains((const char *const *)f->chain, path),
++        f->verified && g_strv_contains((const char *const *)f->verified, path),
++        f->validating && g_strv_contains(f->validating, path), key_number(f), kind,
++        outside ? "filtered" : !strcmp(iface, BUS) ? "bus" :
++        g_str_has_prefix(iface, SPI "Event.") || (s->edges && !strcmp(iface, SPI "Cache"))
++        ? "generation" : "-"};
++    logbook.current = e;
++}
+
+ static gboolean retired(WebFocus *f, char **chain) {
+     for (; f->retired && chain && *chain; ++chain)
+@@ -595,10 +732,10 @@
+             f->hinted = TRUE;
+     }
+     if (f->validating && g_str_has_prefix(iface, SPI "Event.")) {
+-        if (strcmp(iface, SPI "Event.Object") || !strcmp(signal, "StateChanged") ||
+-            g_strv_contains(f->validating, path) ||
+-            (strcmp(signal, "PropertyChange") && strcmp(signal, "ChildrenChanged") &&
+-             strcmp(signal, "TextChanged") && strcmp(signal, "TextCaretMoved")))
++        if (SOURCE("nonobject", strcmp(iface, SPI "Event.Object")) ||
++            SOURCE("state", !strcmp(signal, "StateChanged")) ||
++            SOURCE("validating", g_strv_contains(f->validating, path)) ||
++            SOURCE("other", (strcmp(signal, "PropertyChange") && strcmp(signal, "ChildrenChanged") && strcmp(signal, "TextChanged") && strcmp(signal, "TextCaretMoved"))))
+             f->invalidated = TRUE;
+     }
+     if (f->trace && g_str_has_prefix(iface, SPI "Event."))
+@@ -609,6 +746,7 @@
+     if (strcmp(iface, SPI "Cache") || strcmp(signal, "RemoveAccessible"))
+         return;
+     if (!g_variant_is_of_type(params, G_VARIANT_TYPE("((so))"))) {
++        cause("loss.malformed");
+         f->lost = TRUE;
+         return;
+     }
+@@ -617,13 +755,11 @@
+     if (!f->retired)
+         f->retired = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+     g_hash_table_add(f->retired, g_strdup(removed));
+-    if ((f->verified && g_strv_contains((const char *const *)f->verified, removed)) ||
+-        (f->validating && g_strv_contains(f->validating, removed)) ||
+-        !g_strcmp0(removed, f->document) ||
+-        (anchor(f->chain, f->document) &&
+-         g_strv_contains((const char *const *)anchor(f->chain, f->document), removed)) ||
+-        (f->change == SAME_FIELD && f->chain &&
+-         g_strv_contains((const char *const *)f->chain, removed)))
++    if (SOURCE("loss.verified", (f->verified && g_strv_contains((const char *const *)f->verified, removed))) ||
++        SOURCE("loss.validating", (f->validating && g_strv_contains(f->validating, removed))) ||
++        SOURCE("loss.document", !g_strcmp0(removed, f->document)) ||
++        SOURCE("loss.anchor", (anchor(f->chain, f->document) && g_strv_contains((const char *const *)anchor(f->chain, f->document), removed))) ||
++        SOURCE("loss.issued", (f->change == SAME_FIELD && f->chain && g_strv_contains((const char *const *)f->chain, removed))))
+         f->lost = TRUE;
+ }
+
+@@ -673,6 +809,7 @@
+     if (s->web) {
+         gboolean outside = outside_chain(s, iface, signal, path, params);
+         WebFocus *f = s->web;
++        notice(s, iface, signal, path, params, outside);
+         if (f->trace && !strcmp(signal, "PropertyChange")) {
+             const char *detail = "?";
+             if (g_variant_is_of_type(params, G_VARIANT_TYPE("(siiva{sv})")))
+@@ -686,6 +823,7 @@
+         if (outside) {
+             if (s->web->trace)
+                 g_printerr("OBS off-chain %s\n", signal);
++            logbook.current = NULL;
+             return;
+         }
+         WebFocus *w = s->web;
+@@ -706,10 +844,11 @@
+             g_variant_is_of_type(params, G_VARIANT_TYPE("((so))"))) {
+             const char *owner;
+             g_variant_get(params, "((&s&o))", &owner, NULL);
+-            if (strcmp(owner, s->owner))
++            if (SOURCE("loss.owner", strcmp(owner, s->owner)))
+                 w->lost = TRUE;
+         }
+         focus_event(s->web, iface, signal, path, params);
++        logbook.current = NULL;
+         if (s->web->lost) {
+             if (s->web->trace && !s->lost)
+                 g_printerr("OBS lost pinned object\n");
+@@ -769,18 +908,18 @@
+ int guard(md_session *s, uint64_t gen) {
+     if (!s)
+         return MD_REFUSED;
+-    if (g_cancellable_is_cancelled(s->cancel))
++    if (FAIL("cancel.before", g_cancellable_is_cancelled(s->cancel)))
+         return MD_CANCELLED;
+     for (int i = 0; i < 64 && g_main_context_iteration(s->context, FALSE); ++i)
+-        if (i == 63)
++        if (FAIL("drain.limit", i == 63))
+             return MD_STALE;
+-    if (g_cancellable_is_cancelled(s->cancel))
++    if (FAIL("cancel.after", g_cancellable_is_cancelled(s->cancel)))
+         return MD_CANCELLED;
+-    if (s->lost)
++    if (FAIL("session.lost", s->lost))
+         return MD_STALE;
+-    if (g_dbus_connection_is_closed(s->bus))
++    if (FAIL("bus.closed", g_dbus_connection_is_closed(s->bus)))
+         return MD_UNKNOWN;
+-    return gen && gen != s->generation ? MD_STALE : MD_OK;
++    return FAIL("guard.generation", gen && gen != s->generation) ? MD_STALE : MD_OK;
+ }
+ void md_cancel(md_session *s) {
+     if (s) {
+@@ -824,6 +963,7 @@
+     g_free(s->window);
+     g_free(s->title);
+     g_free(s->owner);
++    flush_log();
+     g_free(s);
+ }
+ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out) {
+@@ -832,7 +972,7 @@
+     *out = NULL;
+     if (pid <= 0 || !valid(title) || !*title || (flags & ~MD_ALLOW_FOREGROUND))
+         return MD_REFUSED;
+-    start = g_get_monotonic_time();
++    start = 0;
+     TRACE("begin flags=%u", flags);
+     md_session *s = g_new0(md_session, 1);
+     s->cancel = g_cancellable_new();
+@@ -905,7 +1045,7 @@
+             return MD_UNSUPPORTED;
+         }
+         s->web = g_new0(WebFocus, 1);
+-        s->web->trace = !g_strcmp0(g_getenv("MD_LINUX_FOCUS_TRACE"), "1");
++        s->web->trace = FALSE;
+     }
+     start = 0;
+     *out = s;
+@@ -915,7 +1055,12 @@
+     *(gboolean *)data = TRUE;
+     return G_SOURCE_REMOVE;
+ }
++static int32_t recorded_wait(md_session *s, uint64_t after, uint32_t ms, uint64_t *generation);
+ int32_t md_wait(md_session *s, uint64_t after, uint32_t ms, uint64_t *generation) {
++    Sample *a = begin_sample(s, "wait");
++    return end_sample(s, a, recorded_wait(s, after, ms, generation));
++}
++static int32_t recorded_wait(md_session *s, uint64_t after, uint32_t ms, uint64_t *generation) {
+     if (!s || !generation)
+         return MD_REFUSED;
+     gboolean expired = FALSE;
+@@ -927,7 +1072,7 @@
+         *generation = s->generation;
+         if (s->generation > after)
+             break;
+-        if (!ms || expired) {
++        if (FAIL("wait.zero", !ms) || FAIL("wait.expired", expired)) {
+             r = MD_TIMEOUT;
+             break;
+         }
+@@ -1020,7 +1165,7 @@
+         return MD_OK;
+     }
+     g_variant_get(r, "(s)", value);
+-    if (!valid(*value))
++    if (FAIL("text.invalid", !valid(*value)))
+         return MD_REFUSED;
+     if (**value)
+         return MD_OK;
+@@ -1029,26 +1174,28 @@
+     // Bound the exact range and reject a length change during that read.
+     g_autoptr(GVariant) count =
+         property(s, path, SPI "Text", "CharacterCount", G_VARIANT_TYPE_INT32);
+-    if (!count)
++    if (FAIL("count.reply", !count))
+         return failure(s);
+     gint32 n = g_variant_get_int32(count);
+-    if (n < 0 || n > LIMIT)
++    if (FAIL("count.negative", n < 0) ||
++        FAIL("count.limit", n > LIMIT))
+         return MD_REFUSED;
+     if (!n)
+         return MD_OK;
+     g_autoptr(GVariant) exact =
+         call(s, s->owner, path, SPI "Text", "GetText", g_variant_new("(ii)", 0, n), "(s)");
+-    if (!exact)
++    if (FAIL("range.reply", !exact))
+         return failure(s);
+     g_clear_pointer(value, g_free);
+     g_variant_get(exact, "(s)", value);
+-    if (!valid(*value) || g_utf8_strlen(*value, -1) != n)
++    if (FAIL("range.invalid", !valid(*value)) ||
++        FAIL("range.length", g_utf8_strlen(*value, -1) != n))
+         return MD_REFUSED;
+     g_autoptr(GVariant) after =
+         property(s, path, SPI "Text", "CharacterCount", G_VARIANT_TYPE_INT32);
+-    if (!after)
++    if (FAIL("recount.reply", !after))
+         return failure(s);
+-    return g_variant_get_int32(after) == n ? MD_OK : MD_STALE;
++    return FAIL("count.changed", g_variant_get_int32(after) != n) ? MD_STALE : MD_OK;
+ }
+ // GTK's bridge marshals role, name, state, parent, index and child count on
+ // GetItems. Keep that reply for this scan only. The persistent index holds
+@@ -1438,12 +1585,14 @@
+     return MD_OK;
+ }
+ int begin_read(md_session *s, uint64_t gen, gboolean foreground) {
++    site("begin", 0);
+     int r = guard(s, gen);
+     if (r != MD_OK)
+         return r;
+-    if (foreground && !(s->flags & MD_ALLOW_FOREGROUND))
++    if (FAIL("foreground", foreground && !(s->flags & MD_ALLOW_FOREGROUND)))
+         return MD_REFUSED;
+     s->deadline = g_get_monotonic_time() + 5 * G_TIME_SPAN_SECOND;
++    site("window", 0);
+     return top(s, CURRENT, foreground, NULL);
+ }
+ // Borrow a small previous traversal only to schedule requests. Rebuild the
+@@ -1904,73 +2053,88 @@
+ }
+
+ static int edge(md_session *s, GVariant *list, const char *child) {
+-    if (!list)
++    if (FAIL("edge.reply", !list))
+         return failure(s);
+-    if (g_variant_n_children(list) > 2048)
++    if (FAIL("edge.limit", g_variant_n_children(list) > 2048))
+         return MD_REFUSED;
+     GVariantIter it;
+     const char *owner, *path;
+     guint count = 0;
+     g_variant_iter_init(&it, list);
+     while (g_variant_iter_next(&it, "(&s&o)", &owner, &path)) {
+-        if (strcmp(owner, s->owner))
++        if (FAIL("edge.owner", strcmp(owner, s->owner)))
+             return MD_REFUSED;
+         if (!strcmp(path, child))
+             ++count;
+     }
+-    return count == 1 ? MD_OK : MD_STALE;
++    return count == 1 ? MD_OK : (bad(count ? "edge.duplicate" : "edge.missing"), MD_STALE);
+ }
+
+ static int focus_read(md_session *s, const char *name, const char *expected, gboolean dispatch) {
+     WebFocus *f = s->web;
+-    if (!f->generation || f->lost || s->parent || !s->single_window)
++    site("focus", 0);
++    if (FAIL("unissued", !f->generation) ||
++        FAIL("focus.lost", f->lost) ||
++        FAIL("parent", s->parent) ||
++        FAIL("multiwindow", !s->single_window))
+         return MD_STALE;
+-    if (!f->sent && f->generation != s->generation)
++    if (FAIL("issued.generation", !f->sent && f->generation != s->generation))
+         return MD_STALE;
+-    if (dispatch && (!f->matched || !f->negative || f->sent))
++    if (dispatch && (FAIL("unmatched", !f->matched) ||
++        FAIL("positive", !f->negative) ||
++        FAIL("sent", f->sent)))
+         return MD_REFUSED;
+     // A successful wait only schedules a new observation. It cannot
+     // replace the worker's generation or authorize any input.
++    site("hint", 0);
+     while (f->sent && !f->hinted) {
+         gint64 left = s->deadline - g_get_monotonic_time();
+-        if (left < 1000)
++        if (FAIL("hint.deadline", left < 1000))
+             return MD_TIMEOUT;
+         uint64_t current;
+         int status = md_wait(s, s->generation, left / 1000, &current);
+-        if (status != MD_OK)
++        if (FAIL("hint.wait", status != MD_OK))
+             return status;
+     }
++    site("search", 0);
+     g_autoptr(GVariant) list = focus_set(s);
+-    if (!list)
++    if (FAIL("focus.reply", !list))
+         return failure(s);
+     guint count = g_variant_n_children(list);
+-    if (!count || count > 2)
++    if (FAIL("focus.empty", !count) ||
++        FAIL("focus.ambiguous", count > 2))
+         return MD_REFUSED;
+     const char *owner, *path, *modal = NULL;
+     // Canonical order puts the dialog before its descendant.
+     if (count == 2) {
+         g_variant_get_child(list, 0, "(&s&o)", &owner, &modal);
+-        if (strcmp(owner, s->owner))
++        if (FAIL("modal.owner", strcmp(owner, s->owner)))
+             return MD_REFUSED;
+     }
+     g_variant_get_child(list, count - 1, "(&s&o)", &owner, &path);
+-    if (strcmp(owner, s->owner) || !g_strcmp0(path, modal))
++    if (FAIL("target.owner", strcmp(owner, s->owner)) ||
++        FAIL("same.modal", !g_strcmp0(path, modal)))
+         return MD_REFUSED;
+     gboolean same = !strcmp(path, f->target) && !g_strcmp0(modal, f->dialog);
+     // Enter retires the page path even if every removal hint was missed.
+     // Escape can observe a new page field but can never authorize a sixth key.
+-    if (f->page && !g_strcmp0(f->page, path))
++    if (FAIL("page.retired", f->page && !g_strcmp0(f->page, path)))
+         return MD_STALE;
+     if (!same && !((f->change == OPEN_MODAL && !f->dialog && modal &&
+                     strcmp(path, f->target)) ||
+                    (f->change == CLOSE_MODAL && f->dialog && !modal &&
+                     f->page && strcmp(path, f->target))))
+-        return MD_STALE;
++        return (bad(f->change == OPEN_MODAL ?
++                    (f->dialog ? "open.from.modal" : !modal ? "open.no.modal" : "open.same.target") :
++                    f->change == CLOSE_MODAL ?
++                    (!f->dialog ? "close.from.page" : modal ? "close.modal" :
++                     !f->page ? "close.page" : "close.same.target") :
++                    (strcmp(path, f->target) ? "target.changed" : "modal.changed")), MD_STALE);
+
+     // Discover only the parent chain, then independently verify each
+     // reverse edge, state and role with live replies from that owner.
+     char **plan = f->verified ? f->verified : same ? f->chain : NULL;
+-    if (plan && strcmp(plan[0], path))
++    if (FAIL("plan.target", plan && strcmp(plan[0], path)))
+         return MD_STALE;
+     g_auto(GStrv) chain = plan ? g_strdupv(plan) : g_new0(char *, BATCH_SIZE + 1);
+     g_auto(Batch) batch = {0};
+@@ -1978,7 +2142,8 @@
+         chain[0] = g_strdup(path);
+     while (strcmp(chain[batch.count], s->window)) {
+         const char *here = chain[batch.count];
+-        if (batch.count == BATCH_SIZE || strlen(here) > 1024)
++        if (FAIL("chain.limit", batch.count == BATCH_SIZE) ||
++            FAIL("path.limit", strlen(here) > 1024))
+             return MD_REFUSED;
+         Node *n = &batch.nodes[batch.count++];
+         n->path = here;
+@@ -1986,30 +2151,37 @@
+             n->deferred_role = "";
+         if (plan)
+             continue;
++        site("parent", 0);
+         g_autoptr(GVariant) parent = property(s, here, ACC, "Parent", G_VARIANT_TYPE("(so)"));
+-        if (!parent)
++        if (FAIL("parent.reply", !parent))
+             return failure(s);
+         const char *up;
+         g_variant_get(parent, "(&s&o)", &owner, &up);
+-        if (strcmp(owner, s->owner) || g_strv_contains((const char *const *)chain, up))
++        if (FAIL("parent.owner", strcmp(owner, s->owner)) ||
++            FAIL("cycle", g_strv_contains((const char *const *)chain, up)))
+             return MD_REFUSED;
+         chain[batch.count] = g_strdup(up);
+     }
+     char **before = anchor(f->chain, f->document), **now = anchor(chain, f->document);
+-    if (!before || !now || !g_strv_equal((const char *const *)before, (const char *const *)now))
++    if (FAIL("issued.anchor", !before) ||
++        FAIL("live.anchor", !now) ||
++        FAIL("anchor.changed", !g_strv_equal((const char *const *)before, (const char *const *)now)))
+         return MD_STALE;
+-    if (f->verified && g_strcmp0(f->verified_modal, modal))
++    if (FAIL("verified.modal", f->verified && g_strcmp0(f->verified_modal, modal)))
+         return MD_STALE;
+-    if (!batch.count)
+-        return MD_REFUSED;
++    if (FAIL("empty.batch", !batch.count))
++        return MD_REFUSED;
++    site("before.batch", 0);
+     int r = guard(s, f->sent ? 0 : f->generation);
+     if (r != MD_OK)
+         return r;
+
+     g_autoptr(GVariant) roots = NULL;
++    site("enumerate", 0);
+     r = enumerate(s, &batch, TRUE, &roots);
+     if (r != MD_OK)
+         return r;
++    site("root.edge", 0);
+     r = edge(s, roots, chain[batch.count - 1]);
+     if (r != MD_OK)
+         return r;
+@@ -2019,75 +2191,98 @@
+         guint32 id;
+         guint64 state;
+         g_autofree char *actual = NULL;
++        site("node", i);
+         r = inspect(s, node, &id, &state, &actual);
+         if (r != MD_OK)
+             return r;
+-        if (!HAS(state, SHOWING) || !HAS(state, VISIBLE) ||
+-            !!HAS(state, FOCUSED) != (i == 0) || id == ATSPI_ROLE_PASSWORD_TEXT)
++        if (FAIL("hidden", !HAS(state, SHOWING)) ||
++            FAIL("invisible", !HAS(state, VISIBLE)) ||
++            FAIL("focus", !!HAS(state, FOCUSED) != (i == 0)) ||
++            FAIL("password", id == ATSPI_ROLE_PASSWORD_TEXT))
+             return MD_REFUSED;
+-        if (!i && same && id != f->role)
++        if (FAIL("role.changed", !i && same && id != f->role))
+             return MD_STALE;
+-        if (i == 0 && (strcmp(kind(id), "textbox") || !HAS(state, EDITABLE) ||
+-                       !HAS(state, SENSITIVE) || !HAS(state, ENABLED) ||
+-                       HAS(state, READ_ONLY) || strcmp(actual, f->name) ||
+-                       (name && strcmp(actual, name))))
++        if (i == 0 && (FAIL("kind", strcmp(kind(id), "textbox")) ||
++            FAIL("editable", !HAS(state, EDITABLE)) ||
++            FAIL("sensitive", !HAS(state, SENSITIVE)) ||
++            FAIL("enabled", !HAS(state, ENABLED)) ||
++            FAIL("readonly", HAS(state, READ_ONLY)) ||
++            FAIL("issued.name", strcmp(actual, f->name)) ||
++            FAIL("requested.name", (name && strcmp(actual, name)))))
+             return MD_REFUSED;
+         if (HAS(state, MODAL)) {
+-            if (dialog || id != ATSPI_ROLE_DIALOG || g_strcmp0(node->path, modal) ||
+-                !HAS(state, ENABLED) || !HAS(state, SENSITIVE) ||
+-                strcmp(chain[i + 1], f->document))
++            if (FAIL("duplicate.modal", dialog) ||
++                FAIL("modal.role", id != ATSPI_ROLE_DIALOG) ||
++                FAIL("modal.path", g_strcmp0(node->path, modal)) ||
++                FAIL("modal.enabled", !HAS(state, ENABLED)) ||
++                FAIL("modal.sensitive", !HAS(state, SENSITIVE)) ||
++                FAIL("modal.parent", strcmp(chain[i + 1], f->document)))
+                 return MD_REFUSED;
+             dialog = TRUE;
+         }
+         if (id == ATSPI_ROLE_DOCUMENT_WEB) {
+-            if (document || strcmp(node->path, f->document))
++            if (FAIL("duplicate.document", document) ||
++                FAIL("document.path", strcmp(node->path, f->document)))
+                 return MD_STALE;
+             document = TRUE;
+         }
+-        if (!node->children.reply)
++        if (FAIL("children.reply", !node->children.reply))
+             return failure(s);
+         if (i) {
+             g_autoptr(GVariant) nested = g_variant_get_child_value(node->children.reply, 0);
++            site("reverse.edge", i);
+             r = edge(s, nested, chain[i - 1]);
+             if (r != MD_OK)
+                 return r;
+         }
+     }
+-    if (!document || dialog != (modal != NULL))
++    site("structure", 0);
++    if (FAIL("missing.document", !document) ||
++        FAIL("modal.presence", dialog != (modal != NULL)))
+         return MD_REFUSED;
+     // No generation can change before a send. After a send, the worker
+     // independently requires a generation-stable positive probe. Reject
+     // changes on the live chain while reading its text, and check the
+     // entire focus/modal set again even if notifications were dropped.
++    site("before.text", 0);
+     r = guard(s, f->sent ? 0 : f->generation);
+     if (r != MD_OK)
+         return r;
+     f->validating = (const char *const *)chain;
+     f->invalidated = FALSE;
+     g_autofree char *text = NULL;
++    site("text", 0);
+     r = read_text(s, path, FALSE, &text);
+     // No notification may cross the final search and the X11 guard.
+     if (dispatch)
+         f->sealed = TRUE;
++    site("confirm", 0);
+     g_autoptr(GVariant) confirm = r == MD_OK ? focus_set(s) : NULL;
+-    if (r == MD_OK)
++    if (r == MD_OK) {
++        site("x.validate", 0);
+         r = x_validate(s, TRUE);
+-    if (r == MD_OK)
++    }
++    if (r == MD_OK) {
++        site("final.guard", 0);
+         r = guard(s, f->sent ? 0 : f->generation);
++    }
+     f->validating = NULL;
+     if (r != MD_OK)
+         return r;
+-    if (!confirm)
++    site("final", 0);
++    if (FAIL("confirm.reply", !confirm))
+         return failure(s);
+-    if (retired(f, chain) || f->invalidated || !g_variant_equal(list, confirm))
++    if (FAIL("retired", retired(f, chain)) || FAIL("invalidated", f->invalidated) ||
++        (!g_variant_equal(list, confirm) && mismatch(list, confirm)))
+         return MD_STALE;
+-    if (f->lost || !s->single_window)
++    if (FAIL("lost.final", f->lost) ||
++        FAIL("multiwindow.final", !s->single_window))
+         return MD_STALE;
+-    if (g_get_monotonic_time() >= s->deadline)
++    if (FAIL("deadline", g_get_monotonic_time() >= s->deadline))
+         return MD_TIMEOUT;
+     if (!f->sent) {
+         g_autofree char *digest = g_compute_checksum_for_string(G_CHECKSUM_SHA256, text, -1);
+-        if (strcmp(f->value, digest))
++        if (FAIL("digest", strcmp(f->value, digest)))
+             return MD_STALE;
+         if (dispatch)
+             return MD_OK;
+@@ -2095,9 +2290,9 @@
+         if (!strcmp(text, expected))
+             f->matched = TRUE;
+     }
+-    if (f->sent && f->change != SAME_FIELD && same)
++    if (FAIL("transition.pending", f->sent && f->change != SAME_FIELD && same))
+         return MD_UNMET;
+-    if (strcmp(text, expected))
++    if (FAIL("expected.text", strcmp(text, expected)))
+         return MD_UNMET;
+     if (f->sent && !f->verified) {
+         f->verified = g_steal_pointer(&chain);
+@@ -2107,10 +2302,18 @@
+     return MD_OK;
+ }
+
++static int32_t recorded_probe(md_session *s, const char *role, const char *name, const char *expected);
+ int32_t md_probe(md_session *s, const char *role, const char *name, const char *expected) {
+-    if (!valid(role) || !*role || !valid(name) || (expected && !valid(expected)))
+-        return MD_REFUSED;
+-    if (s && s->web && strcmp(role, "focused-textbox"))
++    Sample *a = begin_sample(s, "probe");
++    return end_sample(s, a, recorded_probe(s, role, name, expected));
++}
++static int32_t recorded_probe(md_session *s, const char *role, const char *name, const char *expected) {
++    if (FAIL("role.invalid", !valid(role)) ||
++        FAIL("role.empty", !*role) ||
++        FAIL("name.invalid", !valid(name)) ||
++        FAIL("expected.invalid", (expected && !valid(expected))))
++        return MD_REFUSED;
++    if (s && s->web && FAIL("role.unsupported", strcmp(role, "focused-textbox")))
+         return MD_UNSUPPORTED;
+     if (!strcmp(role, "window-title") || !strcmp(role, "active-dialog") ||
+         !strcmp(role, "dialog-closed")) {
+@@ -2134,7 +2337,7 @@
+     gboolean focused = paragraph || !strcmp(role, "focused-textbox");
+     if (!strcmp(role, "paragraph") && expected)
+         return MD_REFUSED;
+-    if (focused && !expected)
++    if (FAIL("expected.missing", focused && !expected))
+         return MD_REFUSED;
+     int r = begin_read(s, 0, focused || pixels);
+     if (r != MD_OK)
+@@ -2221,30 +2424,43 @@
+ static gboolean approved(md_session *s, const char *key) {
+     static const char *keys[] = {"End", "x", "Enter", "y", "Escape"};
+     WebFocus *f = s->web;
+-    if (!f->chain || f->step >= G_N_ELEMENTS(keys) || strcmp(key, keys[f->step]) ||
+-        (f->dialog != NULL) != (f->step >= 3) || (f->step && !f->verified))
++    if (FAIL("approval.chain", !f->chain) ||
++        FAIL("approval.step", f->step >= G_N_ELEMENTS(keys)) ||
++        FAIL("approval.key", strcmp(key, keys[f->step])) ||
++        FAIL("approval.dialog", (f->dialog != NULL) != (f->step >= 3)) ||
++        FAIL("approval.verified", (f->step && !f->verified)))
+         return FALSE;
+     g_autofree char *file = g_build_filename(g_get_home_dir(), "decision", NULL);
+     g_autofree char *decision = NULL;
+     gsize size;
+-    if (!g_file_get_contents(file, &decision, &size, NULL) || remove(file))
++    if (FAIL("approval.read", !g_file_get_contents(file, &decision, &size, NULL)) ||
++        FAIL("approval.remove", remove(file)))
+         return FALSE;
+     g_autofree char *chain = g_strjoinv(" ", f->chain);
+     g_autofree char *expected = g_strdup_printf("%s %" G_GUINT64_FORMAT " %s %s %s",
+         key, f->generation, s->owner, f->dialog ? f->dialog : "-", chain);
+-    return strlen(expected) == size && !memcmp(decision, expected, size);
+-}
+-
++    return !FAIL("approval.size", strlen(expected) != size) && !FAIL("approval.content", memcmp(decision, expected, size));
++}
++
++static int32_t recorded_send(md_session *s, uint64_t gen, int32_t op, const char *role, const char *name,
++                const char *value, int32_t x, int32_t y, int32_t x2, int32_t y2);
+ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const char *name,
+                 const char *value, int32_t x, int32_t y, int32_t x2, int32_t y2) {
+-    if (!gen)
++    Sample *a = begin_sample(s, "send");
++    return end_sample(s, a, recorded_send(s, gen, op, role, name, value, x, y, x2, y2));
++}
++static int32_t recorded_send(md_session *s, uint64_t gen, int32_t op, const char *role, const char *name,
++                const char *value, int32_t x, int32_t y, int32_t x2, int32_t y2) {
++    if (FAIL("generation.zero", !gen))
+         return MD_STALE;
+-    if (op < MD_PRESS || op > MD_MOVE)
++    if (FAIL("op.low", op < MD_PRESS) ||
++        FAIL("op.high", op > MD_MOVE))
+         return MD_UNSUPPORTED;
+     gboolean press = op == MD_PRESS, insert = op == MD_TEXT;
+-    if ((op == MD_SET || insert || op == MD_KEY) && !valid(value))
+-        return MD_REFUSED;
+-    if (s && s->parent && (op != MD_KEY || strcmp(value, "Escape")))
++    if ((op == MD_SET || insert || op == MD_KEY) && FAIL("value.invalid", !valid(value)))
++        return MD_REFUSED;
++    if (s && s->parent && (FAIL("parent.op", op != MD_KEY) ||
++        FAIL("parent.key", strcmp(value, "Escape"))))
+         return MD_REFUSED;
+     if (press || op == MD_SET) {
+         if (!valid(role) || !valid(name) || !*name)
+@@ -2256,9 +2472,10 @@
+     if (r != MD_OK)
+         return r;
+     if (s->web) {
+-        if (op != MD_KEY)
++        if (FAIL("op.key", op != MD_KEY))
+             return MD_UNSUPPORTED;
+         WebFocus *f = s->web;
++        site("approval", 0);
+         gboolean decision = approved(s, value);
+         r = decision ? focus_read(s, NULL, NULL, TRUE) : MD_REFUSED;
+         if (f->trace)
+@@ -2268,6 +2485,7 @@
+             g_clear_pointer(&f->verified, g_strfreev);
+             g_clear_pointer(&f->verified_value, g_free);
+             g_clear_pointer(&f->verified_modal, g_free);
++            site("x.send", 0);
+             r = x_send(s, gen, op, value, x, y, x2, y2);
+             f->sent = r == MD_OK;
+             if (f->sent)
+--- a/platform/linux/x11.c
++++ b/platform/linux/x11.c
+@@ -142,15 +142,20 @@
+            a->map_state == XCB_MAP_STATE_VIEWABLE && owned(x, x->id, &parent) &&
+            owned(x, w, &child) && parent && parent == child;
+ }
++__attribute__((visibility("hidden"))) gboolean guard_failure(const char *);
++#define FAIL(label, expr) ((expr) && guard_failure(label))
+ int x_validate(md_session *s, gboolean foreground) {
+     XTarget *x = s->x;
+-    if (!x)
+-        return MD_UNSUPPORTED;
+-    if (destroyed(x) || !matches(x, x->id, s->title))
++    if (FAIL("x.missing", !x))
++        return MD_UNSUPPORTED;
++    if (FAIL("x.destroyed", destroyed(x)) ||
++        FAIL("x.identity", !matches(x, x->id, s->title)))
+         return MD_STALE;
+     g_autofree xcb_get_window_attributes_reply_t *a =
+         xcb_get_window_attributes_reply(x->c, xcb_get_window_attributes(x->c, x->id), NULL);
+-    if (!a || a->override_redirect || a->map_state != XCB_MAP_STATE_VIEWABLE)
++    if (FAIL("x.reply", !a) ||
++        FAIL("x.override", a->override_redirect) ||
++        FAIL("x.map", a->map_state != XCB_MAP_STATE_VIEWABLE))
+         return MD_REFUSED;
+     xcb_screen_iterator_t screens = xcb_setup_roots_iterator(xcb_get_setup(x->c));
+     gboolean bgra = FALSE;
+@@ -168,15 +173,16 @@
+             }
+         }
+     }
+-    if (!bgra)
++    if (FAIL("x.visual", !bgra))
+         return MD_UNSUPPORTED;
+     if (foreground) {
+         g_autofree xcb_get_input_focus_reply_t *f =
+             xcb_get_input_focus_reply(x->c, xcb_get_input_focus(x->c), NULL);
+-        if (!f || (f->focus != x->id && !proxy(x, f->focus)))
++        if (FAIL("x.focus.reply", !f) ||
++            FAIL("x.focus", (f->focus != x->id && !proxy(x, f->focus))))
+             return MD_REFUSED;
+     }
+-    return destroyed(x) ? MD_STALE : MD_OK;
++    return FAIL("x.destroyed.final", destroyed(x)) ? MD_STALE : MD_OK;
+ }
+
+ static int capture(md_session *s, uint8_t *out, uint32_t capacity, uint32_t *width,
+@@ -287,7 +293,8 @@
+     XTarget *x = s->x;
+     g_auto(GStrv) parts = g_strsplit(chord, "+", 6);
+     int n = g_strv_length(parts);
+-    if (!n || n > 5)
++    if (FAIL("key.empty", !n) ||
++        FAIL("key.length", n > 5))
+         return MD_UNSUPPORTED;
+     uint16_t state = 0;
+     for (int i = 0; i < n - 1; i++) {
+@@ -296,7 +303,8 @@
+                   : !strcmp(parts[i], "Alt")   ? XCB_MOD_MASK_1
+                   : !strcmp(parts[i], "Meta")  ? XCB_MOD_MASK_4
+                                                : 0;
+-        if (!mod || (mod & state))
++        if (FAIL("key.modifier", !mod) ||
++            FAIL("key.repeated", (mod & state)))
+             return MD_UNSUPPORTED;
+         state |= mod;
+     }
+@@ -316,20 +324,21 @@
+     for (size_t i = 0; i < G_N_ELEMENTS(keys); i++)
+         if (!strcmp(name, keys[i].name))
+             symbol = keys[i].key;
+-    if (!symbol)
++    if (FAIL("key.symbol", !symbol))
+         return MD_UNSUPPORTED;
+     xcb_key_symbols_t *table = xcb_key_symbols_alloc(x->c);
+-    if (!table)
++    if (FAIL("key.table", !table))
+         return MD_UNKNOWN;
+     g_autofree xcb_keycode_t *codes = xcb_key_symbols_get_keycode(table, symbol);
+     uint8_t code = codes && xcb_key_symbols_get_keysym(table, codes[0], 0) == symbol ? codes[0] : 0;
+     xcb_key_symbols_free(table);
+-    if (!code)
++    if (FAIL("key.code", !code))
+         return MD_UNSUPPORTED;
+     int r = guard(s, gen);
+     if (r != MD_OK)
+         return r;
+-    return emit(x, XCB_KEY_PRESS, code, state, 0, 0) && emit(x, XCB_KEY_RELEASE, code, state, 0, 0)
++    return !FAIL("key.press", !emit(x, XCB_KEY_PRESS, code, state, 0, 0)) &&
++           !FAIL("key.release", !emit(x, XCB_KEY_RELEASE, code, state, 0, 0))
+                ? MD_OK
+                : MD_UNKNOWN;
+ }

@@ -10,6 +10,8 @@ The [eight-case Firefox reliability test](firefox-reliability-set/) varied the f
 
 A [review of the same 16 records](firefox-verify-window/) found that both unverified sends matched on the first read and returned stale on the second. The logs identify events between those reads but omit which check failed. Both outcomes remain unknown.
 
+A [separate six-profile diagnostic](firefox-guard-trace/report.md) recorded which check failed first. Two workflows completed. Two stopped before sending the next key because the window state had changed. Two stopped after sending a key because the driver received a child-change event along the textbox path during verification or the second focus and dialog query returned a different number of matches. No action was replayed. These traces cannot explain the earlier eight cases retroactively.
+
 The [Firefox and VS Code matrix](desktop-matrix/) and [follow-up investigation](desktop-verification/) use offline guest sessions. In the three complete follow-up matrices, Mako verified 0/6 tasks in each application and CUA verified 6/6 in each. One additional container was lost and its outcomes are unknown. A separate Firefox trace completed once. Keep the verification experiments isolated. A visible edit alone cannot confirm which target received the action.
 
 Later studies kept the adapter changes in disposable builds.
