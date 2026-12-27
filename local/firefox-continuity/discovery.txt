@@ -1,0 +1,33 @@
+OBS toolkit Gecko count 1 single 1
+OBS node 0 role 79 state 413475019136 status 1
+OBS node 1 role 85 state 275968950528 status 1
+OBS node 2 role 87 state 275968950528 status 1
+OBS node 3 role 95 state 276002507008 status 1
+OBS node 4 role 28 state 1124600064 status 1
+OBS node 5 role 49 state 1124598016 status 1
+OBS node 6 role 39 state 1124598016 status 1
+OBS toolkit Gecko count 1 single 1
+OBS node 0 role 79 state 413508573568 status 1
+OBS node 1 role 85 state 276002504960 status 1
+OBS node 2 role 87 state 276002504960 status 1
+OBS node 3 role 95 state 276002507008 status 1
+OBS node 4 role 28 state 1124600064 status 1
+OBS node 5 role 49 state 1124598016 status 1
+OBS node 6 role 39 state 1124598016 status 1
+OBS toolkit Gecko count 1 single 1
+OBS node 0 role 79 state 413508573568 status 1
+OBS node 1 role 85 state 276002504960 status 1
+OBS node 2 role 87 state 276002504960 status 1
+OBS node 3 role 95 state 276002507008 status 1
+OBS node 4 role 28 state 1124600064 status 1
+OBS node 5 role 49 state 1124598016 status 1
+OBS node 6 role 39 state 1124598016 status 1
+OBS toolkit Gecko count 1 single 1
+OBS node 0 role 79 state 413508573568 status 1
+OBS node 1 role 85 state 276002504960 status 1
+OBS node 2 role 87 state 276002504960 status 1
+OBS node 3 role 95 state 276002507008 status 1
+OBS node 4 role 28 state 1124600064 status 1
+OBS node 5 role 49 state 1124598016 status 1
+OBS node 6 role 39 state 1124598016 status 1
+END mako 4172

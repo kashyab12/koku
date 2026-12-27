@@ -1,0 +1,21 @@
+END cua 4172
+OBS proof cua:4172 b0f2d95c26a9eac4377f02f8548a1b1d7f9d03474ea05e4c4e534f9e8a1f5429
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS probe 81 0 1
+OBS probe 81 0 0
+OBS event StateChanged other
+OBS dispatch 82 -3
+END mako 4172
+OBS proof mako:4172 7dc56c8fe99e606f75abd79979c97a330a2602d9344547809d45f297f9f4fa28
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+END mako 8236
+OBS proof mako:8236 b98d521ec1fef30e54afea15634d5bfc511c80f30a6b40d682bec6c33c954b97
+END cua 8236
+OBS proof cua:8236 e5f30b2e222a90b7d9d283cf5d39289d04a0a3704f1753355942de4e024b1cfd

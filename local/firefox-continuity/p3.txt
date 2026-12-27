@@ -1,0 +1,52 @@
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event StateChanged other
+END mako 4172
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event PropertyChange other
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS probe 115 0 1
+OBS probe 115 0 0
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS stop 1804 -3
+OBS dispatch 117 -3
+END mako 8236

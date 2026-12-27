@@ -1,0 +1,77 @@
+END cua 4172
+OBS proof cua:4172 7c055182972be84226dd58f0f2ccb3553f70dc3dccae66c081aa522799cdac57
+OBS event StateChanged other
+OBS event StateChanged other
+OBS off-chain StateChanged
+OBS probe 81 0 -3
+END mako 4172
+OBS proof mako:4172 7fae3a1171704d33a22a759f011d85d7ea65a752f1a337add9380351cdd1c525
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS probe 81 0 1
+OBS probe 81 0 0
+OBS dispatch 82 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 114 1 1
+OBS probe 114 1 1
+OBS probe 114 0 1
+OBS probe 114 0 0
+OBS dispatch 115 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 117 1 1
+OBS probe 117 1 1
+OBS probe 117 0 1
+OBS probe 117 0 0
+OBS dispatch 118 1
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS probe 132 1 -3
+END mako 8236
+OBS proof mako:8236 156114b2344e7fb5e01efc08d46eda021c05ed41c1b4189e9389e13655a11150
+END cua 8236
+OBS proof cua:8236 c5114269caf69dcacf3aafe3afe1490290ee2a4f2223b72e77585cbd35208eaf

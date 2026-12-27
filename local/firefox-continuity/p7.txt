@@ -1,0 +1,268 @@
+END cua 4172
+OBS proof cua:4172 98f04e56dd189400a75bd80db2c1a5d4b77ba08b7898332d6b020c5bdefd68f3
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS probe 115 0 1
+OBS probe 115 0 0
+OBS dispatch 116 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 118 1 1
+OBS probe 118 1 1
+OBS probe 118 0 1
+OBS probe 118 0 0
+OBS dispatch 119 1
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 132 1 1
+OBS probe 132 1 1
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS probe 135 0 1
+OBS probe 135 0 0
+OBS dispatch 136 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 138 1 1
+OBS probe 138 1 1
+OBS event PropertyChange other
+OBS probe 139 0 -3
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS probe 115 0 1
+OBS probe 115 0 0
+OBS dispatch 116 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 118 1 1
+OBS probe 118 1 1
+OBS probe 118 0 1
+OBS probe 118 0 0
+OBS dispatch 119 1
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 132 1 1
+OBS probe 132 1 1
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS probe 135 0 1
+OBS probe 135 0 0
+OBS dispatch 136 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 138 1 1
+OBS probe 138 1 1
+OBS event PropertyChange other
+OBS probe 139 0 -3
+END mako 4172
+OBS proof mako:4172 8447c969d3dcee5c60e180e5075388db81a21a0b738211d5ec7049e29d70a3d3
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event PropertyChange other
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS probe 115 0 1
+OBS probe 115 0 0
+OBS dispatch 116 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 118 1 1
+OBS probe 118 1 1
+OBS probe 118 0 1
+OBS probe 118 0 0
+OBS event ChildrenChanged other
+OBS dispatch 119 -3
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event PropertyChange other
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS probe 115 0 1
+OBS probe 115 0 0
+OBS dispatch 116 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 118 1 1
+OBS probe 118 1 1
+OBS probe 118 0 1
+OBS probe 118 0 0
+OBS event ChildrenChanged other
+OBS dispatch 119 -3
+END mako 8236
+OBS proof mako:8236 c776c52bb5d9530a82e363fd961ed2924292e80e7b3af4a5b4446675c5c71e4d
+END cua 8236
+OBS proof cua:8236 c589566c4c5abe14b7381818cc203b250c7e3ca434dff82d2c4930b924935cfe

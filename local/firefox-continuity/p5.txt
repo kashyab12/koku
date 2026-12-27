@@ -1,0 +1,25 @@
+END cua 4172
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS probe 84 0 1
+OBS event StateChanged other
+OBS stop 1900 -3
+OBS probe 85 0 -3
+END mako 4172
+OBS event ChildrenChanged other
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS probe 84 0 1
+OBS probe 84 0 0
+OBS dispatch 85 1
+OBS stop 1900 -2
+OBS probe 85 1 -2
+END mako 8236
+END cua 8236
