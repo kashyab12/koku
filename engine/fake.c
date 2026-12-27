@@ -3,7 +3,7 @@
 #endif
 // Deterministic v1 adapter. A probe can inspect the send count even after
 // uncertain delivery. No desktop APIs or user files.
-#include "../include/md_driver.h"
+#include "../include/md_exact.h"
 #include <stdatomic.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -29,6 +29,22 @@ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out
     (*out)->gen = 0x20000000000001ULL;
     return MD_OK;
 }
+#ifdef MD_FAKE_EXACT
+int32_t md_validate_exact_v1(md_session *s, uint64_t window, uint64_t birth, uint64_t lifetime) {
+    return s->fault == 11 || window != 0x10000000000001ULL || birth != 0x20000000000002ULL ||
+        lifetime != 0x8000000000000003ULL ? MD_STALE : MD_OK;
+}
+int32_t md_open_exact_v1(int32_t pid, const char *title, uint32_t flags,
+                         uint64_t window, uint64_t birth, uint64_t lifetime,
+                         md_session **out) {
+    *out = NULL;
+    int32_t r = md_open(pid, title, flags, out);
+    if (r != MD_OK) return r;
+    r = md_validate_exact_v1(*out, window, birth, lifetime);
+    if (r != MD_OK) { md_close(*out); *out = NULL; }
+    return r;
+}
+#endif
 void md_close(md_session *s) { free(s); }
 void md_cancel(md_session *s) { atomic_store(&s->cancelled, 1); }
 int32_t md_wait(md_session *s, uint64_t after, uint32_t timeout, uint64_t *gen) {
@@ -68,6 +84,7 @@ static void overrun(void) {
 int32_t md_probe(md_session *s, const char *role, const char *name, const char *expected) {
     if (atomic_load(&s->cancelled)) return MD_CANCELLED;
     if (strcmp(role, "label")) return MD_UNMET;
+    if (!strcmp(name, "replace")) { s->fault = 11; return MD_OK; }
     if (!strcmp(name, "slow")) { overrun(); return MD_OK; }
     if (!strcmp(name, "race")) { ++s->gen; return MD_OK; }
     if (!strcmp(name, "torn")) { s->fault = 8; return MD_OK; }

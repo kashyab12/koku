@@ -5,7 +5,7 @@ import subprocess
 import threading
 from typing import NamedTuple
 
-OPEN, WAIT, TREE, FRAME, PROBE, RUN, CLOSE = range(1, 8)
+OPEN, WAIT, TREE, FRAME, PROBE, RUN, CLOSE, OPEN_EXACT_V1 = range(1, 9)
 
 
 def words(*items):
@@ -80,7 +80,7 @@ class Worker:
             raise ValueError("Invalid response. Delivery unknown.")
         result = Response(*header, read(header[5]) if header[1] == 1 else b"")
         if result.status == 1:
-            if self.pending == OPEN:
+            if self.pending in (OPEN, OPEN_EXACT_V1):
                 self.binding = self.id
             elif self.pending == CLOSE:
                 self.binding = 0
@@ -93,6 +93,13 @@ class Worker:
 
     def bind(self, pid, title, flags=0):
         return self.call(OPEN, words(pid, flags) + string(title))
+
+    def bind_exact(self, pid, title, window, birth, lifetime):
+        return self.call(OPEN_EXACT_V1, struct.pack("<IIQQQ", pid, 0, window, birth, lifetime)
+                         + string(title))
+
+    def revoke(self):
+        self.cancel(0)
 
     def wait(self, after=0, budget=0):
         return self.call(WAIT, struct.pack("<Q", after), budget)

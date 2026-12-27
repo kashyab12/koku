@@ -1,6 +1,6 @@
 // Only the owner thread calls the adapter, except for sticky md_cancel.
 // The reader holds the same lock as publication and removal of a live handle.
-#include "../include/md_driver.h"
+#include "../include/md_exact.h"
 #include "bridge.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -46,10 +46,13 @@ static uint64_t now_ms(void) {
 #define API(X) X(md_open) X(md_close) X(md_cancel) X(md_wait) X(md_probe) X(md_tree) X(md_frame) X(md_send)
 #define DECLARE(name) static __typeof__(&name) p_##name;
 API(DECLARE)
+DECLARE(md_open_exact_v1)
+DECLARE(md_validate_exact_v1)
+static uint64_t exact_window, exact_birth, exact_lifetime;
 
 static md_session *session;
 static uint32_t active, size;
-static int ended, cancelled;
+static int ended, cancelled, exact, revoked;
 static uint64_t started;
 static uint8_t request[1024 * 1024];
 static uint8_t *output;
@@ -58,6 +61,7 @@ static uint32_t allocated, used, width, height;
 static void cancel_active(void) {
     if (!active || cancelled) return;
     cancelled = 1;
+    if (exact) revoked = 1;
     if (session) p_md_cancel(session);
 }
 
@@ -68,7 +72,10 @@ static THREAD reader(void *unused) {
         uint32_t bytes = header[0], id = header[1];
         if (!bytes) {
             LOCK();
-            if (id == active) cancel_active();
+            if (!id) {
+                revoked = 1;
+                cancel_active();
+            } else if (id == active) cancel_active();
             UNLOCK();
             continue;
         }
@@ -112,6 +119,8 @@ int32_t mw_start(void) {
     if (!lib) goto error;
 #define LOAD(name) if (!(p_##name = (__typeof__(&name))LOOKUP(name))) goto error;
     API(LOAD)
+    p_md_validate_exact_v1 = (__typeof__(&md_validate_exact_v1))LOOKUP(md_validate_exact_v1);
+    p_md_open_exact_v1 = (__typeof__(&md_open_exact_v1))LOOKUP(md_open_exact_v1);
 #ifdef _WIN32
     HANDLE thread = CreateThread(NULL, 0, reader, NULL, 0, NULL);
     if (!thread) goto error;
@@ -183,6 +192,12 @@ int32_t mw_string(uint32_t slot) {
     return (int32_t)n - 1;
 }
 int32_t mw_complete(void) { return !invalid && pos == size; }
+int32_t mw_revoked(void) {
+    LOCK();
+    int stop = revoked;
+    UNLOCK();
+    return stop;
+}
 int32_t mw_elapsed(void) {
     LOCK();
     int stop = cancelled;
@@ -191,9 +206,14 @@ int32_t mw_elapsed(void) {
     return stop ? -1 : ms > INT_MAX ? INT_MAX : (int32_t)ms;
 }
 void mw_reply(int32_t status, int32_t cause, uint64_t generation, uint32_t verified) {
+    LOCK();
+    // Commit a read under the cancellation lock. A later revoke cannot
+    // recall bytes already committed to the pipe.
+    if (exact && cancelled && !verified && status >= MD_UNMET && session)
+        status = MD_CANCELLED;
+    if (exact && status < MD_UNMET) used = width = height = 0;
     uint32_t header[] = {active, (uint32_t)status, (uint32_t)cause, verified,
         (uint32_t)generation, (uint32_t)(generation >> 32), used, width, height};
-    LOCK();
     active = 0;
     UNLOCK();
     if (fwrite(header, 1, sizeof header, stdout) != sizeof header ||
@@ -201,9 +221,29 @@ void mw_reply(int32_t status, int32_t cause, uint64_t generation, uint32_t verif
         fflush(stdout)) _Exit(1);
 }
 
-int32_t mw_open(uint32_t pid, uint32_t flags) {
+int32_t mw_open(uint32_t pid, uint32_t flags, uint64_t window, uint64_t birth, uint64_t lifetime) {
+    LOCK();
+    exact = window != 0;
+    int stop = cancelled || revoked;
+    if (exact && stop) revoked = 1;
+    UNLOCK();
+    if (stop) return MD_CANCELLED;
+#ifdef __linux__
+    // AT-SPI Cache.GetItems includes other windows. Reject before opening
+    // an adapter, including one with an otherwise valid exact grant.
+    if (window) {
+        const char *delta = getenv("MD_LINUX_DELTA");
+        if (delta && !strcmp(delta, "1")) return MD_UNSUPPORTED;
+    }
+#endif
+    if (window && (!p_md_open_exact_v1 || !p_md_validate_exact_v1)) return MD_UNSUPPORTED;
+    exact_window = window;
+    exact_birth = birth;
+    exact_lifetime = lifetime;
     md_session *s = NULL;
-    int32_t r = p_md_open((int32_t)pid, strings[0], flags, &s);
+    int32_t r = window
+        ? p_md_open_exact_v1((int32_t)pid, strings[0], flags, window, birth, lifetime, &s)
+        : p_md_open((int32_t)pid, strings[0], flags, &s);
     if (r != MD_OK) return r;
     if (!s) return MD_UNKNOWN;
     LOCK();
@@ -229,14 +269,29 @@ void mw_close(void) {
     LOCK();
     md_session *s = session;
     session = NULL;
+    if (exact) revoked = 1;
     UNLOCK();
     release_output();
     if (s) p_md_close(s);
 }
+// Only the owner reads identity fields. Never revive a lost grant.
+int32_t mw_validate(void) {
+    if (!exact_window) return MD_OK;
+    int32_t r = p_md_validate_exact_v1(session, exact_window, exact_birth, exact_lifetime);
+    LOCK();
+    if (cancelled || revoked) r = MD_CANCELLED;
+    if (r != MD_OK) {
+        revoked = 1;
+        if (r != MD_CANCELLED && r != MD_UNSUPPORTED) r = MD_STALE;
+    }
+    UNLOCK();
+    return r;
+}
 static uint64_t observed;
 int32_t mw_wait(uint64_t after, uint32_t timeout) {
     observed = 0;
-    return p_md_wait(session, after, timeout, &observed);
+    int32_t r = p_md_wait(session, after, timeout, &observed);
+    return r == MD_OK ? mw_validate() : r;
 }
 uint64_t mw_generation(void) { return observed; }
 int32_t mw_probe(uint32_t i) {

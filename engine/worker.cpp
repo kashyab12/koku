@@ -4,12 +4,13 @@
 #include <span>
 
 namespace {
-enum class Command : uint32_t { open = 1, wait, tree, frame, probe, run, close };
+enum class Command : uint32_t { open = 1, wait, tree, frame, probe, run, close, open_exact_v1 };
 
 struct Binding {
     uint32_t id = 0;
     uint64_t latest = 0;
     bool blocked = false;
+    bool exact_requested = false;
 };
 
 struct Receipt {
@@ -128,6 +129,10 @@ int32_t run_steps(Binding& b, Receipt& receipt, Budget budget) {
         const auto post = budget.checked(mw_probe(s.post()));
         if (post == MD_OK) return MD_REFUSED;
         if (post != MD_UNMET) return post;
+        // The probes may have taken time. Recheck authority before the
+        // last deadline check and before entering the dispatch path.
+        const auto identity = mw_validate();
+        if (identity != MD_OK) return identity;
         const auto left = budget.remaining();
         if (left < 0) return left;
 
@@ -146,20 +151,29 @@ int32_t run_steps(Binding& b, Receipt& receipt, Budget budget) {
 
 int32_t execute(Binding& b, Receipt& receipt, uint32_t id) {
     const auto command = static_cast<Command>(mw_word());
+    // Even a malformed exact bind must never become a PID/title bind.
+    if (!b.id && command == Command::open_exact_v1) b.exact_requested = true;
+    if (command == Command::open && b.exact_requested) return MD_CANCELLED;
     const auto millis = mw_word();
     const auto binding = mw_word();
     if (binding != b.id || millis > 60000 || (millis == 0 && command != Command::wait))
         return MD_REFUSED;
     const Budget budget{static_cast<int32_t>(millis)};
-    if (command == Command::open) {
+    if (command != Command::close && mw_revoked()) return MD_CANCELLED;
+    const bool exact = command == Command::open_exact_v1;
+    if (command == Command::open || exact) {
         const auto pid = mw_word();
         const auto flags = mw_word();
         if (binding || !pid || pid > INT32_MAX || flags > MD_ALLOW_FOREGROUND)
             return MD_REFUSED;
+        const auto window = exact ? mw_long() : 0;
+        const auto birth = exact ? mw_long() : 0;
+        const auto lifetime = exact ? mw_long() : 0;
+        if (exact && (flags || !window || !birth || !lifetime)) return MD_REFUSED;
         if (mw_string(0) <= 0 || mw_complete() != 1) return MD_REFUSED;
         const auto left = budget.remaining();
         if (left < 0) return left;
-        const auto opened = budget.checked(mw_open(pid, flags));
+        const auto opened = budget.checked(mw_open(pid, flags, window, birth, lifetime));
         const auto first = opened == MD_OK ? observe(b, 0, budget) : opened;
         if (first == MD_OK) b.id = id;
         else mw_close();

@@ -19,6 +19,7 @@ worker="$out/worker"
 build_fake() {
     if [ "$fake" = --with-fake ]; then
         "$cc" -std=c11 "$@" fake.c -o "$out/md_fake.so"
+        "$cc" -std=c11 "$@" -DMD_FAKE_EXACT fake.c -o "$out/md_fake_exact.so"
     fi
 }
 case "$(uname -s)" in

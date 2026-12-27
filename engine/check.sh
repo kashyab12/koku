@@ -11,3 +11,4 @@ esac
 for test in test_worker test_bounds test_parity; do
     python3 -B "$here/$test.py" "$worker" "$out/md_fake.so"
 done
+python3 -B "$here/test_exact.py" "$worker" "$out/md_fake.so" "$out/md_fake_exact.so"
