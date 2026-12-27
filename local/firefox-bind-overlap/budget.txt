@@ -1,0 +1,7 @@
+Budget edges, masked refusal, first observation and cancellation passed
+OBS budget limit=1000 left=1000 raw=1 checked=1 open_ms=999 first=1 end_ms=999
+OBS budget limit=1000 left=1000 raw=1 checked=-6 open_ms=1000 first=-6 end_ms=1000
+OBS budget limit=1000 left=1000 raw=1 checked=1 open_ms=999 first=-6 end_ms=1000
+OBS budget limit=1000 left=1000 raw=0 checked=0 open_ms=55 first=0 end_ms=55
+OBS budget limit=1000 left=1000 raw=-1 checked=-6 open_ms=1001 first=-6 end_ms=1001
+OBS budget limit=1000 left=1000 raw=1 checked=-5 open_ms=-1 first=-5 end_ms=-1
