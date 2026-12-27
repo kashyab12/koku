@@ -1,0 +1,17 @@
+discovery native cumulative us | bus, locate, registered events, root reply, top, X, Gecko | worker ms
+valid:4172 207588 236298 259174 550700 573491 732456 868540 limit=1000 left=999 raw=1 checked=1 open_ms=870 first=1 end_ms=871
+valid:8236 358086 385459 422330 559482 583842 806626 858319 limit=1000 left=999 raw=1 checked=1 open_ms=859 first=1 end_ms=860
+pid:4172 213500 227230 - - 227293 - - limit=1000 left=999 raw=0 checked=0 open_ms=231 first=0 end_ms=231
+title:4172 262297 288231 315252 551569 560878 - - limit=1000 left=1000 raw=0 checked=0 open_ms=565 first=0 end_ms=566
+valid:8236 509135 542450 568151 864575 1028536 1205658 1220600 limit=1000 left=999 raw=1 checked=-6 open_ms=1221 first=-6 end_ms=1222
+valid:4172 245890 275654 308011 469730 506652 689083 711994 limit=1000 left=999 raw=1 checked=1 open_ms=714 first=1 end_ms=719
+extra native cumulative us | bus, locate, registered events, root reply, top, X, Gecko | worker ms
+valid:4172 183039 201851 260524 462031 507346 644273 710317 limit=1000 left=999 raw=1 checked=1 open_ms=711 first=1 end_ms=728
+valid:4172 186478 220695 267341 490460 618179 752161 810411 limit=1000 left=1000 raw=1 checked=1 open_ms=811 first=1 end_ms=813
+valid:4172 164168 181354 196255 506956 527362 648653 713708 limit=1000 left=999 raw=1 checked=1 open_ms=715 first=1 end_ms=715
+valid:4172 166194 178984 195059 413200 430219 615246 720373 limit=1000 left=999 raw=1 checked=1 open_ms=722 first=1 end_ms=727
+valid:4172 118221 146979 173298 444154 589980 764220 774407 limit=1000 left=997 raw=1 checked=1 open_ms=778 first=1 end_ms=778
+valid:4172 164169 187353 216309 656652 682373 858676 870687 limit=1000 left=998 raw=1 checked=1 open_ms=873 first=1 end_ms=874
+paired native cumulative us | bus, locate, registered events, root reply, top, X, Gecko | worker ms
+mako:4172 217636 230334 248755 425341 448245 603322 610618 limit=1000 left=999 raw=1 checked=1 open_ms=612 first=1 end_ms=613
+mako:8236 232108 249327 279138 698135 724341 881884 919455 limit=1000 left=999 raw=1 checked=1 open_ms=922 first=1 end_ms=927

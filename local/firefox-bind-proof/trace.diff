@@ -1,0 +1,193 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -13,12 +13,20 @@
+ #define HAS(bits, state) ((bits) & (UINT64_C(1) << ATSPI_STATE_##state))
+ #define LIMIT 65536
+
++// Disposable, single worker. Only trace from md_open to its return.
++static _Thread_local gint64 start;
++#define TRACE(format, ...) do { if (start) fprintf(stderr, "OBS bind %lld " format "\n", \
++    (long long)(g_get_monotonic_time() - start), __VA_ARGS__); } while (0)
++
+ static GVariant *rpc(GDBusConnection *bus, GCancellable *cancel, int timeout, const char *owner,
+                      const char *path, const char *iface, const char *method, GVariant *params,
+                      const char *type, GError **error) {
+-    return g_dbus_connection_call_sync(bus, owner, path, iface, method, params,
++    TRACE("send %s %s %s %d", owner, path, method, timeout);
++    GVariant *result = g_dbus_connection_call_sync(bus, owner, path, iface, method, params,
+                                        G_VARIANT_TYPE(type), G_DBUS_CALL_FLAGS_NONE, timeout,
+                                        cancel, error);
++    TRACE("reply %s %d", method, !!result);
++    return result;
+ }
+ static GVariant *call_full(md_session *s, const char *owner, const char *path, const char *iface,
+                            const char *method, GVariant *params, const char *type, GError **error) {
+@@ -70,6 +78,7 @@
+     if (!apps)
+         return MD_UNKNOWN;
+     GVariantIter it;
++    TRACE("registered %u", (unsigned)g_variant_n_children(apps));
+     g_variant_iter_init(&it, apps);
+     const char *owner, *path;
+     while (g_variant_iter_next(&it, "(&s&o)", &owner, &path)) {
+@@ -82,6 +91,7 @@
+             return MD_UNKNOWN;
+         guint32 actual;
+         g_variant_get(id, "(u)", &actual);
++        TRACE("owner %s match=%d", owner, actual == (guint32)pid);
+         if (actual != (guint32)pid)
+             continue;
+         if (s->owner || strcmp(path, ROOT))
+@@ -113,6 +123,7 @@
+ // Pipeline read-only calls for a bounded set of siblings. All callbacks complete
+ // on the handle's context before stack storage or borrowed paths can expire.
+ typedef struct {
++    const char *method;
+     guint *pending;
+     GVariant *reply;
+ } Read;
+@@ -153,10 +164,13 @@
+ static void receive(GObject *bus, GAsyncResult *result, gpointer data) {
+     Read *read = data;
+     read->reply = g_dbus_connection_call_finish(G_DBUS_CONNECTION(bus), result, NULL);
++    TRACE("received %s %d", read->method, !!read->reply);
+     --*read->pending;
+ }
+ static void request(md_session *s, Batch *batch, Read *read, const char *path, const char *iface,
+                     const char *method, GVariant *params, const char *type, int timeout) {
++    TRACE("async %s %s %d", path, method, timeout);
++    read->method = method;
+     read->pending = &batch->pending;
+     ++batch->pending;
+     g_dbus_connection_call(s->bus, s->owner, path, iface, method, params, G_VARIANT_TYPE(type),
+@@ -321,6 +335,8 @@
+         int r = inspect(s, node, &role, &state, &name);
+         if (r != MD_OK)
+             return r;
++        TRACE("candidate %s role=%u active=%d visible=%d showing=%d title=%d", path, role,
++              !!HAS(state, ACTIVE), !!HAS(state, VISIBLE), !!HAS(state, SHOWING), !strcmp(name, s->title));
+         gboolean modal = HAS(state, MODAL) != 0;
+         gboolean is_dialog = role == ATSPI_ROLE_DIALOG || role == ATSPI_ROLE_FILE_CHOOSER;
+         gboolean is_frame = role == ATSPI_ROLE_FRAME || role == ATSPI_ROLE_WINDOW;
+@@ -816,6 +832,8 @@
+     *out = NULL;
+     if (pid <= 0 || !valid(title) || !*title || (flags & ~MD_ALLOW_FOREGROUND))
+         return MD_REFUSED;
++    start = g_get_monotonic_time();
++    TRACE("begin flags=%u", flags);
+     md_session *s = g_new0(md_session, 1);
+     s->cancel = g_cancellable_new();
+     s->context = g_main_context_new();
+@@ -825,7 +843,9 @@
+     s->deadline = g_get_monotonic_time() + 5 * G_TIME_SPAN_SECOND;
+     g_main_context_push_thread_default(s->context);
+     s->bus = open_bus();
++    TRACE("bus %d", !!s->bus);
+     int r = s->bus ? locate_app(s, pid) : MD_UNSUPPORTED;
++    TRACE("located %d", r);
+     if (r == MD_OK) {
+         s->owner_watch = g_dbus_connection_signal_subscribe(
+             s->bus, BUS, BUS, "NameOwnerChanged", "/org/freedesktop/DBus", s->owner,
+@@ -834,6 +854,7 @@
+             s->bus, s->owner, NULL, NULL, NULL, NULL, G_DBUS_SIGNAL_FLAGS_NONE, event, s, NULL);
+         const char *events[] = {"Object", "Window"};
+         for (size_t i = 0; i < G_N_ELEMENTS(events); i++) {
++            TRACE("register %s", events[i]);
+             g_autoptr(GVariant) reply =
+                 call(s, REG, "/org/a11y/atspi/registry", REG, "RegisterEvent",
+                      g_variant_new("(sass)", events[i], NULL, s->owner), "()");
+@@ -845,12 +866,15 @@
+     }
+     if (r == MD_OK)
+         r = top(s, BIND, FALSE, NULL);
++    TRACE("after_top %d", r);
+     g_main_context_pop_thread_default(s->context);
+     if (r != MD_OK) {
+         md_close(s);
++        start = 0;
+         return r;
+     }
+     s->x = x_bind(pid, title);
++    TRACE("x_target %d", !!s->x);
+     s->transitions = !g_strcmp0(g_getenv("MD_LINUX_TRANSITIONS"), "1");
+     s->pipeline = !g_strcmp0(g_getenv("MD_LINUX_PIPELINE"), "1");
+     s->role_hints = !g_strcmp0(g_getenv("MD_LINUX_ROLE_HINTS"), "1");
+@@ -874,6 +898,8 @@
+         !g_strcmp0(g_getenv("MD_LINUX_FOCUS"), "1")) {
+         g_autoptr(GVariant) toolkit =
+             property(s, ROOT, SPI "Application", "ToolkitName", G_VARIANT_TYPE_STRING);
++        TRACE("gecko %d", toolkit && !strcmp(g_variant_get_string(toolkit, NULL), "Gecko"));
++        start = 0;
+         if (!s->x || !toolkit || strcmp(g_variant_get_string(toolkit, NULL), "Gecko")) {
+             md_close(s);
+             return MD_UNSUPPORTED;
+@@ -881,6 +907,7 @@
+         s->web = g_new0(WebFocus, 1);
+         s->web->trace = !g_strcmp0(g_getenv("MD_LINUX_FOCUS_TRACE"), "1");
+     }
++    start = 0;
+     *out = s;
+     return MD_OK;
+ }
+--- a/engine/worker.cpp
++++ b/engine/worker.cpp
+@@ -1,6 +1,7 @@
+ #include <cstdio>
+ #include "../include/md_driver.h"
+ #include "bridge.h"
++#include <cstdio>
+ #include <array>
+ #include <span>
+ #ifdef __APPLE__
+@@ -189,8 +190,12 @@
+         if (mw_string(0) <= 0 || mw_complete() != 1) return MD_REFUSED;
+         const auto left = budget.remaining();
+         if (left < 0) return left;
+-        const auto opened = budget.checked(mw_open(pid, flags, window, birth, lifetime));
++        const auto raw = mw_open(pid, flags, window, birth, lifetime);
++        const auto opened = budget.checked(raw);
++        const auto elapsed = mw_elapsed();
+         const auto first = opened == MD_OK ? observe(b, 0, budget) : opened;
++        std::fprintf(stderr, "OBS budget limit=%u left=%d raw=%d checked=%d open_ms=%d first=%d end_ms=%d\n",
++                     millis, left, raw, opened, elapsed, first, mw_elapsed());
+         if (first == MD_OK) b.id = id;
+         else mw_close();
+         return first;
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -360,7 +360,17 @@
+         ticks, row["rss_start_kib"] = sample(driver.procs)
+         start = monotonic_ns()
+         try:
++            mode = os.environ.get("BIND_ONLY")
++            if mode:
++                assert driver.worker and mode in ("valid", "pid", "title")
++                row["probe"] = mode
++                if mode == "pid":
++                    pid = 2147483647
++                if mode == "title":
++                    title += " missing"
+             measured(row, "bind", driver.bind, pid, title)
++            if mode:
++                return
+             task = browser_task if browser else editor_task
+             proof = task(row, driver, pid, title)
+         finally:
+--- a/local/desktop-matrix/trials.sh
++++ b/local/desktop-matrix/trials.sh
+@@ -6,7 +6,15 @@
+ pairs="cua:4172 mako:4172 mako:8236 cua:8236"
+ if test "${DIAGNOSTIC:-0}" = 1; then pairs="mako:4172 mako:8236"; fi
+ export MD_LINUX_FOCUS=1 MD_LINUX_FOCUS_TRACE=1
++if test "$DIAGNOSTIC" = 1; then
++    pairs="valid:4172 valid:8236 pid:4172 title:4172 valid:8236 valid:4172"
++fi
+ for pair in $pairs; do
++    if test "$DIAGNOSTIC" = 1; then
++        export BIND_ONLY="${pair%:*}"
++        pair="mako:${pair#*:}"
++    fi
++    echo OBS fresh "$pair" "${BIND_ONLY:-workflow}"
+     for app in firefox; do
+         export HOME=$(setpriv --reuid=nobody --regid=nogroup --clear-groups mktemp -d)
+         export XDG_RUNTIME_DIR="$HOME" CUA_DRIVER_RS_HOME="$HOME/cua"
