@@ -1,0 +1,27 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -935,11 +935,13 @@
+     g_variant_get(id, "(&s)", &a);
+     return g_ascii_strcasecmp(a, "click") && g_ascii_strcasecmp(a, "press") ? MD_REFUSED : MD_OK;
+ }
++// Only applied to the cooperating test adapter. Its sole input is PRESS.
++int fixture_dispatch_check(md_session *s, uint64_t generation);
+ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const char *name,
+                 const char *value, int32_t x, int32_t y, int32_t x2, int32_t y2) {
+     if (!gen)
+         return MD_STALE;
+-    if (op < MD_PRESS || op > MD_MOVE)
++    if (op != MD_PRESS)
+         return MD_UNSUPPORTED;
+     gboolean press = op == MD_PRESS, insert = op == MD_TEXT;
+     if ((op == MD_SET || insert || op == MD_KEY) && !valid(value))
+@@ -1003,6 +1005,9 @@
+         if (r != MD_OK)
+             return r;
+     }
++    r = fixture_dispatch_check(s, gen);
++    if (r != MD_OK)
++        return r;
+     if (g_get_monotonic_time() + 1000 >= s->deadline)
+         return MD_TIMEOUT;
+     if (press && !strcmp(role, "togglebutton") && !HAS(q.state, CHECKED))

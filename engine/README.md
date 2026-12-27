@@ -33,9 +33,10 @@ $env:WORKER = "$out/worker.exe"
 
 ### Test coverage and costs
 
-Only use the fake for these three tests.
+Only use the fake for these tests.
 
 - [test_worker.py](test_worker.py) checks the reference client over real pipes, including cancellation on EOF. It times calls from prepared body through decoded reply, including scheduling, verification and fake work. Wait, tree and verified sends each use 200 warmups and 5,000 samples. The 1080p case fills and transfers 8,294,400 bytes per call with five warmups and 100 samples. On macOS and Linux the first child’s CPU and peak resident bytes include startup, correctness checks and warmups alongside timed calls. Executable size excludes linked libraries. These measurements exclude UI work and inference.
+- [test_exact.py](test_exact.py) checks both the v1-only fake and the exact fake, including revocation before and after dispatch.
 - [test_bounds.py](test_bounds.py) truncates the last string of a 32-step batch, checks zero sends, then checks exactly 32 sends for the valid batch.
 - [test_parity.py](test_parity.py) encodes requests independently of the client. It checks all reply fields and bytes for 483 replies, pins the SHA-256 of the full request and response stream, and checks ten isolated process exits including two pipelined replies. Coverage includes ID exhaustion, malformed bodies, capacity limits, stale generations, cancellation, partial delivery and refusal to replay. Deadline tests use a 30 ms fake delay against shorter budgets. Severe scheduling stalls before dispatch can change the expected prefix.
 
@@ -92,7 +93,7 @@ print(result.status, result.cause, result.verified)
 
 All fields are little endian, packed without alignment. Numbers default to unsigned 32-bit. A string is a byte count followed by that many bytes of UTF-8 including one final NUL. Zero count means NULL. Empty text has count one. Embedded NUL is invalid. A condition is three strings in order, role, name and expected value. NULL expected checks presence. An observation generation is an unsigned **64-bit** number. Preserve all bits, including in JavaScript.
 
-Send one request at a time. Write body length in bytes (1 to 1,048,576), then a nonzero strictly increasing request ID, then the body. The length excludes both header fields. IDs never wrap within a process. The body starts with command, budget in milliseconds and binding ID. OPEN uses binding zero. Other requests use the successful OPEN request ID. Keep stdin open until the last reply arrives. Truncation, invalid framing, pipelining or EOF can end the worker and cancel work. Treat any lost reply to RUN as uncertain.
+Send one request at a time. Write body length in bytes (1 to 1,048,576), then a nonzero strictly increasing request ID, then the body. The length excludes both header fields. IDs never wrap within a process. The body starts with command, budget in milliseconds and binding ID. Both open commands use binding zero. Other requests use the successful OPEN request ID. Keep stdin open until the last reply arrives. Truncation, invalid framing, pipelining or EOF can end the worker and cancel work. Treat any lost reply to RUN as uncertain.
 
 | Command | Remaining body | Successful result |
 | --- | --- | --- |
@@ -102,7 +103,8 @@ Send one request at a time. Write body length in bytes (1 to 1,048,576), then a 
 | 4 FRAME | capacity in bytes, at most 64 MiB | Window-local, tightly packed BGRA8 from the top left. |
 | 5 PROBE | condition | Current match. |
 | 6 RUN | count 1–32, then exactly that many steps | All steps verified in order. |
-| 7 CLOSE | none | Release session. OPEN with a new ID to bind again. |
+| 7 CLOSE | none | Release session. V1 OPEN may bind again with a new ID. |
+| 8 OPEN_EXACT_V1 | PID, zero flags, native ID (u64), process birth (u64), lifetime (u64), exact title string | Bind one authorized instance. See below. |
 
 For cancellation, write **zero length and the outstanding request ID** instead of a request. No separate response. Cancel is sticky on the adapter until CLOSE. A late cancel may lose the race to completion. Use Worker.start, Worker.cancel and Worker.receive for split calls. Keep draining stdout. A wedged process requires an external supervisor. Termination cannot establish whether input was delivered.
 
@@ -151,3 +153,99 @@ median RSS of 1,504 / 9,648 / 9,648 KiB before the change (86d2f21) and
 1,488 / 9,600 / 1,488 KiB with explicit mappings. This measures release of
 one frame buffer. Other allocations and OS capture surfaces are outside
 this test.
+
+## Optional exact binding v1
+
+Use a fresh, privately piped child per authorized window. A trusted parent
+pins both binaries and supplies the identity from its own authorization
+record. Never accept these fields from the model. Command 8 uses the v1
+header, binding zero, 1–60,000 ms budget and the usual 36-byte reply. Its
+remaining body is Python `<IIQQQ` followed by the v1 title string. PID must
+be 1–2147483647, flags zero, all three u64 fields nonzero and title nonempty.
+Use BigInt for every u64. On success use the request ID as the binding for
+commands 2–7. A legacy worker refuses command 8. A current worker requires
+both optional symbols in [md_exact.h](../include/md_exact.h) or returns
+unsupported (-4). On any failed bind discard the child. Never fall back to
+PID/title OPEN. Even malformed command 8 disables later legacy OPEN in an
+unbound child. Entering exact adapter admission consumes the child even on
+failure. CLOSE retires an exact session permanently.
+
+The worker validates after each successful wait, including the reads bracketing
+observations, and again after the two input probes before dispatch. A failed
+identity check retires the grant. The adapter still owns its final generation
+and target checks. No worker check is atomic with a native application call.
+A loss during postflight causes unknown delivery, with the verified prefix
+preserved. Reconcile separately and never replay an uncertain operation.
+
+Write two zero u32 words to revoke the child permanently, even while idle.
+There is no acknowledgement. The existing zero-length frame with active
+request ID cancels that request and retires an exact binding. EOF also
+cancels active work. The reader invokes sticky cancellation on a published
+session. Before publication it records cancellation for the owner. A
+cancelled wait reports -5. Cancellation while verifying a dispatch reports
+-2 with cause -5. A late cancellation can lose to a committed reply.
+Stop issuing requests and discard any racing output on revocation. Close
+stdin, drain stdout and supervise exit. Neither a native call nor a blocked
+pipe write has a hard deadline. Killing a worker cannot establish delivery.
+
+### Linux X11
+
+**Keep command 8 disabled for general Linux applications.** The ordinary
+Linux adapter lacks the two optional symbols. Even with a lifetime marker,
+a matching PID, native title and XID cannot prove which accessible window
+belongs to that XID. GTK can assign two unique accessible names that swap
+the native titles. The general build below returns unsupported (-4) from
+exact bind, so no semantic read or input can be admitted. Never fall back
+to v1. Existing v1 callers can still use a separate legacy session.
+
+Keep `MD_LINUX_DELTA` unset for window-only work. The Linux worker
+rejects command 8 with unsupported (-4) when `MD_LINUX_DELTA=1` before
+calling the adapter. The direct fixture ABI rejects it too. GTK's
+AT-SPI Cache.GetItems returns application-wide metadata even when the
+caller plans to filter to one window. Legacy-only sessions are unchanged.
+
+The only Linux positive case is a cooperating test fixture. Do not ship
+`md_fixture_only.so` or set fixture variables in a host. The fixture
+publishes the authorized widget's native XID and a per-instance marker
+over a private pipe. The parent independently resolves that marker on
+the same widget's AT-SPI description, checks the application PID and
+records the unique bus owner and object path. This mapping never uses
+the title. The test parent passes one `MD_FIXTURE_GRANT` string of the
+form `pid/xid/birth/lifetime/owner|path` to the child. Numeric fields
+are decimal. Birth is field 22 of /proc/PID/stat. The X property
+`_MAKO_CU_LIFETIME_V1` is CARDINAL, format 32, two words low then high.
+Only a private test server with a trusted cooperating application is in
+scope. Other X clients can forge properties and other applications can
+misrepresent accessibility objects. This is no production attestation.
+
+The test adapter compares the grant with the actual pinned native and
+accessible targets and stores it for validation. [linux_fixture.patch](linux_fixture.patch)
+is applied **only** to a generated driver in the output directory. The
+test driver admits PRESS alone and checks the generation, identity,
+lifetime and cancellation after the last lookup before dispatch. Loss
+before dispatch prevents the click. Loss detected after delivery yields
+unknown. Changes between checks can be missed and no native check is
+atomic with a remote action. Revocation still requires the private pipe.
+
+Inside a disposable Debian bookworm container with only the relevant
+sources, install the [Linux test dependencies](../platform/linux/isolated.sh)
+plus python3, python3-pyatspi, patch and x11-utils. Do not mount a desktop.
+From the repository root run
+
+```sh
+out=$(mktemp -d)
+CC=gcc CXX=g++ sh engine/build.sh "$out" release --with-fake
+sh engine/build_linux_exact.sh "$out" --fixture
+python3 -B engine/test_exact.py "$out/worker" "$out/md_fake.so" "$out/md_fake_exact.so"
+NO_AT_BRIDGE=0 GTK_A11Y=always GDK_BACKEND=x11 timeout 30 xvfb-run -a \
+  dbus-run-session -- python3 -B engine/test_linux_exact.py "$out"
+```
+
+The second command also builds the general v1-only adapter as
+`md_linux_exact.so` for the rejection tests. Omitting `--fixture`
+builds just that library. The GTK fixture reports its click count over
+the private pipe independently of worker replies. Tests cover swapped
+names, missing or wrong mapping, deletion with XSync on the third Add
+name lookup, loss after a click, sticky loss on restoration, same-title
+replacement and one verified press. These are correctness checks with
+no model inference or comparative throughput claim.
