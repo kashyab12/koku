@@ -1,0 +1,8 @@
+{
+  "darwin-arm64": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "revision": "d334dfffa3c7af3ca7ab241e8b064b7808a2372b",
+    "manifestSha256": "d5903fc1e73e0fc77ce831d068a11da4bdd2dceaf781caf52f451eb46d7cf25a"
+  }
+}

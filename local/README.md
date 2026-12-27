@@ -2,6 +2,8 @@
 
 Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measurement rules](scorecard/). It separates incomplete workflows, small pilots and repeated comparisons.
 
+The [macOS package checks](trust/) verify the worker and adapter against a pinned manifest before launch. They use a local test package and a private staging directory.
+
 Run these experiments manually on disposable fixtures. They have no CI job.
 The reporter uses the Python 3 standard library and never drives a desktop.
 From the repository root, use the first command to check the reporter and the
