@@ -41,16 +41,16 @@ def check(root, scenario):
         probe(b"Empty", (0,))
         probe()
         if scenario == "refresh":
-            require(initial > 0 and state(b"read")["reads"] == initial, "unexpected walk")
+            require(initial > 0 and state(b"read")["reads"] > initial, "missing fresh selector walk")
             before = generation()
             state(b"layout")
             generation(before)
             probe()
             updated = state(b"read")["reads"]
             require(updated > initial, "missing invalidation")
-            for _ in range(68):
+            for _ in range(2):
                 probe()
-            require(state(b"read")["reads"] >= updated + 2, "missing periodic walk")
+            require(state(b"read")["reads"] >= updated + 2, "missing fresh walks")
             state(b"rename")
             probe(valid=(-3, 0))
             state(b"restore")
@@ -71,7 +71,7 @@ def check(root, scenario):
             probe()
             scanned = state(b"read")["reads"]
             probe()
-            require(state(b"read")["reads"] > scanned, "branch limit")
+            require(state(b"read")["reads"] > scanned, "fresh large tree")
             state(b"oversize")
             probe(valid=(-1,))
         elif scenario == "replace":

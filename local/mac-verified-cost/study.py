@@ -91,7 +91,7 @@ def record(usage, f, monitor, driver, row):
         try:
             with timed(row, "observe_ms"):
                 read(role, expected, row)
-                if row["arm"] != "probes":
+                if row["arm"] not in ("probes", "plan"):
                     require(row["fields"] == size and row["groups"] == size // 8, "coverage")
         except Stop as error:
             status = str(error)
@@ -106,7 +106,8 @@ def record(usage, f, monitor, driver, row):
                rss=after[1], footprint=after[2], peak_bytes=after[3])
 
 
-def collect(version, sessions, rounds, name, settled):
+def collect(version, sessions, rounds, name, settled,
+            cases=((8, "dense"), (96, "dense"), (96, "sparse")), failures=()):
     root = Path(os.environ["MAKO_THREAD_SCRATCH_DIR"]).resolve()
     os.chdir(root)
     usage = meter(root)
@@ -116,7 +117,7 @@ def collect(version, sessions, rounds, name, settled):
         for session in range(1, sessions + 1):
             rng = random.Random(583 + session)
             for app in ("APPKIT", "HOSTED"):
-                for size, change in ((8, "dense"), (96, "dense"), (96, "sparse")):
+                for size, change in cases:
                     print(session, app, size, change, flush=True)
                     with ExitStack() as stack:
                         title = "Orders-" + secrets.token_hex(8)
@@ -144,7 +145,7 @@ def collect(version, sessions, rounds, name, settled):
                                 finally:
                                     writer.writerow(row)
                                     stream.flush()
-                                if row["status"] not in ("verified", "md_-3", "changed"):
+                                if row["status"] not in ("verified", "md_-3", "changed", *failures):
                                     raise Stop(row["status"])
 
 

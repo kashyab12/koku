@@ -105,6 +105,7 @@ static LabWindow *makeWindow(void) {
         [window.contentView addSubview:result];
     }
     if ([cmd isEqual:@"oversize"]) window.oversized = YES;
+    if ([cmd isEqual:@"normalSize"]) window.oversized = NO;
     if ([cmd isEqual:@"groups"]) {
         for (int i = 0; i < 33; ++i) {
             NSBox *box = [[NSBox alloc] initWithFrame:NSMakeRect(i, 0, 40, 40)];

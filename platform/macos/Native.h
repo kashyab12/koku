@@ -24,12 +24,12 @@
     id sink;
     BOOL delivered;
     BOOL incremental;
-    uint64_t topology;
+    NSMutableSet *dirty;
     MDProbeIndex *probe;
 }
 - (void)listen;
 - (void)change;
-- (void)notifyChange:(BOOL)structural;
+- (void)notifyChange:(id)item;
 - (int)check:(uint64_t)expected;
 @end
 

@@ -55,12 +55,7 @@ def check(root):
         read()
         probe(pin)
         state(b"showTwin")
-        try:
-            probe(pin)
-        except Stop as error:
-            print("pin", error)
-        else:
-            print("pin accepted silent duplicate (unsafe for uniqueness)")
+        expect(lambda: probe(pin), "md_-1")
         expect(lambda: probe(stock), "md_-1")
         expect(read, "ambiguous")
         state(b"hideTwin")

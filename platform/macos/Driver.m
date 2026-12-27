@@ -2,34 +2,31 @@
 #include <unistd.h>
 #include <libproc.h>
 
-// The serialized owner keeps one control identity and the window's branch
-// identities. No AX values, action capabilities or serialized rows survive.
+// Keep only AX identities, edges and the current plan's selector bindings.
+// The observer never touches the owner graph.
 @interface MDProbeIndex : NSObject {
 @public
-    NSString *role, *name;
-    id target;
-    NSMutableArray *branches;
-    uint64_t topology, created;
-    unsigned hits;
+    NSString *role;
+    NSMutableDictionary<NSString *, id> *targets;
+    NSMapTable *edges;
 }
 @end
 @implementation MDProbeIndex
 @end
 
-static uint64_t topologyOf(MDTarget *t) {
-    [t->condition lock];
-    uint64_t result = t->topology;
-    [t->condition unlock];
-    return result;
-}
+typedef struct {
+    MDProbeIndex *next;
+    NSMutableSet *seen;
+    NSDictionary *wants;
+    NSSet *dirty;
+    NSMutableIndexSet *invalid;
+    uint64_t generation;
+    NSUInteger reused, visited;
+} MDObservation;
 
 static void changed(AXObserverRef observer, AXUIElementRef item, CFStringRef event, void *context) {
     MDTarget *t = (__bridge MDTarget *)context;
-    // SwiftUI emits AXTitleChanged for text updates. Every indexed read
-    // checks the window and target names and fetches the current value.
-    BOOL structural = t->incremental && !CFEqual(event, kAXValueChangedNotification) &&
-        !CFEqual(event, kAXSelectedTextChangedNotification) && !CFEqual(event, kAXTitleChangedNotification);
-    [t notifyChange:structural];
+    [t notifyChange:(__bridge id)item];
 }
 
 @implementation MDTarget
@@ -52,10 +49,17 @@ static void changed(AXObserverRef observer, AXUIElementRef item, CFStringRef eve
     }
 }
 - (void)finishListening { [NSThread.currentThread cancel]; }
-- (void)change { [self notifyChange:NO]; }
-- (void)notifyChange:(BOOL)structural {
+- (void)change { [self notifyChange:nil]; }
+- (void)notifyChange:(id)item {
     [condition lock];
-    if (structural) topology++;
+    if (incremental && ![dirty containsObject:window]) {
+        if (!item || dirty.count >= 128) {
+            [dirty removeAllObjects];
+            [dirty addObject:window];
+        } else {
+            [dirty addObject:item];
+        }
+    }
     generation++;
     [condition broadcast];
     [condition unlock];
@@ -222,7 +226,7 @@ static int describeControl(NSMutableDictionary *row, id node, id enabled, BOOL d
 }
 
 static int walk(MDTarget *t, NSString *role, NSString *name, id *match, NSMutableArray *rows,
-                MDProbeIndex *index) {
+                MDObservation *plan) {
     // Keep AXValue out of the batch until the protection check below.
     NSArray *keys = @[@"AXRole",@"AXSubrole",@"AXChildren",@"AXDescription",@"AXTitle"];
     if (rows) keys = [keys arrayByAddingObject:@"AXEnabled"];
@@ -247,20 +251,30 @@ static int walk(MDTarget *t, NSString *role, NSString *name, id *match, NSMutabl
             [kind isEqual:@"AXDialog"] || (i && [kind isEqual:@"AXWindow"])) return MD_REFUSED;
         if (sub && ![sub isKindOfClass:NSString.class]) return MD_REFUSED;
         BOOL secure = [sub isEqual:@"AXSecureTextField"] || [kind isEqual:@"AXSecureTextField"];
-        if (children && !secure) {
-            if (![children isKindOfClass:NSArray.class] || children.count > 4096 - queue.count)
-                return MD_REFUSED;
-            [queue addObjectsFromArray:children];
+        if (secure) children = nil;
+        if (children && (![children isKindOfClass:NSArray.class] || children.count > 4096 - queue.count))
+            return MD_REFUSED;
+        if (plan) {
+            // Only reuse an edge vector after confirming its complete ordered
+            // membership. Even leaves must answer AXChildren on every read.
+            if ([plan->seen containsObject:node]) return MD_REFUSED;
+            [plan->seen addObject:node];
+            children = children ?: @[];
+            NSMapTable *edges = plan->next->edges;
+            NSArray *previous = [edges objectForKey:node];
+            if ([plan->invalid containsIndex:i] || [plan->dirty containsObject:node]) {
+                [edges setObject:children forKey:node];
+                [plan->invalid addIndexesInRange:NSMakeRange(queue.count, children.count)];
+            } else if ([previous isEqual:children]) {
+                children = previous;
+                plan->reused++;
+            } else {
+                [edges setObject:children forKey:node];
+            }
+            plan->visited++;
         }
+        if (children) [queue addObjectsFromArray:children];
         NSString *actual = canonical(kind);
-        if (index && index->branches && (!i || children.count ||
-            (![actual isEqual:@"textbox"] && ![actual isEqual:@"label"] &&
-             ![actual isEqual:@"button"]))) {
-            if (secure || index->branches.count >= 32 || kind.length > 128 || sub.length > 128)
-                index->branches = nil;
-            else
-                [index->branches addObject:@[node, kind, sub ?: @"", children ?: @[]]];
-        }
         if (!rows && ![actual isEqual:role]) continue;
         NSString *label = secure ? @"" : field(batch, 3, &rc);
         if (label && ![label isKindOfClass:NSString.class]) return MD_REFUSED;
@@ -287,6 +301,9 @@ static int walk(MDTarget *t, NSString *role, NSString *name, id *match, NSMutabl
                 if (rc != MD_OK) return rc;
             }
             [rows addObject:row];
+        } else if (plan && plan->wants[label]) {
+            if (secure || plan->next->targets[label]) return MD_REFUSED;
+            plan->next->targets[label] = node;
         } else if (match && [name isEqual:label]) {
             if (*match || secure) return MD_REFUSED;
             *match = node;
@@ -296,68 +313,17 @@ static int walk(MDTarget *t, NSString *role, NSString *name, id *match, NSMutabl
 }
 
 int scan(MDTarget *t, NSString *role, NSString *name, id *match, NSMutableArray *rows) {
-    return walk(t, role, name, match, rows, nil);
+    return walk(t, role, name, match, rows, NULL);
 }
 
-static BOOL sameSelector(MDProbeIndex *index, NSString *role, NSString *name) {
-    return index && [index->role isEqual:role] && [index->name isEqual:name];
+static BOOL replaced(MDProbeIndex *index, NSString *role, NSString *name, id node) {
+    id pinned = index && [index->role isEqual:role] ? index->targets[name] : nil;
+    return pinned && ![pinned isEqual:node];
 }
 
-// A changed branch needs discovery. An AX error is terminal for this call.
-static int verifyBranches(MDTarget *t, MDProbeIndex *index, BOOL *intact) {
-    NSArray *keys = @[@"AXRole",@"AXSubrole",@"AXChildren",@"AXDescription",@"AXTitle"];
-    NSArray *root = nil;
-    int rc = validateWindow(t, keys, &root);
-    if (rc != MD_OK) return rc;
-    for (NSArray *branch in index->branches) {
-        if ([t check:0] != MD_OK) return MD_CANCELLED;
-        id node = branch[0];
-        NSArray *batch = [node isEqual:t->window] ? root : attributes(node, keys, &rc);
-        id kind = field(batch, 0, &rc);
-        id sub = field(batch, 1, &rc);
-        id children = field(batch, 2, &rc);
-        if (rc != MD_OK) return rc;
-        if (![branch[1] isEqual:kind] || ![branch[2] isEqual:(sub ?: @"")] ||
-            ![branch[3] isEqual:(children ?: @[])]) return MD_OK;
-    }
-    *intact = topologyOf(t) == index->topology;
-    return MD_OK;
-}
-
-static int probeValue(MDTarget *t, NSString *role, NSString *name, NSString *want) {
-    MDProbeIndex *old = t->probe;
-    BOOL pinned = sameSelector(old, role, name);
-    BOOL intact = NO;
-    int rc = MD_OK;
-    if (pinned && old->branches && old->hits < 32 && old->topology == topologyOf(t) &&
-        clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) - old->created < 5000000000ULL) {
-        rc = verifyBranches(t, old, &intact);
-        if (rc != MD_OK) {
-            old->branches = nil;
-            return rc;
-        }
-    }
-    MDProbeIndex *index = old;
-    if (!intact) {
-        if (old) old->branches = nil;
-        index = [MDProbeIndex new];
-        index->role = role;
-        index->name = name;
-        index->topology = topologyOf(t);
-        index->created = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW);
-        index->branches = [NSMutableArray array];
-        id match = nil;
-        rc = walk(t, role, name, &match, nil, index);
-        if (rc != MD_OK) return rc;
-        if (pinned && ![old->target isEqual:match]) return MD_STALE;
-        index->target = match;
-    } else {
-        index->hits++;
-    }
-    // Even the cold walk may have spent time in other branches. Recheck
-    // protection, name and membership immediately before asking for AXValue.
-    id node = index->target;
+static int checkValue(MDTarget *t, id node, NSString *role, NSString *name, NSString *want) {
     if (!owned(t, node)) return MD_REFUSED;
+    int rc = MD_OK;
     NSArray *batch = attributes(node, @[@"AXRole",@"AXSubrole",@"AXWindow",
                                         @"AXDescription",@"AXTitle"], &rc);
     id kind = field(batch, 0, &rc);
@@ -376,10 +342,63 @@ static int probeValue(MDTarget *t, NSString *role, NSString *name, NSString *wan
     NSString *value = readValue(node, &rc);
     if (rc != MD_OK) return rc;
     if ([t check:0] != MD_OK) return MD_CANCELLED;
-    if (topologyOf(t) != index->topology) return MD_STALE;
-    if (unnamed && ![name isEqual:value]) return MD_UNMET;
-    t->probe = index;
+    if (unnamed && ![name isEqual:value]) return MD_STALE;
     return [want isEqual:value] ? MD_OK : MD_UNMET;
+}
+
+// One bounded plan per observation. No value or uniqueness decision survives
+// it. An invalidated subtree is rebuilt, even if the provider reused its IDs.
+static int observeValues(MDTarget *t, NSString *role, NSDictionary<NSString *, NSString *> *wants,
+                         MDObservation *plan) {
+    if (!t->incremental || !wants.count || wants.count > 64 ||
+        (![role isEqual:@"textbox"] && ![role isEqual:@"label"])) return MD_REFUSED;
+    for (NSString *key in wants)
+        if (!key.length || key.length > 65536 || wants[key].length > 65536) return MD_REFUSED;
+    MDProbeIndex *next = [MDProbeIndex new];
+    next->role = role;
+    next->targets = [NSMutableDictionary dictionary];
+    if (t->probe) next->edges = t->probe->edges;
+    if (!next->edges) next->edges = [NSMapTable strongToStrongObjectsMapTable];
+    plan->next = next;
+    plan->seen = [NSMutableSet set];
+    plan->wants = wants;
+    plan->invalid = [NSMutableIndexSet indexSet];
+    [t->condition lock];
+    plan->generation = t->generation;
+    plan->dirty = t->dirty;
+    t->dirty = [NSMutableSet set];
+    [t->condition unlock];
+    for (id item in plan->dirty) {
+        if (![next->edges objectForKey:item]) {
+            [plan->invalid addIndex:0];
+            break;
+        }
+    }
+    int rc = walk(t, role, nil, NULL, nil, plan);
+    if (rc == MD_OK && next->edges.count != plan->seen.count) {
+        for (id node in next->edges.keyEnumerator.allObjects)
+            if (![plan->seen containsObject:node]) [next->edges removeObjectForKey:node];
+    }
+    if (rc == MD_OK && next->targets.count != wants.count) rc = MD_UNMET;
+    BOOL mismatch = NO;
+    if (rc == MD_OK) {
+        for (NSString *key in wants) {
+            id node = next->targets[key];
+            if (replaced(t->probe, role, key, node)) { rc = MD_STALE; break; }
+            rc = [t check:plan->generation];
+            if (rc != MD_OK) break;
+            rc = checkValue(t, node, role, key, wants[key]);
+            if (rc == MD_UNMET) { mismatch = YES; rc = MD_OK; }
+            if (rc != MD_OK) break;
+        }
+    }
+    [t->condition lock];
+    if (t->cancelled) rc = MD_CANCELLED;
+    else if ((rc == MD_OK || rc == MD_UNMET) && t->generation != plan->generation) rc = MD_STALE;
+    if (rc == MD_OK) t->probe = next;
+    else if (t->probe) t->probe->edges = nil; // Keep pins on failed reads.
+    [t->condition unlock];
+    return rc == MD_OK && mismatch ? MD_UNMET : rc;
 }
 
 int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out) {
@@ -394,6 +413,7 @@ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out
         t->flags = flags;
         const char *mode = getenv("MD_AX_INCREMENTAL");
         t->incremental = mode && strcmp(mode, "1") == 0;
+        if (t->incremental) t->dirty = [NSMutableSet set];
         t->generation = 1;
         t->condition = [NSCondition new];
         t->started = processStart(pid);
@@ -480,12 +500,13 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
         MDTarget *t = targetOf(s);
         if (t->incremental && expected && ([r isEqual:@"textbox"] || [r isEqual:@"label"])) {
             NSString *want = *expected ? decode(expected) : @"";
-            return want ? probeValue(t, r, n, want) : MD_REFUSED;
+            MDObservation plan = {};
+            return want ? observeValues(t, r, @{n:want}, &plan) : MD_REFUSED;
         }
         id match = nil;
         int rc = scan(t, r, n, &match, nil);
         if (rc != MD_OK) return rc;
-        if (sameSelector(t->probe, r, n) && ![match isEqual:t->probe->target]) return MD_STALE;
+        if (replaced(t->probe, r, n, match)) return MD_STALE;
         if (!expected) return MD_OK;
         NSString *want = *expected ? decode(expected) : @"";
         if (!want) return MD_REFUSED;
@@ -529,7 +550,7 @@ int32_t md_send(md_session *s, uint64_t generation, int32_t op, const char *role
         id match = nil;
         rc = scan(t, r, n, &match, nil);
         if (rc != MD_OK) return rc == MD_UNMET ? MD_STALE : rc;
-        if (sameSelector(t->probe, r, n) && ![match isEqual:t->probe->target])
+        if (replaced(t->probe, r, n, match))
             return MD_STALE;
         if (![attribute(match, @"AXEnabled", &rc) isEqual:@YES] ||
             ![attribute(match, @"AXWindow", &rc) isEqual:t->window]) return MD_REFUSED;
