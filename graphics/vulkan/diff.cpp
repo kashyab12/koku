@@ -42,7 +42,7 @@ struct Buffer {
     void* mapped{};
 };
 
-class Vulkan final : public VulkanPair {
+class Vulkan final : public VulkanStream {
 #ifdef _WIN32
     HMODULE library = LoadLibraryExW(L"vulkan-1.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
 #else
@@ -64,6 +64,7 @@ class Vulkan final : public VulkanPair {
     VkFence fence{};
     std::array<Buffer, 3> buffers{};
     std::size_t bytes = 0;
+    unsigned oldest = 0;
     bool ready = false, retired = false;
 
     bool allocate(Buffer& buffer, VkDeviceSize length, VkMemoryPropertyFlags flags) {
@@ -183,7 +184,7 @@ class Vulkan final : public VulkanPair {
     }
 
 public:
-    explicit Vulkan(Size size) : VulkanPair(size) {}
+    explicit Vulkan(Size size) : VulkanStream(size) {}
 
     bool upload(std::span<const std::uint8_t> a, std::span<const std::uint8_t> b) noexcept override {
         ready = false;
@@ -191,8 +192,18 @@ public:
         if (retired || a.size() != length || b.size() != length) return false;
         std::memcpy(buffers[0].mapped, a.data(), length);
         std::memcpy(buffers[1].mapped, b.data(), length);
+        oldest = 0;
         ready = true;
         return true;
+    }
+
+    bool advance(std::span<const std::uint8_t> next, Map out) noexcept override {
+        if (!ready || out.size() < extent.tiles() ||
+            next.size() != extent.width * extent.height * 4) return false;
+        // The preceding fence has completed. Rewrite only the older slot.
+        std::memcpy(buffers[oldest].mapped, next.data(), next.size());
+        oldest ^= 1;
+        return resident(out);
     }
 
     bool resident(Map out) noexcept override {
@@ -205,7 +216,7 @@ public:
 
     std::size_t buffer_bytes() const noexcept override { return bytes; }
 
-    bool initialize() {
+    bool initialize(VulkanTarget target) {
         if (!library) return false;
 #ifdef _WIN32
         auto get = reinterpret_cast<PFN_vkGetInstanceProcAddr>(
@@ -226,11 +237,16 @@ public:
             return false;
         std::vector<VkPhysicalDevice> devices(count);
         if (EnumeratePhysicalDevices(instance, &count, devices.data()) != VK_SUCCESS) return false;
-        for (auto kind : {VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU, VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU}) {
+        for (auto kind : {VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU, VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU,
+                          VK_PHYSICAL_DEVICE_TYPE_CPU}) {
+            if ((kind == VK_PHYSICAL_DEVICE_TYPE_CPU) != (target == VulkanTarget::software))
+                continue;
             for (auto gpu : devices) {
                 VkPhysicalDeviceProperties props;
                 GetPhysicalDeviceProperties(gpu, &props);
-                if (props.deviceType != kind) continue;
+                if (props.deviceType != kind ||
+                    (target == VulkanTarget::nvidia && props.vendorID != 0x10de) ||
+                    (target == VulkanTarget::intel && props.vendorID != 0x8086)) continue;
                 GetPhysicalDeviceQueueFamilyProperties(gpu, &count, nullptr);
                 std::vector<VkQueueFamilyProperties> families(count);
                 GetPhysicalDeviceQueueFamilyProperties(gpu, &count, families.data());
@@ -295,10 +311,14 @@ Result VulkanPair::compare(std::span<const std::uint8_t> a,
 }
 
 std::unique_ptr<VulkanPair> make_vulkan(Size size) noexcept {
+    return make_vulkan_stream(size, VulkanTarget::hardware);
+}
+
+std::unique_ptr<VulkanStream> make_vulkan_stream(Size size, VulkanTarget target) noexcept {
     if (!size.tiles()) return {};
     try {
         auto gpu = std::make_unique<Vulkan>(size);
-        if (gpu->initialize()) return gpu;
+        if (gpu->initialize(target)) return gpu;
     } catch (const std::bad_alloc&) {}
     return {};
 }

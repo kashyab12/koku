@@ -26,4 +26,19 @@ protected:
 // Null means use the free compare function with the original frames.
 std::unique_ptr<VulkanPair> make_vulkan(Size) noexcept;
 
+// Selection is strict so a software run cannot satisfy a hardware check.
+enum class VulkanTarget { hardware, nvidia, intel, software };
+
+class VulkanStream : public VulkanPair {
+public:
+    // After upload(a,b), advance(c) compares b and c. The map is symmetric.
+    // Keep the last two originals for CPU fallback. Discard on failure.
+    virtual bool advance(std::span<const std::uint8_t> next, Map out) noexcept = 0;
+
+protected:
+    using VulkanPair::VulkanPair;
+};
+
+std::unique_ptr<VulkanStream> make_vulkan_stream(Size, VulkanTarget) noexcept;
+
 } // namespace md::graphics
