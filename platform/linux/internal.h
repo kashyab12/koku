@@ -19,6 +19,7 @@ struct md_session {
     XTarget *x;
     // Hints only. Never retain names, state or text across scans.
     gboolean pipeline, single_window, track_layout, role_hints, transitions;
+    GHashTable *edges;
     PathPlan *paths;
     char *changed_path;
     gint64 changed_at, bounds_at, burst_at;

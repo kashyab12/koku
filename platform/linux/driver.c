@@ -203,11 +203,7 @@ static int fetch(md_session *s, Batch *batch, GVariantIter *it, gboolean descend
     return submit(s, batch, descend, NULL);
 }
 static const char *kind(guint32 role);
-static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, char **name) {
-    if (!node->role.reply || !node->state.reply || (!node->deferred_role && !node->name.reply))
-        return failure(s);
-    g_variant_get(node->role.reply, "(u)", role);
-    g_autoptr(GVariant) words = g_variant_get_child_value(node->state.reply, 0);
+static int decode_state(GVariant *words, guint64 *state) {
     gsize n;
     const guint32 *p = g_variant_get_fixed_array(words, &n, sizeof *p);
     if (n < 2)
@@ -215,6 +211,16 @@ static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, cha
     *state = p[0] | ((guint64)p[1] << 32);
     if (HAS(*state, DEFUNCT) || HAS(*state, STALE))
         return MD_REFUSED;
+    return MD_OK;
+}
+static int inspect(md_session *s, Node *node, guint32 *role, guint64 *state, char **name) {
+    if (!node->role.reply || !node->state.reply || (!node->deferred_role && !node->name.reply))
+        return failure(s);
+    g_variant_get(node->role.reply, "(u)", role);
+    g_autoptr(GVariant) words = g_variant_get_child_value(node->state.reply, 0);
+    int r = decode_state(words, state);
+    if (r != MD_OK)
+        return r;
     if (*role == ATSPI_ROLE_PASSWORD_TEXT) {
         *name = g_strdup("");
         return MD_OK;
@@ -396,6 +402,14 @@ static void event(GDBusConnection *bus, const char *sender, const char *path, co
     md_session *s = data;
     if (!strcmp(iface, BUS))
         s->lost = TRUE;
+    if (s->edges) {
+        if (!strcmp(iface, SPI "Cache"))
+            ++s->generation;
+        if (s->lost || !strcmp(iface, SPI "Event.Window") || !strcmp(iface, SPI "Cache"))
+            g_hash_table_remove_all(s->edges);
+        else if (!strcmp(signal, "ChildrenChanged"))
+            g_hash_table_remove(s->edges, path);
+    }
     if (!g_str_has_prefix(iface, SPI "Event."))
         return;
     ++s->generation;
@@ -472,6 +486,7 @@ void md_close(md_session *s) {
     g_main_context_unref(s->context);
     x_close(s->x);
     g_clear_pointer(&s->paths, free_plan);
+    g_clear_pointer(&s->edges, g_hash_table_unref);
     g_free(s->changed_path);
     g_free(s->parent);
     g_free(s->parent_title);
@@ -529,6 +544,15 @@ int32_t md_open(int32_t pid, const char *title, uint32_t flags, md_session **out
     // without X11. Extend the same observation hint only by explicit opt-in.
     s->track_layout = (s->x || (s->pipeline && s->role_hints)) &&
                       !g_strcmp0(g_getenv("MD_LINUX_LAYOUT"), "1");
+    if (!g_strcmp0(g_getenv("MD_LINUX_DELTA"), "1")) {
+        g_autoptr(GVariant) toolkit =
+            property(s, ROOT, SPI "Application", "ToolkitName", G_VARIANT_TYPE_STRING);
+        if (toolkit && !g_ascii_strcasecmp(g_variant_get_string(toolkit, NULL), "gtk")) {
+            s->edges = g_hash_table_new_full(g_str_hash, g_str_equal, g_free,
+                                             (GDestroyNotify)g_variant_unref);
+            s->transitions = TRUE;
+        }
+    }
     *out = s;
     return MD_OK;
 }
@@ -598,6 +622,7 @@ typedef struct {
     uint64_t tree_generation;
     Batch *plan;
     PathPlan *visited;
+    GHashTable *items;
 } Query;
 
 static const char *toggle_value(guint64 state) {
@@ -659,6 +684,91 @@ static int read_text(md_session *s, const char *path, gboolean label_in_tree, ch
         return failure(s);
     return g_variant_get_int32(after) == n ? MD_OK : MD_STALE;
 }
+// GTK's bridge marshals role, name, state, parent, index and child count on
+// GetItems. Keep that reply for this scan only. The persistent index holds
+// solely ordered child references, validated even if a signal went missing.
+#define ITEMS "(a((so)(so)(so)iiassusau))"
+static GHashTable *snapshot(md_session *s) {
+    g_autoptr(GVariant) reply = call(s, s->owner, "/org/a11y/atspi/cache", SPI "Cache",
+                                     "GetItems", NULL, ITEMS);
+    if (!reply || g_variant_get_size(reply) > 4 * 1024 * 1024)
+        return NULL;
+    g_autoptr(GVariant) list = g_variant_get_child_value(reply, 0);
+    if (g_variant_n_children(list) > 4096)
+        return NULL;
+    g_autoptr(GHashTable) items = g_hash_table_new_full(
+        g_str_hash, g_str_equal, g_free, (GDestroyNotify)g_variant_unref);
+    for (gsize i = 0; i < g_variant_n_children(list); i++) {
+        g_autoptr(GVariant) row = g_variant_get_child_value(list, i);
+        const char *owner, *path;
+        g_variant_get_child(row, 0, "(&s&o)", &owner, &path);
+        if (strcmp(owner, s->owner) || !valid(path) || g_hash_table_contains(items, path))
+            return NULL;
+        g_hash_table_insert(items, g_strdup(path), g_steal_pointer(&row));
+    }
+    return g_hash_table_contains(items, s->window) ? g_steal_pointer(&items) : NULL;
+}
+
+static gboolean same_edges(md_session *s, GHashTable *items, const char *parent,
+                           GVariant *edges, int count) {
+    if (count < 0 || g_variant_n_children(edges) != (gsize)count)
+        return FALSE;
+    for (int i = 0; i < count; i++) {
+        const char *owner, *path, *bus, *up;
+        int index;
+        g_variant_get_child(edges, i, "(&s&o)", &owner, &path);
+        GVariant *child = g_hash_table_lookup(items, path);
+        if (!child || strcmp(owner, s->owner))
+            return FALSE;
+        g_variant_get_child(child, 2, "(&s&o)", &bus, &up);
+        g_variant_get_child(child, 3, "i", &index);
+        if (index != i || strcmp(bus, s->owner) || strcmp(up, parent))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static GVariant *branch(md_session *s, GHashTable *items, const char *path) {
+    GVariant *row = g_hash_table_lookup(items, path);
+    int count = -1;
+    if (row)
+        g_variant_get_child(row, 4, "i", &count);
+    GVariant *edges = g_hash_table_lookup(s->edges, path);
+    if (edges && same_edges(s, items, path, edges, count))
+        return g_variant_ref(edges);
+    if (edges) {
+        // A previously validated branch changed without a notification.
+        // Retire pending input even if the replacement has the same name.
+        ++s->generation;
+        g_hash_table_remove(s->edges, path);
+    }
+    if (!count)
+        return g_variant_ref_sink(g_variant_new_array(G_VARIANT_TYPE("(so)"), NULL, 0));
+    // Unknown counts, incomplete snapshots and changed branches require a
+    // direct enumeration. Retain at most 256 lists of 8 KiB each.
+    GVariant *live = children(s, s->owner, path);
+    if (live && strlen(path) <= 1024 && g_variant_get_size(live) <= 8192 &&
+        same_edges(s, items, path, live, count)) {
+        if (g_hash_table_size(s->edges) >= 256)
+            g_hash_table_remove_all(s->edges);
+        g_hash_table_insert(s->edges, g_strdup(path), g_variant_ref(live));
+    }
+    return live;
+}
+
+static int metadata(GVariant *row, guint32 *role, guint64 *state, char **name) {
+    g_variant_get_child(row, 7, "u", role);
+    g_autoptr(GVariant) words = g_variant_get_child_value(row, 9);
+    int r = decode_state(words, state);
+    if (r != MD_OK)
+        return r;
+    if (*role == ATSPI_ROLE_PASSWORD_TEXT)
+        *name = g_strdup("");
+    else
+        g_variant_get_child(row, 6, "s", name);
+    return valid(*name) ? MD_OK : MD_REFUSED;
+}
+
 static int walk(md_session *s, Query *q, GVariant *list, int depth) {
     if (depth > 48)
         return MD_REFUSED;
@@ -673,7 +783,26 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
     g_auto(Batch) batch = {0};
     for (;;) {
         Node *node;
-        if (q->plan) {
+        GVariant *row = NULL;
+        Node item = {0};
+        if (q->items) {
+            const char *owner;
+            if (!g_variant_iter_next(&it, "(&s&o)", &owner, &item.path))
+                break;
+            if (strcmp(owner, s->owner))
+                return MD_REFUSED;
+            row = g_hash_table_lookup(q->items, item.path);
+            node = &item;
+            if (!row) {
+                clear_batch(&batch);
+                batch.count = 1;
+                batch.nodes[0].path = item.path;
+                int status = submit(s, &batch, TRUE, NULL);
+                if (status != MD_OK)
+                    return status;
+                node = &batch.nodes[0];
+            }
+        } else if (q->plan) {
             const char *owner, *path;
             if (!g_variant_iter_next(&it, "(&s&o)", &owner, &path))
                 break;
@@ -714,7 +843,8 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
         guint32 id;
         guint64 state;
         g_autofree char *name = NULL;
-        int r = inspect(s, node, &id, &state, &name);
+        int r = row ? metadata(row, &id, &state, &name)
+                    : inspect(s, node, &id, &state, &name);
         if (r != MD_OK)
             return r;
         if (HAS(state, MODAL) && (!s->parent || HAS(state, SHOWING) || HAS(state, VISIBLE)))
@@ -757,9 +887,10 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
             q->hit = g_strdup(path);
             q->state = state;
         }
-        if (!node->children.reply)
+        if (!row && !node->children.reply)
             return failure(s);
-        g_autoptr(GVariant) nested = g_variant_get_child_value(node->children.reply, 0);
+        g_autoptr(GVariant) nested = row ? branch(s, q->items, path)
+                                         : g_variant_get_child_value(node->children.reply, 0);
         r = walk(s, q, nested, depth + 1);
         if (r != MD_OK)
             return r;
@@ -781,6 +912,19 @@ int begin_read(md_session *s, uint64_t gen, gboolean foreground) {
 // plan and invalidates this observation, including when events arrive late.
 static int scan(md_session *s, Query *q) {
     q->remaining = 2048;
+    // A chooser's full tree is usually read once while its contents load.
+    // Avoid building an application index for that transient observation.
+    if (s->edges && !(s->parent && q->tree)) {
+        g_autoptr(GHashTable) items = snapshot(s);
+        if (items) {
+            g_autoptr(GVariant) roots = branch(s, items, s->window);
+            q->items = items;
+            int r = walk(s, q, roots, 0);
+            q->items = NULL;
+            return r;
+        }
+        g_hash_table_remove_all(s->edges);
+    }
     if (s->paths) {
         g_auto(Batch) batch = {0};
         batch.count = s->paths->count;
@@ -873,6 +1017,23 @@ int32_t md_tree(md_session *s, char *out, uint32_t capacity, uint32_t *used) {
 }
 static int resolve(md_session *s, Query *q) {
     int r = scan(s, q);
+    if (s->edges && r == MD_OK && q->hit) {
+        // The snapshot establishes uniqueness. Re-read the exact object
+        // before accepting the predicate or considering a dispatch.
+        g_auto(Batch) batch = {.count = 1};
+        Node *node = &batch.nodes[0];
+        node->path = q->hit;
+        r = submit(s, &batch, FALSE, NULL);
+        guint32 id;
+        g_autofree char *name = NULL;
+        if (r == MD_OK)
+            r = inspect(s, node, &id, &q->state, &name);
+        if (r == MD_OK && (id == ATSPI_ROLE_PASSWORD_TEXT || HAS(q->state, MODAL) ||
+                           !HAS(q->state, VISIBLE) || !HAS(q->state, SHOWING) ||
+                           strcmp(kind(id), q->role) || (q->name && strcmp(name, q->name)) ||
+                           (q->focused && !HAS(q->state, FOCUSED))))
+            r = MD_STALE;
+    }
     if (r != MD_OK)
         g_clear_pointer(&q->hit, g_free);
     return r == MD_OK && !q->hit ? MD_UNMET : r;
