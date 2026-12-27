@@ -4,6 +4,8 @@ Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measureme
 
 The [X11 capture study](linux-gpu/) compares elapsed time for forced reads and damage-driven observation on a private display. Vulkan ran in software. Hardware modes require a matching device.
 
+The [editor startup study](task-startup/) compares readiness events with full observations. Inspect the incomplete sessions before interpreting timing differences.
+
 The [scripted task benchmark](task-loop/RESULTS.md) includes startup, observation, local scripted decisions, actions, verification and cleanup in Pluma and FeatherPad. No live model was measured.
 
 The [Linux incremental observation study](linux-delta/) measures consecutive keys separately from complete calculator and dialog workflows. Keep this GTK experiment off for window-only grants because the provider returns application-wide metadata.
