@@ -1,0 +1,11 @@
+cua.gz: OK
+smoke.py: OK
+firefox-esr	153.9.0esr-1~deb12u1
+linux-image-cloud-arm64	6.1.195-1
+qemu-system-arm	1:7.2+dfsg-7+deb12u18+b3
+2204600 blocks
+OBS proof cua:4172 66a9b3d477608e374990608a613e253cdf88b9e7ca19119cedf558bb8fa59602
+OBS event StateChanged other
+OBS proof mako:4172 ed58c6bfb2ee4e80079dd2092047322adefc77c188c4649b8d65fe4a9ed647d0
+OBS proof mako:8236 46df8b36f4e2f9d1c9cf2a4d5b6d3e9b1facc557c4f449239e95196c9fc19630
+OBS proof cua:8236 924b697704b6c0d6762faea419c6aef9af860dff0a8266cc03e003c8fa9a0bfe

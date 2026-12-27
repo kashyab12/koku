@@ -1,0 +1,15 @@
+A cua 4172 19150053 pass
+A mako 4172 1151173 bind timeout
+A mako 8236 1207506 bind timeout
+A cua 8236 5127086 press_key failed
+A pending samples 0 Enter dispatch checks 0
+B mako 4172 12837185 RUN stale, cause none, verified 0
+B cua 4172 19749636 pass
+B cua 8236 18677445 pass
+B mako 8236 34076759 pass
+B pending samples 0 Enter dispatch checks 1
+C cua 4172 19252616 pass
+C mako 4172 1014503 bind timeout
+C mako 8236 1326617 bind timeout
+C cua 8236 19537188 pass
+C pending samples 0 Enter dispatch checks 0

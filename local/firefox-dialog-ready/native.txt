@@ -1,0 +1,169 @@
+OBS event StateChanged other
+PASS late focus waits=2 reads=3 status=1 sends=0
+PASS empty then attached waits=4 reads=4 status=1 sends=0
+PASS signal during read waits=2 reads=3 status=1 sends=0
+PASS missing first signal waits=1 reads=0 status=-6 sends=0
+PASS missing second signal waits=2 reads=1 status=-6 sends=0
+PASS cancellation waits=2 reads=1 status=-5 sends=0
+PASS lost document waits=2 reads=1 status=-3 sends=0
+PASS retired page waits=1 reads=1 status=-3 sends=0
+PASS swapped modal waits=2 reads=2 status=-3 sends=0
+PASS disappeared modal waits=2 reads=2 status=-3 sends=0
+PASS changed on confirmation waits=1 reads=2 status=-3 sends=0
+PASS false modal waits=1 reads=1 status=-1 sends=0
+PASS detached waits=1 reads=1 status=-3 sends=0
+PASS focus contradiction waits=1 reads=1 status=-1 sends=0
+PASS storm waits=16 reads=16 status=-6 sends=0
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog')]
+OBS partial /dialog role=16 state=1124139264
+OBS partial /doc role=95 state=1124073728
+OBS pending dialog=/dialog gen=6 round=0
+OBS event StateChanged other
+OBS collection gen=7 sent=1 set=[(':1.2', objectpath '/dialog'), (':1.2', '/second')]
+OBS inspect /second role=79 state=1124077952
+OBS inspect /dialog role=16 state=1124139264
+OBS inspect /doc role=95 state=1124073728
+OBS branch 2156 gen=7 status=1
+OBS probe 7 1 1
+OBS event ChildrenChanged other
+OBS event StateChanged other
+OBS collection gen=7 sent=1 set=@a(so) []
+OBS pending empty gen=7 round=0
+OBS event ChildrenChanged other
+OBS collection gen=8 sent=1 set=[(':1.2', objectpath '/dialog')]
+OBS partial /dialog role=16 state=1124139264
+OBS partial /doc role=95 state=1124073728
+OBS pending dialog=/dialog gen=8 round=1
+OBS event ChildrenChanged other
+OBS collection gen=9 sent=1 set=[(':1.2', objectpath '/dialog'), (':1.2', '/second')]
+OBS inspect /second role=79 state=1124077952
+OBS inspect /dialog role=16 state=1124139264
+OBS inspect /doc role=95 state=1124073728
+OBS branch 2156 gen=9 status=1
+OBS probe 9 1 1
+OBS event StateChanged other
+OBS event StateChanged other
+OBS collection gen=7 sent=1 set=@a(so) []
+OBS pending empty gen=6 round=0
+OBS collection gen=7 sent=1 set=[(':1.2', objectpath '/dialog'), (':1.2', '/second')]
+OBS inspect /second role=79 state=1124077952
+OBS inspect /dialog role=16 state=1124139264
+OBS inspect /doc role=95 state=1124073728
+OBS branch 2156 gen=7 status=1
+OBS probe 7 1 1
+OBS branch 1922 gen=5 status=-6
+OBS probe 5 1 -6
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog')]
+OBS partial /dialog role=16 state=1124139264
+OBS partial /doc role=95 state=1124073728
+OBS pending dialog=/dialog gen=6 round=0
+OBS branch 1922 gen=6 status=-6
+OBS probe 6 1 -6
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=@a(so) []
+OBS pending empty gen=6 round=0
+OBS branch 1922 gen=6 status=-5
+OBS probe 6 1 -5
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog')]
+OBS partial /dialog role=16 state=1124139264
+OBS partial /doc role=95 state=1124073728
+OBS pending dialog=/dialog gen=6 round=0
+OBS branch 1928 gen=6 status=-3
+OBS probe 6 1 -3
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/field')]
+OBS branch 1953 gen=6 status=-3
+OBS probe 6 1 -3
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog')]
+OBS partial /dialog role=16 state=1124139264
+OBS partial /doc role=95 state=1124073728
+OBS pending dialog=/dialog gen=6 round=0
+OBS event StateChanged other
+OBS collection gen=7 sent=1 set=[(':1.2', objectpath '/other'), (':1.2', '/second')]
+OBS branch 2007 gen=7 status=-3
+OBS probe 7 1 -3
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog')]
+OBS partial /dialog role=16 state=1124139264
+OBS partial /doc role=95 state=1124073728
+OBS pending dialog=/dialog gen=6 round=0
+OBS event ChildrenChanged other
+OBS collection gen=7 sent=1 set=@a(so) []
+OBS branch 1940 gen=7 status=-3
+OBS probe 7 1 -3
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog'), (':1.2', '/second')]
+OBS inspect /second role=79 state=1124077952
+OBS inspect /dialog role=16 state=1124139264
+OBS inspect /doc role=95 state=1124073728
+OBS branch 2132 gen=6 status=-3
+OBS probe 6 1 -3
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog')]
+OBS partial /dialog role=16 state=1124073728
+OBS branch 1983 gen=6 status=-1
+OBS probe 6 1 -1
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog')]
+OBS partial /dialog role=16 state=1124139264
+OBS partial /doc role=95 state=1124073728
+OBS branch 1988 gen=6 status=-3
+OBS probe 6 1 -3
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=[(':1.2', objectpath '/dialog'), (':1.2', '/second')]
+OBS inspect /second role=79 state=1124073856
+OBS branch 2076 gen=6 status=-1
+OBS probe 6 1 -1
+OBS event StateChanged other
+OBS collection gen=6 sent=1 set=@a(so) []
+OBS pending empty gen=6 round=0
+OBS event StateChanged other
+OBS collection gen=7 sent=1 set=@a(so) []
+OBS pending empty gen=7 round=1
+OBS event StateChanged other
+OBS collection gen=8 sent=1 set=@a(so) []
+OBS pending empty gen=8 round=2
+OBS event StateChanged other
+OBS collection gen=9 sent=1 set=@a(so) []
+OBS pending empty gen=9 round=3
+OBS event StateChanged other
+OBS collection gen=10 sent=1 set=@a(so) []
+OBS pending empty gen=10 round=4
+OBS event StateChanged other
+OBS collection gen=11 sent=1 set=@a(so) []
+OBS pending empty gen=11 round=5
+OBS event StateChanged other
+OBS collection gen=12 sent=1 set=@a(so) []
+OBS pending empty gen=12 round=6
+OBS event StateChanged other
+OBS collection gen=13 sent=1 set=@a(so) []
+OBS pending empty gen=13 round=7
+OBS event StateChanged other
+OBS collection gen=14 sent=1 set=@a(so) []
+OBS pending empty gen=14 round=8
+OBS event StateChanged other
+OBS collection gen=15 sent=1 set=@a(so) []
+OBS pending empty gen=15 round=9
+OBS event StateChanged other
+OBS collection gen=16 sent=1 set=@a(so) []
+OBS pending empty gen=16 round=10
+OBS event StateChanged other
+OBS collection gen=17 sent=1 set=@a(so) []
+OBS pending empty gen=17 round=11
+OBS event StateChanged other
+OBS collection gen=18 sent=1 set=@a(so) []
+OBS pending empty gen=18 round=12
+OBS event StateChanged other
+OBS collection gen=19 sent=1 set=@a(so) []
+OBS pending empty gen=19 round=13
+OBS event StateChanged other
+OBS collection gen=20 sent=1 set=@a(so) []
+OBS pending empty gen=20 round=14
+OBS event StateChanged other
+OBS collection gen=21 sent=1 set=@a(so) []
+OBS pending empty gen=21 round=15
+OBS branch 1914 gen=21 status=-6
+OBS probe 21 1 -6
