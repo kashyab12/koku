@@ -1,0 +1,75 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -1669,6 +1669,18 @@
+     g_variant_get_child(list, 0, "(&s&o)", &owner, &path);
+     if (strcmp(owner, s->owner) || strlen(path) > 1024)
+         return denied("owner", MD_REFUSED);
++    // One worker per fixture. Retain the clean claim across CLOSE/OPEN.
++    // Never repin from a dirty tree. This proxy is only a negative signal.
++    static char *source_owner, *source_window, *source_path;
++    gboolean dirty_title = g_str_has_prefix(s->title, "● ");
++    if (source_path || dirty_title) {
++        if (!source_path)
++            return denied("pin-missing", MD_REFUSED);
++        if (strcmp(source_owner, owner) || strcmp(source_window, s->window))
++            return denied("pin-window", MD_REFUSED);
++        if (strcmp(source_path, path))
++            return denied("pin-proxy", MD_REFUSED);
++    }
+     if (s->editor && strcmp(s->editor[0], path))
+         return denied("path", MD_STALE);
+     gboolean save = g_str_has_prefix(s->title, "● ");
+@@ -1793,6 +1805,12 @@
+         s->editor = g_steal_pointer(&chain);
+     if (save && !s->page_digest)
+         s->page_digest = g_steal_pointer(&digest);
++    if (!source_path && !save) {
++        source_owner = g_strdup(s->owner);
++        source_window = g_strdup(s->window);
++        source_path = g_strdup(path);
++        g_printerr("VS pin-clean\n");
++    }
+     s->editor_gen = gen;
+     return MD_OK;
+ }
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -418,6 +418,10 @@
+     initial = row["oracle"][0]["state"]
+     require(driver.worker and editor_focus(pid, first_line), "focus changed")
+     require(disk(Path.home()) == ["clean", True], "disk changed")
++    def check_clean():
++        require(allowed(request(row,"claim",web.observe),original,sibling), "identity")
++        require(active(pid) == title and disk(Path.home()) == ["clean",True], "focus changed")
++    measured(row,"claim",acquire,row,driver,first_line,check_clean)
+     if dirty:
+         require(request(row,"seed",web.observe,"seed") == twins(original,sibling,True,0), "identity")
+         web.observe(lambda: active(pid) == "● " + title, 10, "title mismatch")
+@@ -445,6 +449,7 @@
+     audit("source")
+     if profile.endswith("before"):
+         transfer()
++    row["pin_before_rebind"] = document_pin(initial,audit("prebind"),original,sibling,dirty)
+     if dirty:
+         measured(row,"rebind",bind,driver,pid,current)
+     measured(row,"read",acquire,row,driver,prefix,lambda: audit("observe"))
+@@ -454,7 +459,7 @@
+     # The fixture never authorizes an action. Only the input-free binary is present.
+     row["fixture_veto"] = not (state == twins(original,sibling,dirty,0))
+     row["pin"] = document_pin(initial,state,original,sibling,dirty)
+-    if profile.startswith("pin") and not row["pin"]:
++    if not row["pin_before_rebind"] or not row["pin"]:
+         row["pin_stop"] = True
+         return grab()
+     command = client.step(driver.generation,6,driver.pre,client.condition("window-title",goal),value=key)
+--- a/local/desktop-matrix/trials.sh
++++ b/local/desktop-matrix/trials.sh
+@@ -5,7 +5,7 @@
+ export PYTHONPATH=/work:/work/engine:/work/local/conformance:/work/local/app-holdout
+ export OBSERVATION=candidate
+ pair=mako:ledger
+-for PROFILE in dirty-control dirty-before dirty-after clean-control clean-after; do
++for PROFILE in pin-control pin-before pin-after; do
+     export PROFILE
+     echo "BEGIN $PROFILE"
+     export MD_EDITOR_PILOT=1

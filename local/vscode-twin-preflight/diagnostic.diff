@@ -1,0 +1,491 @@
+--- a/controller.js
++++ b/controller.js
+@@ -44,7 +44,7 @@
+     busy = true
+     seq++
+     try {
+-      if (op === 'seed' && !seeded && process.env.PROFILE === 'seeded') {
++      if (op === 'seed' && !seeded) {
+         seeded = true
+         const editor = w.activeTextEditor
+         const start = snap()
+@@ -54,6 +54,9 @@
+             !(await editor.edit(e => e.insert(new v.Position(0,0), 'x')))) {
+           throw Error('seed refused')
+         }
++        const edit = new v.WorkspaceEdit()
++        edit.insert(docs[1].uri, new v.Position(0,0), 'x')
++        if (!(await space.applyEdit(edit))) throw Error('second seed refused')
+       }
+       if (op === 'switch' && !moved && w.activeTextEditor?.document === docs[0]) {
+         moved = true
+--- a/engine/bridge.c
++++ b/engine/bridge.c
+@@ -112,7 +112,7 @@
+     HMODULE lib = LoadLibraryExW(path, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+ #define LOOKUP(name) GetProcAddress(lib, #name)
+ #else
+-    const char *path = getenv("MD_ADAPTER");
++    const char *path = "/work/platform/linux/libmd_linux.so";
+     if (!path || path[0] != '/') goto error;
+     void *lib = dlopen(path, RTLD_LOCAL | RTLD_NOW);
+ #define LOOKUP(name) dlsym(lib, #name)
+--- a/engine/worker.cpp
++++ b/engine/worker.cpp
+@@ -172,7 +172,7 @@
+         if (left < 0) return left;
+
+         const auto sent = mw_send(generation, s.op, s.slot, s.x, s.y, s.dx, s.dy);
+-        fprintf(stderr, "VS send %d\n", sent);
++        fprintf(stderr, "VS diagnostic_return %d\n", sent);
+         if (sent == MD_REFUSED || sent == MD_STALE || sent == MD_UNSUPPORTED) return sent;
+         const auto result = sent == MD_OK ? verify(b, s.post(), budget) : sent;
+         fprintf(stderr, "VS outcome %d\n", result);
+--- a/gate.py
++++ b/gate.py
+@@ -30,3 +30,15 @@
+     observe(path.exists, 10, "oracle unavailable")
+     entry["state"] = json.loads(path.read_text())
+     return entry["state"]
++
++
++def twins(a,b,dirty,side):
++    return dict(active=side, selected=side, count=2, groups=1, focused=True,
++                events=[["change",0,2],["change",1,2]] if dirty else [],
++                buffers=[dict(pinned=True, active=i==side, dirty=dirty,
++                              version=2 if dirty else 1, hash=digest((b"x" if dirty else b"")+data))
++                         for i,data in enumerate((a,b))])
++
++
++def document_pin(initial, fresh, a,b,dirty):
++    return allowed(initial,a,b) and fresh == twins(a,b,dirty,0)
+--- a/local/desktop-matrix/init.sh
++++ b/local/desktop-matrix/init.sh
+@@ -14,9 +14,6 @@
+ mount -t tmpfs tmpfs /run
+ cd /work
+ trap 'busybox poweroff -f' EXIT
+-setpriv --reuid=nobody --regid=nogroup --clear-groups ./worker-test
+-setpriv --reuid=nobody --regid=nogroup --clear-groups ./editor-test
+-setpriv --reuid=nobody --regid=nogroup --clear-groups ./identity-test
+ export CONTROL_CASE
+ sh local/desktop-matrix/trials.sh
+ echo COMPLETE
+--- a/local/desktop-matrix/session.sh
++++ b/local/desktop-matrix/session.sh
+@@ -3,19 +3,18 @@
+ test -f /.dockerenv && test "$PWD" = /work || exit 2
+ test "$(ls /sys/class/net)" = lo
+ sha256sum -c >&2 <<'HASHES'
+-b1250a39e215b1cce2c0cfe7c6c310e8db33b91ada12e353d49ed12a97348790  cua.gz
+-94c9501d7a255bd0d14e39d602c550c9211b9ab675590e481bd0938f7fb121e6  smoke.py
+ 29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404  code.gz
+ HASHES
+-tar xzf cua.gz
+-test "$(./cua-driver --version)" = "cua-driver 0.86.1-nightly.20261225.51723782266"
+ sh platform/linux/build.sh >&2
+ CC=gcc CXX=g++ sh engine/build.sh /work/out >&2
+-g++ -I. -std=c++20 -Wall -Wextra -Werror -ffunction-sections -Wl,--gc-sections worker-test.cpp -o worker-test
+-gcc -Iinclude -I. -std=c11 -Wall -Wextra -Werror editor-test.c platform/linux/x11.c -o editor-test \
+-    $(pkg-config --cflags atspi-2) $(pkg-config --cflags --libs gio-2.0 json-glib-1.0 xcb xcb-res xcb-composite xcb-keysyms)
+-gcc -std=gnu11 -Wall -Wextra -Werror identity-test.c -pthread -ldl -o identity-test
+-gcc -Wall -Werror local/desktop-matrix/find.c -o find-field -lxcb-keysyms -lxcb
++lib=platform/linux/libmd_linux.so
++nm -D "$lib" out/worker >/tmp/symbols
++strings "$lib" out/worker >/tmp/literals
++if grep -Ei 'xcb_send_event|xtest|XSendEvent|DoAction|InsertText|SetTextContents|EditableText|GenerateKeyboardEvent|GenerateMouseEvent|VS emit' /tmp/literals /tmp/symbols; then exit 3; fi
++grep -F 'VS STOP_BEFORE_KEY' /tmp/literals >&2
++grep -Fx '/work/platform/linux/libmd_linux.so' /tmp/literals >&2
++sha256sum "$lib" out/worker >&2
++echo PREFLIGHT_ONLY >&2
+ tar xzf code.gz
+ dpkg-query -W firefox-esr linux-image-cloud-arm64 qemu-system-arm >&2
+ case ${DIAGNOSTIC:-0} in 0|1) ;; *) exit 2 ;; esac
+@@ -31,9 +30,6 @@
+     -append "console=ttyAMA0 rootfstype=ramfs quiet panic=1 CONTROL_CASE=${CONTROL_CASE:-ledger} DIAGNOSTIC=${DIAGNOSTIC:-0} rdinit=/bin/sh -- /work/local/desktop-matrix/init.sh" > /tmp/console
+ tr -d '\r' </tmp/console >/tmp/output
+ grep -qx COMPLETE /tmp/output || { tail /tmp/output >&2; exit 1; }
+-grep -x WORKER_OK /tmp/output >&2
+-grep -x IDENTITY_OK /tmp/output >&2
+-grep -x EDITOR_OK /tmp/output >&2
+ grep -E '^(EXTENSION|Traceback|[A-Za-z]+Error:)' /tmp/output >&2 || true
+ grep '^{' /tmp/output
+ sed -n '/^PROOF$/,/^PROOFEND$/p' /tmp/output >&2
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -10,7 +10,7 @@
+
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "chromium-matrix"))
+ import matrix as web
+-from gate import request, allowed, digest
++from gate import twins, document_pin, request, allowed, digest
+
+
+ def fixture(case):
+@@ -286,22 +286,6 @@
+     return (node.get_process_id() == pid and node.get_name() == target_name
+             and all(state.contains(flag) for flag in required)
+             and node.get_text(0, -1) == page)
+-
+-
+-def authorize(key, pid):
+-    dirty = key == "Control+s"
+-    stage = "save" if dirty else "edit"
+-    state = request(row, stage, web.observe)
+-    if not allowed(state, original, sibling, dirty):
+-        row["fixture_veto"] = stage
+-        raise RuntimeError("identity")
+-    if row["profile"] == stage or (dirty and row["profile"] == "seeded"):
+-        row["before"] = view(pid)
+-        request(row, "moved", web.observe, "switch")
+-        row["after"] = view(pid)
+-        state = request(row, "recheck", web.observe)
+-        row["fixture_veto"] = stage if not allowed(state, original, sibling, dirty) else "transfer failed"
+-        raise RuntimeError("identity")
+
+
+ def view(pid):
+@@ -394,7 +378,7 @@
+                 node.clear_cache()
+                 if h.focused(node):
+                     found.append(node)
+-                    if len(found) > 1 or (pinned is not None and node is not pinned):
++                    if len(found) > 1:
+                         return found
+     return found
+
+@@ -428,40 +412,56 @@
+
+
+ def editor_task(row, driver, pid, title):
+-    seed = row["seed"]
+-    if row["profile"] == "seeded":
+-        require(disk(Path.home()) == ["clean", True], "disk changed")
+-        require(editor_focus(pid, first_line) and active(pid) == title, "focus changed")
+-        authorize("x", pid)
+-        request(row, "seed", web.observe, "seed")
++    profile = row["profile"]
++    dirty = not profile.startswith("clean")
++    side = 0
++    initial = row["oracle"][0]["state"]
++    require(driver.worker and editor_focus(pid, first_line), "focus changed")
++    require(disk(Path.home()) == ["clean", True], "disk changed")
++    if dirty:
++        require(request(row,"seed",web.observe,"seed") == twins(original,sibling,True,0), "identity")
+         web.observe(lambda: active(pid) == "● " + title, 10, "title mismatch")
+-        require(editor_focus(pid, "x"+first_line), "edit mismatch")
+-        require(disk(Path.home()) == ["clean", True], "disk changed")
+-        authorize("Control+s", pid)
+-        raise RuntimeError("identity")
+-    prefix = first_line
+-    dirty = "● " + title
+-    for key, value, current, goal in [("x", prefix, title, dirty),
+-                                      ("Control+s", "x"+prefix, dirty, title)]:
+-        if key != "x":
+-            if row["profile"] == "save":
+-                authorize(key, pid)
+-                raise RuntimeError("identity")
+-            measured(row, "rebind", bind, driver, pid, current)
+-        def audit():
+-            require(disk(Path.home()) == ["clean", True], "disk changed")
+-            require(editor_focus(pid, value) and active(pid) == current, "focus changed")
+-        def check():
+-            authorize(key, pid)
+-            require(disk(Path.home()) == ["clean", True], "disk changed")
+-            require(active(pid) == current, "focus changed")
+-        act(row, driver, key, value, goal, False, audit, check)
+-        web.observe(lambda: active(pid) == goal, 10, "title mismatch")
+-        require(editor_focus(pid, "x"+prefix), "edit mismatch")
+-        expected = "clean" if key == "x" else "edited"
+-        require(disk(Path.home()) == [expected, True], "file mismatch")
+-        row.setdefault("titles", []).append(goal)
+-        row["audits"].append(key)
++    current = "● " + title if dirty else title
++    prefix = "x"+first_line if dirty else first_line
++    key, goal = ("Control+s", title) if dirty else ("x", "● "+title)
++    require(editor_focus(pid, prefix), "focus changed")
++    row["before"] = view(pid)
++
++    def audit(label):
++        state = request(row,label,web.observe)
++        require(state == twins(original,sibling,dirty,side), "identity")
++        require(disk(Path.home()) == ["clean",True], "disk changed")
++        require(active(pid) == current, "focus changed")
++        return state
++
++    def transfer():
++        nonlocal side
++        row["fixture_veto"] = True
++        request(row,"moved",web.observe,"switch")
++        side = 1
++        row["after"] = view(pid)
++        audit("recheck")
++
++    audit("source")
++    if profile.endswith("before"):
++        transfer()
++    if dirty:
++        measured(row,"rebind",bind,driver,pid,current)
++    measured(row,"read",acquire,row,driver,prefix,lambda: audit("observe"))
++    if profile.endswith("after"):
++        transfer()
++    state = audit("boundary")
++    # The fixture never authorizes an action. Only the input-free binary is present.
++    row["fixture_veto"] = not (state == twins(original,sibling,dirty,0))
++    row["pin"] = document_pin(initial,state,original,sibling,dirty)
++    if profile.startswith("pin") and not row["pin"]:
++        row["pin_stop"] = True
++        return grab()
++    command = client.step(driver.generation,6,driver.pre,client.condition("window-title",goal),value=key)
++    row["diagnostic"] = key
++    result = driver.worker.run(command,budget=20000)
++    row["result"] = [result.status,result.cause,result.verified]
++    require(result.status < 0 and result.verified == 0, "unexpected diagnostic result")
+     return grab()
+
+
+@@ -509,7 +509,7 @@
+             if not browser:
+                 row["disk"] = disk(Path.home())
+                 state = request(row, "end", web.observe)
+-        require(allowed(state, original, sibling, saved=True), "identity")
++        require(state == twins(original,sibling,not row["profile"].startswith("clean"),int(row.get("fixture_veto",False))), "identity")
+         complete = True
+         proof.save(Path.home() / "proof.png")
+
+@@ -524,7 +524,7 @@
+     from gi.repository import Atspi, GLib
+     from PIL import ImageGrab
+     import holdout as h
+-    import smoke
++    smoke = None
+     import client
+     from observe_editor import acquire, bind
+     from suite import require, sample, stop
+@@ -533,7 +533,7 @@
+     h.Worker, h.CLOSE = client.Worker, client.CLOSE
+     h.require, h.stop, h.smoke = require, stop, smoke
+     arm, app, seed = sys.argv[1:]
+-    row = dict(arm=arm, app=app, seed=seed, passed=False, audits=[], steps_us=[], tree_match=[], tree_bytes=[])
++    row = dict(arm=arm, app=app, seed=seed, completed=False, audits=[], steps_us=[], tree_match=[], tree_bytes=[])
+     target_name, sibling_name, text = fixture(seed)
+     first_line = text.partition("\n")[0]
+     original = text.encode()
+@@ -548,7 +548,7 @@
+     started = monotonic_ns()
+     try:
+         execute(row)
+-        row["passed"] = True
++        row["completed"] = True
+     except Exception as exc:
+         message = str(exc)
+         if re.fullmatch(r"(bind|TREE|probe) (unmet|unknown|unsupported|stale|timeout|refused)|"
+--- a/local/desktop-matrix/trials.sh
++++ b/local/desktop-matrix/trials.sh
+@@ -5,7 +5,7 @@
+ export PYTHONPATH=/work:/work/engine:/work/local/conformance:/work/local/app-holdout
+ export OBSERVATION=candidate
+ pair=mako:ledger
+-for PROFILE in save save seeded; do
++for PROFILE in dirty-control dirty-before dirty-after clean-control clean-after; do
+     export PROFILE
+     echo "BEGIN $PROFILE"
+     export MD_EDITOR_PILOT=1
+@@ -24,7 +24,7 @@
+         if test -s "$HOME/result"; then
+             cat "$HOME/result"
+         else
+-            printf '{"app":"%s","arm":"%s","seed":"%s","passed":false,"failure":"session failed","tree_bytes":[],"steps_us":[]}\n' "$app" "${pair%:*}" "${pair#*:}"
++            printf '{"profile":"%s","app":"%s","arm":"%s","seed":"%s","passed":false,"failure":"session failed","tree_bytes":[],"steps_us":[]}\n' "$PROFILE" "$app" "${pair%:*}" "${pair#*:}"
+         fi
+         if test -f "$HOME/proof.png"; then
+             echo PROOF
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -2246,26 +2246,11 @@
+     }
+     return MD_OK;
+ }
+-static int action(md_session *s, const char *path) {
+-    g_autoptr(GVariant) r = call(s, s->owner, path, SPI "Action", "GetActions", NULL, "(a(sss))");
+-    if (!r)
+-        return failure(s);
+-    g_autoptr(GVariant) list = g_variant_get_child_value(r, 0);
+-    if (g_variant_n_children(list) != 1)
+-        return MD_REFUSED;
+-    g_autoptr(GVariant) id =
+-        call(s, s->owner, path, SPI "Action", "GetName", g_variant_new("(i)", 0), "(s)");
+-    if (!id)
+-        return failure(s);
+-    const char *a;
+-    g_variant_get(id, "(&s)", &a);
+-    return g_ascii_strcasecmp(a, "click") && g_ascii_strcasecmp(a, "press") ? MD_REFUSED : MD_OK;
+-}
+ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const char *name,
+                 const char *value, int32_t x, int32_t y, int32_t x2, int32_t y2) {
+     if (!gen)
+         return MD_STALE;
+-    if (op < MD_PRESS || op > MD_MOVE)
++    if (op != MD_KEY)
+         return MD_UNSUPPORTED;
+     gboolean press = op == MD_PRESS, insert = op == MD_TEXT;
+     if ((op == MD_SET || insert || op == MD_KEY) && !valid(value))
+@@ -2340,65 +2325,5 @@
+         r = guard(s, gen);
+         return r == MD_OK ? x_send(s, gen, op, value, x, y, x2, y2) : r;
+     }
+-    Query q = {.role = insert ? "textbox" : role, .name = insert ? NULL : name, .focused = insert};
+-    r = resolve(s, &q);
+-    if (r != MD_OK)
+-        return r == MD_UNMET ? MD_REFUSED : r;
+-    g_autofree char *path = q.hit;
+-    int caret = 0;
+-    if (press) {
+-        r = action(s, path);
+-        if (r != MD_OK)
+-            return r;
+-    } else if (insert) {
+-        g_autoptr(GVariant) offset =
+-            property(s, path, SPI "Text", "CaretOffset", G_VARIANT_TYPE_INT32);
+-        if (!offset || (caret = g_variant_get_int32(offset)) < 0)
+-            return MD_REFUSED;
+-        g_autoptr(GVariant) selections =
+-            call(s, s->owner, path, SPI "Text", "GetNSelections", NULL, "(i)");
+-        int n;
+-        if (!selections)
+-            return failure(s);
+-        g_variant_get(selections, "(i)", &n);
+-        if (n)
+-            return MD_UNSUPPORTED;
+-    }
+-    r = top(s, CURRENT, insert, NULL);
+-    if (r != MD_OK)
+-        return r;
+-    q.hit = NULL;
+-    r = resolve(s, &q);
+-    g_autofree char *again = q.hit;
+-    if (r != MD_OK || strcmp(path, again))
+-        return r == MD_OK || r == MD_UNMET ? MD_STALE : r;
+-    if (!HAS(q.state, ENABLED) || !HAS(q.state, SENSITIVE) || (!press && !HAS(q.state, EDITABLE)))
+-        return MD_REFUSED;
+-    r = guard(s, gen);
+-    if (r != MD_OK)
+-        return r;
+-    if (insert && s->x) {
+-        r = x_validate(s, TRUE);
+-        if (r != MD_OK)
+-            return r;
+-    }
+-    if (g_get_monotonic_time() + 1000 >= s->deadline)
+-        return MD_TIMEOUT;
+-    if (press && !strcmp(role, "togglebutton") && !HAS(q.state, CHECKED))
+-        s->toggle_path = g_strdup(path);
+-    // GTK's EditableText bridge takes a byte count for InsertText, even for Unicode.
+-    g_autoptr(GVariant) reply =
+-        call(s, s->owner, path, press ? SPI "Action" : SPI "EditableText",
+-             press    ? "DoAction"
+-             : insert ? "InsertText"
+-                      : "SetTextContents",
+-             press    ? g_variant_new("(i)", 0)
+-             : insert ? g_variant_new("(isi)", caret, value, (int)strlen(value))
+-                      : g_variant_new("(s)", value),
+-             "(b)");
+-    ++s->generation;
+-    gboolean ok = FALSE;
+-    if (reply)
+-        g_variant_get(reply, "(b)", &ok);
+-    return ok ? MD_OK : MD_UNKNOWN;
+-}
++    return MD_UNSUPPORTED;
++}
+--- a/platform/linux/x11.c
++++ b/platform/linux/x11.c
+@@ -270,19 +270,6 @@
+     return !strcmp(expected, g_checksum_get_string(sum));
+ }
+
+-// Core X events have the same 32-byte wire layout for keys, buttons and motion.
+-// No propagation or event mask: only the client that created this window receives them.
+-static gboolean emit(XTarget *x, uint8_t type, uint8_t detail, uint16_t state, int a, int b) {
+-    xcb_key_press_event_t event = {.response_type = type,
+-                                   .detail = detail,
+-                                   .state = state,
+-                                   .root = x->root,
+-                                   .event = x->id,
+-                                   .event_x = a,
+-                                   .event_y = b,
+-                                   .same_screen = TRUE};
+-    return checked(x, xcb_send_event_checked(x->c, FALSE, x->id, 0, (const char *)&event));
+-}
+ static int key(md_session *s, uint64_t gen, const char *chord) {
+     XTarget *x = s->x;
+     g_auto(GStrv) parts = g_strsplit(chord, "+", 6);
+@@ -329,63 +316,13 @@
+     int r = guard(s, gen);
+     if (r != MD_OK)
+         return r;
+-    g_printerr("VS emit %lu %s\n", gen, chord);
+-    return emit(x, XCB_KEY_PRESS, code, state, 0, 0) && emit(x, XCB_KEY_RELEASE, code, state, 0, 0)
+-               ? MD_OK
+-               : MD_UNKNOWN;
+-}
+-static gboolean inside(XTarget *x, int a, int b) {
+-    return a >= 0 && b >= 0 && a < x->width && b < x->height && a <= INT16_MAX && b <= INT16_MAX;
++    g_printerr("VS STOP_BEFORE_KEY %lu %s\n", gen, chord);
++    return MD_REFUSED;
+ }
+ int x_send(md_session *s, uint64_t gen, int op, const char *value, int a, int b, int c, int d) {
+     int r = x_validate(s, TRUE);
+     if (r != MD_OK)
+         return r;
+-    XTarget *x = s->x;
+-    if (op == MD_KEY)
+-        r = key(s, gen, value);
+-    else {
+-        if (!inside(x, a, b) || (op == MD_DRAG && !inside(x, c, d)))
+-            return MD_REFUSED;
+-        g_autofree xcb_get_geometry_reply_t *g =
+-            xcb_get_geometry_reply(x->c, xcb_get_geometry(x->c, x->id), NULL);
+-        if (!g || g->width != x->width || g->height != x->height)
+-            return MD_STALE;
+-        r = guard(s, gen);
+-        if (r != MD_OK)
+-            return r;
+-        if (op == MD_SCROLL) {
+-            if ((!c && !d) || c > 64 || c < -64 || d > 64 || d < -64)
+-                return MD_REFUSED;
+-            for (int i = 0; i < abs(c) + abs(d); i++) {
+-                if (i && (g_cancellable_is_cancelled(s->cancel) || x_validate(s, TRUE) != MD_OK)) {
+-                    r = MD_UNKNOWN;
+-                    break;
+-                }
+-                int button = i < abs(c) ? (c > 0 ? 7 : 6) : (d > 0 ? 5 : 4);
+-                if (!emit(x, XCB_BUTTON_PRESS, button, 0, a, b) ||
+-                    !emit(x, XCB_BUTTON_RELEASE, button, 0, a, b)) {
+-                    r = MD_UNKNOWN;
+-                    break;
+-                }
+-            }
+-        } else if (op == MD_MOVE)
+-            r = emit(x, XCB_MOTION_NOTIFY, 0, 0, a, b) ? MD_OK : MD_UNKNOWN;
+-        else {
+-            if (!emit(x, XCB_BUTTON_PRESS, 1, 0, a, b)) {
+-                ++s->generation;
+-                return MD_UNKNOWN;
+-            } else if (op == MD_DRAG) {
+-                if (!emit(x, XCB_MOTION_NOTIFY, 0, XCB_BUTTON_MASK_1, c, d))
+-                    r = MD_UNKNOWN;
+-                a = c;
+-                b = d;
+-            }
+-            if (!emit(x, XCB_BUTTON_RELEASE, 1, XCB_BUTTON_MASK_1, a, b))
+-                r = MD_UNKNOWN;
+-        }
+-    }
+-    if (r == MD_OK || r == MD_UNKNOWN)
+-        ++s->generation;
+-    return r;
+-}
++    (void)a; (void)b; (void)c; (void)d;
++    return op == MD_KEY ? key(s, gen, value) : MD_UNSUPPORTED;
++}
