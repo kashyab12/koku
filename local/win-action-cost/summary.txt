@@ -1,0 +1,43 @@
+standard ms p50/p95, mean CPU ms/session, max peak MiB, bytes/session
+build            n/task             read             edit            press        startup      CPU    peak   pipe
+legacy mako          60      12.19/24.40      37.46/49.54      35.33/46.16    10.83/33.01   619.79   16.25      -
+legacy cua           60      12.81/18.54      14.35/16.60      15.17/28.65   45.74/110.17   552.08   66.36      -
+legacy worker        18                -      64.69/85.36     75.83/101.31    57.51/92.96   302.08   17.56   5988
+delta mako           60       8.87/20.79      18.74/22.69      18.74/21.79    10.68/18.69   406.25   16.31      -
+delta cua            60      11.96/14.37      13.73/16.62      16.22/23.59   63.89/101.30   463.54   66.04      -
+delta worker         18                -      36.76/45.50      48.18/60.22    38.48/61.56   208.33   16.03   5988
+action mako          60       9.39/15.70      17.74/24.99      18.59/22.17    13.41/22.33   380.21   16.33      -
+action cua           60      12.34/16.03      13.71/16.92      17.98/24.99    65.77/70.85   479.17   66.30      -
+action worker        18                -      32.35/40.74      41.77/51.12    45.63/74.53   177.08   16.06   5988
+legacy edit resolves [5, 5] found=11.207 authorityPre=13.194 initialPost=11.708 dispatch=22.635 verify=10.984 audit=0.279
+legacy press resolves [6, 6] found=12.584 authorityPre=10.337 initialPost=10.284 dispatch=24.795 verify=26.462 audit=0.272
+delta edit resolves [4, 4] found=9.181 authorityPre=8.670 initialPost=7.191 dispatch=8.901 verify=7.891 audit=0.326
+delta press resolves [5, 5] found=9.400 authorityPre=7.804 initialPost=7.941 dispatch=8.523 verify=18.984 audit=0.279
+action edit resolves [3, 3] found=9.329 authorityPre=8.319 initialPost=0.001 dispatch=7.902 verify=9.313 audit=0.287
+action press resolves [4, 4] found=10.309 authorityPre=7.549 initialPost=0.000 dispatch=7.958 verify=17.695 audit=0.245
+wpf ms p50/p95, mean CPU ms/session, max peak MiB, bytes/session
+build            n/task             read             edit            press        startup      CPU    peak   pipe
+legacy-13-wpf worker failed, outcome unknown for 12 planned steps
+legacy mako          12       9.65/29.52  2044.91/2242.38  2035.13/2145.66     9.62/10.30    52.08   15.21      -
+legacy cua           12      18.40/49.51     21.72/100.50      18.84/91.02    39.22/43.57    72.92   71.16      -
+legacy worker        12                -  2066.03/2277.12  2171.35/2288.36    43.38/51.40   148.44   15.25   5964
+delta mako           60      10.73/19.20      19.33/27.59      17.91/27.60    14.37/21.91   255.21   15.27      -
+delta cua            60      15.94/20.89      20.52/26.80      20.39/28.02    65.52/68.34   369.79   71.55      -
+delta worker         18                -      37.10/48.75      37.24/50.45    48.86/68.25    98.96   15.14   5964
+action mako          60      11.13/21.02      21.59/29.20      20.54/24.68    12.75/25.22   291.67   15.30      -
+action cua           60      15.41/22.21      21.36/26.75      23.86/41.53    65.31/74.03   348.96   71.47      -
+action worker        18                -      33.76/60.24      33.52/49.95    78.28/84.15    83.33   15.13   5964
+legacy edit resolves [5, 6] found=10.493 authorityPre=8.887 initialPost=10.135 dispatch=2139.994 verify=16.168 audit=0.211
+legacy press resolves [5, 5] found=11.734 authorityPre=9.469 initialPost=9.155 dispatch=2035.569 verify=16.483 audit=0.198
+delta edit resolves [4, 4] found=14.068 authorityPre=6.565 initialPost=6.812 dispatch=9.715 verify=7.018 audit=0.192
+delta press resolves [4, 4] found=10.485 authorityPre=6.146 initialPost=6.171 dispatch=8.274 verify=8.225 audit=0.226
+action edit resolves [3, 3] found=13.273 authorityPre=9.902 initialPost=0.001 dispatch=10.169 verify=6.843 audit=0.227
+action press resolves [3, 3] found=11.190 authorityPre=8.144 initialPost=0.001 dispatch=9.175 verify=7.847 audit=0.200
+standard 40-step worker sessions ms p50/p95
+delta    n/task=60 edit=40.18/68.99 press=48.35/80.61 startup=58.84/358.86 cpu=750.00 peak=16.16 bytes=20014
+fused    n/task=60 edit=35.41/50.47 press=43.81/52.96 startup=72.99/189.68 cpu=578.12 peak=16.18 bytes=20014
+action   n/task=60 edit=34.48/57.58 press=42.30/56.48 startup=98.00/113.52 cpu=552.08 peak=16.15 bytes=20014
+wpf 40-step worker sessions ms p50/p95
+delta    n/task=60 edit=40.33/54.26 press=39.21/61.97 startup=72.72/131.78 cpu=468.75 peak=15.18 bytes=19934
+fused    n/task=60 edit=33.54/46.23 press=32.40/44.95 startup=75.37/122.24 cpu=276.04 peak=15.17 bytes=19934
+action   n/task=60 edit=32.15/42.78 press=31.42/44.09 startup=79.02/179.24 cpu=338.54 peak=15.25 bytes=19934

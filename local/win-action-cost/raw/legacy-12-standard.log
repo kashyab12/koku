@@ -1,0 +1,18 @@
+adapter ready ms 10.8277
+server connected ms 45.7365
+read ["seed",0,0]
+edit ["v0080",0,40]
+press ["v0080",40,40]
+stale ["v0080",40,40]
+minimized ["v0080",40,40]
+exact probes
+hidden -1
+bounds
+read-only
+disabled -1
+replacement -3
+disabled-root -1
+duplicate -1
+owned blocked
+sticky cancellation
+complete

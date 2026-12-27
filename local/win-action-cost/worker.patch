@@ -1,0 +1,41 @@
+--- engine/bridge.c
++++ engine/bridge.c
+@@ -294,6 +294,17 @@
+     return r == MD_OK ? mw_validate() : r;
+ }
+ uint64_t mw_generation(void) { return observed; }
++// This private build is paired only with the Windows UIA DLL. A successful
++// exact value probe proves whether another exact value matches at the same
++// instant. Never carry a result into verification or across requests.
++int32_t mw_initial_post(uint32_t pre, uint32_t post) {
++    if (!exact && strings[pre+2] && strings[post+2] &&
++        !strcmp(strings[pre], "textbox") && !strcmp(strings[post], "textbox") &&
++        !strcmp(strings[pre+1], strings[post+1]))
++        return !strcmp(strings[pre+2], strings[post+2]) ? MD_OK : MD_UNMET;
++    return mw_probe(post);
++}
++
+ int32_t mw_probe(uint32_t i) {
+     return p_md_probe(session, strings[i], strings[i+1], strings[i+2]);
+ }
+--- engine/bridge.h
++++ engine/bridge.h
+@@ -25,6 +25,7 @@
+ void mw_close(void);
+ int32_t mw_wait(uint64_t after, uint32_t timeout);
+ uint64_t mw_generation(void);
++int32_t mw_initial_post(uint32_t pre, uint32_t post);
+ int32_t mw_probe(uint32_t slot);
+ int32_t mw_send(uint64_t gen, uint32_t op, uint32_t slot,
+                 uint32_t x, uint32_t y, uint32_t dx, uint32_t dy);
+--- engine/worker.cpp
++++ engine/worker.cpp
+@@ -126,7 +126,7 @@
+         if (b.latest != s.generation) return MD_STALE;
+         const auto pre = budget.checked(mw_probe(s.pre()));
+         if (pre != MD_OK) return pre;
+-        const auto post = budget.checked(mw_probe(s.post()));
++        const auto post = budget.checked(mw_initial_post(s.pre(), s.post()));
+         if (post == MD_OK) return MD_REFUSED;
+         if (post != MD_UNMET) return post;
+         // The probes may have taken time. Recheck authority before the

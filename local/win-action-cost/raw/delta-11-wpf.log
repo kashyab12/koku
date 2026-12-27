@@ -1,0 +1,6 @@
+adapter ready ms 21.9054
+server connected ms 65.5217
+read ["seed",0,0]
+edit ["v0080",0,40]
+press ["clicked",40,41]
+complete
