@@ -1,5 +1,7 @@
 import contextlib
 import io
+import hashlib
+from unittest.mock import patch
 from types import SimpleNamespace
 import sys
 import tempfile
@@ -14,6 +16,22 @@ import holdout
 
 
 class Contract(unittest.TestCase):
+    def test_exact_crop(self):
+        frame = SimpleNamespace(width=3, height=2, status=1, data=bytes(range(24)))
+        rect = SimpleNamespace(x=1, y=0, width=1, height=2)
+        def require(value, message):
+            if not value:
+                raise RuntimeError(message)
+        with patch.object(office, "require", require, create=True):
+            self.assertEqual(office.digest(frame, rect),
+                             hashlib.sha256(frame.data[4:8] + frame.data[16:20]).hexdigest())
+            rect.x = 3
+            with self.assertRaisesRegex(RuntimeError, "outside"):
+                office.digest(frame, rect)
+            frame.status = -3
+            with self.assertRaisesRegex(RuntimeError, "invalid"):
+                office.digest(frame, rect)
+
     def test_documents(self):
         with tempfile.TemporaryDirectory() as tmp:
             for suffix in (".fodt", ".txt"):
@@ -55,6 +73,13 @@ class Contract(unittest.TestCase):
             check.report(rows[:-1])
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertTrue(check.report(rows))
+        writer = [r for r in rows if r["app"] == "writer"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(check.report(writer, ("writer",)))
+        with self.assertRaises(ValueError):
+            check.report(writer)
+        with self.assertRaises(ValueError):
+            check.report(writer[:-1], ("writer",))
         for change in (dict(passed=False), dict(error="unknown"), dict(effects=check.ACTIONS),
                        dict(decoy_intact=False), dict(target_after="original"),
                        dict(steps_us=[]), dict(observations=[]), dict(workflow_us=0), dict(total_us=999)):

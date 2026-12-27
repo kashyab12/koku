@@ -25,12 +25,13 @@ def complete(row):
             and row["total_us"] >= row["workflow_us"] + sum(steps[i][1] for i in (0, 1, -1)))
 
 
-def report(rows):
-    batches, remainder = divmod(len(rows), len(ORDER))
-    if not batches or remainder or [(r["arm"], r["app"]) for r in rows] != ORDER * batches:
-        raise ValueError("expected complete batches of twelve ordered trials")
+def report(rows, apps=APPS):
+    order = [pair for pair in ORDER if pair[1] in apps]
+    batches, remainder = divmod(len(rows), len(order))
+    if not batches or remainder or [(r["arm"], r["app"]) for r in rows] != order * batches:
+        raise ValueError("expected complete ordered batches")
     ok = True
-    for app in APPS:
+    for app in apps:
         trials = [r for r in rows if r["app"] == app]
         for r in trials:
             print(app, r["arm"], "verified" if complete(r) else "incomplete",
@@ -46,4 +47,7 @@ def report(rows):
 
 
 if __name__ == "__main__":
-    sys.exit(0 if report([json.loads(line) for line in sys.stdin]) else 1)
+    if sys.argv[1:] not in ([], ["writer"]):
+        raise SystemExit("usage: check.py [writer]")
+    apps = ("writer",) if sys.argv[1:] else APPS
+    sys.exit(0 if report([json.loads(line) for line in sys.stdin], apps) else 1)

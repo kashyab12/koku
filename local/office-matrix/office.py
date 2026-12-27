@@ -1,5 +1,6 @@
 """Offline office trials. Only run through run.sh in the disposable container."""
 import json
+from hashlib import sha256
 import os
 import subprocess
 import sys
@@ -8,7 +9,7 @@ from pathlib import Path
 from time import monotonic, monotonic_ns, sleep
 from xml.etree import ElementTree as ET
 
-from holdout import measured, unique, STATUS
+from holdout import receipt, measured, unique, STATUS
 
 OFFICE = "urn:oasis:names:tc:opendocument:xmlns:office:1.0"
 TEXT = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
@@ -50,19 +51,56 @@ def await_read(read, message, seconds=6):
     raise RuntimeError(message)
 
 
-def observe(driver, pid, title, expected):
+def digest(frame, rect):
+    x, y, w, h = rect.x, rect.y, rect.width, rect.height
+    require(frame.status == 1 and len(frame.data) == frame.width * frame.height * 4, "invalid frame")
+    require(x >= 0 and y >= 0 and w > 0 and h > 0 and x + w <= frame.width and y + h <= frame.height,
+            "button outside window")
+    pixels = sha256()
+    for i in range(y, y + h):
+        start = (i * frame.width + x) * 4
+        pixels.update(frame.data[start:start + w * 4])
+    return pixels.hexdigest()
+
+
+def observe(driver, pid, title, expected, writer, save, action):
     driver.bind(pid, title)
     if driver.worker:
-        reply = driver.worker.call(TREE, words(1048576), budget=5000)
+        for attempt in range(5 if writer else 1):
+            reply = driver.worker.call(TREE, words(1048576), budget=5000)
+            if reply.status == -3:
+                continue
+            if reply.status == 1 and writer and action != "stale":
+                rect = save.get_extents(Atspi.CoordType.WINDOW)
+                frame = driver.worker.call(FRAME, words(16777216), budget=5000)
+                if frame.status == -3 or (frame.status == 1 and frame.generation != reply.generation):
+                    continue
+                pixels = digest(frame, rect)
+                if action == "edit":
+                    result = driver.worker.call(PROBE, condition("button-pixels", "Save", pixels), budget=5000)
+                    if result.status == -3 or (result.status == 1 and result.generation != reply.generation):
+                        continue
+                    require(result.status == 1, f"clean button probe {STATUS.get(result.status)}")
+                    driver.clean_pixels = pixels
+                else:
+                    require(pixels != driver.clean_pixels, "Save button did not change")
+            break
+        else:
+            raise RuntimeError("stale observations")
         require(reply.status == 1, f"TREE {STATUS.get(reply.status)}")
         driver.generation = reply.generation
         driver.pre = condition("window-title", title)
         nodes = json.loads(reply.data)
+        if writer:
+            field = unique((n for n in nodes if n["role"] == "paragraph" and "value" in n), "paragraph")
+            require(field["value"] == expected, "unexpected paragraph")
+            driver.pre = condition("focused-paragraph", field["name"], expected)
+            driver.paragraph = field["name"]
         if title.endswith(" - Notes"):
             field = unique((n for n in nodes if n["role"] == "textbox"), "text area")
             require(field.get("value") in (expected, expected + "\n"), "unexpected text area value")
             driver.pre = condition("focused-textbox", field["name"], field["value"])
-        return {"nodes": len(nodes), "text_visible": any(expected in str(n) for n in nodes)}
+        return {"nodes": len(nodes), "stale_reads": attempt, "text_visible": any(expected in str(n) for n in nodes)}
     state = driver.session.read(full_output=True)
     require(not state.is_error, "get_window_state failed")
     tree = smoke.tree(state)
@@ -102,8 +140,18 @@ def state(node, flag):
 
 
 def find_window(path):
-    matches = [win for app in children(Atspi.get_desktop(0)) for win in children(app)
-               if path.name in win.get_name() and state(win, S.ACTIVE)]
+    # The registry can still list a terminated process during reopen. Discard
+    # the entire enumeration on an AT-SPI error. Never accept a partial match.
+    try:
+        apps = children(Atspi.get_desktop(0))
+        if None in apps:
+            return None
+        windows = [win for app in apps for win in children(app)]
+        if None in windows:
+            return None
+        matches = [win for win in windows if path.name in win.get_name() and state(win, S.ACTIVE)]
+    except GLib.Error:
+        return None
     if matches:
         return unique(matches, "active document")
 
@@ -134,6 +182,7 @@ def active(win, title):
         return fields[1].endswith(' = "' + title + '"')
 
     await_read(identity, "X title mismatch")
+    return focus
 
 
 def writer_status(win):
@@ -146,12 +195,13 @@ def writer_status(win):
     undo = unique((n for n in nodes if n.get_role_name() == "push button" and n.get_name() == "Undo"), "Undo")
     count = unique((n for n in nodes if n.get_role_name() == "label" and n.get_text_iface()
                     and n.get_text(0, -1).startswith("2 words, ")), "character count")
-    return undo, count
+    save = unique((n for n in nodes if n.get_role_name() == "push button" and n.get_name() == "Save"), "Save")
+    return undo, count, save
 
 
 def check_status(status, text, edited):
     if status:
-        undo, count = status
+        undo, count, _ = status
         await_read(lambda: state(undo, S.ENABLED) == edited and
                    count.get_text(0, -1) == f"2 words, {len(text)} characters", "Undo or count mismatch")
 
@@ -205,7 +255,9 @@ def run_trial(row):
         writer = row["app"] == "writer"
         dirty = clean if writer else "*" + clean
         proof("initial")
-        field = None
+        field = status = None
+        ticks = sample(driver.procs)[0]
+        row["ticks_per_second"] = os.sysconf("SC_CLK_TCK")
         start = monotonic_ns()
         try:
             for action, before, after, title, post, key in [
@@ -213,7 +265,7 @@ def run_trial(row):
                     ("edit", original, changed, clean, dirty, "x"),
                     ("save", changed, changed, dirty, clean, "Control+s")]:
                 observation = measured(row, "observe " + action, observe, driver,
-                                       win.get_process_id(), title, before)
+                                       win.get_process_id(), title, before, writer, status[2] if status else None, action)
                 row["observations"].append(observation)
                 row["stage"] = "preflight " + action
                 require(observation["text_visible"], "document text absent from driver observation")
@@ -227,7 +279,13 @@ def run_trial(row):
                 require(contents(other_field, row["app"]) == guard, "preflight decoy mismatch")
                 require(target.read_bytes() == initial and decoy.read_bytes() == untouched,
                         "unexpected bytes before input")
-                if key:
+                if writer and driver.worker and key:
+                    postcondition = (condition("focused-paragraph", driver.paragraph, after)
+                                     if action == "edit" else
+                                     condition("button-pixels", "Save", driver.clean_pixels))
+                    command = step(driver.generation, 6, driver.pre, postcondition, value=key)
+                    measured(row, action, lambda: receipt(driver.worker.run(command, budget=5000)))
+                elif key:
                     measured(row, action, driver.key, key, post)
                 else:
                     measured(row, action, driver.stale, dirty)
@@ -249,6 +307,7 @@ def run_trial(row):
                 row["effects"].append(action)
         finally:
             row["workflow_us"] = (monotonic_ns() - start) // 1000
+            row["workflow_driver_ticks"] = sample(driver.procs)[0] - ticks
             if row["effects"] != ["stale", "edit", "save"]:
                 proof("failure")
                 if field is not None:
@@ -263,15 +322,15 @@ def run_trial(row):
         def reopen():
             proof("saved")
             if writer:
-                # Killing Writer leaves its lock file behind. Quit normally through
-                # the same binding after checking the saved document again.
-                active(win, clean)
+                # Identical fixture teardown after both drivers have finished.
+                # SIGTERM can strand a lock. Require normal exit before reopening.
+                xid = active(win, clean)
                 require(state(field, S.FOCUSED) and contents(field, row["app"]) == changed,
                         "document changed before close")
                 require(saved(target, changed) and decoy.read_bytes() == untouched, "bytes changed before close")
-                require(not driver.worker, "no worker process-exit postcondition")
-                driver.key("Control+q", clean)
-                app.wait(timeout=8)
+                require(contents(other_field, row["app"]) == guard, "decoy changed before close")
+                subprocess.run(["./close-fixture", xid], check=True)
+                require(app.wait(timeout=8) == 0, "abnormal exit")
                 require(not (home / (".~lock." + target.name + "#")).exists(), "document still locked")
             else:
                 stop(app)
@@ -297,10 +356,10 @@ if __name__ == "__main__":
         raise SystemExit("use run.sh")
     import gi
     gi.require_version("Atspi", "2.0")
-    from gi.repository import Atspi
+    from gi.repository import Atspi, GLib
     import smoke
-    from client import TREE, condition, words
-    from suite import require, stop
+    from client import TREE, FRAME, PROBE, step, condition, words
+    from suite import require, stop, sample
     S = Atspi.StateType
     Atspi.get_desktop(0)
     arm, app_name = sys.argv[1:]
