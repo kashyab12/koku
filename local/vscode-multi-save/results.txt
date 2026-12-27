@@ -1,0 +1,4 @@
+Boot 1 disconnect failed before the kill. Verified through Save one and refusal of edit two.
+normal 6 ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'save4', 'acknowledged4', 'closed4', 'edit5', 'acknowledged5', 'closed5', 'save6', 'acknowledged6', 'closed6']
+stale 5 ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'reserved', 'edit4', 'acknowledged4', 'closed4', 'refused5', 'closed5']
+disconnect 4 ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'save4', 'closed4', 'acknowledged4', 'undeliverable']

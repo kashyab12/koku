@@ -1,0 +1,38 @@
+✔ reject changed session and burn ticket (0.9115ms)
+✔ reject changed target and burn ticket (0.212583ms)
+✔ reject changed tab and burn ticket (0.147416ms)
+✔ reject changed sibling and burn ticket (0.11075ms)
+✔ reject changed id and burn ticket (0.109792ms)
+✔ reject changed version and burn ticket (0.090583ms)
+✔ reject changed peerVersion and burn ticket (0.105708ms)
+✔ reject changed before and burn ticket (0.3855ms)
+✔ reject changed after and burn ticket (0.232ms)
+✔ reject changed peer and burn ticket (0.196458ms)
+✔ reject changed disk and burn ticket (0.106959ms)
+✔ reject changed peerDisk and burn ticket (0.104833ms)
+✔ reject changed dirty and burn ticket (0.225125ms)
+✔ reject changed op and burn ticket (0.101833ms)
+✔ reject changed line and burn ticket (0.081375ms)
+✔ reject changed text and burn ticket (0.146625ms)
+✔ f => f.state.live[0][0][1]++ (0.181708ms)
+✔ f => f.state.tabs[0][0]=false (0.093542ms)
+✔ f => f.state.editor=false (0.0835ms)
+✔ f => f.state.live[1][0][0]=false (0.075375ms)
+✔ f => f.state.selection[0]++ (0.07125ms)
+✔ f => f.state.focused=false (0.08425ms)
+✔ f => f.invalidate() (0.076958ms)
+✔ f => f.expire() (0.084917ms)
+✔ f => f.buffers[i][0]++ (0.089375ms)
+✔ f => f.buffers[i][0]++ (0.101166ms)
+✔ f => f.buffers[i][0]++ (0.083125ms)
+✔ f => f.buffers[i][0]++ (0.083958ms)
+✔ unknown and concurrent consumption (0.243333ms)
+✔ separate edit invalidates unused save (1.030083ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.581542
