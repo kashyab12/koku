@@ -6,6 +6,8 @@ For new comparisons, use the [paired performance gate](cu-perf-gate/). A sustain
 
 ## Application coverage and rollout limits
 
+The [eight-case Firefox reliability test](firefox-reliability-set/) varied the field values and decoy in one workflow across two offline guests. Mako completed **3/8** and pinned CUA **8/8**. Mako timed out twice identifying the window, stopped once on stale state and could not verify two actions after sending them. Neither action was replayed. All 16 decoys were intact at exit. CUA passed the pixel checks despite missing all 40 accessibility tree matches. Mako also required a unique matching textbox. The completion counts describe these two policies on this fixture.
+
 The [Firefox and VS Code matrix](desktop-matrix/) and [follow-up investigation](desktop-verification/) use offline guest sessions. In the three complete follow-up matrices, Mako verified 0/6 tasks in each application and CUA verified 6/6 in each. One additional container was lost and its outcomes are unknown. A separate Firefox trace completed once. Keep the verification experiments isolated. A visible edit alone cannot confirm which target received the action.
 
 Later studies kept the adapter changes in disposable builds.
