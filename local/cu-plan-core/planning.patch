@@ -1,0 +1,139 @@
+diff --git a/engine/bridge.c b/engine/bridge.c
+index 568371b..d52bfb2 100644
+--- a/engine/bridge.c
++++ b/engine/bridge.c
+@@ -106,6 +106,12 @@ int32_t mw_start(void) {
+ #ifdef _WIN32
+     _setmode(_fileno(stdin), _O_BINARY);
+     _setmode(_fileno(stdout), _O_BINARY);
++#endif
++#ifdef MW_PLAN_FIXTURE
++    // The planning experiment requires a provider that guards the observed
++    // value at dispatch. External v1 adapters make no such promise.
++#define LOOKUP(name) (&name)
++#elif defined(_WIN32)
+     const wchar_t *path = _wgetenv(L"MD_ADAPTER");
+     if (!path || !path[0] || path[1] != ':' || path[2] != L'\\') goto error;
+     HMODULE lib = LoadLibraryExW(path, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+@@ -116,7 +122,9 @@ int32_t mw_start(void) {
+     void *lib = dlopen(path, RTLD_LOCAL | RTLD_NOW);
+ #define LOOKUP(name) dlsym(lib, #name)
+ #endif
++#ifndef MW_PLAN_FIXTURE
+     if (!lib) goto error;
++#endif
+ #define LOAD(name) if (!(p_##name = (__typeof__(&name))LOOKUP(name))) goto error;
+     API(LOAD)
+     p_md_validate_exact_v1 = (__typeof__(&md_validate_exact_v1))LOOKUP(md_validate_exact_v1);
+@@ -140,6 +148,12 @@ error:
+ static uint32_t pos;
+ static int invalid;
+ static const char *strings[MW_MAX_STEPS * MW_STEP_STRINGS];
++#ifdef MW_PLAN_FIXTURE
++const char *mw_argument(uint32_t slot) {
++    if (slot >= sizeof strings / sizeof *strings) abort();
++    return strings[slot];
++}
++#endif
+ uint32_t mw_next(void) {
+     LOCK();
+     while (!active && !ended) WAIT();
+diff --git a/engine/bridge.h b/engine/bridge.h
+index d9efb30..74d8680 100644
+--- a/engine/bridge.h
++++ b/engine/bridge.h
+@@ -17,6 +17,9 @@ uint32_t mw_word(void);
+ uint64_t mw_long(void);
+ int32_t mw_string(uint32_t slot);
+ int32_t mw_complete(void);
++#ifdef MW_PLAN_FIXTURE
++const char *mw_argument(uint32_t slot);
++#endif
+ int32_t mw_elapsed(void);
+ void mw_reply(int32_t status, int32_t cause, uint64_t generation, uint32_t verified);
+ int32_t mw_open(uint32_t pid, uint32_t flags, uint64_t window, uint64_t birth, uint64_t lifetime);
+diff --git a/engine/worker.cpp b/engine/worker.cpp
+index b2d94e6..faefe30 100644
+--- a/engine/worker.cpp
++++ b/engine/worker.cpp
+@@ -2,6 +2,9 @@
+ #include "bridge.h"
+ #include <array>
+ #include <span>
++#ifdef MW_PLAN_FIXTURE
++#include <cstring>
++#endif
+ #ifdef __APPLE__
+ #include <cstdlib>
+ #include <string_view>
+@@ -61,10 +64,20 @@ bool condition(uint32_t slot) {
+     return role > 0 && name >= 0;
+ }
+
++#ifdef MW_PLAN_FIXTURE
++// A plan describes dependencies, never observed values. Each step still
++// needs its own successful live probe, even after a matching verification.
++enum class InitialPost { probe, matched, unmet };
++#endif
++
+ struct Step {
+     uint64_t generation;
+     uint32_t op, slot, x, y, dx, dy;
+
++#ifdef MW_PLAN_FIXTURE
++    InitialPost initial = InitialPost::probe;
++#endif
++
+     uint32_t pre() const { return slot + 3; }
+     uint32_t post() const { return slot + 6; }
+
+@@ -94,6 +107,24 @@ struct Step {
+     }
+ };
+
++#ifdef MW_PLAN_FIXTURE
++InitialPost plan_post(const Step& s) {
++    if (s.op != MD_SET || std::strcmp(mw_argument(s.slot), "textbox"))
++        return InitialPost::probe;
++    for (const auto predicate : {s.pre(), s.post()}) {
++        if (std::strcmp(mw_argument(predicate), mw_argument(s.slot)) ||
++            std::strcmp(mw_argument(predicate + 1), mw_argument(s.slot + 1)) ||
++            !mw_argument(predicate + 2))
++            return InitialPost::probe;
++    }
++    const auto desired = mw_argument(s.post() + 2);
++    if (std::strcmp(desired, mw_argument(s.slot + 2)) || std::strlen(desired) > 65536)
++        return InitialPost::probe;
++    return std::strcmp(mw_argument(s.pre() + 2), desired)
++        ? InitialPost::unmet : InitialPost::matched;
++}
++#endif
++
+ int32_t verify(Binding& b, uint32_t slot, Budget budget) {
+     const auto first = observe(b, 0, budget);
+     if (first != MD_OK) return first;
+@@ -128,6 +159,11 @@ int32_t run_steps(Binding& b, Receipt& receipt, Budget budget) {
+     // needs fresh uniqueness for both preconditions and postconditions.
+     const char* indexed = std::getenv("MD_AX_INCREMENTAL");
+     if (indexed && std::string_view(indexed) == "1") return MD_UNSUPPORTED;
++#endif
++#ifdef MW_PLAN_FIXTURE
++    if (!b.exact_requested) {
++        for (auto& s : steps) s.initial = plan_post(s);
++    }
+ #endif
+     for (const auto& s : steps) {
+         if (b.latest != s.generation) return MD_STALE;
+@@ -136,7 +172,12 @@ int32_t run_steps(Binding& b, Receipt& receipt, Budget budget) {
+         if (b.latest != s.generation) return MD_STALE;
+         const auto pre = budget.checked(mw_probe(s.pre()));
+         if (pre != MD_OK) return pre;
++#ifdef MW_PLAN_FIXTURE
++        const auto post = budget.checked(s.initial == InitialPost::probe ? mw_probe(s.post()) :
++                                         s.initial == InitialPost::matched ? MD_OK : MD_UNMET);
++#else
+         const auto post = budget.checked(mw_probe(s.post()));
++#endif
+         if (post == MD_OK) return MD_REFUSED;
+         if (post != MD_UNMET) return post;
+         // The probes may have taken time. Recheck authority before the
