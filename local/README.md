@@ -8,6 +8,11 @@ For new comparisons, use the [paired performance gate](cu-perf-gate/). A sustain
 
 The [Firefox and VS Code matrix](desktop-matrix/) and [follow-up investigation](desktop-verification/) use offline guest sessions. In the three complete follow-up matrices, Mako verified 0/6 tasks in each application and CUA verified 6/6 in each. One additional container was lost and its outcomes are unknown. A separate Firefox trace completed once. Keep the verification experiments isolated. A visible edit alone cannot confirm which target received the action.
 
+Two later studies kept the adapter changes in disposable builds.
+
+* [Firefox](firefox-continuity/) completed 0/10 Mako workflows against 10/10 CUA across five paired pilots. In the last two attempts, Enter opened the dialog, but the worker could not verify continuity of the original page. It stopped without replaying Enter.
+* [VS Code](vscode-continuity/) verified both Mako edits in the final pair of cases. Mako and CUA each saved one file correctly on opposite seeds. The other Mako save stopped on stale state. No seed yielded a matched completion time.
+
 The [task breakdown](agent-task-metrics/RESULTS.md) separates a scripted Pluma workflow from an offline model running alongside it. The script made every decision. The model matched none of 72 actions. Both timing reports are pilots.
 
 The [Linux window proof](native-window-proof/) explains why general exact binding remains unavailable. The [private planner](cu-plan-core/) requires a cooperating provider. The [capture router](capture-router/) and [hardware results](gpu-devices/) cover generated frames and do not establish live compositor or agent performance.
