@@ -74,9 +74,9 @@
      check(root->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
  #endif
 +    Timing total;
-     Element e = q.resolve();
-     s.validate(generation);
-     if (!e)
+ #ifdef MD_UIA_DELTA
+     // A hint only selects where to acquire the pattern. Never infer
+     // uniqueness, modal state or the outcome of a probe from event silence.
 @@ -686,6 +709,7 @@
              if (password)
                  throw unsafe;

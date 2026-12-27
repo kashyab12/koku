@@ -194,6 +194,45 @@ struct Canvas {
             throw error;
     }
 };
+#ifdef MD_UIA_DELTA
+// Element-only snapshot requests have no child links or values. Retain a
+// fixed number on the MTA and invalidate the whole set on any WinEvent.
+struct Targets {
+    struct Hit {
+        CONTROLTYPEID type;
+        std::wstring name;
+        Element element;
+    };
+    uint64_t generation = 0;
+    std::vector<Hit> hits;
+
+    void remember(CONTROLTYPEID type, BSTR name, const Element &element) {
+        if ((type != UIA_EditControlTypeId && type != UIA_ButtonControlTypeId) ||
+            !name || !SysStringLen(name) || SysStringLen(name) > 256)
+            return;
+        std::wstring key(name, SysStringLen(name));
+        for (auto &hit : hits) {
+            if (hit.type == type && hit.name == key) {
+                hit.element.Reset(); // A duplicate in this observation stays ambiguous.
+                return;
+            }
+        }
+        if (hits.size() < 32)
+            hits.push_back({type, std::move(key), element});
+    }
+
+    Element find(uint64_t expected, CONTROLTYPEID type, const std::wstring &name) const {
+        if (generation == expected)
+            for (const auto &hit : hits)
+                if (hit.type == type && hit.name == name) {
+                    if (!hit.element)
+                        throw unsafe;
+                    return hit.element;
+                }
+        return {};
+    }
+};
+#endif
 struct Hook {
     HWINEVENTHOOK hook;
     Hook(DWORD low, DWORD high, DWORD pid)
@@ -219,6 +258,9 @@ struct md_session {
     std::function<int32_t()> job;
     int32_t result = MD_UNKNOWN;
     ComPtr<IUIAutomation> api;
+#ifdef MD_UIA_DELTA
+    Targets targets;
+#endif
     std::unique_ptr<Canvas> canvas;
     SIZE allocation{}, lastFrame{};
     md_session(DWORD p, std::wstring t, uint32_t f)
@@ -317,6 +359,9 @@ struct md_session {
                     });
                     done.signal();
                 }
+#ifdef MD_UIA_DELTA
+                targets = {};
+#endif
                 canvas.reset();
                 api.Reset();
                 return MD_OK;
@@ -670,7 +715,27 @@ md_result query(md_session &s, uint64_t generation, int op, const char *role, co
     check(root->AddPattern(UIA_WindowPatternId));
     check(root->AddProperty(UIA_WindowWindowInteractionStatePropertyId));
 #endif
+#ifdef MD_UIA_DELTA
+    // A hint only selects where to acquire the pattern. Never infer
+    // uniqueness, modal state or the outcome of a probe from event silence.
+    auto e = send ? s.targets.find(generation, type, target) : Element{};
+    if (e) {
+        int owner = 0;
+        CONTROLTYPEID actual{};
+        Text current;
+        BOOL password = TRUE;
+        check(e->get_CurrentProcessId(&owner));
+        check(e->get_CurrentControlType(&actual));
+        check(e->get_CurrentName(&current.b));
+        check(e->get_CurrentIsPassword(&password));
+        if (owner != pid || type != actual || !current.equals(target) || password)
+            throw unsafe;
+    } else {
+        e = q.resolve();
+    }
+#else
     Element e = q.resolve();
+#endif
     s.validate(generation);
     if (!e)
         return send ? unsafe : MD_UNMET;
@@ -722,6 +787,11 @@ std::string utf8(BSTR b) {
     return result;
 }
 std::string snapshot(md_session &s) {
+#ifdef MD_UIA_DELTA
+    s.targets = {};
+    Targets observed;
+    observed.generation = s.generation.load();
+#endif
     auto api = s.automation();
     Element root;
     check(api->ElementFromHandle(s.hwnd, &root));
@@ -772,6 +842,9 @@ std::string snapshot(md_session &s) {
             continue;
         Text name;
         check(e->get_CachedName(&name.b));
+#ifdef MD_UIA_DELTA
+        observed.remember(type, name.b, e);
+#endif
         if (doc.size() > 1)
             doc += ',';
         doc += "{\"role\":\"";
@@ -796,6 +869,10 @@ std::string snapshot(md_session &s) {
         if (doc.size() >= 4 * 1024 * 1024)
             throw MD_UNSUPPORTED;
     }
+#ifdef MD_UIA_DELTA
+    if (observed.generation == s.generation)
+        s.targets = std::move(observed);
+#endif
     return doc + ']';
 }
 } // namespace
