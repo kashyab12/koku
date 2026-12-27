@@ -2,6 +2,8 @@
 
 Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measurement rules](scorecard/). It separates incomplete workflows, small pilots and repeated comparisons.
 
+The [scripted task benchmark](task-loop/RESULTS.md) includes startup, observation, local scripted decisions, actions, verification and cleanup in Pluma and FeatherPad. No live model was measured.
+
 The [Linux incremental observation study](linux-delta/) measures consecutive keys separately from complete calculator and dialog workflows. Keep this GTK experiment off for window-only grants because the provider returns application-wide metadata.
 
 The [office application tests](office-matrix/) check saved and reopened documents in Writer and jEdit. The separate Swing Notes fixture tests a standard text control. Both batches include unsuccessful trials.
