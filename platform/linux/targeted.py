@@ -1,10 +1,10 @@
 """Opt-in single-step plans for known GTK targets on the Linux v1 worker."""
 from time import monotonic_ns
 
-from client import PROBE, step
+from client import PROBE, condition, step
 
 
-def checked_step(worker, before, after, *, key=None, toggle=None, budget=5000):
+def checked_step(worker, before, after, *, key=None, toggle=None, budget=5000, chooser=False):
     """Use RUN's fresh predicates instead of issuing a separate tree request.
 
     Only fixed selectors with independent effects are supported. Never use
@@ -12,6 +12,13 @@ def checked_step(worker, before, after, *, key=None, toggle=None, budget=5000):
     """
     if bool(key) == bool(toggle) or before == after:
         raise ValueError("need one key or toggle and a distinct effect")
+    if chooser and not (
+        (key == "Control+o" and before == condition("textbox", "", "")
+         and after == condition("active-dialog", "Open File"))
+        or (key == "Escape" and before == condition("button", "Cancel")
+            and after == condition("dialog-closed", "Open File"))
+    ):
+        raise ValueError("unexpected chooser transition")
     end = monotonic_ns() + budget * 1_000_000
 
     def left():
@@ -23,17 +30,22 @@ def checked_step(worker, before, after, *, key=None, toggle=None, budget=5000):
     # WAIT(0) drains the current generation. RUN resolves the precondition
     # and negative postcondition and checks this generation before dispatch.
     for attempt in range(12):
-        # A release can start a layout animation. When repeated toggle
-        # plans have already gone stale, drain the burst through WAIT
-        # rather than rebuilding a plan for every allocation. The end of
-        # a frame interval only permits another fresh observation.
-        if toggle and attempt == 3:
+        # Let the first scan expose GTK's lazy children immediately.
+        # After staleness, drain allocation bursts before rescanning.
+        # A quiet interval only permits a fresh plan.
+        if (toggle and attempt == 3) or (chooser and attempt):
+            gap = 25 if chooser else 20
             event = worker.wait()
             while event.status == 1 and event.generation:
-                event = worker.wait(event.generation, budget=min(20, left()))
+                event = worker.wait(event.generation, budget=min(gap, left()))
             if event.status != -6:
                 raise RuntimeError(f"burst wait {event.status}")
-        result = worker.call(PROBE, before, budget=left()) if attempt else worker.wait()
+        # RUN repeats the live positive and negative probes and rejects
+        # generation changes before sending. Avoid a duplicate PROBE for
+        # these fixed foreground transitions. Never inherit a WAIT timeout
+        # as the action generation.
+        result = (worker.call(PROBE, before, budget=left())
+                  if attempt and not chooser else worker.wait())
         if result.status == -3:
             continue
         if result.status != 1 or not result.generation:

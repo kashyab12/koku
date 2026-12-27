@@ -1,0 +1,9 @@
+cua.gz: OK
+smoke.py: OK
+libatk-bridge2.0-0:arm64	2.46.0-5
+mousepad	0.5.10-2
+Ran 5 tests in 0.001s
+OK
+Ran 5 tests in 0.002s
+OK
+denied, stale, duplicate, competing modal, revoked, zero key events passed

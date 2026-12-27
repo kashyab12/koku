@@ -1,0 +1,98 @@
+excluded triple {'arm': 'cua', 'task': 'dialog', 'block': 2, 'order': 2, 'cycles': 2, 'effects': ['opened', 'closed'], 'steps_us': [['bind', 4110], ['read', 0], ['open', 59675], ['bind dialog', 4985], ['read', 0], ['cancel', 64964], ['bind', 524], ['read', 0], ['open', 126416]], 'status': 'failed', 'utc': '2026-12-27T11:14:03.444656+00:00', 'load': 0.609375, 'counts': {}, 'stale': 0, 'startup_ms': 373.068426, 'peak_bytes': 55386112, 'rss_kib': 54088, 'driver_cpu_ms': 50, 'app_cpu_ms': 160, 'error': 'press_key failed', 'wall_ms': 416.380451}
+excluded triple {'arm': 'cua', 'task': 'dialog', 'block': 5, 'order': 1, 'cycles': 2, 'effects': ['opened', 'closed'], 'steps_us': [['bind', 3017], ['read', 0], ['open', 39870], ['bind dialog', 703], ['read', 0], ['cancel', 66267], ['bind', 432], ['read', 0], ['open', 126245]], 'status': 'failed', 'utc': '2026-12-27T11:14:33.940213+00:00', 'load': 0.72802734375, 'counts': {}, 'stale': 0, 'startup_ms': 58.095769, 'peak_bytes': 62181376, 'rss_kib': 60724, 'driver_cpu_ms': 30, 'app_cpu_ms': 80, 'error': 'press_key failed', 'wall_ms': 277.094772}
+1 baseline 12/12 matched 12
+wall_ms 426.94/510.55
+driver_cpu_ms 200.00/220.00
+app_cpu_ms 150.00/230.00
+peak_bytes 8028160.00/8052736.00
+rss_kib 7840.00/7864.00
+startup_ms 0.17/0.35
+load 0.76/0.95
+stale 9.00/9.00
+bind 5.03/7.32
+open 62.77/174.18
+bind dialog 3.02/7.22
+cancel 321.26/379.70
+wait 2.00/2.00
+probe 9.00/9.00
+run 3.00/3.00
+1 fresh 12/12 matched 12
+wall_ms 440.64/709.13
+driver_cpu_ms 60.00/210.00
+app_cpu_ms 100.00/280.00
+peak_bytes 7983104.00/8028160.00
+rss_kib 7796.00/7840.00
+startup_ms 0.17/0.47
+load 0.76/1.04
+stale 1.00/1.00
+bind 4.93/13.16
+open 63.80/145.47
+bind dialog 2.85/3.62
+cancel 341.96/517.18
+wait 205.00/227.00
+probe 0.00/0.00
+run 3.00/3.00
+1 cua 12/12 matched 12
+wall_ms 156.96/266.84
+driver_cpu_ms 30.00/50.00
+app_cpu_ms 60.00/140.00
+peak_bytes 62627840.00/62816256.00
+rss_kib 61160.00/61344.00
+startup_ms 58.93/212.03
+load 0.76/0.95
+stale 0.00/0.00
+bind 3.01/5.01
+open 40.74/46.13
+bind dialog 0.76/4.68
+cancel 65.75/93.53
+wait 0.00/0.00
+probe 0.00/0.00
+run 0.00/0.00
+2 baseline 12/12 matched 10
+wall_ms 836.99/1112.46
+driver_cpu_ms 430.00/460.00
+app_cpu_ms 290.00/510.00
+peak_bytes 8044544.00/8065024.00
+rss_kib 7856.00/7876.00
+startup_ms 0.17/0.33
+load 0.76/0.90
+stale 19.00/21.00
+bind 7.31/11.96
+open 108.23/212.76
+bind dialog 5.43/42.64
+cancel 661.78/677.21
+wait 4.00/4.00
+probe 19.00/21.00
+run 6.00/6.00
+2 fresh 12/12 matched 10
+wall_ms 859.16/1060.91
+driver_cpu_ms 140.00/280.00
+app_cpu_ms 170.00/340.00
+peak_bytes 8015872.00/8323072.00
+rss_kib 7828.00/8128.00
+startup_ms 0.19/0.27
+load 0.81/1.04
+stale 2.00/2.00
+bind 7.50/10.90
+open 110.64/141.73
+bind dialog 6.13/10.17
+cancel 669.03/844.33
+wait 348.00/422.00
+probe 0.00/0.00
+run 6.00/6.00
+2 cua 10/12 matched 10
+wall_ms 283.92/545.54
+driver_cpu_ms 30.00/100.00
+app_cpu_ms 100.00/260.00
+peak_bytes 63021056.00/69648384.00
+rss_kib 61544.00/68016.00
+startup_ms 60.92/539.65
+load 0.86/1.04
+stale 0.00/0.00
+bind 3.61/7.07
+open 63.77/166.58
+bind dialog 1.89/3.09
+cancel 130.16/135.04
+wait 0.00/0.00
+probe 0.00/0.00
+run 0.00/0.00
