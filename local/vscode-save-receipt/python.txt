@@ -1,0 +1,11 @@
+test_late_changes (test_verdict.Receipt.test_late_changes) ... ok
+test_loss_dominates_even_if_disk_diverged (test_verdict.Receipt.test_loss_dominates_even_if_disk_diverged) ... ok
+test_missing (test_verdict.Receipt.test_missing) ... ok
+test_profile_label_is_not_evidence (test_verdict.Receipt.test_profile_label_is_not_evidence) ... ok
+test_receipt_cannot_override_disk (test_verdict.Receipt.test_receipt_cannot_override_disk) ... ok
+test_reference (test_verdict.Receipt.test_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.009s
+
+OK

@@ -1,0 +1,3 @@
+control acknowledged verified PASS
+participant acknowledged divergent PASS
+loss unknown unknown PASS
