@@ -1,0 +1,24 @@
+# Firefox row identity • 2026-12-27
+
+Read-only diagnostic at 288b6560fc3a19f91dd81b1b5fad8d628b24c325. Keep all guards and exact command 8 disabled. No worker ran, no verification result or workflow completion. No attribution to earlier worker rows. See README.md for reproduction and preliminary startup failures. Each case has its own ID space. Sequence numbers below are per case.
+
+## Marker guest
+
+Debian ARM64 Firefox ESR 153.9.0esr-1~deb12u1, Linux package 6.1.195-1 and QEMU 1:7.2+dfsg-7+deb12u18+b3. The 228 replies in rows.jsonl match the serial JSON lines byte for byte. Four completion records and guest COMPLETE. See audit.txt for state read latencies in microseconds and row summaries at changes and checkpoints.
+
+* Plain 4621 (87 replies) and list 7654 (94) went from [2] to [5,2] at sequence 2 before the open marker. The added row was the original web document, reciprocal to the frame via internal frame, scroll pane and panel. Only STALE of the four bits was true, both immediately and after ancestry. The entry was focused. Document 5 remained in replies through 23 and 25 respectively. First omission at 24 and 26, then [9,10] at 25 and 27 with a modal dialog directly under document 5 and a focused entry under its form. List also changed the synthetic value and remounted nine items just before opening. Neither fixture returned three rows. Both closed to [12].
+* Nested 1935 (45) also gained stale document 5 before opening, through sequence 9. A deliberate additional ARIA modal produced [9,10,11] at 11 directly from [2]. ID 11 was a dialog directly under dialog 9, modal only 7,282 µs after reply. Entry 10 alone was focused. Both dialogs and the entry had reciprocal chains to document 5 and frame 1 through 13. The triple persisted through 14, but by the edge reads at 14 all three had failed reverse links and later had DEFUNCT only. Reply 15 returned [13]. This is an actual change during inspection.
+* All three final pre-dialog entry inspections (24, 26 and 10) went from FOCUSED to DEFUNCT between state reads despite reciprocal paths at inspection. A previous role or chain cannot identify the matching bit at another time.
+* Blank 8543 (two replies) returned a focused combo box on both reads. The reciprocal path reached the frame without a web document. This provides a browser control contrast.
+
+The marker script requests local images even before the marker exists. The stale document in this setup appears first in canonical order, unlike a row appended after a dialog and entry. A busy or stale document observed in one setup does not identify a third row elsewhere.
+
+## Marker-free guest
+
+**A spontaneous third row was a separate stale web document.** Same package versions. All 1,659 replies and three completion records in timed/rows.jsonl matched the serial JSON, with COMPLETE. See timed/audit.txt. No orders script creates another document. The observer does not read URLs, titles, names or text, so it cannot identify what the second document represents or why it appeared.
+
+* Submit 6358 (607 replies) sequences 153–356 returned [9,10]. At 357, 41,690,458 µs, the query returned [9,10,12]. At +14,706 µs ID 12 had state words [1225263368,64]. Of the filter bits only STALE was set. Same words at +158,372 µs. The reciprocal path was document web 12 → internal frame 13 → scroll pane 14 → panel 8 → frame 1. Dialog 9 remained MODAL and entry 10 FOCUSED, both on their own reciprocal branch through document web 2 → internal frame 6 → scroll pane 7 → panel 8 → frame 1. Every edge had reverse multiplicity one. The next reply at 42,744,682 µs returned [9,10] again through 385, then [15]. One triple observed. The 1,054,224 µs gap includes inspection and is no lifetime estimate. No evidence of object removal versus changed state.
+* Timer 3712 (525 replies) returned [9,10] during open then [12]. At 482–495 it returned [12,15]. Delayed 2167 (527 replies) likewise gained a separate document after close at 313–317. Both extra documents had the same state words on both reads at first gain, on separate internal frame and scroll pane paths sharing panel 8 with the orders document in their respective launches. No indication that submission is necessary for this pattern.
+* Delayed 2167 also shows the positive control. At 214 [9,10] gained ID 12, this time a dialog directly under dialog 9 on the pinned document chain. Only MODAL was set at +12,748 µs and again after the edge check. The triple lasted through 216. Reply 217 returned [9,10]. The two gains had identical local number patterns but distinct role, ancestry and state. Count or order alone cannot classify them.
+
+The observer changes timing and holds no worker subscriptions. Reads can straddle transitions. No conclusion about earlier confirm.count or ambiguous identities, callback source, probability, causality or safe filtering. No serial worker variant, input replay, live desktop, CI or behavior changes.

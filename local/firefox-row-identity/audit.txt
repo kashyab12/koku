@@ -1,0 +1,61 @@
+plain 87 samples
+1 load 26404299 [2] other
+2 entry other document ['focused'] 11532
+2 before 27267032 [5, 2] other
+5 document web fixture ['stale'] 14294
+2 entry fixture ['focused'] 26032
+24 open 30401454 [2] other
+2 entry fixture ['focused'] 9253
+25 open 31158583 [9, 10] other
+10 entry fixture ['focused'] 6566
+9 dialog fixture ['modal'] 26908
+26 open-late 32624778 [9, 10] same
+10 entry fixture ['focused'] 9219
+9 dialog fixture ['modal'] 22884
+38 close 34310821 [12] other
+12 entry fixture ['focused'] 17284
+87 close-late 38275206 [12] same
+12 entry fixture ['focused'] 9571
+list 94 samples
+1 load 22346759 [2] other
+2 entry other document ['focused'] 21535
+2 before 23054557 [5, 2] other
+5 document web fixture ['stale'] 9645
+2 entry fixture ['focused'] 16851
+26 open 24833677 [2] other
+2 entry fixture ['focused'] 5379
+27 open 25431037 [9, 10] other
+10 entry fixture ['focused'] 15906
+9 dialog fixture ['modal'] 381533
+40 open-late 28117884 [9, 10] same
+10 entry fixture ['focused'] 6512
+9 dialog fixture ['modal'] 13250
+48 close 29197281 [12] other
+12 entry fixture ['focused'] 6114
+94 close-late 33009125 [12] same
+12 entry fixture ['focused'] 15388
+nested 45 samples
+1 load 24885183 [2] other
+2 entry other document ['focused'] 18347
+2 before 25261000 [5, 2] other
+5 document web fixture ['stale'] 31440
+2 entry fixture ['focused'] 45150
+10 open 26533446 [2] other
+2 entry fixture ['focused'] 6045
+11 open 27591204 [9, 10, 11] other
+11 dialog fixture ['modal'] 7282
+10 entry fixture ['focused'] 14839
+9 dialog fixture ['modal'] 22498
+13 open-late 32351437 [9, 10, 11] same
+11 dialog fixture ['modal'] 10645
+10 entry fixture ['focused'] 26391
+9 dialog fixture ['modal'] 36177
+15 close 35860128 [13] other
+13 entry fixture ['focused'] 14356
+45 close-late 37909414 [13] same
+13 entry fixture ['focused'] 7637
+blank 2 samples
+1 blank 20551060 [2] other
+2 combo box chrome ['focused'] 24819
+2 blank 21082238 [2] same
+2 combo box chrome ['focused'] 31138
