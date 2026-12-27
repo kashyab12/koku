@@ -1,0 +1,1102 @@
+cua.gz: OK
+smoke.py: OK
+firefox-esr	153.9.0esr-1~deb12u1
+linux-image-cloud-arm64	6.1.195-1
+qemu-system-arm	1:7.2+dfsg-7+deb12u18+b3
+2204590 blocks
+OBS fresh cua:3681 workflow
+OBS FW1_eyJzZXEiOjEsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJzdGFydCIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJaMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJwYWdlc2hvdyIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im90aGVyNCIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjMsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW5kIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicGFnZSIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjQsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJtdXRhdGlvbiIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjUsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IkVuZCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjYsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoieCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjcsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJpbnB1dCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjgsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IngiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjksInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW50ZXIiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjEwLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiZm9jdXNvdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im90aGVyNSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjExLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiZm9jdXNpbiIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjEyLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoibXV0YXRpb24iLCJzb3VyY2UiOm51bGwsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJtZW1vIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjEzLCJzZWVkIjoiMzY4MSIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJFbnRlciIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjE0LCJzZWVkIjoiMzY4MSIsImV2ZW50IjoidG9nZ2xlIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE1LCJzZWVkIjoiMzY4MSIsImV2ZW50Ijoia2V5ZG93biIsImtleSI6InkiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE2LCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiaW5wdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjE3LCJzZWVkIjoiMzY4MSIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJ5IiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoibWVtbyIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJtZW1vIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJ5bWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS proof cua:3681 8f8c3f181b4aac5b12ff585923c709ea6c5af72f601f5ec620776fa7a52de8e3
+OBS fresh mako:3681 workflow
+OBS bind 27 begin flags=1
+OBS bind 98763 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 156599 reply GetAddress 1
+OBS bind 181450 bus 1
+OBS bind 181697 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 197573 reply GetChildren 1
+OBS bind 197827 registered 1
+OBS bind 199240 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 212164 reply GetConnectionUnixProcessID 1
+OBS bind 212425 owner :1.1 match=1
+OBS bind 212571 located 1
+OBS bind 224979 register Object
+OBS bind 225606 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 234765 reply RegisterEvent 1
+OBS bind 234952 register Window
+OBS bind 235074 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 241888 reply RegisterEvent 1
+OBS bind 242161 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 576523 reply GetChildren 1
+OBS bind 577014 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 578674 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 579395 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 610196 received GetRole 1
+OBS bind 611289 received GetState 1
+OBS bind 611997 received Get 1
+OBS bind 612357 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 612775 after_top 1
+OBS bind 832989 x_target 1
+OBS bind 834834 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 889588 reply Get 1
+OBS bind 889830 gecko 1
+OBS budget limit=1000 left=1000 raw=1 checked=1 open_ms=891 first=1 end_ms=891
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/65 detail=accessible-name gen=81->82 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS approved End 82
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS final key=End approved=1 read=1 gen=82->82
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/89 detail=accessible-parent gen=103->104 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=104->105 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=105->106 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=106->107 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=107->108 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=108->109 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=109->110 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=110->111 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=111->112 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 115
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=116->117 tree=115 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=117->118 tree=115 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS discarded x 115 118 approved True
+OBS approved x 118
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS probe 118 0 1
+OBS probe 118 0 0
+OBS final key=x approved=1 read=1 gen=118->118
+OBS dispatch 119 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS probe 121 1 1
+OBS probe 121 1 1
+OBS scope Enter False 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event StateChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/106 detail=accessible-name gen=128->129 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS approved Enter 131
+OBS scope Enter True 85 71 68 65 84 83 82 2
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/106 detail=accessible-parent gen=131->132 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/109 detail=accessible-parent gen=132->133 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/110 detail=accessible-parent gen=133->134 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/111 detail=accessible-parent gen=134->135 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/112 detail=accessible-parent gen=135->136 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/113 detail=accessible-parent gen=136->137 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/114 detail=accessible-parent gen=137->138 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/115 detail=accessible-parent gen=138->139 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/100 detail=accessible-parent gen=139->140 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/101 detail=accessible-parent gen=140->141 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/107 detail=accessible-parent gen=141->142 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/116 detail=accessible-parent gen=142->143 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/117 detail=accessible-parent gen=143->144 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/118 detail=accessible-parent gen=144->145 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/119 detail=accessible-parent gen=145->146 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/120 detail=accessible-parent gen=146->147 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/121 detail=accessible-parent gen=147->148 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/122 detail=accessible-parent gen=148->149 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/123 detail=accessible-parent gen=149->150 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/124 detail=accessible-parent gen=150->151 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/125 detail=accessible-parent gen=151->152 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/126 detail=accessible-parent gen=152->153 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/127 detail=accessible-parent gen=153->154 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/128 detail=accessible-parent gen=154->155 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/129 detail=accessible-parent gen=155->156 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/130 detail=accessible-parent gen=156->157 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/131 detail=accessible-parent gen=157->158 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/132 detail=accessible-parent gen=158->159 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/133 detail=accessible-parent gen=159->160 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/134 detail=accessible-parent gen=160->161 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/135 detail=accessible-parent gen=161->162 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/102 detail=accessible-parent gen=162->163 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/136 detail=accessible-parent gen=163->164 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/137 detail=accessible-parent gen=164->165 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/138 detail=accessible-parent gen=165->166 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/139 detail=accessible-parent gen=166->167 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/140 detail=accessible-parent gen=167->168 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/141 detail=accessible-parent gen=168->169 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/142 detail=accessible-parent gen=169->170 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/143 detail=accessible-parent gen=170->171 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/144 detail=accessible-parent gen=171->172 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/145 detail=accessible-parent gen=172->173 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/146 detail=accessible-parent gen=173->174 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/147 detail=accessible-parent gen=174->175 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/104 detail=accessible-parent gen=175->176 tree=131 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS discarded Enter 131 176 approved True
+OBS approved Enter 176
+OBS scope Enter True 85 71 68 65 84 83 82 2
+OBS probe 176 0 1
+OBS probe 176 0 0
+OBS final key=Enter approved=1 read=1 gen=176->176
+OBS enter :1.1 /org/a11y/atspi/accessible/85 /org/a11y/atspi/accessible/65 /org/a11y/atspi/accessible/2
+OBS dispatch 177 1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/64 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/70 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/72 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/67 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/149 detail=accessible-parent gen=183->184 tree=176 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/150 detail=accessible-parent gen=184->185 tree=176 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/151 detail=accessible-parent gen=185->186 tree=176 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/152 detail=accessible-parent gen=186->187 tree=176 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/148 detail=accessible-parent gen=187->188 tree=176 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/85 target=1 page=1 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/71 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/68 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 190 1 1
+OBS probe 190 1 1
+OBS scope opened False 151 149 148 65 84 83 82 2
+OBS scope y False 151 149 148 65 84 83 82 2
+OBS approved y 190
+OBS scope y True 151 149 148 65 84 83 82 2
+OBS probe 190 0 1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/89 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/90 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/91 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/92 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/93 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/94 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/95 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/96 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/97 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/69 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/66 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS probe 190 0 0
+OBS final key=y approved=1 read=1 gen=190->190
+OBS dispatch 191 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 193 1 1
+OBS probe 193 1 1
+OBS scope Escape False 151 149 148 65 84 83 82 2
+OBS approved Escape 193
+OBS scope Escape True 151 149 148 65 84 83 82 2
+OBS probe 193 0 1
+OBS probe 193 0 0
+OBS final key=Escape approved=1 read=1 gen=193->193
+OBS dispatch 194 1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/156 detail=accessible-parent gen=200->201 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/157 detail=accessible-parent gen=201->202 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/158 detail=accessible-parent gen=202->203 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/159 detail=accessible-parent gen=203->204 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/160 detail=accessible-parent gen=204->205 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/161 detail=accessible-parent gen=205->206 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/162 detail=accessible-parent gen=206->207 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/163 detail=accessible-parent gen=207->208 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/164 detail=accessible-parent gen=208->209 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/165 detail=accessible-parent gen=209->210 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/166 detail=accessible-parent gen=210->211 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/167 detail=accessible-parent gen=211->212 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/168 detail=accessible-parent gen=212->213 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/169 detail=accessible-parent gen=213->214 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/170 detail=accessible-parent gen=214->215 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/153 detail=accessible-parent gen=215->216 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/154 detail=accessible-parent gen=216->217 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/155 detail=accessible-parent gen=217->218 tree=193 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 220 1 1
+OBS probe 220 1 1
+OBS scope returned False 159 156 154 65 84 83 82 2
+OBS after :1.1 /org/a11y/atspi/accessible/85 org.freedesktop.DBus.Error.UnknownObject
+OBS after :1.1 /org/a11y/atspi/accessible/65 document web
+OBS after :1.1 /org/a11y/atspi/accessible/2 frame
+OBS FW1_eyJzZXEiOjEsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJzdGFydCIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJaMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJwYWdlc2hvdyIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im90aGVyNCIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjMsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW5kIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicGFnZSIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjQsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJtdXRhdGlvbiIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjUsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IkVuZCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjYsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoieCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjcsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJpbnB1dCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjgsInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IngiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjksInNlZWQiOiIzNjgxIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW50ZXIiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjEwLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiZm9jdXNvdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im90aGVyNSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjExLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiZm9jdXNpbiIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjEyLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoibXV0YXRpb24iLCJzb3VyY2UiOm51bGwsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJtZW1vIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjEzLCJzZWVkIjoiMzY4MSIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJFbnRlciIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjE0LCJzZWVkIjoiMzY4MSIsImV2ZW50IjoidG9nZ2xlIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE1LCJzZWVkIjoiMzY4MSIsImV2ZW50Ijoia2V5ZG93biIsImtleSI6InkiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE2LCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiaW5wdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjE3LCJzZWVkIjoiMzY4MSIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJ5IiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoibWVtbyIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJtZW1vIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJ5bWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjE4LCJzZWVkIjoiMzY4MSIsImV2ZW50Ijoia2V5ZG93biIsImtleSI6IkVzY2FwZSIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE5LCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiY2FuY2VsIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjIwLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiZm9jdXNvdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im90aGVyNSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjIxLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiZm9jdXNpbiIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjIyLCJzZWVkIjoiMzY4MSIsImV2ZW50IjoibXV0YXRpb24iLCJzb3VyY2UiOm51bGwsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEEzNjgxIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjM2ODEiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJ5bWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIzLCJzZWVkIjoiMzY4MSIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJFc2NhcGUiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjI0LCJzZWVkIjoiMzY4MSIsImV2ZW50IjoidG9nZ2xlIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTM2ODEiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCMzY4MSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjI1LCJzZWVkIjoiMzY4MSIsImV2ZW50IjoiY2xvc2UiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJyZXZpZXciLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBMzY4MSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkIzNjgxIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS proof mako:3681 c31163977f7d90ebf3a9a380fb7fbb5e8dfc6a6a84404e88ba0c89a1a3280802
+OBS fresh mako:7253 workflow
+OBS bind 28 begin flags=1
+OBS bind 91099 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 140191 reply GetAddress 1
+OBS bind 163983 bus 1
+OBS bind 164191 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 190914 reply GetChildren 1
+OBS bind 191103 registered 1
+OBS bind 191650 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 200847 reply GetConnectionUnixProcessID 1
+OBS bind 201327 owner :1.1 match=1
+OBS bind 201536 located 1
+OBS bind 203637 register Object
+OBS bind 203881 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 219279 reply RegisterEvent 1
+OBS bind 219493 register Window
+OBS bind 219679 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 251567 reply RegisterEvent 1
+OBS bind 251815 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 497156 reply GetChildren 1
+OBS bind 497577 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 498477 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 502774 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 515307 received GetRole 1
+OBS bind 518816 received GetState 1
+OBS bind 521195 received Get 1
+OBS bind 521595 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 522264 after_top 1
+OBS bind 788137 x_target 1
+OBS bind 789334 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 874705 reply Get 1
+OBS bind 874935 gecko 1
+OBS budget limit=1000 left=1000 raw=1 checked=1 open_ms=876 first=1 end_ms=876
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/86 detail=accessible-parent gen=79->80 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS approved End 83
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 83 0 1
+OBS probe 83 0 0
+OBS final key=End approved=1 read=1 gen=83->83
+OBS dispatch 84 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/89 detail=accessible-parent gen=104->105 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=105->106 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=106->107 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=107->108 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=108->109 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=109->110 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=110->111 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=111->112 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=112->113 tree=83 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 116 1 1
+OBS probe 116 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 116
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS probe 116 0 1
+OBS probe 116 0 0
+OBS final key=x approved=1 read=1 gen=116->116
+OBS dispatch 117 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 119 1 1
+OBS probe 119 1 1
+OBS scope Enter False 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=120->121 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=121->122 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/36 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS approved Enter 122
+OBS scope Enter True 85 71 68 65 84 83 82 2
+OBS probe 122 0 1
+OBS probe 122 0 0
+OBS final key=Enter approved=1 read=1 gen=122->122
+OBS enter :1.1 /org/a11y/atspi/accessible/85 /org/a11y/atspi/accessible/65 /org/a11y/atspi/accessible/2
+OBS dispatch 123 1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/64 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/70 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/72 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/67 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/101 detail=accessible-parent gen=129->130 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/102 detail=accessible-parent gen=130->131 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/103 detail=accessible-parent gen=131->132 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/104 detail=accessible-parent gen=132->133 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/100 detail=accessible-parent gen=133->134 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/85 target=1 page=1 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/71 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/68 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 136 1 1
+OBS probe 136 1 1
+OBS scope opened False 103 101 100 65 84 83 82 2
+OBS scope y False 103 101 100 65 84 83 82 2
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/105 detail=accessible-parent gen=136->137 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/106 detail=accessible-parent gen=137->138 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/107 detail=accessible-parent gen=138->139 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/108 detail=accessible-parent gen=139->140 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/109 detail=accessible-parent gen=140->141 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/110 detail=accessible-parent gen=141->142 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/111 detail=accessible-parent gen=142->143 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/112 detail=accessible-parent gen=143->144 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/113 detail=accessible-parent gen=144->145 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/114 detail=accessible-parent gen=145->146 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/115 detail=accessible-parent gen=146->147 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/116 detail=accessible-parent gen=147->148 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/117 detail=accessible-parent gen=148->149 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/118 detail=accessible-parent gen=149->150 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/119 detail=accessible-parent gen=150->151 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/120 detail=accessible-parent gen=151->152 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/121 detail=accessible-parent gen=152->153 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/122 detail=accessible-parent gen=153->154 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/123 detail=accessible-parent gen=154->155 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/124 detail=accessible-parent gen=155->156 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/125 detail=accessible-parent gen=156->157 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/126 detail=accessible-parent gen=157->158 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/127 detail=accessible-parent gen=158->159 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/128 detail=accessible-parent gen=159->160 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/129 detail=accessible-parent gen=160->161 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/130 detail=accessible-parent gen=161->162 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/131 detail=accessible-parent gen=162->163 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/132 detail=accessible-parent gen=163->164 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/133 detail=accessible-parent gen=164->165 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/134 detail=accessible-parent gen=165->166 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/135 detail=accessible-parent gen=166->167 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/136 detail=accessible-parent gen=167->168 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/137 detail=accessible-parent gen=168->169 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/138 detail=accessible-parent gen=169->170 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/139 detail=accessible-parent gen=170->171 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/140 detail=accessible-parent gen=171->172 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/141 detail=accessible-parent gen=172->173 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/142 detail=accessible-parent gen=173->174 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/143 detail=accessible-parent gen=174->175 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/144 detail=accessible-parent gen=175->176 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/145 detail=accessible-parent gen=176->177 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/146 detail=accessible-parent gen=177->178 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/147 detail=accessible-parent gen=178->179 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event StateChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/105 detail=accessible-name gen=186->187 tree=122 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS approved y 189
+OBS scope y True 103 101 100 65 84 83 82 2
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/148 detail=accessible-parent gen=189->190 tree=189 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/151 detail=accessible-parent gen=190->191 tree=189 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS discarded y 189 191 approved True
+OBS approved y 191
+OBS scope y True 103 101 100 65 84 83 82 2
+OBS probe 191 0 1
+OBS probe 191 0 0
+OBS final key=y approved=1 read=1 gen=191->191
+OBS dispatch 192 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 194 1 1
+OBS probe 194 1 1
+OBS scope Escape False 103 101 100 65 84 83 82 2
+OBS approved Escape 194
+OBS scope Escape True 103 101 100 65 84 83 82 2
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/89 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/90 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/91 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/92 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/93 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/94 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/95 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/96 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/97 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/69 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/66 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS probe 194 0 1
+OBS probe 194 0 0
+OBS final key=Escape approved=1 read=1 gen=194->194
+OBS dispatch 195 1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/156 detail=accessible-parent gen=201->202 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/157 detail=accessible-parent gen=202->203 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/158 detail=accessible-parent gen=203->204 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/159 detail=accessible-parent gen=204->205 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/160 detail=accessible-parent gen=205->206 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/161 detail=accessible-parent gen=206->207 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/162 detail=accessible-parent gen=207->208 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/163 detail=accessible-parent gen=208->209 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/164 detail=accessible-parent gen=209->210 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/165 detail=accessible-parent gen=210->211 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/166 detail=accessible-parent gen=211->212 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/167 detail=accessible-parent gen=212->213 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/168 detail=accessible-parent gen=213->214 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/169 detail=accessible-parent gen=214->215 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/170 detail=accessible-parent gen=215->216 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/153 detail=accessible-parent gen=216->217 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/154 detail=accessible-parent gen=217->218 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/155 detail=accessible-parent gen=218->219 tree=194 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 221 1 1
+OBS probe 221 1 1
+OBS scope returned False 159 156 154 65 84 83 82 2
+OBS after :1.1 /org/a11y/atspi/accessible/85 org.freedesktop.DBus.Error.UnknownObject
+OBS after :1.1 /org/a11y/atspi/accessible/65 document web
+OBS after :1.1 /org/a11y/atspi/accessible/2 frame
+OBS FW1_eyJzZXEiOjEsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJzdGFydCIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJaNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJwYWdlc2hvdyIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im90aGVyNCIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjMsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW5kIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicGFnZSIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjQsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJtdXRhdGlvbiIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjUsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IkVuZCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkE3MjUzIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjcyNTMiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjYsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoieCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkE3MjUzIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjcyNTMiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjcsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJpbnB1dCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjgsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IngiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjksInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW50ZXIiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjEwLCJzZWVkIjoiNzI1MyIsImV2ZW50IjoiZm9jdXNvdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im90aGVyNSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjExLCJzZWVkIjoiNzI1MyIsImV2ZW50IjoiZm9jdXNpbiIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjEyLCJzZWVkIjoiNzI1MyIsImV2ZW50IjoibXV0YXRpb24iLCJzb3VyY2UiOm51bGwsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJtZW1vIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEE3MjUzIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjcyNTMiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjEzLCJzZWVkIjoiNzI1MyIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJFbnRlciIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjE0LCJzZWVkIjoiNzI1MyIsImV2ZW50IjoidG9nZ2xlIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE1LCJzZWVkIjoiNzI1MyIsImV2ZW50Ijoia2V5ZG93biIsImtleSI6InkiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE2LCJzZWVkIjoiNzI1MyIsImV2ZW50IjoiaW5wdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjE3LCJzZWVkIjoiNzI1MyIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJ5IiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoibWVtbyIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJtZW1vIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEE3MjUzIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjcyNTMiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJ5bWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjE4LCJzZWVkIjoiNzI1MyIsImV2ZW50Ijoia2V5ZG93biIsImtleSI6IkVzY2FwZSIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE5LCJzZWVkIjoiNzI1MyIsImV2ZW50IjoiY2FuY2VsIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjIwLCJzZWVkIjoiNzI1MyIsImV2ZW50IjoiZm9jdXNvdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im90aGVyNSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjIxLCJzZWVkIjoiNzI1MyIsImV2ZW50IjoiZm9jdXNpbiIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjIyLCJzZWVkIjoiNzI1MyIsImV2ZW50IjoibXV0YXRpb24iLCJzb3VyY2UiOm51bGwsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEE3MjUzIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjcyNTMiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJ5bWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIzLCJzZWVkIjoiNzI1MyIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJFc2NhcGUiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjI0LCJzZWVkIjoiNzI1MyIsImV2ZW50IjoidG9nZ2xlIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjI1LCJzZWVkIjoiNzI1MyIsImV2ZW50IjoiY2xvc2UiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJyZXZpZXciLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS proof mako:7253 1ec7604a84a62fd3f8949c15f00946297611a24020a46ca07f27a9ddfefb34cf
+OBS fresh cua:7253 workflow
+OBS FW1_eyJzZXEiOjEsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJzdGFydCIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJaNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJwYWdlc2hvdyIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im90aGVyNCIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjMsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW5kIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicGFnZSIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjcyNTMiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNzI1MyIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjQsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJtdXRhdGlvbiIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJBNzI1MyIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI3MjUzIiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjUsInNlZWQiOiI3MjUzIiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IkVuZCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkE3MjUzIiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjcyNTMiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS proof cua:7253 b8685d5b44d2ffb739300b558b4f2ff5985f709247dba03f809452fac7856823
+OBS fresh cua:4869 workflow
+OBS FW1_eyJzZXEiOjEsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJzdGFydCIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJaNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJwYWdlc2hvdyIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im90aGVyNCIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjMsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW5kIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicGFnZSIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjQsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJtdXRhdGlvbiIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjUsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IkVuZCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkE0ODY5IiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjQ4NjkiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS proof cua:4869 668e19bf95185475c54d0e41ffea46359ac8b95090b49f70645208df6f662783
+OBS fresh mako:4869 workflow
+OBS bind 174 begin flags=1
+OBS bind 128921 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 184342 reply GetAddress 1
+OBS bind 233713 bus 1
+OBS bind 233898 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 252106 reply GetChildren 1
+OBS bind 252275 registered 1
+OBS bind 252698 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 259486 reply GetConnectionUnixProcessID 1
+OBS bind 259638 owner :1.1 match=1
+OBS bind 259759 located 1
+OBS bind 261063 register Object
+OBS bind 261265 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 281104 reply RegisterEvent 1
+OBS bind 281273 register Window
+OBS bind 281392 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 289297 reply RegisterEvent 1
+OBS bind 289519 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 520560 reply GetChildren 1
+OBS bind 520916 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 522007 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 523741 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 540879 received GetRole 1
+OBS bind 544424 received GetState 1
+OBS bind 548259 received Get 1
+OBS bind 548614 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 548854 after_top 1
+OBS bind 693824 x_target 1
+OBS bind 694260 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 761699 reply Get 1
+OBS bind 761915 gecko 1
+OBS budget limit=1000 left=999 raw=1 checked=1 open_ms=763 first=1 end_ms=764
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/65 detail=accessible-name gen=81->82 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS approved End 82
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS final key=End approved=1 read=1 gen=82->82
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/89 detail=accessible-parent gen=103->104 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=104->105 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=105->106 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=106->107 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=107->108 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=108->109 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=109->110 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=110->111 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=111->112 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 115
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS probe 115 0 1
+OBS probe 115 0 0
+OBS final key=x approved=1 read=1 gen=115->115
+OBS dispatch 116 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 118 1 1
+OBS probe 118 1 1
+OBS scope Enter False 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=119->120 tree=115 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=120->121 tree=115 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS approved Enter 121
+OBS scope Enter True 85 71 68 65 84 83 82 2
+OBS probe 121 0 1
+OBS probe 121 0 0
+OBS final key=Enter approved=1 read=1 gen=121->121
+OBS enter :1.1 /org/a11y/atspi/accessible/85 /org/a11y/atspi/accessible/65 /org/a11y/atspi/accessible/2
+OBS dispatch 122 1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/64 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/70 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/72 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/67 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/101 detail=accessible-parent gen=128->129 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/102 detail=accessible-parent gen=129->130 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/103 detail=accessible-parent gen=130->131 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/104 detail=accessible-parent gen=131->132 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/100 detail=accessible-parent gen=132->133 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/85 target=1 page=1 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/71 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/68 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 135 1 1
+OBS probe 135 1 1
+OBS scope opened False 103 101 100 65 84 83 82 2
+OBS scope y False 103 101 100 65 84 83 82 2
+OBS event StateChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/105 detail=accessible-parent gen=136->137 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/106 detail=accessible-parent gen=137->138 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/107 detail=accessible-parent gen=138->139 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/108 detail=accessible-parent gen=139->140 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/109 detail=accessible-parent gen=140->141 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/110 detail=accessible-parent gen=141->142 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/111 detail=accessible-parent gen=142->143 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/112 detail=accessible-parent gen=143->144 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/113 detail=accessible-parent gen=144->145 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/114 detail=accessible-parent gen=145->146 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/115 detail=accessible-parent gen=146->147 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/116 detail=accessible-parent gen=147->148 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/117 detail=accessible-parent gen=148->149 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/118 detail=accessible-parent gen=149->150 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/119 detail=accessible-parent gen=150->151 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/120 detail=accessible-parent gen=151->152 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/121 detail=accessible-parent gen=152->153 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/122 detail=accessible-parent gen=153->154 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/123 detail=accessible-parent gen=154->155 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/124 detail=accessible-parent gen=155->156 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/125 detail=accessible-parent gen=156->157 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/126 detail=accessible-parent gen=157->158 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/127 detail=accessible-parent gen=158->159 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/128 detail=accessible-parent gen=159->160 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/129 detail=accessible-parent gen=160->161 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/130 detail=accessible-parent gen=161->162 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/131 detail=accessible-parent gen=162->163 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/132 detail=accessible-parent gen=163->164 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/133 detail=accessible-parent gen=164->165 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/134 detail=accessible-parent gen=165->166 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/135 detail=accessible-parent gen=166->167 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/136 detail=accessible-parent gen=167->168 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/137 detail=accessible-parent gen=168->169 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/138 detail=accessible-parent gen=169->170 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/139 detail=accessible-parent gen=170->171 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/140 detail=accessible-parent gen=171->172 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/141 detail=accessible-parent gen=172->173 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/142 detail=accessible-parent gen=173->174 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/143 detail=accessible-parent gen=174->175 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/144 detail=accessible-parent gen=175->176 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/145 detail=accessible-parent gen=176->177 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/146 detail=accessible-parent gen=177->178 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/147 detail=accessible-parent gen=178->179 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/148 detail=accessible-parent gen=179->180 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/149 detail=accessible-parent gen=180->181 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/114 detail=accessible-name gen=187->188 tree=121 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS approved y 188
+OBS scope y True 103 101 100 65 84 83 82 2
+OBS probe 188 0 1
+OBS probe 188 0 0
+OBS final key=y approved=1 read=1 gen=188->188
+OBS dispatch 189 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 191 1 1
+OBS probe 191 1 1
+OBS scope Escape False 103 101 100 65 84 83 82 2
+OBS approved Escape 191
+OBS scope Escape True 103 101 100 65 84 83 82 2
+OBS probe 191 0 1
+OBS probe 191 0 0
+OBS final key=Escape approved=1 read=1 gen=191->191
+OBS dispatch 192 1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/155 detail=accessible-parent gen=198->199 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/156 detail=accessible-parent gen=199->200 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/157 detail=accessible-parent gen=200->201 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/158 detail=accessible-parent gen=201->202 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/159 detail=accessible-parent gen=202->203 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/160 detail=accessible-parent gen=203->204 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/161 detail=accessible-parent gen=204->205 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/162 detail=accessible-parent gen=205->206 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/163 detail=accessible-parent gen=206->207 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/164 detail=accessible-parent gen=207->208 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/165 detail=accessible-parent gen=208->209 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/166 detail=accessible-parent gen=209->210 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/167 detail=accessible-parent gen=210->211 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/168 detail=accessible-parent gen=211->212 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/169 detail=accessible-parent gen=212->213 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/152 detail=accessible-parent gen=213->214 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/153 detail=accessible-parent gen=214->215 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/154 detail=accessible-parent gen=215->216 tree=191 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 218 1 1
+OBS probe 218 1 1
+OBS scope returned False 158 155 153 65 84 83 82 2
+OBS after :1.1 /org/a11y/atspi/accessible/85 org.freedesktop.DBus.Error.UnknownObject
+OBS after :1.1 /org/a11y/atspi/accessible/65 document web
+OBS after :1.1 /org/a11y/atspi/accessible/2 frame
+OBS FW1_eyJzZXEiOjEsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJzdGFydCIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJaNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJwYWdlc2hvdyIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im90aGVyNCIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjMsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW5kIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicGFnZSIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoiWjQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjQsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJtdXRhdGlvbiIsInNvdXJjZSI6bnVsbCwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjUsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IkVuZCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkE0ODY5IiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjQ4NjkiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjYsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoieCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6IkE0ODY5IiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjQ4NjkiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjcsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJpbnB1dCIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjgsInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJrZXl1cCIsImtleSI6IngiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjksInNlZWQiOiI0ODY5IiwiZXZlbnQiOiJrZXlkb3duIiwia2V5IjoiRW50ZXIiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjEwLCJzZWVkIjoiNDg2OSIsImV2ZW50IjoiZm9jdXNvdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im90aGVyNSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjExLCJzZWVkIjoiNDg2OSIsImV2ZW50IjoiZm9jdXNpbiIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjEyLCJzZWVkIjoiNDg2OSIsImV2ZW50IjoibXV0YXRpb24iLCJzb3VyY2UiOm51bGwsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJtZW1vIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEE0ODY5IiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjQ4NjkiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJtZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjEzLCJzZWVkIjoiNDg2OSIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJFbnRlciIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoibWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjE0LCJzZWVkIjoiNDg2OSIsImV2ZW50IjoidG9nZ2xlIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE1LCJzZWVkIjoiNDg2OSIsImV2ZW50Ijoia2V5ZG93biIsImtleSI6InkiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6Im1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE2LCJzZWVkIjoiNDg2OSIsImV2ZW50IjoiaW5wdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjE3LCJzZWVkIjoiNDg2OSIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJ5IiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoibWVtbyIsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJtZW1vIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEE0ODY5IiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjQ4NjkiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJ5bWVtbyIsIm9wZW4iOnRydWUsIm1vZGFsIjpbInJldmlldyJdfQ==
+OBS FW1_eyJzZXEiOjE4LCJzZWVkIjoiNDg2OSIsImV2ZW50Ijoia2V5ZG93biIsImtleSI6IkVzY2FwZSIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6Im1lbW8iLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoibWVtbyIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjp0cnVlLCJtb2RhbCI6WyJyZXZpZXciXX0=
+OBS FW1_eyJzZXEiOjE5LCJzZWVkIjoiNDg2OSIsImV2ZW50IjoiY2FuY2VsIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im1lbW8iLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6dHJ1ZSwibW9kYWwiOlsicmV2aWV3Il19
+OBS FW1_eyJzZXEiOjIwLCJzZWVkIjoiNDg2OSIsImV2ZW50IjoiZm9jdXNvdXQiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJtZW1vIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6Im90aGVyNSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjIxLCJzZWVkIjoiNDg2OSIsImV2ZW50IjoiZm9jdXNpbiIsInRydXN0ZWQiOnRydWUsInNvdXJjZSI6InBhZ2UiLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS FW1_eyJzZXEiOjIyLCJzZWVkIjoiNDg2OSIsImV2ZW50IjoibXV0YXRpb24iLCJzb3VyY2UiOm51bGwsImRvY3VtZW50Ijp0cnVlLCJmb2N1c2VkIjp0cnVlLCJhY3RpdmUiOiJwYWdlIiwic2FtZSI6dHJ1ZSwiY3VycmVudCI6InBhZ2UiLCJjb25uZWN0ZWQiOnRydWUsInZhbHVlIjoieEE0ODY5IiwiZGVjb3kiOnRydWUsImd1YXJkIjoiQjQ4NjkiLCJyZXZpZXciOnRydWUsIm1lbW8iOiJ5bWVtbyIsIm9wZW4iOmZhbHNlLCJtb2RhbCI6W119
+OBS FW1_eyJzZXEiOjIzLCJzZWVkIjoiNDg2OSIsImV2ZW50Ijoia2V5dXAiLCJrZXkiOiJFc2NhcGUiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJwYWdlIiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjI0LCJzZWVkIjoiNDg2OSIsImV2ZW50IjoidG9nZ2xlIiwidHJ1c3RlZCI6dHJ1ZSwic291cmNlIjoicmV2aWV3IiwiZG9jdW1lbnQiOnRydWUsImZvY3VzZWQiOnRydWUsImFjdGl2ZSI6InBhZ2UiLCJzYW1lIjp0cnVlLCJjdXJyZW50IjoicGFnZSIsImNvbm5lY3RlZCI6dHJ1ZSwidmFsdWUiOiJ4QTQ4NjkiLCJkZWNveSI6dHJ1ZSwiZ3VhcmQiOiJCNDg2OSIsInJldmlldyI6dHJ1ZSwibWVtbyI6InltZW1vIiwib3BlbiI6ZmFsc2UsIm1vZGFsIjpbXX0=
+OBS FW1_eyJzZXEiOjI1LCJzZWVkIjoiNDg2OSIsImV2ZW50IjoiY2xvc2UiLCJ0cnVzdGVkIjp0cnVlLCJzb3VyY2UiOiJyZXZpZXciLCJkb2N1bWVudCI6dHJ1ZSwiZm9jdXNlZCI6dHJ1ZSwiYWN0aXZlIjoicGFnZSIsInNhbWUiOnRydWUsImN1cnJlbnQiOiJwYWdlIiwiY29ubmVjdGVkIjp0cnVlLCJ2YWx1ZSI6InhBNDg2OSIsImRlY295Ijp0cnVlLCJndWFyZCI6IkI0ODY5IiwicmV2aWV3Ijp0cnVlLCJtZW1vIjoieW1lbW8iLCJvcGVuIjpmYWxzZSwibW9kYWwiOltdfQ==
+OBS proof mako:4869 fcb2abc07f2d30d2b65d57c4331ff002c7bf6bfc297ee4c039e8b9219d3acfca
