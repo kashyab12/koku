@@ -11,7 +11,7 @@ bus and the app must publish a visible accessible window.
 Each handle keeps a private accessibility bus connection. The registry supplies
 the application's unique bus name and D-Bus supplies its Unix PID. Binding requires
 one matching application and one visible frame or window with the exact title.
-Each probe, tree, capture and dispatch checks the bound accessible path. A modal,
+Each probe, tree, capture and dispatch checks the bound accessible path. A top-level modal,
 duplicate, missing target or foreign accessibility subtree stops the operation.
 Reopen explicitly after losing the binding.
 
@@ -193,3 +193,22 @@ visible textbox, checks its exact accessible name and enabled, sensitive
 and editable states, then compares its complete text. This lets a caller
 guard a key when several controls have the same name. It never changes
 focus. The ordinary textbox probe and input selectors remain unchanged.
+
+
+### In-page web dialogs
+
+With foreground permission, a live scan can observe one visible, showing,
+enabled and sensitive modal dialog directly under a web document. The tree
+returns only that dialog and its descendants. Focus outside the dialog,
+another modal, a foreign owner or a non-web modal still stops the scan.
+The focused-textbox predicate discards a web traversal invalidated by an
+event and can read once more under the same deadline. The caller's input
+generation stays unchanged.
+
+After observing such a dialog, tree output alone cannot authorize a key.
+A matching focused-textbox predicate must identify the editor at the
+requested generation. The key path scans again for the same dialog and
+focused editable textbox paths, then applies the usual generation and X11
+checks. No selector, pointer or editable-text dispatch through the modal.
+This protection starts when the driver observes the embedded dialog.
+Top-level window validation alone cannot detect an unobserved page change.

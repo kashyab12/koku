@@ -491,6 +491,8 @@ void md_close(md_session *s) {
     g_free(s->parent);
     g_free(s->parent_title);
     g_free(s->toggle_path);
+    g_free(s->dialog_path);
+    g_free(s->focus_path);
     g_free(s->window);
     g_free(s->title);
     g_free(s->owner);
@@ -616,6 +618,9 @@ static const char *kind(guint32 role) {
 typedef struct {
     const char *role, *name;
     gboolean focused;
+    gboolean observe_focus, modal, outside_focus, invalidated;
+    uint64_t observed;
+    char *dialog;
     guint remaining, bytes;
     JsonBuilder *tree;
     char *hit;
@@ -830,7 +835,10 @@ static gboolean collapsed_popover(md_session *s, Node *node, guint32 role,
     return x == G_MININT && y == G_MININT && w == 1 && h == 1;
 }
 
-static int walk(md_session *s, Query *q, GVariant *list, int depth) {
+// Only observation may cross a web dialog boundary. Keep scanning siblings
+// to reject ambiguous focus and additional modals, but expose only the dialog.
+static int walk(md_session *s, Query *q, GVariant *list, int depth, guint32 parent,
+                gboolean web, gboolean inside) {
     if (depth > 48)
         return MD_REFUSED;
 
@@ -891,6 +899,12 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
         // observations before requesting any further descendants or text.
         if (q->tree_generation && q->tree_generation != s->generation)
             return MD_STALE;
+        // Opening or closing a web dialog can destroy a whole batch of
+        // objects before their metadata arrives. Discard the entire read.
+        if (web && q->observe_focus && q->observed != s->generation) {
+            q->invalidated = TRUE;
+            return MD_STALE;
+        }
         const char *path = node->path;
         if (q->visited) {
             if (q->visited->count == BATCH_SIZE - 1 || strlen(path) > LIMIT) {
@@ -908,15 +922,34 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
                     : inspect(s, node, &id, &state, &name);
         if (r != MD_OK)
             return r;
+        gboolean dialog = FALSE;
         if (HAS(state, MODAL) && (!s->parent || HAS(state, SHOWING) || HAS(state, VISIBLE)) &&
-            (row || depth || !collapsed_popover(s, node, id, state, name)))
-            return MD_REFUSED;
+            (row || depth || !collapsed_popover(s, node, id, state, name))) {
+            if (s->parent || row || parent != ATSPI_ROLE_DOCUMENT_WEB ||
+                id != ATSPI_ROLE_DIALOG || !HAS(state, VISIBLE) || !HAS(state, SHOWING) ||
+                !HAS(state, ENABLED) || !HAS(state, SENSITIVE) || !(s->flags & MD_ALLOW_FOREGROUND) ||
+                !(q->tree || q->observe_focus) || q->modal || q->outside_focus)
+                return MD_REFUSED;
+            dialog = q->modal = TRUE;
+            s->web_modal = TRUE;
+            if (q->tree) {
+                json_builder_reset(q->tree);
+                json_builder_begin_array(q->tree);
+            } else {
+                q->dialog = g_strdup(path);
+            }
+        }
+        if (!inside && HAS(state, FOCUSED)) {
+            q->outside_focus = TRUE;
+            if (q->modal)
+                return MD_REFUSED;
+        }
         const char *role = kind(id);
         if (q->visited && s->role_hints)
             q->visited->roles[q->visited->count - 1] = role;
         if (id == ATSPI_ROLE_PASSWORD_TEXT || !HAS(state, VISIBLE) || !HAS(state, SHOWING))
             continue;
-        if (q->tree) {
+        if (q->tree && (!q->modal || dialog || inside)) {
             if (id == ATSPI_ROLE_LABEL && !g_strcmp0(path, s->changed_path))
                 q->pending_label = TRUE;
             g_autofree char *value = NULL;
@@ -941,7 +974,7 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
                 json_builder_add_string_value(q->tree, value);
             }
             json_builder_end_object(q->tree);
-        } else if (!strcmp(role, q->role) &&
+        } else if (!q->tree && !strcmp(role, q->role) &&
                    (q->focused ? HAS(state, FOCUSED) != 0 : !strcmp(name, q->name))) {
             if (q->hit)
                 return MD_REFUSED;
@@ -954,7 +987,8 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
             return failure(s);
         g_autoptr(GVariant) nested = row ? branch(s, q->items, path)
                                          : g_variant_get_child_value(node->children.reply, 0);
-        r = walk(s, q, nested, depth + 1);
+        r = walk(s, q, nested, depth + 1, id, web || id == ATSPI_ROLE_DOCUMENT_WEB,
+                 inside || dialog);
         if (r != MD_OK)
             return r;
     }
@@ -982,7 +1016,7 @@ static int scan(md_session *s, Query *q) {
         if (items) {
             g_autoptr(GVariant) roots = branch(s, items, s->window);
             q->items = items;
-            int r = walk(s, q, roots, 0);
+            int r = walk(s, q, roots, 0, 0, FALSE, FALSE);
             q->items = NULL;
             return r;
         }
@@ -1003,7 +1037,7 @@ static int scan(md_session *s, Query *q) {
         if (r != MD_OK)
             return r;
         q->plan = &batch;
-        r = walk(s, q, list, 0);
+        r = walk(s, q, list, 0, 0, FALSE, FALSE);
         q->plan = NULL;
         if (r == MD_OK && batch.index != batch.count)
             r = MD_STALE;
@@ -1017,7 +1051,7 @@ static int scan(md_session *s, Query *q) {
     g_autoptr(PathPlan) paths = s->pipeline ? g_new0(PathPlan, 1) : NULL;
     q->visited = paths;
     g_autoptr(GVariant) list = children(s, s->owner, s->window);
-    int r = walk(s, q, list, 0);
+    int r = walk(s, q, list, 0, 0, FALSE, FALSE);
     if (r == MD_OK && q->visited && paths->count)
         s->paths = g_steal_pointer(&paths);
     q->visited = NULL;
@@ -1051,6 +1085,8 @@ int32_t md_tree(md_session *s, char *out, uint32_t capacity, uint32_t *used) {
     r = scan(s, &q);
     if (r != MD_OK)
         return r;
+    s->web_modal = q.modal;
+    s->focus_generation = 0;
     // A visible label can publish text before its size allocation. Spend
     // only the remainder of the observation budget on a pending event.
     // Never replace the caller's generation, even on identical bounds.
@@ -1148,9 +1184,19 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
     gboolean cycle = !strcmp(role, "toggle-cycle");
     const char *target = pixels ? "button" : paragraph ? "paragraph" :
                          focused ? "textbox" : cycle ? "togglebutton" : role;
-    Query q = {.role = target,
-               .name = name, .focused = focused};
+    Query q = {.role = target, .name = name, .focused = focused,
+               .observe_focus = focused && !paragraph, .observed = s->generation};
     r = resolve(s, &q);
+    if (q.invalidated) {
+        g_free(q.dialog);
+        r = top(s, CURRENT, TRUE, NULL);
+        if (r != MD_OK)
+            return r;
+        q = (Query){.role = target, .name = name, .focused = TRUE,
+                    .observe_focus = TRUE, .observed = s->generation};
+        r = resolve(s, &q);
+    }
+    g_autofree char *dialog = q.dialog;
     g_autofree char *path = q.hit;
     if (cycle && r == MD_OK)
         return !expected && !g_strcmp0(path, s->toggle_path) && s->toggle_phase == 2 &&
@@ -1170,7 +1216,19 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
         return !strcmp(name, expected);
     g_autofree char *actual = NULL;
     r = read_text(s, path, FALSE, &actual);
-    return r == MD_OK ? !strcmp(actual, expected) : r;
+    if (r != MD_OK)
+        return r;
+    if (strcmp(actual, expected))
+        return MD_UNMET;
+    if (q.observe_focus) {
+        s->web_modal = q.modal;
+        g_free(s->dialog_path);
+        g_free(s->focus_path);
+        s->dialog_path = g_steal_pointer(&dialog);
+        s->focus_path = q.modal ? g_strdup(path) : NULL;
+        s->focus_generation = q.observed;
+    }
+    return MD_OK;
 }
 static int action(md_session *s, const char *path) {
     g_autoptr(GVariant) r = call(s, s->owner, path, SPI "Action", "GetActions", NULL, "(a(sss))");
@@ -1207,6 +1265,22 @@ int32_t md_send(md_session *s, uint64_t gen, int32_t op, const char *role, const
     int r = begin_read(s, gen, !press && op != MD_SET);
     if (r != MD_OK)
         return r;
+    // A tree alone grants no input. Require a matching focused predicate
+    // at this generation and recheck both paths before one foreground key.
+    if (s->web_modal) {
+        if (op != MD_KEY || !s->focus_path || s->focus_generation != gen)
+            return MD_REFUSED;
+        Query q = {.role = "textbox", .focused = TRUE, .observe_focus = TRUE, .observed = gen};
+        r = resolve(s, &q);
+        g_autofree char *dialog = q.dialog;
+        g_autofree char *focus = q.hit;
+        if (r != MD_OK)
+            return r == MD_UNMET ? MD_REFUSED : r;
+        if (!dialog || g_strcmp0(dialog, s->dialog_path) || strcmp(focus, s->focus_path) ||
+            !HAS(q.state, ENABLED) || !HAS(q.state, SENSITIVE) || !HAS(q.state, EDITABLE))
+            return MD_REFUSED;
+        s->focus_generation = 0;
+    }
     g_clear_pointer(&s->toggle_path, g_free);
     s->toggle_phase = 0;
     if (!press && !insert && op != MD_SET) {

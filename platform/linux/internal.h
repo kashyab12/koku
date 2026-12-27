@@ -13,6 +13,9 @@ struct md_session {
     char *owner, *window, *title;
     char *parent, *parent_title, *toggle_path;
     int toggle_phase;
+    gboolean web_modal;
+    char *dialog_path, *focus_path;
+    uint64_t focus_generation;
     uint64_t generation;
     uint32_t flags;
     gint64 deadline;

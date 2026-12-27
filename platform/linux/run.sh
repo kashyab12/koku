@@ -32,6 +32,9 @@ sh build.sh
 cc $flags -I../../include test-label.c x11.c -o test-label -Wl,--wrap=g_dbus_connection_call_sync \
     $(pkg-config --cflags atspi-2) $(pkg-config --cflags --libs gio-2.0 json-glib-1.0 xcb xcb-res xcb-composite xcb-keysyms)
 G_DEBUG=fatal-warnings ./test-label
+cc $flags -I../../include test-web-dialog.c x11.c -o test-web-dialog \
+    $(pkg-config --cflags atspi-2) $(pkg-config --cflags --libs gio-2.0 json-glib-1.0 xcb xcb-res xcb-composite xcb-keysyms)
+G_DEBUG=fatal-warnings ./test-web-dialog
 cc $flags fixture.c $(pkg-config --cflags --libs gtk+-3.0) -o fixture
 cc $flags test.c -I../../include -L. -lmd_linux -Wl,-rpath,'$ORIGIN' $(pkg-config --cflags --libs gio-2.0 json-glib-1.0 gdk-pixbuf-2.0) -o test
 export XDG_RUNTIME_DIR="$(mktemp -d)"
