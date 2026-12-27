@@ -14,6 +14,8 @@ Two later studies kept the adapter changes in disposable builds.
 * A separate [Firefox lifetime trace](firefox-lifetime/) confirmed that opening the dialog removed the original textbox from AT-SPI in one trial. The document and frame remained accessible. In the other trial, the worker stopped before sending Enter. Mako completed 0/2 and CUA 1/2. These observations do not establish the cause of the earlier failures.
 * [VS Code](vscode-continuity/) verified both Mako edits in the final pair of cases. Mako and CUA each saved one file correctly on opposite seeds. The other Mako save stopped on stale state. No seed yielded a matched completion time.
 
+* In the [VS Code Save follow-up](vscode-save-proof/), both drivers completed two fresh cases with exact file checks. Neither paired run needed a refresh during Save. A separate controlled trial showed that refreshing a stale observation before dispatch allowed exactly one Save. This experiment recognizes two fixture titles. The initial diagnostic failed its focus audit and remains in the record.
+
 The [task breakdown](agent-task-metrics/RESULTS.md) separates a scripted Pluma workflow from an offline model running alongside it. The script made every decision. The model matched none of 72 actions. Both timing reports are pilots.
 
 The [Linux window proof](native-window-proof/) explains why general exact binding remains unavailable. The [private planner](cu-plan-core/) requires a cooperating provider. The [capture router](capture-router/) and [hardware results](gpu-devices/) cover generated frames and do not establish live compositor or agent performance.

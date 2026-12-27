@@ -1,0 +1,403 @@
+--- a/engine/bridge.c
++++ b/engine/bridge.c
+@@ -53,6 +53,7 @@
+ static md_session *session;
+ static uint32_t active, size;
+ static int ended, cancelled, exact, revoked;
++static const char *fixture_title;
+ static uint64_t started;
+ static uint8_t request[1024 * 1024];
+ static uint8_t *output;
+@@ -250,6 +251,8 @@
+     if (!s) return MD_UNKNOWN;
+     LOCK();
+     session = s;
++    fixture_title = !strcmp(strings[0], "● A4172.txt") ? "A4172.txt" :
++                    !strcmp(strings[0], "● A8236.txt") ? "A8236.txt" : NULL;
+     if (cancelled) p_md_cancel(s);
+     UNLOCK();
+     return r;
+@@ -296,6 +299,16 @@
+     return r == MD_OK ? mw_validate() : r;
+ }
+ uint64_t mw_generation(void) { return observed; }
++// Only the disposable worker sees this predicate. No new adapter entry point.
++int study_save(void) {
++    const char *mode = getenv("MD_EDITOR_PILOT");
++    return !exact && mode && !strcmp(mode, "1") &&
++        strings[2] && !strcmp(strings[2], "Control+s") &&
++        !strcmp(strings[3], "focused-textbox") && strings[5] &&
++        !strcmp(strings[6], "window-title") && !strings[8] &&
++        fixture_title && !strcmp(strings[7], fixture_title) && strings[5][0] == 'x' &&
++        !strncmp(strings[5] + 1, fixture_title, 5) && strings[5][6] == '\n';
++}
+ int32_t mw_probe(uint32_t i) {
+     return p_md_probe(session, strings[i], strings[i+1], strings[i+2]);
+ }
+--- a/engine/bridge.h
++++ b/engine/bridge.h
+@@ -25,6 +25,7 @@
+ void mw_close(void);
+ int32_t mw_wait(uint64_t after, uint32_t timeout);
+ uint64_t mw_generation(void);
++__attribute__((visibility("hidden"))) int study_save(void);
+ int32_t mw_probe(uint32_t slot);
+ int32_t mw_send(uint64_t gen, uint32_t op, uint32_t slot,
+                 uint32_t x, uint32_t y, uint32_t dx, uint32_t dy);
+--- a/engine/worker.cpp
++++ b/engine/worker.cpp
+@@ -1,5 +1,6 @@
+ #include "../include/md_driver.h"
+ #include "bridge.h"
++#include <cstdio>
+ #include <array>
+ #include <span>
+ #ifdef __APPLE__
+@@ -131,14 +132,36 @@
+ #endif
+     for (const auto& s : steps) {
+         if (b.latest != s.generation) return MD_STALE;
+-        const auto status = observe(b, 0, budget);
+-        if (status != MD_OK) return status;
+-        if (b.latest != s.generation) return MD_STALE;
+-        const auto pre = budget.checked(mw_probe(s.pre()));
+-        if (pre != MD_OK) return pre;
+-        const auto post = budget.checked(mw_probe(s.post()));
+-        if (post == MD_OK) return MD_REFUSED;
+-        if (post != MD_UNMET) return post;
++        const bool save = count == 1 && s.op == MD_KEY && study_save();
++        auto generation = s.generation;
++        for (int attempt = 0; ; ++attempt) {
++            const auto status = observe(b, 0, budget);
++            fprintf(stderr, "VS observe %llu %llu %d\n", (unsigned long long)generation,
++                    (unsigned long long)b.latest, status);
++            if (status != MD_OK) return status;
++            if (b.latest != generation && !save) return MD_STALE;
++            if (attempt == 4) return MD_STALE;
++            generation = b.latest;
++            const auto pre = budget.checked(mw_probe(s.pre()));
++            fprintf(stderr, "VS pre %d\n", pre);
++            if (pre == MD_OK) {
++                const auto post = budget.checked(mw_probe(s.post()));
++                fprintf(stderr, "VS post %d\n", post);
++                if (post == MD_OK) return MD_REFUSED;
++                if (post != MD_UNMET) return post;
++                if (!save) break;
++            } else if (!save || pre != MD_STALE) {
++                return pre;
++            }
++            // Only a generation advance can invalidate an otherwise exact
++            // sample here. All identity or predicate failures are terminal.
++            const auto fresh = observe(b, 0, budget);
++            if (fresh != MD_OK) return fresh;
++            if (b.latest == generation) {
++                if (pre != MD_OK) return pre;
++                break;
++            }
++        }
+         // The probes may have taken time. Recheck authority before the
+         // last deadline check and before entering the dispatch path.
+         const auto identity = mw_validate();
+@@ -146,9 +169,11 @@
+         const auto left = budget.remaining();
+         if (left < 0) return left;
+
+-        const auto sent = mw_send(s.generation, s.op, s.slot, s.x, s.y, s.dx, s.dy);
++        const auto sent = mw_send(generation, s.op, s.slot, s.x, s.y, s.dx, s.dy);
++        fprintf(stderr, "VS send %d\n", sent);
+         if (sent == MD_REFUSED || sent == MD_STALE || sent == MD_UNSUPPORTED) return sent;
+         const auto result = sent == MD_OK ? verify(b, s.post(), budget) : sent;
++        fprintf(stderr, "VS outcome %d\n", result);
+         if (result != MD_OK) {
+             b.blocked = true;
+             receipt.cause = result;
+@@ -243,4 +268,5 @@
+         mw_reply(status, receipt.cause, binding.latest, receipt.verified);
+     }
+     mw_close();
++    return 0;
+ }
+--- a/local/desktop-matrix/init.sh
++++ b/local/desktop-matrix/init.sh
+@@ -14,12 +14,7 @@
+ mount -t tmpfs tmpfs /run
+ cd /work
+ trap 'busybox poweroff -f' EXIT
++setpriv --reuid=nobody --regid=nogroup --clear-groups ./worker-test
++setpriv --reuid=nobody --regid=nogroup --clear-groups ./editor-test
+ sh local/desktop-matrix/trials.sh
+-for proof in /tmp/tmp.*/proof.png; do
+-    if test -f "$proof"; then
+-        echo PROOF
+-        base64 "$proof"
+-        echo PROOFEND
+-    fi
+-done
+ echo COMPLETE
+--- a/local/desktop-matrix/session.sh
++++ b/local/desktop-matrix/session.sh
+@@ -11,6 +11,9 @@
+ test "$(./cua-driver --version)" = "cua-driver 0.86.1-nightly.20261225.51723782266"
+ sh platform/linux/build.sh >&2
+ CC=gcc CXX=g++ sh engine/build.sh /work/out >&2
++g++ -I. -std=c++20 -Wall -Wextra -Werror -ffunction-sections -Wl,--gc-sections worker-test.cpp -o worker-test
++gcc -Iinclude -I. -std=c11 -Wall -Wextra -Werror editor-test.c platform/linux/x11.c -o editor-test \
++    $(pkg-config --cflags atspi-2) $(pkg-config --cflags --libs gio-2.0 json-glib-1.0 xcb xcb-res xcb-composite xcb-keysyms)
+ tar xzf code.gz
+ dpkg-query -W firefox-esr linux-image-cloud-arm64 qemu-system-arm >&2
+ case ${DIAGNOSTIC:-0} in 0|1) ;; *) exit 2 ;; esac
+@@ -26,5 +29,7 @@
+     -append "console=ttyAMA0 rootfstype=ramfs quiet panic=1 DIAGNOSTIC=${DIAGNOSTIC:-0} rdinit=/bin/sh -- /work/local/desktop-matrix/init.sh" > /tmp/console
+ tr -d '\r' </tmp/console >/tmp/output
+ grep -qx COMPLETE /tmp/output || { tail /tmp/output >&2; exit 1; }
++grep -x WORKER_OK /tmp/output >&2
++grep -x EDITOR_OK /tmp/output >&2
+ grep '^{' /tmp/output
+ sed -n '/^PROOF$/,/^PROOFEND$/p' /tmp/output >&2
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -209,6 +209,7 @@
+     else:
+         measured(row, "read", read, row, driver, value, browser)
+         audit()
++    row.setdefault("calls", []).append(key)
+     measured(row, key, send, driver, key, value if browser else None, goal)
+
+
+@@ -264,14 +265,32 @@
+
+ def scan_focus(pid, expected):
+     found = []
+-    for win in h.windows(pid):
+-        for node in visible_children(win):
+-            node.clear_cache()
+-            if h.focused(node) and node.get_state_set().contains(Atspi.StateType.EDITABLE):
+-                found.append(node.get_text(0, len(expected)+1).rstrip("\n"))
++    desktop = Atspi.get_desktop(0)
++    desktop.clear_cache()
++    for app in h.children(desktop):
++        if app is None:
++            raise MissingChild
++        app.clear_cache()
++        if app.get_process_id() != pid:
++            continue
++        for win in h.children(app):
++            if win is None:
++                raise MissingChild
++            win.clear_cache()
++            if not h.visible(win):
++                continue
++            scan_window(win, expected, found)
++    row.setdefault("focus", []).append([len(found), found == [expected]])
+     return found == [expected]
+
+
++def scan_window(win, expected, found):
++    for node in visible_children(win):
++        node.clear_cache()
++        if h.focused(node) and node.get_state_set().contains(Atspi.StateType.EDITABLE):
++            found.append(node.get_text(0, len(expected)+1).rstrip("\n"))
++
++
+ def editor_task(row, driver, pid, title):
+     seed = row["seed"]
+     prefix = "A"+seed
+@@ -291,6 +310,7 @@
+         require(editor_focus(pid, "x"+prefix), "edit mismatch")
+         expected = "clean" if key == "x" else "edited"
+         require(disk(seed) == [expected, True], "file mismatch")
++        row.setdefault("titles", []).append(goal)
+         row["audits"].append(key)
+     return grab()
+
+@@ -381,4 +401,5 @@
+         else:
+             row["failure"] = type(exc).__name__
+     row["total_us"] = (monotonic_ns()-started)//1000
++    row["trace"] = [l[3:] for l in (Path.home() / "trace").read_text(errors="replace").splitlines() if l.startswith("VS ")]
+     print(json.dumps(row), flush=True)
+--- a/local/desktop-matrix/trials.sh
++++ b/local/desktop-matrix/trials.sh
+@@ -15,12 +15,17 @@
+             gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus \
+                 --method org.freedesktop.DBus.Properties.Set org.a11y.Status IsEnabled "<true>"
+             openbox >"$HOME/wm.log" 2>&1 &
+-            python3 local/desktop-matrix/tasks.py "$@" >"$HOME/result"
++            python3 local/desktop-matrix/tasks.py "$@" >"$HOME/result" 2>"$HOME/trace"
+         ' sh "${pair%:*}" "$app" "${pair#*:}" >&2 || true
+         if test -s "$HOME/result"; then
+             cat "$HOME/result"
+         else
+             printf '{"app":"%s","arm":"%s","seed":"%s","passed":false,"failure":"session failed","tree_bytes":[],"steps_us":[]}\n' "$app" "${pair%:*}" "${pair#*:}"
+         fi
++        if test -f "$HOME/proof.png"; then
++            echo PROOF
++            base64 "$HOME/proof.png"
++            echo PROOFEND
++        fi
+     done
+ done
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -594,6 +594,27 @@
+     (void)bus;
+     (void)sender;
+     md_session *s = data;
++    if (s->editor) {
++        gboolean on_chain = g_strv_contains((const char *const *)s->editor, path);
++        if (!strcmp(iface, SPI "Cache") && !strcmp(signal, "RemoveAccessible")) {
++            if (!g_variant_is_of_type(params, G_VARIANT_TYPE("((so))")))
++                s->editor_changed = TRUE;
++            else {
++                const char *owner, *removed;
++                g_variant_get(params, "((&s&o))", &owner, &removed);
++                if (strcmp(owner, s->owner) ||
++                    g_strv_contains((const char *const *)s->editor, removed))
++                    s->editor_changed = TRUE;
++            }
++        } else if (g_str_has_prefix(iface, SPI "Event.") &&
++                   (on_chain || strcmp(iface, SPI "Event.Object") ||
++                    (strcmp(signal, "ChildrenChanged") && strcmp(signal, "PropertyChange") &&
++                     strcmp(signal, "TextChanged") && strcmp(signal, "BoundsChanged"))))
++            s->editor_changed = TRUE;
++    }
++    if (s->editor)
++        g_printerr("VS event %lu %s %d\n", s->generation, signal,
++                   g_strv_contains((const char *const *)s->editor, path));
+     if (s->web) {
+         focus_event(s->web, iface, signal, path, params);
+         if (s->web->lost)
+@@ -663,6 +684,8 @@
+         return MD_STALE;
+     if (g_dbus_connection_is_closed(s->bus))
+         return MD_UNKNOWN;
++    if (s->save_spent && s->editor_changed && gen)
++        return MD_REFUSED;
+     return gen && gen != s->generation ? MD_STALE : MD_OK;
+ }
+ void md_cancel(md_session *s) {
+@@ -703,6 +726,7 @@
+     g_free(s->toggle_path);
+     g_free(s->dialog_path);
+     g_strfreev(s->editor);
++    g_free(s->page_digest);
+     g_free(s->focus_path);
+     g_free(s->window);
+     g_free(s->title);
+@@ -1639,7 +1663,10 @@
+         return MD_REFUSED;
+     if (s->editor && strcmp(s->editor[0], path))
+         return MD_STALE;
+-    if (!tree && (!s->editor || gen != s->editor_gen))
++    gboolean save = g_str_has_prefix(s->title, "● ");
++    if (save && (s->editor_changed || s->save_spent))
++        return MD_REFUSED;
++    if (!tree && (!s->editor || (!save && gen != s->editor_gen)))
+         return MD_STALE;
+     g_auto(GStrv) chain = s->editor ? g_strdupv(s->editor) : g_new0(char *, 50);
+     if (!s->editor)
+@@ -1714,12 +1741,24 @@
+     if (!confirm)
+         return failure(s);
+     if (!g_variant_equal(list, confirm))
+-        return MD_STALE;
+-    r = guard(s, gen);
+-    if (r != MD_OK)
++        return MD_REFUSED;
++    g_autofree char *digest = g_compute_checksum_for_string(G_CHECKSUM_SHA256, page, -1);
++    if (save && s->page_digest && strcmp(s->page_digest, digest))
++        return MD_REFUSED;
++    if (!tree && strcmp(value, page))
++        return MD_UNMET;
++    r = guard(s, gen);
++    if (save && s->editor_changed)
++        return MD_REFUSED;
++    if (r != MD_OK) {
++        s->page_drift = save && r == MD_STALE && s->generation != gen && !s->lost;
+         return r;
+-    if (!tree)
+-        return !strcmp(value, page) ? MD_OK : MD_UNMET;
++    }
++    if (!tree) {
++        if (save)
++            s->save_ready = gen;
++        return MD_OK;
++    }
+     json_builder_begin_object(tree);
+     json_builder_set_member_name(tree, "role");
+     json_builder_add_string_value(tree, "textbox");
+@@ -1730,6 +1769,8 @@
+     json_builder_end_object(tree);
+     if (!s->editor)
+         s->editor = g_steal_pointer(&chain);
++    if (save && !s->page_digest)
++        s->page_digest = g_steal_pointer(&digest);
+     s->editor_gen = gen;
+     return MD_OK;
+ }
+@@ -2110,9 +2151,11 @@
+         return MD_REFUSED;
+     if (focused && !expected)
+         return MD_REFUSED;
++    gboolean editor = !g_strcmp0(g_getenv("MD_EDITOR_PILOT"), "1") &&
++                      !strcmp(role, "focused-textbox");
+     int r = begin_read(s, 0, focused || pixels);
+     if (r != MD_OK)
+-        return r;
++        return editor && r == MD_STALE ? MD_REFUSED : r;
+     if (s->web && focused && !paragraph) {
+         r = focus_read(s, name, expected, FALSE);
+         if (r < 0)
+@@ -2121,8 +2164,12 @@
+             g_printerr("OBS probe %lu %d %d\n", s->generation, s->web->sent, r);
+         return r;
+     }
+-    if (!g_strcmp0(g_getenv("MD_EDITOR_PILOT"), "1") && !strcmp(role, "focused-textbox"))
+-        return editor_read(s, NULL, name, expected);
++    if (editor) {
++        s->save_ready = 0;
++        s->page_drift = FALSE;
++        r = editor_read(s, NULL, name, expected);
++        return r == MD_STALE && !s->page_drift ? MD_REFUSED : r;
++    }
+     gboolean cycle = !strcmp(role, "toggle-cycle");
+     const char *target = pixels ? "button" : paragraph ? "paragraph" :
+                          focused ? "textbox" : cycle ? "togglebutton" : role;
+@@ -2209,6 +2256,13 @@
+         if (press ? strcmp(role, "button") && strcmp(role, "togglebutton") : strcmp(role, "textbox"))
+             return MD_REFUSED;
+     }
++    if (s && !g_strcmp0(g_getenv("MD_EDITOR_PILOT"), "1") &&
++        g_str_has_prefix(s->title, "● ")) {
++        if (op != MD_KEY || strcmp(value, "Control+s") || s->save_ready != gen ||
++            s->save_spent || s->editor_changed)
++            return MD_REFUSED;
++        s->save_spent = TRUE;
++    }
+     int r = begin_read(s, gen, !press && op != MD_SET);
+     if (r != MD_OK)
+         return r;
+--- a/platform/linux/internal.h
++++ b/platform/linux/internal.h
+@@ -28,8 +28,10 @@
+     WindowGraph *graph;
+     struct WebFocus *web;
+     char **editor;
++    char *page_digest;
+     guint32 editor_role;
+-    uint64_t editor_gen;
++    uint64_t editor_gen, save_ready;
++    gboolean page_drift, save_spent, editor_changed;
+     char *changed_path;
+     gint64 changed_at, bounds_at, burst_at;
+ };
+--- a/platform/linux/x11.c
++++ b/platform/linux/x11.c
+@@ -329,6 +329,7 @@
+     int r = guard(s, gen);
+     if (r != MD_OK)
+         return r;
++    g_printerr("VS emit %lu\n", gen);
+     return emit(x, XCB_KEY_PRESS, code, state, 0, 0) && emit(x, XCB_KEY_RELEASE, code, state, 0, 0)
+                ? MD_OK
+                : MD_UNKNOWN;

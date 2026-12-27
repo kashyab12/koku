@@ -1,0 +1,56 @@
+--- a/engine/bridge.c
++++ b/engine/bridge.c
+@@ -302,7 +302,7 @@
+ // Only the disposable worker sees this predicate. No new adapter entry point.
+ int study_save(void) {
+     const char *mode = getenv("MD_EDITOR_PILOT");
+-    return !exact && mode && !strcmp(mode, "1") &&
++    return getenv("STUDY_DRIFT") && !strcmp(getenv("STUDY_DRIFT"), "refresh") && !exact && mode && !strcmp(mode, "1") &&
+         strings[2] && !strcmp(strings[2], "Control+s") &&
+         !strcmp(strings[3], "focused-textbox") && strings[5] &&
+         !strcmp(strings[6], "window-title") && !strings[8] &&
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -383,6 +383,7 @@
+         if arm != "mako":
+             raise SystemExit("worker diagnostic only")
+         row["diagnostic"] = True
++        row["injection"] = os.environ["STUDY_DRIFT"]
+     started = monotonic_ns()
+     try:
+         execute(row)
+--- a/local/desktop-matrix/trials.sh
++++ b/local/desktop-matrix/trials.sh
+@@ -4,7 +4,8 @@
+ export CUA_DRIVER_RS_TELEMETRY_ENABLED=false CUA_DRIVER_RS_UPDATE_CHECK=0
+ export PYTHONPATH=/work:/work/engine:/work/local/conformance:/work/local/app-holdout
+ pairs="cua:4172 mako:4172 mako:8236 cua:8236"
+-if test "${DIAGNOSTIC:-0}" = 1; then pairs="mako:4172 mako:8236"; fi
++if test "${DIAGNOSTIC:-0}" = 1; then pairs="mako:4172 mako:4172"; fi
++export STUDY_DRIFT=stop
+ for pair in $pairs; do
+     export MD_EDITOR_PILOT=1
+     for app in vscode; do
+@@ -28,4 +29,5 @@
+             echo PROOFEND
+         fi
+     done
++    export STUDY_DRIFT=refresh
+ done
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -1747,6 +1747,14 @@
+         return MD_REFUSED;
+     if (!tree && strcmp(value, page))
+         return MD_UNMET;
++    // One controlled, off-chain generation change after the first exact
++    // sample. Exercise both stop and refresh on separate fresh profiles.
++    static gboolean injected;
++    if (save && !tree && !injected && g_getenv("STUDY_DRIFT")) {
++        injected = TRUE;
++        g_printerr("VS injected %lu\n", gen);
++        event(s->bus, s->owner, "/study", SPI "Event.Object", "ChildrenChanged", NULL, s);
++    }
+     r = guard(s, gen);
+     if (save && s->editor_changed)
+         return MD_REFUSED;
