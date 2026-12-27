@@ -590,6 +590,8 @@ static const char *kind(guint32 role) {
         return "button";
     case ATSPI_ROLE_LABEL:
         return "label";
+    case ATSPI_ROLE_PARAGRAPH:
+        return "paragraph";
     case ATSPI_ROLE_TEXT:
     case ATSPI_ROLE_ENTRY:
         return "textbox";
@@ -769,6 +771,65 @@ static int metadata(GVariant *row, guint32 *role, guint64 *state, char **name) {
     return valid(*name) ? MD_OK : MD_REFUSED;
 }
 
+// Some document bridges omit SENSITIVE on editable paragraphs. This
+// read-only predicate never grants SetTextContents or InsertText.
+static gboolean focused_paragraph(guint64 state) {
+    return HAS(state, FOCUSED) && HAS(state, EDITABLE) && HAS(state, ENABLED) &&
+           HAS(state, FOCUSABLE) && !HAS(state, READ_ONLY);
+}
+
+// GTK reports modality on collapsed popovers. Require a toggle's empty
+// leaf, GTK's unmapped sentinel and only modality, sensitivity and enablement.
+// Never apply this classification to top-level objects or cached metadata.
+static gboolean collapsed_popover(md_session *s, Node *node, guint32 role,
+                                   guint64 state, const char *name) {
+    if (!HAS(state, MODAL) || role != ATSPI_ROLE_PANEL || !name || *name ||
+        (state != (HAS(state, MODAL) | HAS(state, SENSITIVE) | HAS(state, ENABLED))) ||
+        !node->children.reply)
+        return FALSE;
+    g_autoptr(GVariant) children = g_variant_get_child_value(node->children.reply, 0);
+    if (g_variant_n_children(children))
+        return FALSE;
+    // GTK enumerates these under the frame but reports the owning toggle
+    // through Accessible.Parent.
+    g_autoptr(GVariant) parent = property(s, node->path, ACC, "Parent", G_VARIANT_TYPE("(so)"));
+    if (!parent)
+        return FALSE;
+    const char *owner, *path;
+    g_variant_get(parent, "(&s&o)", &owner, &path);
+    if (strcmp(owner, s->owner))
+        return FALSE;
+    g_autoptr(GVariant) type = call(s, owner, path, ACC, "GetRole", NULL, "(u)");
+    guint32 id;
+    if (!type)
+        return FALSE;
+    g_variant_get(type, "(u)", &id);
+    if (id != ATSPI_ROLE_TOGGLE_BUTTON)
+        return FALSE;
+    g_autoptr(GVariant) reply = call(s, owner, path, ACC, "GetState", NULL, "(au)");
+    if (!reply)
+        return FALSE;
+    g_autoptr(GVariant) words = g_variant_get_child_value(reply, 0);
+    guint64 toggle;
+    if (decode_state(words, &toggle) != MD_OK || HAS(toggle, CHECKED) || HAS(toggle, EXPANDED) ||
+        HAS(toggle, PRESSED) || HAS(toggle, MODAL) || HAS(toggle, INDETERMINATE))
+        return FALSE;
+    g_autoptr(GVariant) attrs = call(s, s->owner, node->path, ACC, "GetAttributes", NULL, "(a{ss})");
+    if (!attrs)
+        return FALSE;
+    g_autoptr(GVariant) dict = g_variant_get_child_value(attrs, 0);
+    const char *toolkit;
+    if (!g_variant_lookup(dict, "toolkit", "&s", &toolkit) || strcmp(toolkit, "gtk"))
+        return FALSE;
+    g_autoptr(GVariant) bounds = call(s, s->owner, node->path, SPI "Component", "GetExtents",
+                                      g_variant_new("(u)", ATSPI_COORD_TYPE_SCREEN), "((iiii))");
+    if (!bounds)
+        return FALSE;
+    gint x, y, w, h;
+    g_variant_get(bounds, "((iiii))", &x, &y, &w, &h);
+    return x == G_MININT && y == G_MININT && w == 1 && h == 1;
+}
+
 static int walk(md_session *s, Query *q, GVariant *list, int depth) {
     if (depth > 48)
         return MD_REFUSED;
@@ -847,7 +908,8 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
                     : inspect(s, node, &id, &state, &name);
         if (r != MD_OK)
             return r;
-        if (HAS(state, MODAL) && (!s->parent || HAS(state, SHOWING) || HAS(state, VISIBLE)))
+        if (HAS(state, MODAL) && (!s->parent || HAS(state, SHOWING) || HAS(state, VISIBLE)) &&
+            (row || depth || !collapsed_popover(s, node, id, state, name)))
             return MD_REFUSED;
         const char *role = kind(id);
         if (q->visited && s->role_hints)
@@ -858,7 +920,8 @@ static int walk(md_session *s, Query *q, GVariant *list, int depth) {
             if (id == ATSPI_ROLE_LABEL && !g_strcmp0(path, s->changed_path))
                 q->pending_label = TRUE;
             g_autofree char *value = NULL;
-            if (!strcmp(role, "textbox") || !strcmp(role, "label")) {
+            if (!strcmp(role, "textbox") || !strcmp(role, "label") ||
+                (id == ATSPI_ROLE_PARAGRAPH && focused_paragraph(state))) {
                 r = read_text(s, path, id == ATSPI_ROLE_LABEL, &value);
                 if (r != MD_OK)
                     return r;
@@ -1038,6 +1101,20 @@ static int resolve(md_session *s, Query *q) {
         g_clear_pointer(&q->hit, g_free);
     return r == MD_OK && !q->hit ? MD_UNMET : r;
 }
+// Compare an exact button rendering to a previously observed clean frame.
+// This is a visual predicate only. It cannot certify persistence.
+static int button_pixels(md_session *s, const char *path, const char *expected) {
+    g_autoptr(GVariant) bounds = call(s, s->owner, path, SPI "Component", "GetExtents",
+                                      g_variant_new("(u)", ATSPI_COORD_TYPE_WINDOW), "((iiii))");
+    if (!bounds)
+        return failure(s);
+    gint x, y, w, h;
+    g_variant_get(bounds, "((iiii))", &x, &y, &w, &h);
+    if (x < 0 || y < 0 || w <= 0 || h <= 0)
+        return MD_REFUSED;
+    return x_pixels(s, x, y, w, h, expected);
+}
+
 int32_t md_probe(md_session *s, const char *role, const char *name, const char *expected) {
     if (!valid(role) || !*role || !valid(name) || (expected && !valid(expected)))
         return MD_REFUSED;
@@ -1055,14 +1132,23 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
         s->deadline = g_get_monotonic_time() + 5 * G_TIME_SPAN_SECOND;
         return top(s, mode, FALSE, name);
     }
-    gboolean focused = !strcmp(role, "focused-textbox");
+    gboolean pixels = !strcmp(role, "button-pixels");
+    if (pixels && (!*name || !expected || strlen(expected) != 64 ||
+                   strspn(expected, "0123456789abcdef") != 64))
+        return MD_REFUSED;
+    gboolean paragraph = !strcmp(role, "focused-paragraph");
+    gboolean focused = paragraph || !strcmp(role, "focused-textbox");
+    if (!strcmp(role, "paragraph") && expected)
+        return MD_REFUSED;
     if (focused && !expected)
         return MD_REFUSED;
-    int r = begin_read(s, 0, focused);
+    int r = begin_read(s, 0, focused || pixels);
     if (r != MD_OK)
         return r;
     gboolean cycle = !strcmp(role, "toggle-cycle");
-    Query q = {.role = focused ? "textbox" : cycle ? "togglebutton" : role,
+    const char *target = pixels ? "button" : paragraph ? "paragraph" :
+                         focused ? "textbox" : cycle ? "togglebutton" : role;
+    Query q = {.role = target,
                .name = name, .focused = focused};
     r = resolve(s, &q);
     g_autofree char *path = q.hit;
@@ -1071,11 +1157,16 @@ int32_t md_probe(md_session *s, const char *role, const char *name, const char *
                !HAS(q.state, CHECKED) && !HAS(q.state, INDETERMINATE);
     if (r != MD_OK || !expected)
         return r;
+    if (pixels)
+        return button_pixels(s, path, expected);
     if (!strcmp(role, "togglebutton"))
         return !strcmp(toggle_value(q.state), expected);
-    if (focused && (!HAS(q.state, EDITABLE) || !HAS(q.state, ENABLED) || !HAS(q.state, SENSITIVE)))
+    if (paragraph) {
+        if (!focused_paragraph(q.state))
+            return MD_REFUSED;
+    } else if (focused && (!HAS(q.state, EDITABLE) || !HAS(q.state, ENABLED) || !HAS(q.state, SENSITIVE)))
         return MD_REFUSED;
-    if (strcmp(q.role, "textbox") && strcmp(role, "label"))
+    if (!paragraph && strcmp(q.role, "textbox") && strcmp(role, "label"))
         return !strcmp(name, expected);
     g_autofree char *actual = NULL;
     r = read_text(s, path, FALSE, &actual);

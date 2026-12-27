@@ -179,8 +179,8 @@ int x_validate(md_session *s, gboolean foreground) {
     return destroyed(x) ? MD_STALE : MD_OK;
 }
 
-int32_t md_frame(md_session *s, uint8_t *out, uint32_t capacity, uint32_t *width,
-                 uint32_t *height) {
+static int capture(md_session *s, uint8_t *out, uint32_t capacity, uint32_t *width,
+                   uint32_t *height, gboolean remember) {
     if (!width || !height)
         return MD_REFUSED;
     *width = *height = 0;
@@ -229,12 +229,45 @@ int32_t md_frame(md_session *s, uint8_t *out, uint32_t capacity, uint32_t *width
     if (g->depth == 24)
         for (uint32_t i = 3; i < bytes; i += 4)
             out[i] = 255;
-    x->width = g->width;
-    x->height = g->height;
+    if (remember) {
+        x->width = g->width;
+        x->height = g->height;
+    }
 done:
     xcb_free_pixmap(x->c, pix);
     xcb_flush(x->c);
     return r;
+}
+
+int32_t md_frame(md_session *s, uint8_t *out, uint32_t capacity, uint32_t *width,
+                 uint32_t *height) {
+    return capture(s, out, capacity, width, height, TRUE);
+}
+
+// A visual probe must never authorize pointer input or replace a frame
+// after a resize. Only compare within the caller's last explicit capture.
+int x_pixels(md_session *s, int x, int y, int w, int h, const char *expected) {
+    int r = x_validate(s, TRUE);
+    if (r != MD_OK)
+        return r;
+    uint32_t width = s->x->width, height = s->x->height;
+    if (!width || !height)
+        return MD_REFUSED;
+    guint32 bytes = width * height * 4;
+    g_autofree guint8 *frame = g_try_malloc(bytes);
+    if (!frame)
+        return MD_UNKNOWN;
+    r = capture(s, frame, bytes, &width, &height, FALSE);
+    if (r == MD_OK && (width != s->x->width || height != s->x->height))
+        return MD_STALE;
+    if (r != MD_OK)
+        return r == MD_UNMET ? MD_STALE : r;
+    if ((guint)x + w > width || (guint)y + h > height)
+        return MD_REFUSED;
+    g_autoptr(GChecksum) sum = g_checksum_new(G_CHECKSUM_SHA256);
+    for (int i = y; i < y + h; ++i)
+        g_checksum_update(sum, frame + (i * width + x) * 4, w * 4);
+    return !strcmp(expected, g_checksum_get_string(sum));
 }
 
 // Core X events have the same 32-byte wire layout for keys, buttons and motion.

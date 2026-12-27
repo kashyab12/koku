@@ -15,6 +15,18 @@ Each probe, tree, capture and dispatch checks the bound accessible path. A modal
 duplicate, missing target or foreign accessibility subtree stops the operation.
 Reopen explicitly after losing the binding.
 
+GTK can mark an unmapped toggle popover as modal. The live scan ignores
+only an unnamed, empty panel with the collapsed GTK state, an unchecked
+toggle parent and the unmapped 1×1 bounds sentinel. Active dialogs still block
+access to the underlying window.
+
+A focused editable paragraph can expose text through the tree and the
+`focused-paragraph` predicate. This grants no text replacement or insertion.
+On X11, `button-pixels` compares the named button region against a lowercase
+SHA-256 digest after an explicit frame capture. A matching rendering does
+not establish that a document reached disk. The [Writer study](../../local/office-matrix/)
+also checks the saved file, reopens it and checks a second document for unintended changes.
+
 Object and window events from the application wake `md_wait`. The owning thread
 drains its private GLib context during calls. Generations include dispatches and
 can change for other windows of the application. They cannot detect unreported
