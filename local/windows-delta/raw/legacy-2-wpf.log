@@ -1,0 +1,4 @@
+read ["seed",0]
+edit ["v0016",0]
+press ["clicked",8]
+complete

@@ -1,0 +1,36 @@
+standard
+legacy resolves for edit/press/edit/press [5, 6, 5, 6], direct hits 0
+plan resolves for edit/press/edit/press [5, 6, 5, 6], direct hits 0
+delta resolves for edit/press/edit/press [4, 5, 4, 5], direct hits 4
+ms p50/p95          n            read            edit           press   avg CPU ms   max MiB
+adapter cua        120     11.21/14.61     12.13/14.11     13.29/17.43       408.85     78.75
+adapter delta       40      7.60/10.92     15.07/18.96     15.19/18.22       250.00     16.32
+adapter legacy      40      9.77/13.66     31.23/36.85     31.02/35.91       515.62     16.22
+adapter plan        40      8.04/12.70     22.06/26.53     21.28/26.72       437.50     16.24
+worker delta        12               -     33.89/39.50     44.70/53.81       148.44     16.10
+worker legacy       12               -     57.85/64.12     71.29/81.29       257.81     17.56
+worker plan         12               -     42.76/46.25     49.75/59.99       203.12     16.04
+popup
+legacy resolves for edit/press/edit/press [5, 6, 5, 6], direct hits 0
+plan resolves for edit/press/edit/press [5, 6, 5, 6], direct hits 0
+delta resolves for edit/press/edit/press [4, 5, 4, 5], direct hits 4
+ms p50/p95          n            read            edit           press   avg CPU ms   max MiB
+adapter cua        120      8.25/13.24      9.42/10.85     10.13/13.99       263.02     65.48
+adapter delta       40       6.29/9.30     13.32/17.45     13.55/15.70       210.94     15.73
+adapter legacy      40      7.88/10.52     26.38/31.23     27.38/32.22       375.00     15.73
+adapter plan        40      6.05/10.19     19.11/24.35     19.52/23.80       289.06     15.79
+worker delta        12               -     29.46/37.28     37.58/38.68        85.94     15.62
+worker legacy       12               -     51.53/56.60     60.67/68.53       156.25     15.59
+worker plan         12               -     34.48/46.14     44.69/49.30       156.25     15.64
+wpf
+legacy resolves for edit/press/edit/press [5, 5, 5, 5], direct hits 0
+plan resolves for edit/press/edit/press [5, 5, 5, 5], direct hits 0
+delta resolves for edit/press/edit/press [4, 4, 4, 4], direct hits 4
+ms p50/p95          n            read            edit           press   avg CPU ms   max MiB
+adapter cua         24     16.42/39.15     19.88/25.04     18.86/21.56        70.31     71.28
+adapter delta        8      8.93/21.02     16.29/25.44     15.46/18.96        31.25     15.20
+adapter legacy       8      9.05/21.03 2034.87/2039.80 2037.69/2143.24        78.12     15.15
+adapter plan         8      9.11/21.98     22.48/27.41     22.76/28.04        54.69     15.21
+worker delta        12               -     35.69/43.54     34.57/41.42       101.56     15.08
+worker legacy       12               - 2074.14/2272.98 2152.55/2169.96       140.62     15.11
+worker plan         12               -     43.11/49.12     40.32/50.08       101.56     15.16
