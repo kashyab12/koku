@@ -1,0 +1,159 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -873,7 +873,12 @@
+         start = 0;
+         return r;
+     }
+-    s->x = x_bind(pid, title);
++    gboolean batch = !g_strcmp0(g_getenv("TEST_BATCH"), "1");
++    gint64 begin = g_get_monotonic_time();
++    XTarget *display = x_prepare(pid);
++    TRACE("prepared batch=%d from=%lld to=%lld", batch, (long long)(begin - start),
++          (long long)(g_get_monotonic_time() - start));
++    s->x = x_bind(display, title, batch);
+     TRACE("x_target %d", !!s->x);
+     s->transitions = !g_strcmp0(g_getenv("MD_LINUX_TRANSITIONS"), "1");
+     s->pipeline = !g_strcmp0(g_getenv("MD_LINUX_PIPELINE"), "1");
+--- a/platform/linux/x11.c
++++ b/platform/linux/x11.c
+@@ -46,15 +46,43 @@
+         return FALSE;
+     return owned(x, w, NULL);
+ }
+-static gboolean find(XTarget *x, xcb_window_t parent, const char *title, int depth, int *budget) {
++static gboolean destroyed(XTarget *x);
++static gboolean find(XTarget *x, xcb_window_t parent, const char *title, int depth, int *budget, gboolean batch, xcb_query_tree_cookie_t query) {
+     g_autofree xcb_query_tree_reply_t *tree =
+-        xcb_query_tree_reply(x->c, xcb_query_tree(x->c, parent), NULL);
++        xcb_query_tree_reply(x->c, batch ? query : xcb_query_tree(x->c, parent), NULL);
+     if (!tree || (*budget -= tree->children_len) < 0)
+         return FALSE;
+     xcb_window_t *children = xcb_query_tree_children(tree);
++    // Only on the private connection. Failure discards outstanding replies at disconnect.
++    enum { WIDTH = 8 };
++    xcb_get_property_cookie_t pid[WIDTH];
++    xcb_query_tree_cookie_t subtree[WIDTH] = {0};
+     for (int i = 0; i < tree->children_len; i++) {
++        int slot = i % WIDTH;
++        if (batch && !slot) {
++            for (int j = 0; j < WIDTH && i + j < tree->children_len; ++j) {
++                xcb_window_t child = children[i + j];
++                pid[j] = xcb_get_property(x->c, FALSE, child, x->pid, XCB_ATOM_CARDINAL, 0, 1);
++                if (depth)
++                    subtree[j] = xcb_query_tree(x->c, child);
++            }
++        }
+         xcb_window_t w = children[i];
+-        if (matches(x, w, title)) {
++        gboolean match;
++        if (batch) {
++            g_autofree xcb_get_property_reply_t *r = xcb_get_property_reply(x->c, pid[slot], NULL);
++            if (!r)
++                return FALSE;
++            match = !r->bytes_after && r->type == XCB_ATOM_CARDINAL &&
++                    xcb_get_property_value_length(r) == 4 &&
++                    !memcmp(xcb_get_property_value(r), &x->process, 4) &&
++                    equal(x, w, x->title, x->utf8, title, strlen(title)) && owned(x, w, NULL);
++            if (match && depth)
++                xcb_discard_reply(x->c, subtree[slot].sequence);
++        } else {
++            match = matches(x, w, title);
++        }
++        if (match) {
+             // GTK also names an unmapped group leader after the application.
+             g_autofree xcb_get_window_attributes_reply_t *a =
+                 xcb_get_window_attributes_reply(x->c, xcb_get_window_attributes(x->c, w), NULL);
+@@ -65,7 +93,7 @@
+             if (x->id)
+                 return FALSE;
+             x->id = w;
+-        } else if (depth && !find(x, w, title, depth - 1, budget))
++        } else if (depth && !find(x, w, title, depth - 1, budget, batch, subtree[slot]))
+             return FALSE;
+     }
+     return TRUE;
+@@ -80,7 +108,7 @@
+         g_free(x);
+     }
+ }
+-XTarget *x_bind(int32_t pid, const char *title) {
++XTarget *x_prepare(int32_t pid) {
+     if (!g_getenv("DISPLAY") || g_getenv("WAYLAND_DISPLAY") || g_getenv("WAYLAND_SOCKET") ||
+         !g_strcmp0(g_getenv("XDG_SESSION_TYPE"), "wayland"))
+         return NULL;
+@@ -99,13 +127,30 @@
+     x->pid = atom(x, "_NET_WM_PID");
+     x->title = atom(x, "_NET_WM_NAME");
+     x->utf8 = atom(x, "UTF8_STRING");
++    return x;
++fail:
++    x_close(x);
++    return NULL;
++}
++XTarget *x_bind(XTarget *x, const char *title, gboolean batch) {
++    if (!x)
++        return NULL;
+     int budget = 4096;
+-    if (!x->pid || !x->title || !x->utf8 || !find(x, x->root, title, 1, &budget) || !x->id)
++    if (!x->pid || !x->title || !x->utf8 || !find(x, x->root, title, 1, &budget, batch, batch ? xcb_query_tree(x->c, x->root) : (xcb_query_tree_cookie_t){0}) || !x->id)
+         goto fail;
+     uint32_t mask = XCB_EVENT_MASK_STRUCTURE_NOTIFY;
+     if (!checked(x, xcb_change_window_attributes_checked(x->c, x->id, XCB_CW_EVENT_MASK, &mask)) ||
+         !matches(x, x->id, title))
+         goto fail;
++    if (batch) {
++        // Repeat discovery after subscription. A different winner or a tie invalidates this bind.
++        xcb_window_t selected = x->id;
++        budget = 4096;
++        x->id = XCB_NONE;
++        if (!find(x, x->root, title, 1, &budget, TRUE, xcb_query_tree(x->c, x->root)) ||
++            x->id != selected || !matches(x, selected, title) || destroyed(x))
++            goto fail;
++    }
+     xcb_composite_query_version_reply_t *version =
+         xcb_composite_query_version_reply(x->c, xcb_composite_query_version(x->c, 0, 4), NULL);
+     if (version && (version->major_version || version->minor_version >= 2))
+--- a/platform/linux/internal.h
++++ b/platform/linux/internal.h
+@@ -31,7 +31,8 @@
+     gint64 changed_at, bounds_at, burst_at;
+ };
+
+-XTarget *x_bind(int32_t pid, const char *title);
++XTarget *x_prepare(int32_t pid);
++XTarget *x_bind(XTarget *x, const char *title, gboolean batch);
+ void x_close(XTarget *x);
+ int x_validate(md_session *s, gboolean foreground);
+ int begin_read(md_session *s, uint64_t gen, gboolean foreground);
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -518,7 +518,7 @@
+                                              paths[2] if modal else "-", *paths]))
+                 print("OBS approved", key, generation, file=sys.stderr)
+
+-    row = dict(arm=arm, app=app, seed=seed, passed=False, audits=[], steps_us=[], tree_match=[], tree_bytes=[])
++    row = dict(batch=int(os.environ["TEST_BATCH"]), arm=arm, app=app, seed=seed, passed=False, audits=[], steps_us=[], tree_match=[], tree_bytes=[])
+     if os.environ.get("DIAGNOSTIC") == "1":
+         if arm != "mako":
+             raise SystemExit("worker diagnostic only")
+--- a/local/desktop-matrix/trials.sh
++++ b/local/desktop-matrix/trials.sh
+@@ -3,13 +3,14 @@
+ export SHELL=/bin/sh GDK_BACKEND=x11 XDG_SESSION_TYPE=x11 NO_AT_BRIDGE=0 GTK_A11Y=always LANG=C.UTF-8
+ export CUA_DRIVER_RS_TELEMETRY_ENABLED=false CUA_DRIVER_RS_UPDATE_CHECK=0
+ export PYTHONPATH=/work:/work/engine:/work/local/conformance:/work/local/app-holdout
+-pairs="cua:4172 mako:4172 mako:8236 cua:8236"
+-if test "${DIAGNOSTIC:-0}" = 1; then pairs="mako:4172 mako:8236"; fi
+ export MD_LINUX_FOCUS=1 MD_LINUX_FOCUS_TRACE=1
++pairs="0:cua:4172 1:mako:4172 0:mako:4172 0:mako:8236 1:mako:8236 0:cua:8236"
+ if test "$DIAGNOSTIC" = 1; then
+-    pairs="valid:4172 valid:8236 pid:4172 title:4172 valid:8236 valid:4172"
++    pairs="0:valid:4172 1:valid:4172 0:valid:8236 1:valid:8236 0:pid:4172 1:pid:4172 1:valid:8236 0:valid:8236 1:valid:4172 0:valid:4172 1:title:8236 0:title:8236"
+ fi
+-for pair in $pairs; do
++for entry in $pairs; do
++    export TEST_BATCH="${entry%%:*}"
++    pair="${entry#*:}"
+     if test "$DIAGNOSTIC" = 1; then
+         export BIND_ONLY="${pair%:*}"
+         pair="mako:${pair#*:}"

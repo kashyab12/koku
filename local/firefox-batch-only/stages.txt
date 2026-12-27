@@ -1,0 +1,24 @@
+discovery native cumulative us | bus, locate, registered events, root reply, top, X, Gecko | worker ms
+0:valid:4172 138959 177303 207528 731880 783372 923635 931100 prep 783492 797186 limit=1000 left=999 raw=1 checked=1 open_ms=932 first=1 end_ms=932
+1:valid:4172 294792 318308 334968 517219 544036 681523 693946 prep 544163 561035 limit=1000 left=999 raw=1 checked=1 open_ms=695 first=1 end_ms=695
+0:valid:8236 178664 201039 221768 485013 496945 637541 644021 prep 497063 514945 limit=1000 left=999 raw=1 checked=1 open_ms=646 first=1 end_ms=646
+1:valid:8236 237738 252737 265509 525367 684738 770146 776954 prep 684854 690803 limit=1000 left=999 raw=1 checked=1 open_ms=779 first=1 end_ms=782
+0:pid:4172 685632 713693 - - 713755 - - prep -1 -1 limit=1000 left=999 raw=0 checked=0 open_ms=720 first=0 end_ms=720
+1:pid:4172 266005 285108 - - 285171 - - prep -1 -1 limit=1000 left=999 raw=0 checked=0 open_ms=290 first=0 end_ms=293
+1:valid:8236 212408 233675 262502 617787 639897 775426 789623 prep 640095 655360 limit=1000 left=999 raw=1 checked=1 open_ms=791 first=1 end_ms=795
+0:valid:8236 399124 414721 453060 1022649 1052008 1874572 2082744 prep 1052234 1075622 limit=1000 left=1000 raw=1 checked=-6 open_ms=2083 first=-6 end_ms=2083
+1:valid:4172 194047 206035 240554 606433 627466 727089 736943 prep 627575 638481 limit=1000 left=999 raw=1 checked=1 open_ms=738 first=1 end_ms=739
+0:valid:4172 263068 295195 333056 643928 657464 790249 803343 prep 657596 667068 limit=1000 left=999 raw=1 checked=1 open_ms=805 first=1 end_ms=805
+1:title:8236 167396 209377 255287 427707 465466 - - prep -1 -1 limit=1000 left=999 raw=0 checked=0 open_ms=482 first=0 end_ms=482
+0:title:8236 237686 272888 295738 585337 604344 - - prep -1 -1 limit=1000 left=996 raw=0 checked=0 open_ms=614 first=0 end_ms=614
+variant 0 raw OK 4 bind OK 3 median ms through top, X tail, end 720.42 140.43 868.5
+variant 1 raw OK 4 bind OK 4 median ms through top, X tail, end 633.68 117.58 760.5
+paired native cumulative us | bus, locate, registered events, root reply, top, X, Gecko | worker ms
+1:mako:4172 580385 764390 801241 1264724 1279288 1419354 1565017 prep 1279403 1297392 limit=1000 left=999 raw=1 checked=-6 open_ms=1567 first=-6 end_ms=1567
+0:mako:4172 324833 378049 412607 580341 600903 744422 913864 prep 601017 609631 limit=1000 left=999 raw=1 checked=1 open_ms=915 first=1 end_ms=916
+0:mako:8236 288175 328888 370392 616910 635363 825015 892628 prep 635471 641423 limit=1000 left=999 raw=1 checked=1 open_ms=894 first=1 end_ms=894
+1:mako:8236 228768 253552 286417 511407 537641 653456 686109 prep 537810 546000 limit=1000 left=999 raw=1 checked=1 open_ms=687 first=1 end_ms=688
+variant 1 raw OK 2 bind OK 1 median ms through top, X tail, end 908.46 127.94 1127.5
+variant 0 raw OK 2 bind OK 2 median ms through top, X tail, end 618.13 166.59 905.0
+variant 0 {"firefox cua": {"passed": {"n": 2, "total_us": [45251232, 50533226], "workflow_us": [17867409, 20215734], "driver_cpu_ms": [9380, 10620], "rss_start_kib": [43344, 45412], "rss_end_kib": [90460, 101268], "tree_bytes": [895, 895], "startup_us": [1569857, 1808690], "launch_us": [24602599, 27431290], "read_us": [10701583, 11754235]}, "failed": {"n": 0}, "errors": {}}, "firefox mako": {"passed": {"n": 2, "total_us": [51226461, 59493244], "workflow_us": [22341511, 24225478], "driver_cpu_ms": [5680, 5890], "rss_start_kib": [3644, 3644], "rss_end_kib": [6016, 8056], "tree_bytes": [5567, 7325], "startup_us": [5248, 8605], "launch_us": [25938513, 36076894], "read_us": [6304002, 7861282]}, "failed": {"n": 0}, "errors": {}}}
+variant 1 {"firefox cua": {"passed": {"n": 2, "total_us": [45251232, 50533226], "workflow_us": [17867409, 20215734], "driver_cpu_ms": [9380, 10620], "rss_start_kib": [43344, 45412], "rss_end_kib": [90460, 101268], "tree_bytes": [895, 895], "startup_us": [1569857, 1808690], "launch_us": [24602599, 27431290], "read_us": [10701583, 11754235]}, "failed": {"n": 0}, "errors": {}}, "firefox mako": {"passed": {"n": 0}, "failed": {"n": 2, "total_us": [34442966, 39382960], "workflow_us": [1677434, 12895582], "driver_cpu_ms": [760, 2840], "rss_start_kib": [3632, 5684], "rss_end_kib": [5648, 8060], "tree_bytes": [0, 3447], "startup_us": [5328, 7342], "launch_us": [25414214, 30543474]}, "errors": {"bind timeout": 1, "RUN stale, cause none, verified 0": 1}}}

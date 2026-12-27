@@ -1,0 +1,10 @@
+cua.gz: OK
+smoke.py: OK
+firefox-esr	153.9.0esr-1~deb12u1
+linux-image-cloud-arm64	6.1.195-1
+qemu-system-arm	1:7.2+dfsg-7+deb12u18+b3
+2204731 blocks
+OBS batch=0 duplicate, rename, XRes spoof, unique, destroy and replacement passed
+OBS post-subscription competitor refused
+OBS batch=1 duplicate, rename, XRes spoof, unique, destroy and replacement passed
+{"controls":"passed"}
