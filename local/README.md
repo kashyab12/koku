@@ -4,6 +4,14 @@ Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measureme
 
 For new comparisons, use the [paired performance gate](cu-perf-gate/). A sustained 10× result requires at least three independent sessions of 20 or more verified pairs each. Both median and p95 must clear 10× in every session under isolated, equivalent, end-to-end conditions with passing controls. Evaluate CPU and memory separately.
 
+## Application coverage and rollout limits
+
+The [Firefox and VS Code matrix](desktop-matrix/) and [follow-up investigation](desktop-verification/) use offline guest sessions. In the three complete follow-up matrices, Mako verified 0/6 tasks in each application and CUA verified 6/6 in each. One additional container was lost and its outcomes are unknown. A separate Firefox trace completed once. Keep the verification experiments isolated. A visible edit alone cannot confirm which target received the action.
+
+The [task breakdown](agent-task-metrics/RESULTS.md) separates a scripted Pluma workflow from an offline model running alongside it. The script made every decision. The model matched none of 72 actions. Both timing reports are pilots.
+
+The [Linux window proof](native-window-proof/) explains why general exact binding remains unavailable. The [private planner](cu-plan-core/) requires a cooperating provider. The [capture router](capture-router/) and [hardware results](gpu-devices/) cover generated frames and do not establish live compositor or agent performance.
+
 ## Verified workflow pilots
 
 The [GTK study](gtk-workflow-cost/) timed nine pairs per task on a shared Linux ARM64 host. All final pairs passed. Two earlier button trials stopped on stale plans. The new burst handling ran only in a unit test. The edit control includes saving to disk and requires a successful reopen outside the timed interval.
