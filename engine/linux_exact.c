@@ -85,7 +85,8 @@ int32_t md_open_exact_v1(int32_t pid, const char *title, uint32_t flags,
     if (flags || pid <= 0 || !window || window > UINT32_MAX || !birth || !lifetime)
         return MD_REFUSED;
     // Direct ABI callers must respect the same window-only boundary.
-    if (!g_strcmp0(g_getenv("MD_LINUX_DELTA"), "1"))
+    if (!g_strcmp0(g_getenv("MD_LINUX_DELTA"), "1") ||
+        !g_strcmp0(g_getenv("MD_LINUX_GRAPH"), "1"))
         return MD_UNSUPPORTED;
     // Supplied independently by the trusted test parent, never derived
     // from the title lookup or from an observation by this adapter.

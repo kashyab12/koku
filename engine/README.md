@@ -198,8 +198,8 @@ the native titles. The general build below returns unsupported (-4) from
 exact bind, so no semantic read or input can be admitted. Never fall back
 to v1. Existing v1 callers can still use a separate legacy session.
 
-Keep `MD_LINUX_DELTA` unset for window-only work. The Linux worker
-rejects command 8 with unsupported (-4) when `MD_LINUX_DELTA=1` before
+Keep `MD_LINUX_DELTA` and `MD_LINUX_GRAPH` unset for window-only work. The Linux worker
+rejects command 8 with unsupported (-4) when `MD_LINUX_DELTA=1` or `MD_LINUX_GRAPH=1` before
 calling the adapter. The direct fixture ABI rejects it too. GTK's
 AT-SPI Cache.GetItems returns application-wide metadata even when the
 caller plans to filter to one window. Legacy-only sessions are unchanged.

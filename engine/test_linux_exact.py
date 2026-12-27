@@ -83,18 +83,19 @@ def test(app, mode):
         print("PASS swapped ATK names, missing/wrong mapping, general adapter: no tree, clicks=0")
         return
     if mode == "normal":
-        with patch.dict(os.environ, MD_LINUX_DELTA="1"):
-            with worker() as w:
-                denied(w, identity)
-            # Exercise the direct adapter entry independently of the bridge.
-            direct = ct.CDLL(str(out / "md_fixture_only.so")).md_open_exact_v1
-            direct.argtypes = [ct.c_int32, ct.c_char_p, ct.c_uint32, ct.c_uint64,
-                               ct.c_uint64, ct.c_uint64, ct.POINTER(ct.c_void_p)]
-            handle = ct.c_void_p()
-            assert direct(app.pid, title.encode(), 0, xid, birth, cookie, ct.byref(handle)) == -4
-            assert not handle.value
-            assert control(app)[0] == 0
-        print("PASS MD_LINUX_DELTA=1 refused in worker and direct ABI, no tree, clicks=0")
+        for mode_flag in ("MD_LINUX_DELTA", "MD_LINUX_GRAPH"):
+            with patch.dict(os.environ, {mode_flag: "1"}):
+                with worker() as w:
+                    denied(w, identity)
+                # Exercise the direct adapter entry independently of the bridge.
+                direct = ct.CDLL(str(out / "md_fixture_only.so")).md_open_exact_v1
+                direct.argtypes = [ct.c_int32, ct.c_char_p, ct.c_uint32, ct.c_uint64,
+                                   ct.c_uint64, ct.c_uint64, ct.POINTER(ct.c_void_p)]
+                handle = ct.c_void_p()
+                assert direct(app.pid, title.encode(), 0, xid, birth, cookie, ct.byref(handle)) == -4
+                assert not handle.value
+                assert control(app)[0] == 0
+            print(f"PASS {mode_flag}=1 refused in worker and direct ABI, no tree, clicks=0")
         # Legacy-only users keep the v1 entry point in a separate child.
         with worker("md_linux_exact.so") as w:
             assert w.bind(app.pid, title).status == 1

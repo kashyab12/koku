@@ -233,7 +233,9 @@ int32_t mw_open(uint32_t pid, uint32_t flags, uint64_t window, uint64_t birth, u
     // an adapter, including one with an otherwise valid exact grant.
     if (window) {
         const char *delta = getenv("MD_LINUX_DELTA");
-        if (delta && !strcmp(delta, "1")) return MD_UNSUPPORTED;
+        const char *graph = getenv("MD_LINUX_GRAPH");
+        if ((delta && !strcmp(delta, "1")) || (graph && !strcmp(graph, "1")))
+            return MD_UNSUPPORTED;
     }
 #endif
     if (window && (!p_md_open_exact_v1 || !p_md_validate_exact_v1)) return MD_UNSUPPORTED;
