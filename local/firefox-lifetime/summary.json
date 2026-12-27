@@ -1,0 +1,133 @@
+{
+  "firefox cua": {
+    "passed": {
+      "n": 1,
+      "total_us": [
+        46959057,
+        46959057
+      ],
+      "workflow_us": [
+        18605735,
+        18605735
+      ],
+      "driver_cpu_ms": [
+        10100,
+        10100
+      ],
+      "rss_start_kib": [
+        43344,
+        43344
+      ],
+      "rss_end_kib": [
+        99548,
+        99548
+      ],
+      "tree_bytes": [
+        875,
+        875
+      ],
+      "startup_us": [
+        1611166,
+        1611166
+      ],
+      "launch_us": [
+        25702724,
+        25702724
+      ],
+      "read_us": [
+        11574748,
+        11574748
+      ]
+    },
+    "failed": {
+      "n": 1,
+      "total_us": [
+        35388119,
+        35388119
+      ],
+      "workflow_us": [
+        8185705,
+        8185705
+      ],
+      "driver_cpu_ms": [
+        3910,
+        3910
+      ],
+      "rss_start_kib": [
+        43220,
+        43220
+      ],
+      "rss_end_kib": [
+        86956,
+        86956
+      ],
+      "tree_bytes": [
+        358,
+        358
+      ],
+      "startup_us": [
+        1541938,
+        1541938
+      ],
+      "launch_us": [
+        24487685,
+        24487685
+      ],
+      "read_us": [
+        5115854,
+        5115854
+      ]
+    },
+    "errors": {
+      "press_key failed": 1
+    }
+  },
+  "firefox mako": {
+    "passed": {
+      "n": 0
+    },
+    "failed": {
+      "n": 2,
+      "total_us": [
+        41660407,
+        41784133
+      ],
+      "workflow_us": [
+        13932960,
+        14589902
+      ],
+      "driver_cpu_ms": [
+        4000,
+        4180
+      ],
+      "rss_start_kib": [
+        3640,
+        3640
+      ],
+      "rss_end_kib": [
+        5772,
+        8060
+      ],
+      "tree_bytes": [
+        5206,
+        5206
+      ],
+      "startup_us": [
+        7062,
+        7295
+      ],
+      "launch_us": [
+        25408918,
+        26700232
+      ],
+      "read_us": [
+        6751050,
+        6870780
+      ]
+    },
+    "errors": {
+      "RUN unknown, cause stale, verified 0": 1,
+      "RUN stale, cause none, verified 0": 1
+    }
+  }
+}

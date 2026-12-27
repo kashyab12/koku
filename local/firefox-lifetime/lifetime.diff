@@ -1,0 +1,72 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -636,6 +636,20 @@
+             if (s->web->trace)
+                 g_printerr("OBS off-chain %s\n", signal);
+             return;
++        }
++        WebFocus *w = s->web;
++        if (w->trace && !strcmp(iface, SPI "Cache") && !strcmp(signal, "RemoveAccessible")) {
++            const char *owner = "-", *item = "-";
++            gboolean valid = g_variant_is_of_type(params, G_VARIANT_TYPE("((so))"));
++            if (valid)
++                g_variant_get(params, "((&s&o))", &owner, &item);
++            g_printerr("OBS remove %s %s bound=%s sender=%s owner=%s item=%s target=%d page=%d doc=%d dialog=%d chain=%d verified=%d validating=%d change=%d sent=%d\n",
++                       path, g_variant_get_type_string(params), s->owner, sender, owner, item,
++                       !g_strcmp0(item, w->target), !g_strcmp0(item, w->page),
++                       !g_strcmp0(item, w->document), !g_strcmp0(item, w->dialog),
++                       w->chain && g_strv_contains((const char *const *)w->chain, item),
++                       w->verified && g_strv_contains((const char *const *)w->verified, item),
++                       w->validating && g_strv_contains(w->validating, item), w->change, w->sent);
+         }
+         focus_event(s->web, iface, signal, path, params);
+         if (s->web->lost) {
+@@ -2158,6 +2172,8 @@
+                 g_free(f->page);
+                 f->page = g_strdup(f->target);
+                 f->change = OPEN_MODAL;
++                if (f->trace)
++                    g_printerr("OBS enter %s %s %s %s\n", s->owner, f->page, f->document, s->window);
+             } else if (f->sent && !strcmp(value, "Escape") && f->dialog)
+                 f->change = CLOSE_MODAL;
+         }
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -297,6 +297,26 @@
+                 row["postmortem_failed"] = True
+
+         pid, title = measured(row, "launch", launch, stack, log, row)
++        def lifetime():
++            for line in (Path.home() / "observe").read_text().splitlines():
++                if not line.startswith("OBS enter "):
++                    continue
++                _, _, owner, page, doc, window = line.split()
++                from gi.repository import Gio, GLib
++                session = Gio.bus_get_sync(Gio.BusType.SESSION)
++                address, = session.call_sync("org.a11y.Bus", "/org/a11y/bus", "org.a11y.Bus",
++                    "GetAddress", None, None, 0, 1500).unpack()
++                flags = Gio.DBusConnectionFlags
++                bus = Gio.DBusConnection.new_for_address_sync(address,
++                    flags.AUTHENTICATION_CLIENT | flags.MESSAGE_BUS_CONNECTION, None)
++                for path in (page, doc, window):
++                    try:
++                        role, = bus.call_sync(owner, path, "org.a11y.atspi.Accessible",
++                            "GetRoleName", None, None, 0, 1500).unpack()
++                    except GLib.Error as err:
++                        role = Gio.DBusError.get_remote_error(err) or "inconclusive"
++                    print("OBS after", owner, path, role, file=sys.stderr)
++        stack.callback(lifetime)
+         stack.callback(snapshot)
+         if browser:
+             measured(row, "initial", screen, row, ["first", "intact", "closed"])
+--- a/local/desktop-matrix/session.sh
++++ b/local/desktop-matrix/session.sh
+@@ -5,7 +5,7 @@
+ sha256sum -c >&2 <<'HASHES'
+ b1250a39e215b1cce2c0cfe7c6c310e8db33b91ada12e353d49ed12a97348790  cua.gz
+ 94c9501d7a255bd0d14e39d602c550c9211b9ab675590e481bd0938f7fb121e6  smoke.py
+-29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404  code.gz
++
+ HASHES
+ tar xzf cua.gz
+ test "$(./cua-driver --version)" = "cua-driver 0.86.1-nightly.20261225.51723782266"

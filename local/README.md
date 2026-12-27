@@ -11,6 +11,7 @@ The [Firefox and VS Code matrix](desktop-matrix/) and [follow-up investigation](
 Two later studies kept the adapter changes in disposable builds.
 
 * [Firefox](firefox-continuity/) completed 0/10 Mako workflows against 10/10 CUA across five paired pilots. In the last two attempts, Enter opened the dialog, but the worker could not verify continuity of the original page. It stopped without replaying Enter.
+* A separate [Firefox lifetime trace](firefox-lifetime/) confirmed that opening the dialog removed the original textbox from AT-SPI in one trial. The document and frame remained accessible. In the other trial, the worker stopped before sending Enter. Mako completed 0/2 and CUA 1/2. These observations do not establish the cause of the earlier failures.
 * [VS Code](vscode-continuity/) verified both Mako edits in the final pair of cases. Mako and CUA each saved one file correctly on opposite seeds. The other Mako save stopped on stale state. No seed yielded a matched completion time.
 
 The [task breakdown](agent-task-metrics/RESULTS.md) separates a scripted Pluma workflow from an offline model running alongside it. The script made every decision. The model matched none of 72 actions. Both timing reports are pilots.

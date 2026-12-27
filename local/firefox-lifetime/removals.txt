@@ -1,0 +1,16 @@
+cua:4172 {}
+14 OBS dispatch 84 1
+51 OBS dispatch 117 1
+58 OBS enter :1.0 /org/a11y/atspi/accessible/85 /org/a11y/atspi/accessible/65 /org/a11y/atspi/accessible/2
+59 OBS dispatch 120 1
+71 OBS remove /org/a11y/atspi/cache ((so)) bound=:1.0 sender=:1.0 owner=:1.0 item=/org/a11y/atspi/accessible/85 target=1 page=1 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+72 OBS lost pinned object
+76 OBS after :1.0 /org/a11y/atspi/accessible/85 org.freedesktop.DBus.Error.UnknownObject
+77 OBS after :1.0 /org/a11y/atspi/accessible/65 document web
+78 OBS after :1.0 /org/a11y/atspi/accessible/2 frame
+mako:4172 {'page': 1}
+88 OBS dispatch 85 1
+125 OBS dispatch 118 1
+135 OBS dispatch 123 -3
+mako:8236 {}
+cua:8236 {}
