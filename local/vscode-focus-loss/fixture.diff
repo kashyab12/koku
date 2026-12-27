@@ -1,0 +1,170 @@
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -275,8 +275,61 @@
+     return (node.get_process_id() == pid and node.get_name() == target_name
+             and all(state.contains(flag) for flag in required)
+             and node.get_text(0, -1) == page)
++
++
++def transfer(pid):
++    win = subprocess.check_output(["xprop", "-root", "_NET_ACTIVE_WINDOW"], text=True).split()[-1]
++    dirty = "● " + target_name
++    require(active(pid) == dirty and disk(Path.home()) == ["clean", True], "focus changed")
++    row["controller"] = "Find requested"
++    subprocess.run(["./find-field", win], check=True, env=dict(os.environ, FOCUS_GUEST="1"))
++    row["controller"] = "Find sent"
++
++    # Separate unfiltered-by-focus walk. Do not consult the fault hook.
++    def moved():
++        try:
++            found = []
++            desktop = Atspi.get_desktop(0)
++            desktop.clear_cache()
++            for app in h.children(desktop):
++                if app.get_process_id() == pid:
++                    app.clear_cache()
++                    for node in h.descendants(app):
++                        node.clear_cache()
++                        if h.focused(node):
++                            found.append(node)
++            pinned.clear_cache()
++            if len(found) != 1 or found[0] is pinned or h.focused(pinned):
++                return False
++            field = found[0]
++            field.clear_cache()
++            if (field.get_process_id() != pid or not h.visible(field) or not h.focused(field)
++                    or not field.get_state_set().contains(Atspi.StateType.EDITABLE)):
++                return False
++            row["moved"] = dict(name=field.get_name(), role=field.get_role_name(),
++                                title=active(pid), old_focused=False,
++                                old_page=pinned.get_text(0, -1) == os.environ["HOLDOUT_DIRTY"])
++            return row["moved"]["title"] == dirty
++        except (GLib.Error, AttributeError):
++            return False
++    web.observe(moved, 10, "focus changed")
+
+
++def fault(nodes, pid, expected, attempt):
++    mode = row["profile"]
++    limit = {"control": 0, "once": 1, "exhaust": 3, "transfer": 1}[mode]
++    omit = (row["omissions"] < limit and len(nodes) == 1 and nodes[0] is pinned
++            and exact_page(pinned, pid, expected))
++    row.setdefault("post_x", []).append(dict(slot=attempt+1, actual=len(nodes),
++                                            omitted=omit, title=active(pid)))
++    if omit:
++        row["omissions"] += 1
++        if mode == "transfer":
++            transfer(pid)
++        return []
++    return nodes
++
++
+ def editor_focus(pid, expected):
+     if not candidate or "rss_start_kib" not in row:
+         return scan_legacy(pid, expected)
+@@ -290,6 +343,8 @@
+                 row["veto"] = "dirty pin"
+                 return False
+             nodes = focused_nodes(pid)
++            if after_edit:
++                nodes = fault(nodes, pid, expected, attempt)
+             row.setdefault("scans", []).append(len(nodes))
+             if not nodes and after_edit and attempt < 2:
+                 continue
+@@ -306,6 +361,7 @@
+             match = node.get_text(0, len(expected)+1).rstrip("\n") == expected
+             row.setdefault("focus", []).append([1, match])
+             if match:
++                row.setdefault("verified", []).append([active(pid), len(node.get_text(0, -1).encode())])
+                 pinned = node
+             return match
+         except (GLib.Error, MissingChild):
+@@ -470,7 +526,7 @@
+     original = text.encode()
+     sibling = original + b"protected tail\n"
+     os.environ.update(HOLDOUT_NAME=target_name, **pages(text))
+-    row.update(observation=os.environ["OBSERVATION"], target=target_name, original_bytes=len(original), sibling_bytes=len(sibling))
++    row.update(profile=os.environ["PROFILE"], omissions=0, observation=os.environ["OBSERVATION"], target=target_name, original_bytes=len(original), sibling_bytes=len(sibling))
+     if os.environ.get("DIAGNOSTIC") == "1":
+         if arm != "mako":
+             raise SystemExit("worker diagnostic only")
+--- a/local/desktop-matrix/trials.sh
++++ b/local/desktop-matrix/trials.sh
+@@ -3,13 +3,11 @@
+ export SHELL=/bin/sh GDK_BACKEND=x11 XDG_SESSION_TYPE=x11 NO_AT_BRIDGE=0 GTK_A11Y=always LANG=C.UTF-8
+ export CUA_DRIVER_RS_TELEMETRY_ENABLED=false CUA_DRIVER_RS_UPDATE_CHECK=0
+ export PYTHONPATH=/work:/work/engine:/work/local/conformance:/work/local/app-holdout
+-pairs="mako:ledger mako:ledger mako:ledger mako:ledger"
+-if test "${DIAGNOSTIC:-0}" = 1; then pairs="mako:${CONTROL_CASE:-ledger} mako:${CONTROL_CASE:-ledger}"; export STUDY_DRIFT=stop; fi
+-n=0
+-for pair in $pairs; do
+-    n=$((n+1))
+-    export OBSERVATION=candidate
+-    case "${DIAGNOSTIC:-0}/$n" in 0/1|0/4) export OBSERVATION=holdout ;; esac
++export OBSERVATION=candidate
++pair=mako:ledger
++for PROFILE in control once exhaust transfer; do
++    export PROFILE
++    echo "BEGIN $PROFILE"
+     export MD_EDITOR_PILOT=1
+     for app in vscode; do
+         export HOME=$(setpriv --reuid=nobody --regid=nogroup --clear-groups mktemp -d)
+@@ -32,5 +30,4 @@
+             echo PROOFEND
+         fi
+     done
+-    if test "${DIAGNOSTIC:-0}" = 1; then export STUDY_DRIFT=refresh; fi
+ done
+--- a/local/desktop-matrix/session.sh
++++ b/local/desktop-matrix/session.sh
+@@ -15,6 +15,7 @@
+ gcc -Iinclude -I. -std=c11 -Wall -Wextra -Werror editor-test.c platform/linux/x11.c -o editor-test \
+     $(pkg-config --cflags atspi-2) $(pkg-config --cflags --libs gio-2.0 json-glib-1.0 xcb xcb-res xcb-composite xcb-keysyms)
+ gcc -std=gnu11 -Wall -Wextra -Werror identity-test.c -pthread -ldl -o identity-test
++gcc -Wall -Werror local/desktop-matrix/find.c -o find-field -lxcb-keysyms -lxcb
+ tar xzf code.gz
+ dpkg-query -W firefox-esr linux-image-cloud-arm64 qemu-system-arm >&2
+ case ${DIAGNOSTIC:-0} in 0|1) ;; *) exit 2 ;; esac
+--- a/platform/linux/x11.c
++++ b/platform/linux/x11.c
+@@ -329,7 +329,7 @@
+     int r = guard(s, gen);
+     if (r != MD_OK)
+         return r;
+-    g_printerr("VS emit %lu\n", gen);
++    g_printerr("VS emit %lu %s\n", gen, chord);
+     return emit(x, XCB_KEY_PRESS, code, state, 0, 0) && emit(x, XCB_KEY_RELEASE, code, state, 0, 0)
+                ? MD_OK
+                : MD_UNKNOWN;
+--- /dev/null
++++ b/local/desktop-matrix/find.c
+@@ -0,0 +1,29 @@
++// Only inside the disposable guest. Send once to the verified VS Code window.
++#include <stdlib.h>
++#include <unistd.h>
++#include <xcb/xcb_keysyms.h>
++int main(int argc, char **argv) {
++    if (argc != 2 || getuid() != 65534 || !getenv("FOCUS_GUEST"))
++        return 1;
++    xcb_window_t win = strtoul(argv[1], NULL, 0);
++    xcb_connection_t *c = xcb_connect(NULL, NULL);
++    if (!win || xcb_connection_has_error(c))
++        return 2;
++    xcb_get_input_focus_reply_t *focus =
++        xcb_get_input_focus_reply(c, xcb_get_input_focus(c), NULL);
++    if (!focus || focus->focus != win)
++        return 3;
++    xcb_key_symbols_t *keys = xcb_key_symbols_alloc(c);
++    xcb_keycode_t *codes = keys ? xcb_key_symbols_get_keycode(keys, 'f') : NULL;
++    if (!codes || !*codes || xcb_key_symbols_get_keysym(keys, *codes, 0) != 'f')
++        return 4;
++    xcb_key_press_event_t event = {
++        .root = xcb_setup_roots_iterator(xcb_get_setup(c)).data->root,
++        .event = win, .state = XCB_MOD_MASK_CONTROL, .detail = *codes, .same_screen = 1};
++    for (int type = XCB_KEY_PRESS; type <= XCB_KEY_RELEASE; ++type) {
++        event.response_type = type;
++        if (xcb_request_check(c, xcb_send_event_checked(c, 0, win, 0, (char *)&event)))
++            return 5;
++    }
++    return 0;
++}
