@@ -1,6 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
-#include "stream.hpp"
+#include "../capture_windows.hpp"
+#include <optional>
 #include "../vulkan/surface.hpp"
 #include <windows.h>
 #include <d3d11.h>
@@ -34,7 +35,9 @@ class Capture final : public Stream {
     std::unique_ptr<VulkanSurface> gpu;
     std::vector<uint32_t> map;
     unsigned slot{}, last{};
-    bool lost{};
+    bool lost{}, staged{};
+    std::optional<routing::Router> router;
+    Result path = Result::invalid;
     static constexpr wchar_t property[] = L"md.windows.stream.973e3b14";
 
     bool valid() const noexcept {
@@ -82,9 +85,9 @@ class Capture final : public Stream {
         if (!reads[0]) {
             for (auto &read : reads)
                 read = make(region, true);
-            if (last)
-                ctx->CopyResource(reads[slot ^ 1].get(), images[slot ^ 1].get());
         }
+        if (last && !staged)
+            ctx->CopyResource(reads[slot ^ 1].get(), images[slot ^ 1].get());
         ctx->CopyResource(reads[slot].get(), images[slot].get());
         Frame f[2]{};
         unsigned count = last ? 2 : 1;
@@ -174,6 +177,8 @@ class Capture final : public Stream {
         return true;
     }
 
+    void adaptive() { router.emplace(region); }
+    Result comparison() const { return path; }
     Size size() const noexcept override { return region; }
 
     Status next(unsigned seq, Map out, std::stop_token stop) noexcept override try {
@@ -211,10 +216,27 @@ class Capture final : public Stream {
         if (stop.stop_requested())
             return Status::cancelled;
         ctx->CopySubresourceRegion(images[slot].get(), 0, 0, 0, 0, src.get(), 0, &crop);
-        if (gpu && !gpu->copy_pair(images[last ? slot ^ 1 : slot].get(), images[slot].get(), map))
+        auto accelerate = [&] {
+            if (gpu->copy_pair(images[last ? slot ^ 1 : slot].get(), images[slot].get(), map))
+                return Result::accelerated;
             gpu.reset();
-        if (!gpu)
+            return Result::invalid;
+        };
+        auto host = [&] {
             cpu();
+            return Result::cpu;
+        };
+        if (router && last) {
+            size_t bytes = region.width * region.height * 4;
+            path = router->compare({routing::Storage::device, bytes * (staged ? 1 : 2),
+                                    map.size() * 4}, map, bool(gpu), host, accelerate);
+            if (path == Result::invalid)
+                return retire();
+        } else {
+            path = gpu ? accelerate() : Result::invalid;
+            if (!gpu)
+                path = host();
+        }
         if (!valid())
             return retire();
         if (stop.stop_requested())
@@ -222,7 +244,8 @@ class Capture final : public Stream {
         std::copy(map.begin(), map.end(), out.begin());
         last = seq;
         slot ^= 1;
-        return gpu ? Status::vulkan : Status::cpu;
+        staged = path != Result::accelerated;
+        return staged ? Status::cpu : Status::vulkan;
     } catch (...) {
         return retire();
     }
@@ -239,3 +262,34 @@ std::unique_ptr<Stream> open(IDXGISwapChain *sc, Source src, unsigned x, unsigne
     return {};
 }
 } // namespace md::graphics::windows
+
+namespace md::graphics::routing {
+std::unique_ptr<Stream> open_windows(IDXGISwapChain* sc, windows::Source src, unsigned x,
+                                     unsigned y, Size req, bool accel) try {
+    auto stream = std::make_unique<windows::Capture>();
+    if (!stream->init(sc, src, x, y, req, accel)) return {};
+    stream->adaptive();
+    auto size = stream->size();
+    return wrap(size, [s = std::move(stream), initial = true](
+        Request request, Map out, std::stop_token stop) mutable -> Reading {
+        if (request.wait.count() || request.sequence > 0xffffff ||
+            request.sequence <= request.after) return {State::invalid};
+        using Status = windows::Status;
+        switch (s->next(request.sequence, out, stop)) {
+            case Status::cpu:
+            case Status::vulkan:
+                if (std::exchange(initial, false))
+                    return {State::initial, Result::invalid, request.sequence};
+                return {State::compared, s->comparison(), request.sequence};
+            case Status::pending: return {State::pending};
+            case Status::cancelled: return {State::cancelled};
+            case Status::stale: return {State::stale};
+            case Status::invalid: return {State::invalid};
+            case Status::lost: return {State::failed};
+        }
+        return {State::failed};
+    });
+} catch (...) {
+    return {};
+}
+} // namespace md::graphics::routing

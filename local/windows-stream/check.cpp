@@ -29,7 +29,7 @@ using winrt::com_ptr;
         }                                                                                              \
     } while (0)
 
-#include "../../graphics/windows-stream/stream.hpp"
+#include "../../graphics/capture_windows.hpp"
 using namespace md::graphics::windows;
 #ifdef TEST_SURFACE_FAILURE
 namespace md::graphics {
@@ -187,6 +187,26 @@ static void test(HDESK) {
     CHECK(fault->next(7, out) == Status::lost);
     printf("PASS late cancellation, fallback continuity and destruction\n");
 #else
+    {
+        using routing::State;
+        auto adaptive = routing::open_windows(sc, back, left, top, full, true);
+        CHECK(adaptive && adaptive->read({0, 3}, canary).state == State::initial);
+        CHECK(canary == std::vector<uint32_t>(roi.tiles(), 7));
+        for (unsigned seq = 4; seq <= 20; ++seq) {
+            paint(seq);
+            auto r = adaptive->read({seq - 1, seq}, out);
+            CHECK(r.state == State::compared && r.stamp == seq);
+            std::vector<uint32_t> want(roi.tiles());
+            want.back() = 1;
+            for (unsigned bit = 0; bit < 8; ++bit)
+                want[bit] = ((seq ^ (seq - 1)) >> bit) & 1;
+            CHECK(out == want);
+        }
+        CHECK(adaptive->read({20, 20}, canary).state == State::invalid);
+        paint(21, true);
+        CHECK(adaptive->read({20, 21}, canary).state == State::stale);
+        CHECK(canary == std::vector<uint32_t>(roi.tiles(), 7));
+    }
     unsigned n = 3;
     for (int round = 0; round < 4; ++round)
         for (int k = 0; k < 4; ++k) {

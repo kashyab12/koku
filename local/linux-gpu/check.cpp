@@ -1,4 +1,4 @@
-#include "../../graphics/linux/window.hpp"
+#include "../../graphics/capture_x11.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -249,6 +249,40 @@ static void rotation(VulkanTarget target) {
     }
 }
 
+static void routed(std::optional<VulkanTarget> target, bool available) {
+    using routing::State;
+    Fixture f({65, 33});
+    auto stream = routing::open_x11(f.grant(), target);
+    CHECK(stream);
+    std::vector<uint32_t> map(7, 8);
+    auto first = stream->read({}, map);
+    CHECK(first.state == State::initial && first.stamp == 1 && map.front() == 8);
+    bool accelerated = false, host = false;
+    for (unsigned i = 1; i <= 132; ++i) {
+        // Alternating duplicate and changed frames expose stale rolling slots.
+        bool changed = i % 2;
+        if (changed) f.draw(0x133700 + i);
+        auto r = stream->read({i}, map);
+        CHECK(r.state == State::compared && r.stamp == i + 1 && map.back() == 8);
+        for (unsigned j = 0; j < 6; ++j)
+            CHECK(map[j] == unsigned(changed && (j == 0 || j == 5)));
+        accelerated |= r.path == Result::accelerated;
+        host |= r.path == Result::cpu || r.path == Result::fallback;
+    }
+    CHECK(host && accelerated == available);
+    std::fill(map.begin(), map.end(), 8);
+    f.remaining = 2;
+    CHECK(stream->read({}, map).state == State::stale && map.front() == 8);
+    f.remaining = -1;
+    CHECK(stream->read({}, map).state == State::stale);
+    stream.reset();
+    auto fresh = routing::open_x11(f.grant(), std::nullopt);
+    CHECK(fresh && fresh->read({}, map).state == State::initial);
+    uint32_t width = 66;
+    f.sync(xcb_configure_window_checked(f.c, f.window, XCB_CONFIG_WINDOW_WIDTH, &width));
+    CHECK(fresh->read({}, map).state == State::stale && map.front() == 8);
+}
+
 int main(int argc, char** argv) {
     CHECK(argc == 2);
     std::string_view mode(argv[1]);
@@ -285,6 +319,7 @@ int main(int argc, char** argv) {
         target = VulkanTarget::hardware;
         expected = Observation::fallback;
     } else return 2;
+    routed(target, expected == Observation::vulkan);
     run({321, 193}, 200, argv[1], target, expected);
     run({1920, 1080}, 40, argv[1], target, expected);
     if (expected == Observation::vulkan) rotation(*target);

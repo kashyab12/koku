@@ -1,4 +1,4 @@
-#include "window_stream.hpp"
+#include "capture_metal.hpp"
 #include <condition_variable>
 #include <mutex>
 #include <algorithm>
@@ -63,11 +63,13 @@ class Session final : public WindowStream {
     Guard valid;
     Size size;
     std::unique_ptr<SurfaceMetal> gpu;
+    std::unique_ptr<routing::Router> router;
     id baseline = nil;
 
 public:
     Session(Size s, Guard guard) : valid([guard copy]), size(s) {}
-    bool start(SCWindow* window) {
+    bool start(SCWindow* window, bool adaptive = false) {
+        if (adaptive) router = std::make_unique<routing::Router>(size);
         auto filter = [[SCContentFilter alloc] initWithDesktopIndependentWindow:window];
         auto config = [SCStreamConfiguration new];
         config.width = size.width;
@@ -145,7 +147,9 @@ public:
                 std::fill_n(out.begin(), size.tiles(), 0u);
                 path = Result::cpu;
             } else if (baseline) {
-                path = compare_samples(size, gpu.get(), (__bridge CMSampleBufferRef)baseline, sample, out);
+                auto prior = (__bridge CMSampleBufferRef)baseline;
+                path = router ? routing::metal(*router, size, gpu.get(), prior, sample, out)
+                              : compare_samples(size, gpu.get(), prior, sample, out);
             }
             if (baseline && path == Result::invalid) box.stop(Observation::failed);
             if (!valid()) box.stop(Observation::stale);
@@ -159,10 +163,38 @@ public:
 };
 }
 
-std::unique_ptr<WindowStream> WindowStream::open(SCWindow* window, Size size, Guard guard) {
+static std::unique_ptr<WindowStream> startStream(SCWindow* window, Size size,
+                                                 WindowStream::Guard guard, bool adaptive) {
     if (!window || !size.tiles() || !guard || !CGPreflightScreenCaptureAccess() || !guard()) return {};
     auto session = std::make_unique<Session>(size, guard);
-    if (!session->start(window)) return {};
+    if (!session->start(window, adaptive)) return {};
     return session;
+}
+
+std::unique_ptr<WindowStream> WindowStream::open(SCWindow* window, Size size, Guard guard) {
+    return startStream(window, size, guard, false);
+}
+
+std::unique_ptr<routing::Stream> routing::open_metal(SCWindow* window, Size size,
+                                                     WindowStream::Guard guard,
+                                                     WindowStream::Accept accept) {
+    if (!accept) return {};
+    auto stream = startStream(window, size, guard, true);
+    if (!stream) return {};
+    return wrap(size, [s = std::move(stream), accept = [accept copy]](
+        Request req, Map out, std::stop_token stop) -> routing::Reading {
+        if (req.sequence || req.wait.count() < 0 || req.wait > std::chrono::minutes(1))
+            return {State::invalid};
+        std::stop_callback cancel(stop, [&] { s->cancel(); });
+        auto r = s->read(req.after, req.wait, out, accept);
+        switch (r.state) {
+            case Observation::initial: return {State::initial, Result::invalid, r.display};
+            case Observation::compared: return {State::compared, r.path, r.display};
+            case Observation::timeout: return {State::pending};
+            case Observation::stale: return {State::stale};
+            case Observation::cancelled: return {State::cancelled};
+            case Observation::failed: return {State::failed};
+        }
+    });
 }
 }

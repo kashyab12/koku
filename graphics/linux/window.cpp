@@ -1,4 +1,4 @@
-#include "window.hpp"
+#include "../capture_x11.hpp"
 
 #include <algorithm>
 #include <cstdlib>
@@ -44,6 +44,7 @@ class Capture final : public WindowStream {
     bool dirty = true, dead = false, requested = false, seeded = false;
     std::vector<uint32_t> map;
     std::unique_ptr<VulkanStream> gpu;
+    std::optional<routing::Router> router;
     decltype(own(static_cast<xcb_get_image_reply_t*>(nullptr))) previous{nullptr, std::free};
 
     bool checked(xcb_void_cookie_t cookie) {
@@ -74,16 +75,29 @@ class Capture final : public WindowStream {
     }
 
     Observation diff(std::span<const uint8_t> a, std::span<const uint8_t> b) {
-        if (gpu) {
+        auto accelerate = [&] {
             if (seeded ? gpu->advance(b, map) : (gpu->upload(a, b) && gpu->resident(map))) {
                 seeded = true;
-                return Observation::vulkan;
+                return Result::accelerated;
             }
             gpu.reset();
+            return Result::invalid;
+        };
+        auto cpu = [&] {
+            seeded = false; // a later GPU comparison needs both current originals
+            unsigned stride = extent.width * 4;
+            return compare(extent, {a, stride}, {b, stride}, map);
+        };
+        if (router) {
+            auto bytes = b.size() * (seeded ? 1 : 2) + map.size() * 4;
+            auto path = router->compare({routing::Storage::host, 0, bytes}, map,
+                                        bool(gpu), cpu, accelerate);
+            if (path == Result::invalid) return Observation::stale;
+            if (path == Result::accelerated) return Observation::vulkan;
+            return requested && !gpu ? Observation::fallback : Observation::cpu;
         }
-        unsigned stride = extent.width * 4;
-        if (compare(extent, {a, stride}, {b, stride}, map) != Result::cpu)
-            return Observation::stale;
+        if (gpu && accelerate() == Result::accelerated) return Observation::vulkan;
+        if (cpu() != Result::cpu) return Observation::stale;
         return requested ? Observation::fallback : Observation::cpu;
     }
 
@@ -93,7 +107,7 @@ public:
     Size size() const noexcept override { return extent; }
     std::size_t vulkan_bytes() const noexcept override { return gpu ? gpu->buffer_bytes() : 0; }
 
-    bool bind(std::optional<VulkanTarget> target) {
+    bool bind(std::optional<VulkanTarget> target, bool adaptive) {
         if (xcb_connection_has_error(c)) return false;
         auto w = grant.window;
         auto setup = xcb_get_setup(c);
@@ -123,6 +137,7 @@ public:
             !checked(xcb_damage_create_checked(c, damage, w, XCB_DAMAGE_REPORT_LEVEL_NON_EMPTY)) ||
             !valid()) return false;
         map.resize(extent.tiles(), 1);
+        if (adaptive) router.emplace(extent);
         requested = target.has_value();
         if (target) gpu = make_vulkan_stream(extent, *target);
         return valid();
@@ -152,13 +167,38 @@ public:
 };
 } // namespace
 
-std::unique_ptr<WindowStream> open_window(WindowGrant grant, std::optional<VulkanTarget> target) {
+static std::unique_ptr<WindowStream> start(WindowGrant grant, std::optional<VulkanTarget> target,
+                                           bool adaptive) {
     const char* session = std::getenv("XDG_SESSION_TYPE");
     if (!grant.window || !grant.valid || !std::getenv("DISPLAY") ||
         std::getenv("WAYLAND_DISPLAY") || std::getenv("WAYLAND_SOCKET") ||
         (session && std::strcmp(session, "x11"))) return {};
     auto stream = std::make_unique<Capture>(grant);
-    if (!stream->bind(target)) return {};
+    if (!stream->bind(target, adaptive)) return {};
     return stream;
 }
+
+std::unique_ptr<WindowStream> open_window(WindowGrant grant, std::optional<VulkanTarget> target) {
+    return start(grant, target, false);
+}
 } // namespace md::graphics::x11
+
+namespace md::graphics::routing {
+std::unique_ptr<Stream> open_x11(x11::WindowGrant grant, std::optional<VulkanTarget> target) {
+    auto stream = x11::start(grant, target, true);
+    if (!stream) return {};
+    auto size = stream->size();
+    return wrap(size, [s = std::move(stream), stamp = uint64_t{}](
+        Request req, Map out, std::stop_token) mutable -> Reading {
+        if (req.sequence || req.wait.count() || req.after > stamp) return {State::invalid};
+        auto sample = s->read(true);
+        using enum x11::Observation;
+        if (sample.status == stale) return {State::stale};
+        if (sample.status == idle) return {State::pending};
+        if (sample.status == baseline) return {State::initial, Result::invalid, ++stamp};
+        std::copy(sample.changed.begin(), sample.changed.end(), out.begin());
+        return {State::compared, sample.status == vulkan ? Result::accelerated :
+                sample.status == fallback ? Result::fallback : Result::cpu, ++stamp};
+    });
+}
+} // namespace md::graphics::routing
