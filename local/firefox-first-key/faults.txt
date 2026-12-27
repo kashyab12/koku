@@ -1,0 +1,57 @@
+OBS fault 1
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999973
+13 isolated first-probe failures, no delivery or replay
+OBS rpc search /window GetMatches cap_ms=1500 us=20 left_us=4999939 g-io-error-quark:24 -
+OBS exit stage=search line=2055 left_us=4999711
+OBS probe 4 0 -2
+OBS fault 2
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999999
+OBS rpc search /window GetMatches cap_ms=1500 us=1 left_us=4999992 g-dbus-error-quark:41 org.freedesktop.DBus.Error.UnknownObject
+OBS exit stage=search line=2055 left_us=4999989
+OBS probe 4 0 -2
+OBS fault 3
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999999
+OBS rpc search /window GetMatches cap_ms=1500 us=0 left_us=4999995 g-dbus-error-quark:4 org.freedesktop.DBus.Error.NoReply
+OBS exit stage=search line=2055 left_us=4999993
+OBS probe 4 0 -2
+OBS fault 4
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999999
+OBS rpc search /window GetMatches cap_ms=1500 us=2 left_us=4999994 g-io-error-quark:19 -
+OBS exit stage=search line=2055 left_us=4999993
+OBS probe 4 0 -5
+OBS fault 5
+OBS focus sent=0 dispatch=0 matched=0 left_us=-2
+OBS exit stage=search line=2055 left_us=-6
+OBS probe 4 0 -6
+OBS fault 6
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999999
+OBS exit stage=stability line=2200 left_us=4999978
+OBS probe 4 0 -2
+OBS fault 7
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999999
+OBS exit stage=root line=2129 left_us=4999996
+OBS probe 4 0 -2
+OBS fault 8
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999999
+OBS exit stage=inspect line=2139 left_us=4999992
+OBS probe 4 0 -2
+OBS fault 9
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999999
+OBS exit stage=inspect line=2139 left_us=4999990
+OBS probe 4 0 -2
+OBS fault 10
+OBS focus sent=0 dispatch=0 matched=0 left_us=5000000
+OBS exit stage=inspect line=2139 left_us=4999990
+OBS probe 4 0 -2
+OBS fault 11
+OBS focus sent=0 dispatch=0 matched=0 left_us=4999999
+OBS exit stage=inspect line=2163 left_us=4999992
+OBS probe 4 0 -2
+OBS fault 12
+OBS focus sent=0 dispatch=0 matched=0 left_us=5000000
+OBS exit stage=stability line=2198 left_us=4999991
+OBS probe 4 0 -2
+OBS fault 13
+OBS focus sent=0 dispatch=0 matched=0 left_us=5000000
+OBS exit stage=guard line=2119 left_us=4999997
+OBS probe 4 0 -2

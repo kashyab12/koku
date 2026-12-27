@@ -1,0 +1,37 @@
+OBS run entry elapsed_ms=0 limit_ms=20000
+OBS run observe elapsed_ms=0 limit_ms=20000
+OBS run pre elapsed_ms=1639 limit_ms=20000
+OBS stop phase=pre issued=195 latest=195 result=-2
+OBS run entry elapsed_ms=0 limit_ms=20000
+OBS run observe elapsed_ms=0 limit_ms=20000
+OBS run pre elapsed_ms=5001 limit_ms=20000
+OBS stop phase=pre issued=195 latest=195 result=-6
+OBS run entry elapsed_ms=0 limit_ms=20000
+OBS run observe elapsed_ms=0 limit_ms=20000
+OBS run pre elapsed_ms=-1 limit_ms=20000
+OBS stop phase=pre issued=195 latest=195 result=-5
+OBS run entry elapsed_ms=0 limit_ms=20000
+OBS run observe elapsed_ms=0 limit_ms=20000
+OBS run pre elapsed_ms=20000 limit_ms=20000
+OBS stop phase=pre issued=195 latest=195 result=-6
+OBS run entry elapsed_ms=0 limit_ms=20000
+OBS run observe elapsed_ms=0 limit_ms=20000
+OBS run pre elapsed_ms=20001 limit_ms=20000
+OBS stop phase=pre issued=195 latest=195 result=-6
+OBS run entry elapsed_ms=0 limit_ms=100
+OBS run observe elapsed_ms=0 limit_ms=100
+OBS stop phase=observed issued=195 latest=197 result=-3
+OBS run entry elapsed_ms=0 limit_ms=100
+OBS run observe elapsed_ms=0 limit_ms=100
+OBS run pre elapsed_ms=0 limit_ms=100
+OBS run negative elapsed_ms=0 limit_ms=100
+OBS run authority elapsed_ms=0 limit_ms=100
+OBS stop phase=authority issued=195 latest=195 result=-1
+OBS run entry elapsed_ms=0 limit_ms=100
+OBS run observe elapsed_ms=0 limit_ms=100
+OBS run pre elapsed_ms=0 limit_ms=100
+OBS run negative elapsed_ms=0 limit_ms=100
+OBS run authority elapsed_ms=0 limit_ms=100
+OBS run send elapsed_ms=0 limit_ms=100
+OBS run verify elapsed_ms=0 limit_ms=100
+stale before probes, revoked before send and unknown blocks binding passed

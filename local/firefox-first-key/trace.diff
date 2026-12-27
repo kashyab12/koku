@@ -1,0 +1,356 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -19,6 +19,29 @@
+     return g_dbus_connection_call_sync(bus, owner, path, iface, method, params,
+                                        G_VARIANT_TYPE(type), G_DBUS_CALL_FLAGS_NONE, timeout,
+                                        cancel, error);
++}
++// This fixture has one worker thread. Batch callbacks drain on that thread.
++static _Thread_local const char *stage;
++static _Thread_local gint64 limit;
++static void end_trace(int *line) {
++    if (stage)
++        g_printerr("OBS exit stage=%s line=%d left_us=%ld\n", stage, *line,
++                   limit - g_get_monotonic_time());
++    stage = NULL;
++}
++static void mark(const char *next) {
++    if (stage)
++        stage = next;
++}
++static void report_rpc(const char *path, const char *method, gint64 start, int cap, GError *e) {
++    if (!stage)
++        return;
++    gint64 now = g_get_monotonic_time();
++    g_autofree char *remote = e ? g_dbus_error_get_remote_error(e) : NULL;
++    g_printerr("OBS rpc %s %s %s cap_ms=%d us=%ld left_us=%ld %s:%d %s\n",
++               stage, path, method, cap, now-start, limit-now,
++               e ? g_quark_to_string(e->domain) : "ok", e ? e->code : 0,
++               remote ? remote : "-");
+ }
+ static GVariant *call_full(md_session *s, const char *owner, const char *path, const char *iface,
+                            const char *method, GVariant *params, const char *type, GError **error) {
+@@ -28,7 +51,13 @@
+             g_variant_unref(g_variant_ref_sink(params));
+         return NULL;
+     }
+-    return rpc(s->bus, s->cancel, MIN(left, 1500), owner, path, iface, method, params, type, error);
++    gint64 start = g_get_monotonic_time();
++    g_autoptr(GError) err = NULL;
++    GVariant *reply = rpc(s->bus, s->cancel, MIN(left, 1500), owner, path, iface, method, params, type, &err);
++    report_rpc(path, method, start, MIN(left, 1500), err);
++    if (err && error)
++        g_propagate_error(error, g_steal_pointer(&err));
++    return reply;
+ }
+ static GVariant *call(md_session *s, const char *owner, const char *path, const char *iface,
+                       const char *method, GVariant *params, const char *type) {
+@@ -115,6 +144,9 @@
+ typedef struct {
+     guint *pending;
+     GVariant *reply;
++    gint64 start;
++    const char *method, *path;
++    int timeout;
+ } Read;
+ typedef struct {
+     const char *path;
+@@ -152,11 +184,17 @@
+ G_DEFINE_AUTO_CLEANUP_CLEAR_FUNC(Batch, clear_batch)
+ static void receive(GObject *bus, GAsyncResult *result, gpointer data) {
+     Read *read = data;
+-    read->reply = g_dbus_connection_call_finish(G_DBUS_CONNECTION(bus), result, NULL);
++    g_autoptr(GError) err = NULL;
++    read->reply = g_dbus_connection_call_finish(G_DBUS_CONNECTION(bus), result, &err);
++    report_rpc(read->path, read->method, read->start, read->timeout, err);
+     --*read->pending;
+ }
+ static void request(md_session *s, Batch *batch, Read *read, const char *path, const char *iface,
+                     const char *method, GVariant *params, const char *type, int timeout) {
++    read->method = method;
++    read->path = path;
++    read->start = g_get_monotonic_time();
++    read->timeout = timeout;
+     read->pending = &batch->pending;
+     ++batch->pending;
+     g_dbus_connection_call(s->bus, s->owner, path, iface, method, params, G_VARIANT_TYPE(type),
+@@ -1896,55 +1934,64 @@
+
+ static int focus_read(md_session *s, const char *name, const char *expected, gboolean dispatch) {
+     WebFocus *f = s->web;
++    int line __attribute__((cleanup(end_trace))) = 0;
++    if (f->trace && (f->step == 0 || (f->step == 1 && f->sent))) {
++        stage = "entry";
++        limit = s->deadline;
++        g_printerr("OBS focus sent=%d dispatch=%d matched=%d left_us=%ld\n",
++                   f->sent, dispatch, f->matched, limit - g_get_monotonic_time());
++    }
+     if (!f->generation || f->lost || s->parent || !s->single_window)
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+     if (!f->sent && f->generation != s->generation)
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+     if (dispatch && (!f->matched || !f->negative || f->sent))
+-        return MD_REFUSED;
++        return (line = __LINE__, MD_REFUSED);
+     // A successful wait only schedules a new observation. It cannot
+     // replace the worker's generation or authorize any input.
+     while (f->sent && !f->hinted) {
+         gint64 left = s->deadline - g_get_monotonic_time();
+         if (left < 1000)
+-            return MD_TIMEOUT;
++            return (line = __LINE__, MD_TIMEOUT);
+         uint64_t current;
+         int status = md_wait(s, s->generation, left / 1000, &current);
+         if (status != MD_OK)
+-            return status;
++            return (line = __LINE__, status);
+     }
++    mark("search");
+     g_autoptr(GVariant) list = focus_set(s);
+     if (!list)
+-        return failure(s);
++        return (line = __LINE__, failure(s));
+     guint count = g_variant_n_children(list);
+     if (!count || count > 2)
+-        return MD_REFUSED;
++        return (line = __LINE__, MD_REFUSED);
+     const char *owner, *path, *modal = NULL;
+     // Canonical order puts the dialog before its descendant.
+     if (count == 2) {
+         g_variant_get_child(list, 0, "(&s&o)", &owner, &modal);
+         if (strcmp(owner, s->owner))
+-            return MD_REFUSED;
++            return (line = __LINE__, MD_REFUSED);
+     }
+     g_variant_get_child(list, count - 1, "(&s&o)", &owner, &path);
+     if (strcmp(owner, s->owner) || !g_strcmp0(path, modal))
+-        return MD_REFUSED;
++        return (line = __LINE__, MD_REFUSED);
+     gboolean same = !strcmp(path, f->target) && !g_strcmp0(modal, f->dialog);
+     // Enter retires the page path even if every removal hint was missed.
+     // Escape can observe a new page field but can never authorize a sixth key.
+     if (f->page && !g_strcmp0(f->page, path))
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+     if (!same && !((f->change == OPEN_MODAL && !f->dialog && modal &&
+                     strcmp(path, f->target)) ||
+                    (f->change == CLOSE_MODAL && f->dialog && !modal &&
+                     f->page && strcmp(path, f->target))))
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+
+     // Discover only the parent chain, then independently verify each
+     // reverse edge, state and role with live replies from that owner.
++    mark("parents");
+     char **plan = f->verified ? f->verified : same ? f->chain : NULL;
+     if (plan && strcmp(plan[0], path))
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+     g_auto(GStrv) chain = plan ? g_strdupv(plan) : g_new0(char *, BATCH_SIZE + 1);
+     g_auto(Batch) batch = {0};
+     if (!plan)
+@@ -1952,7 +1999,7 @@
+     while (strcmp(chain[batch.count], s->window)) {
+         const char *here = chain[batch.count];
+         if (batch.count == BATCH_SIZE || strlen(here) > 1024)
+-            return MD_REFUSED;
++            return (line = __LINE__, MD_REFUSED);
+         Node *n = &batch.nodes[batch.count++];
+         n->path = here;
+         if (batch.count > 1)
+@@ -1961,31 +2008,35 @@
+             continue;
+         g_autoptr(GVariant) parent = property(s, here, ACC, "Parent", G_VARIANT_TYPE("(so)"));
+         if (!parent)
+-            return failure(s);
++            return (line = __LINE__, failure(s));
+         const char *up;
+         g_variant_get(parent, "(&s&o)", &owner, &up);
+         if (strcmp(owner, s->owner) || g_strv_contains((const char *const *)chain, up))
+-            return MD_REFUSED;
++            return (line = __LINE__, MD_REFUSED);
+         chain[batch.count] = g_strdup(up);
+     }
+     char **before = anchor(f->chain, f->document), **now = anchor(chain, f->document);
+     if (!before || !now || !g_strv_equal((const char *const *)before, (const char *const *)now))
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+     if (f->verified && g_strcmp0(f->verified_modal, modal))
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+     if (!batch.count)
+-        return MD_REFUSED;
++        return (line = __LINE__, MD_REFUSED);
++    mark("guard");
+     int r = guard(s, f->sent ? 0 : f->generation);
+     if (r != MD_OK)
+-        return r;
++        return (line = __LINE__, r);
+
+     g_autoptr(GVariant) roots = NULL;
++    mark("batch");
+     r = enumerate(s, &batch, TRUE, &roots);
+     if (r != MD_OK)
+-        return r;
++        return (line = __LINE__, r);
++    mark("root");
+     r = edge(s, roots, chain[batch.count - 1]);
+     if (r != MD_OK)
+-        return r;
++        return (line = __LINE__, r);
++    mark("inspect");
+     gboolean document = FALSE, dialog = FALSE;
+     for (guint i = 0; i < batch.count; ++i) {
+         Node *node = &batch.nodes[i];
+@@ -1994,47 +2045,48 @@
+         g_autofree char *actual = NULL;
+         r = inspect(s, node, &id, &state, &actual);
+         if (r != MD_OK)
+-            return r;
++            return (line = __LINE__, r);
+         if (!HAS(state, SHOWING) || !HAS(state, VISIBLE) ||
+             !!HAS(state, FOCUSED) != (i == 0) || id == ATSPI_ROLE_PASSWORD_TEXT)
+-            return MD_REFUSED;
++            return (line = __LINE__, MD_REFUSED);
+         if (!i && same && id != f->role)
+-            return MD_STALE;
++            return (line = __LINE__, MD_STALE);
+         if (i == 0 && (strcmp(kind(id), "textbox") || !HAS(state, EDITABLE) ||
+                        !HAS(state, SENSITIVE) || !HAS(state, ENABLED) ||
+                        HAS(state, READ_ONLY) || strcmp(actual, f->name) ||
+                        (name && strcmp(actual, name))))
+-            return MD_REFUSED;
++            return (line = __LINE__, MD_REFUSED);
+         if (HAS(state, MODAL)) {
+             if (dialog || id != ATSPI_ROLE_DIALOG || g_strcmp0(node->path, modal) ||
+                 !HAS(state, ENABLED) || !HAS(state, SENSITIVE) ||
+                 strcmp(chain[i + 1], f->document))
+-                return MD_REFUSED;
++                return (line = __LINE__, MD_REFUSED);
+             dialog = TRUE;
+         }
+         if (id == ATSPI_ROLE_DOCUMENT_WEB) {
+             if (document || strcmp(node->path, f->document))
+-                return MD_STALE;
++                return (line = __LINE__, MD_STALE);
+             document = TRUE;
+         }
+         if (!node->children.reply)
+-            return failure(s);
++            return (line = __LINE__, failure(s));
+         if (i) {
+             g_autoptr(GVariant) nested = g_variant_get_child_value(node->children.reply, 0);
+             r = edge(s, nested, chain[i - 1]);
+             if (r != MD_OK)
+-                return r;
++                return (line = __LINE__, r);
+         }
+     }
+     if (!document || dialog != (modal != NULL))
+-        return MD_REFUSED;
++        return (line = __LINE__, MD_REFUSED);
+     // No generation can change before a send. After a send, the worker
+     // independently requires a generation-stable positive probe. Reject
+     // changes on the live chain while reading its text, and check the
+     // entire focus/modal set again even if notifications were dropped.
+     r = guard(s, f->sent ? 0 : f->generation);
+     if (r != MD_OK)
+-        return r;
++        return (line = __LINE__, r);
++    mark("text");
+     f->validating = (const char *const *)chain;
+     f->invalidated = FALSE;
+     g_autofree char *text = NULL;
+@@ -2042,42 +2094,45 @@
+     // No notification may cross the final search and the X11 guard.
+     if (dispatch)
+         f->sealed = TRUE;
++    mark("confirm");
+     g_autoptr(GVariant) confirm = r == MD_OK ? focus_set(s) : NULL;
++    mark("foreground");
+     if (r == MD_OK)
+         r = x_validate(s, TRUE);
+     if (r == MD_OK)
+         r = guard(s, f->sent ? 0 : f->generation);
++    mark("stability");
+     f->validating = NULL;
+     if (r != MD_OK)
+-        return r;
++        return (line = __LINE__, r);
+     if (!confirm)
+-        return failure(s);
++        return (line = __LINE__, failure(s));
+     if (retired(f, chain) || f->invalidated || !g_variant_equal(list, confirm))
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+     if (f->lost || !s->single_window)
+-        return MD_STALE;
++        return (line = __LINE__, MD_STALE);
+     if (g_get_monotonic_time() >= s->deadline)
+-        return MD_TIMEOUT;
++        return (line = __LINE__, MD_TIMEOUT);
+     if (!f->sent) {
+         g_autofree char *digest = g_compute_checksum_for_string(G_CHECKSUM_SHA256, text, -1);
+         if (strcmp(f->value, digest))
+-            return MD_STALE;
++            return (line = __LINE__, MD_STALE);
+         if (dispatch)
+-            return MD_OK;
++            return (line = __LINE__, MD_OK);
+         f->negative = f->matched && strcmp(text, expected);
+         if (!strcmp(text, expected))
+             f->matched = TRUE;
+     }
+     if (f->sent && f->change != SAME_FIELD && same)
+-        return MD_UNMET;
++        return (line = __LINE__, MD_UNMET);
+     if (strcmp(text, expected))
+-        return MD_UNMET;
++        return (line = __LINE__, MD_UNMET);
+     if (f->sent && !f->verified) {
+         f->verified = g_steal_pointer(&chain);
+         f->verified_modal = g_strdup(modal);
+         f->verified_value = g_compute_checksum_for_string(G_CHECKSUM_SHA256, text, -1);
+     }
+-    return MD_OK;
++    return (line = __LINE__, MD_OK);
+ }
+
+ int32_t md_probe(md_session *s, const char *role, const char *name, const char *expected) {
+--- a/engine/worker.cpp
++++ b/engine/worker.cpp
+@@ -136,25 +136,32 @@
+                          (unsigned long long)s.generation, (unsigned long long)b.latest, result);
+             return result;
+         };
++        std::fprintf(stderr, "OBS run entry elapsed_ms=%d limit_ms=%d\n", mw_elapsed(), budget.limit);
+         if (b.latest != s.generation) return stop("entry", MD_STALE);
+         const auto status = observe(b, 0, budget);
++        std::fprintf(stderr, "OBS run observe elapsed_ms=%d limit_ms=%d\n", mw_elapsed(), budget.limit);
+         if (status != MD_OK) return stop("observe", status);
+         if (b.latest != s.generation) return stop("observed", MD_STALE);
+         const auto pre = budget.checked(mw_probe(s.pre()));
++        std::fprintf(stderr, "OBS run pre elapsed_ms=%d limit_ms=%d\n", mw_elapsed(), budget.limit);
+         if (pre != MD_OK) return stop("pre", pre);
+         const auto post = budget.checked(mw_probe(s.post()));
++        std::fprintf(stderr, "OBS run negative elapsed_ms=%d limit_ms=%d\n", mw_elapsed(), budget.limit);
+         if (post == MD_OK) return stop("post-met", MD_REFUSED);
+         if (post != MD_UNMET) return stop("post", post);
+         // The probes may have taken time. Recheck authority before the
+         // last deadline check and before entering the dispatch path.
+         const auto identity = mw_validate();
++        std::fprintf(stderr, "OBS run authority elapsed_ms=%d limit_ms=%d\n", mw_elapsed(), budget.limit);
+         if (identity != MD_OK) return stop("authority", identity);
+         const auto left = budget.remaining();
+         if (left < 0) return stop("deadline", left);
+
+         const auto sent = mw_send(s.generation, s.op, s.slot, s.x, s.y, s.dx, s.dy);
++        std::fprintf(stderr, "OBS run send elapsed_ms=%d limit_ms=%d\n", mw_elapsed(), budget.limit);
+         if (sent == MD_REFUSED || sent == MD_STALE || sent == MD_UNSUPPORTED) return stop("send", sent);
+         const auto result = sent == MD_OK ? verify(b, s.post(), budget) : sent;
++        std::fprintf(stderr, "OBS run verify elapsed_ms=%d limit_ms=%d\n", mw_elapsed(), budget.limit);
+         if (result != MD_OK) {
+             b.blocked = true;
+             receipt.cause = result;

@@ -1,0 +1,100 @@
+A cua 4172 pass 19826845 us
+A mako 4172 pass 26830713 us
+  OBS run entry elapsed_ms=2 limit_ms=20000
+  OBS run observe elapsed_ms=3 limit_ms=20000
+  OBS focus sent=0 dispatch=0 matched=0 left_us=4978988
+  OBS exit stage=stability line=2135 left_us=4822581
+  OBS probe 82 0 1
+  OBS run pre elapsed_ms=181 limit_ms=20000
+  OBS focus sent=0 dispatch=0 matched=1 left_us=4982154
+  OBS exit stage=stability line=2129 left_us=4771699
+  OBS probe 82 0 0
+  OBS run negative elapsed_ms=409 limit_ms=20000
+  OBS run authority elapsed_ms=410 limit_ms=20000
+  OBS focus sent=0 dispatch=1 matched=1 left_us=4976660
+  OBS exit stage=stability line=2121 left_us=4626583
+  OBS final key=End approved=1 read=1 gen=82->82
+  OBS run send elapsed_ms=809 limit_ms=20000
+  OBS focus sent=1 dispatch=0 matched=0 left_us=4900877
+  OBS exit stage=stability line=2135 left_us=4384891
+  OBS probe 115 1 1
+  OBS focus sent=1 dispatch=0 matched=0 left_us=4982484
+  OBS exit stage=stability line=2135 left_us=4750571
+  OBS probe 115 1 1
+  OBS run verify elapsed_ms=1675 limit_ms=20000
+  145 RPCs, slowest OBS rpc batch /org/a11y/atspi/accessible/82 GetState cap_ms=1500 us=183061 left_us=4465857 ok:0 -
+A mako 8236 pass 25212096 us
+  OBS run entry elapsed_ms=1 limit_ms=20000
+  OBS run observe elapsed_ms=2 limit_ms=20000
+  OBS focus sent=0 dispatch=0 matched=0 left_us=4916730
+  OBS exit stage=stability line=2135 left_us=4726726
+  OBS probe 84 0 1
+  OBS run pre elapsed_ms=276 limit_ms=20000
+  OBS focus sent=0 dispatch=0 matched=1 left_us=4964498
+  OBS exit stage=stability line=2129 left_us=4793378
+  OBS probe 84 0 0
+  OBS run negative elapsed_ms=483 limit_ms=20000
+  OBS run authority elapsed_ms=483 limit_ms=20000
+  OBS focus sent=0 dispatch=1 matched=1 left_us=4976593
+  OBS exit stage=stability line=2121 left_us=4789321
+  OBS final key=End approved=1 read=1 gen=84->84
+  OBS run send elapsed_ms=706 limit_ms=20000
+  OBS focus sent=1 dispatch=0 matched=0 left_us=4983344
+  OBS exit stage=stability line=2135 left_us=3590813
+  OBS probe 117 1 1
+  OBS focus sent=1 dispatch=0 matched=0 left_us=4987611
+  OBS exit stage=stability line=2135 left_us=4783127
+  OBS probe 117 1 1
+  OBS run verify elapsed_ms=2334 limit_ms=20000
+  145 RPCs, slowest OBS rpc confirm /org/a11y/atspi/accessible/2 GetMatches cap_ms=1500 us=918374 left_us=3595461 ok:0 -
+A cua 8236 pass 19582146 us
+B mako 4172 pass 23570438 us
+  OBS run entry elapsed_ms=0 limit_ms=20000
+  OBS run observe elapsed_ms=0 limit_ms=20000
+  OBS focus sent=0 dispatch=0 matched=0 left_us=4979937
+  OBS exit stage=stability line=2135 left_us=4825398
+  OBS probe 84 0 1
+  OBS run pre elapsed_ms=175 limit_ms=20000
+  OBS focus sent=0 dispatch=0 matched=1 left_us=3920561
+  OBS exit stage=stability line=2129 left_us=3721690
+  OBS probe 84 0 0
+  OBS run negative elapsed_ms=1454 limit_ms=20000
+  OBS run authority elapsed_ms=1454 limit_ms=20000
+  OBS focus sent=0 dispatch=1 matched=1 left_us=4973305
+  OBS exit stage=stability line=2121 left_us=4656670
+  OBS final key=End approved=1 read=1 gen=84->84
+  OBS run send elapsed_ms=1815 limit_ms=20000
+  OBS focus sent=1 dispatch=0 matched=0 left_us=4759421
+  OBS exit stage=stability line=2135 left_us=4194975
+  OBS probe 117 1 1
+  OBS focus sent=1 dispatch=0 matched=0 left_us=4974763
+  OBS exit stage=stability line=2135 left_us=4743556
+  OBS probe 117 1 1
+  OBS run verify elapsed_ms=2878 limit_ms=20000
+  145 RPCs, slowest OBS rpc batch /org/a11y/atspi/accessible/82 GetChildren cap_ms=1500 us=91416 left_us=4811598 ok:0 -
+B cua 4172 pass 17260193 us
+B cua 8236 pass 18570594 us
+B mako 8236 RUN unknown, cause refused, verified 0 18643378 us
+  OBS run entry elapsed_ms=1 limit_ms=20000
+  OBS run observe elapsed_ms=2 limit_ms=20000
+  OBS focus sent=0 dispatch=0 matched=0 left_us=4983044
+  OBS exit stage=stability line=2135 left_us=3775420
+  OBS probe 84 0 1
+  OBS run pre elapsed_ms=1228 limit_ms=20000
+  OBS focus sent=0 dispatch=0 matched=1 left_us=4958292
+  OBS exit stage=stability line=2129 left_us=4757105
+  OBS probe 84 0 0
+  OBS run negative elapsed_ms=1471 limit_ms=20000
+  OBS run authority elapsed_ms=1471 limit_ms=20000
+  OBS focus sent=0 dispatch=1 matched=1 left_us=4983146
+  OBS exit stage=stability line=2121 left_us=4600396
+  OBS final key=End approved=1 read=1 gen=84->84
+  OBS run send elapsed_ms=1880 limit_ms=20000
+  OBS focus sent=1 dispatch=0 matched=0 left_us=4988963
+  OBS exit stage=stability line=2135 left_us=4338015
+  OBS probe 117 1 1
+  OBS focus sent=1 dispatch=0 matched=0 left_us=4971864
+  OBS exit stage=stability line=2135 left_us=4744196
+  OBS probe 117 1 1
+  OBS run verify elapsed_ms=2799 limit_ms=20000
+  145 RPCs, slowest OBS rpc confirm /org/a11y/atspi/accessible/2 GetMatches cap_ms=1500 us=1059795 left_us=3785312 ok:0 -
