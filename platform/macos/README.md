@@ -63,6 +63,8 @@ During traversal, validation of the already bound window now includes the root m
 
 ### Repeated value checks on a known control
 
+The macOS worker refuses RUN with MD_UNSUPPORTED in indexed mode. A [silent sibling rename](../../local/mac-verified-cost/README.md) can invalidate uniqueness without a notification. Use a separate default worker for actions. Direct ABI callers must also keep indexed probes out of action verification.
+
 Set `MD_AX_INCREMENTAL=1` before opening a dedicated session to pin one exact textbox or label for repeated `md_probe` calls with a non-NULL expected value. Other settings keep the default. Use this only when the question is whether the same control has a given value. For fresh global uniqueness or discovery, keep the default or use presence probes. Window binding, `md_tree`, presence probes and every dispatch still use the normal live checks. Every send still scans for ambiguity. A different AX identity for the pinned selector returns MD_STALE, including on send. Reopen after reviewing a replacement. A successful discovery of a different value selector, even with an unmet value, replaces the single pin.
 
 A first scan records branch membership. Every fast probe rereads all windows' safety metadata, all indexed branches' child identities in order, and the target's role, subrole, name and AXWindow before requesting AXValue separately. A changed branch forces another walk. AXObserver value, title and text selection events advance generation without discarding membership. Other watched events retire it. A structural event during verification can return MD_STALE. Generation bracketing remains the caller's responsibility.

@@ -2,6 +2,10 @@
 #include "bridge.h"
 #include <array>
 #include <span>
+#ifdef __APPLE__
+#include <cstdlib>
+#include <string_view>
+#endif
 
 namespace {
 enum class Command : uint32_t { open = 1, wait, tree, frame, probe, run, close, open_exact_v1 };
@@ -119,6 +123,12 @@ int32_t run_steps(Binding& b, Receipt& receipt, Budget budget) {
     }
     if (mw_complete() != 1 || b.blocked) return MD_REFUSED;
 
+#ifdef __APPLE__
+    // Indexed AX probes cannot detect every silent sibling rename. RUN
+    // needs fresh uniqueness for both preconditions and postconditions.
+    const char* indexed = std::getenv("MD_AX_INCREMENTAL");
+    if (indexed && std::string_view(indexed) == "1") return MD_UNSUPPORTED;
+#endif
     for (const auto& s : steps) {
         if (b.latest != s.generation) return MD_STALE;
         const auto status = observe(b, 0, budget);

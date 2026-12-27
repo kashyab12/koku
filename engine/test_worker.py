@@ -184,3 +184,15 @@ if __name__ == "__main__":
         assert worker.receive().status == -5
     assert worker.proc.returncode == 0
     print("PASS EOF interrupts active wait")
+
+    if sys.platform == "darwin":
+        from unittest.mock import patch
+        import os
+
+        with patch.dict(os.environ, MD_AX_INCREMENTAL="1"), Worker(*sys.argv[1:]) as worker:
+            assert worker.bind(42, "Fixture").status == 1
+            assert worker.call(PROBE, matches(0)).status == 1
+            result = worker.run(text(G, "read only"))
+            assert result.status == -4 and not result.verified
+            assert worker.call(PROBE, condition("label", "count", "0")).status == 1
+        print("PASS indexed AX worker refuses RUN before dispatch")
