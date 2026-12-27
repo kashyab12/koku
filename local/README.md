@@ -16,6 +16,8 @@ Two later studies kept the adapter changes in disposable builds.
 
 * In the [VS Code Save follow-up](vscode-save-proof/), both drivers completed two fresh cases with exact file checks. Neither paired run needed a refresh during Save. A separate controlled trial showed that refreshing a stale observation before dispatch allowed exactly one Save. This experiment recognizes two fixture titles. The initial diagnostic failed its focus audit and remains in the record.
 
+* The [VS Code holdout](vscode-holdout/) used a short note and a 1.9 MB log. Both drivers saved both files. A stale check on the note triggered a fresh observation before Mako sent Save once. Two separate log diagnostics failed before the planned event injection, leaving both files unchanged. The caller still supplies the expected editor page.
+
 The [task breakdown](agent-task-metrics/RESULTS.md) separates a scripted Pluma workflow from an offline model running alongside it. The script made every decision. The model matched none of 72 actions. Both timing reports are pilots.
 
 The [Linux window proof](native-window-proof/) explains why general exact binding remains unavailable. The [private planner](cu-plan-core/) requires a cooperating provider. The [capture router](capture-router/) and [hardware results](gpu-devices/) cover generated frames and do not establish live compositor or agent performance.

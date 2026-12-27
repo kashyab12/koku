@@ -1,0 +1,292 @@
+--- a/editor-test.c
++++ b/editor-test.c
+@@ -17,7 +17,7 @@
+
+ int main(void) {
+     char *chain[] = {"/editor", "/document", "/frame", NULL};
+-    md_session s = {.editor = chain, .owner = ":1.1", .title = "● A4172.txt"};
++    md_session s = {.editor = chain, .owner = ":1.1", .title = "● River notes.txt"};
+     notify(&s, "/other", "ChildrenChanged", FALSE);
+     notify(&s, "/document", "ChildrenChanged", TRUE);
+     notify(&s, "/other", "StateChanged", TRUE);
+--- a/engine/bridge.c
++++ b/engine/bridge.c
+@@ -251,8 +251,10 @@
+     if (!s) return MD_UNKNOWN;
+     LOCK();
+     session = s;
+-    fixture_title = !strcmp(strings[0], "● A4172.txt") ? "A4172.txt" :
+-                    !strcmp(strings[0], "● A8236.txt") ? "A8236.txt" : NULL;
++    const char *expected = getenv("HOLDOUT_NAME");
++    fixture_title = expected && *expected && !strchr(expected, '/') &&
++                    !strncmp(strings[0], "● ", strlen("● ")) &&
++                    !strcmp(strings[0] + strlen("● "), expected) ? expected : NULL;
+     if (cancelled) p_md_cancel(s);
+     UNLOCK();
+     return r;
+@@ -302,12 +304,16 @@
+ // Only the disposable worker sees this predicate. No new adapter entry point.
+ int study_save(void) {
+     const char *mode = getenv("MD_EDITOR_PILOT");
+-    return getenv("STUDY_DRIFT") && !strcmp(getenv("STUDY_DRIFT"), "refresh") && !exact && mode && !strcmp(mode, "1") &&
+-        strings[2] && !strcmp(strings[2], "Control+s") &&
+-        !strcmp(strings[3], "focused-textbox") && strings[5] &&
+-        !strcmp(strings[6], "window-title") && !strings[8] &&
+-        fixture_title && !strcmp(strings[7], fixture_title) && strings[5][0] == 'x' &&
+-        !strncmp(strings[5] + 1, fixture_title, 5) && strings[5][6] == '\n';
++    const char *page = getenv("HOLDOUT_DIRTY");
++    const char *drift = getenv("STUDY_DRIFT");
++    if (exact || !mode || strcmp(mode, "1") || !strings[2] || strcmp(strings[2], "Control+s"))
++        return 0;
++    if (!fixture_title || !page || !*page ||
++        strcmp(strings[3], "focused-textbox") || strcmp(strings[4], fixture_title) ||
++        !strings[5] || strcmp(strings[5], page) ||
++        strcmp(strings[6], "window-title") || strcmp(strings[7], fixture_title) || strings[8])
++        return -1;
++    return !drift || !strcmp(drift, "refresh");
+ }
+ int32_t mw_probe(uint32_t i) {
+     return p_md_probe(session, strings[i], strings[i+1], strings[i+2]);
+--- a/engine/worker.cpp
++++ b/engine/worker.cpp
+@@ -132,7 +132,9 @@
+ #endif
+     for (const auto& s : steps) {
+         if (b.latest != s.generation) return MD_STALE;
+-        const bool save = count == 1 && s.op == MD_KEY && study_save();
++        const int policy = s.op == MD_KEY ? study_save() : 0;
++        if (policy < 0) return MD_REFUSED;
++        const bool save = count == 1 && policy == 1;
+         auto generation = s.generation;
+         for (int attempt = 0; ; ++attempt) {
+             const auto status = observe(b, 0, budget);
+--- a/local/desktop-matrix/init.sh
++++ b/local/desktop-matrix/init.sh
+@@ -16,5 +16,7 @@
+ trap 'busybox poweroff -f' EXIT
+ setpriv --reuid=nobody --regid=nogroup --clear-groups ./worker-test
+ setpriv --reuid=nobody --regid=nogroup --clear-groups ./editor-test
++setpriv --reuid=nobody --regid=nogroup --clear-groups ./identity-test
++export CONTROL_CASE
+ sh local/desktop-matrix/trials.sh
+ echo COMPLETE
+--- a/local/desktop-matrix/session.sh
++++ b/local/desktop-matrix/session.sh
+@@ -14,6 +14,7 @@
+ g++ -I. -std=c++20 -Wall -Wextra -Werror -ffunction-sections -Wl,--gc-sections worker-test.cpp -o worker-test
+ gcc -Iinclude -I. -std=c11 -Wall -Wextra -Werror editor-test.c platform/linux/x11.c -o editor-test \
+     $(pkg-config --cflags atspi-2) $(pkg-config --cflags --libs gio-2.0 json-glib-1.0 xcb xcb-res xcb-composite xcb-keysyms)
++gcc -std=gnu11 -Wall -Wextra -Werror identity-test.c -pthread -ldl -o identity-test
+ tar xzf code.gz
+ dpkg-query -W firefox-esr linux-image-cloud-arm64 qemu-system-arm >&2
+ case ${DIAGNOSTIC:-0} in 0|1) ;; *) exit 2 ;; esac
+@@ -26,10 +27,11 @@
+ setpriv --reuid=nobody --regid=nogroup --clear-groups timeout 2700 \
+     qemu-system-aarch64 -nodefaults -machine virt -cpu cortex-a72 -smp 4 -m 5120 -accel tcg \
+     -display none -serial stdio -nic none -no-reboot -kernel /boot/vmlinuz-* -initrd /tmp/root.cpio \
+-    -append "console=ttyAMA0 rootfstype=ramfs quiet panic=1 DIAGNOSTIC=${DIAGNOSTIC:-0} rdinit=/bin/sh -- /work/local/desktop-matrix/init.sh" > /tmp/console
++    -append "console=ttyAMA0 rootfstype=ramfs quiet panic=1 CONTROL_CASE=${CONTROL_CASE:-ledger} DIAGNOSTIC=${DIAGNOSTIC:-0} rdinit=/bin/sh -- /work/local/desktop-matrix/init.sh" > /tmp/console
+ tr -d '\r' </tmp/console >/tmp/output
+ grep -qx COMPLETE /tmp/output || { tail /tmp/output >&2; exit 1; }
+ grep -x WORKER_OK /tmp/output >&2
++grep -x IDENTITY_OK /tmp/output >&2
+ grep -x EDITOR_OK /tmp/output >&2
+ grep '^{' /tmp/output
+ sed -n '/^PROOF$/,/^PROOFEND$/p' /tmp/output >&2
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -12,8 +12,19 @@
+ import matrix as web
+
+
+-def document(prefix):
+-    return prefix + "\n" + ("0123456789abcdef" * 4 + "\n") * 32768
++def fixture(case):
++    if case == "brief":
++        return "River notes.txt", "River note.txt", "North pier\nBlue marker\n"
++    if case == "ledger":
++        lines = "".join(f"row {i:06} | marsh | tide {(i*17)%109:03} | west channel\n" for i in range(43001))
++        return "coast-archive.log", "coast-archives.log", "Watch at sunset\n" + lines
++    raise ValueError(case)
++
++
++def pages(text):
++    # Top of file with this pinned accessibility page size.
++    return {key: "".join(value.splitlines(True)[:500])
++            for key, value in [("HOLDOUT_CLEAN", text), ("HOLDOUT_DIRTY", "x"+text)]}
+
+
+ def code(home, seed):
+@@ -28,12 +39,12 @@
+         "chat.disableAIFeatures": True, "editor.minimap.enabled": False, "telemetry.telemetryLevel": "off",
+         "update.mode": "none", "files.autoSave": "off"
+     }))
+-    for key in ("A", "B"):
+-        (home / (key + seed + ".txt")).write_text(document(key + seed))
++    (home / target_name).write_bytes(original)
++    (home / sibling_name).write_bytes(sibling)
+     return ["./VSCode-linux-arm64/code", "--disable-extensions", "--skip-welcome",
+             "--skip-release-notes", "--disable-gpu", "--force-renderer-accessibility",
+             "--user-data-dir=" + str(user.parent), "--password-store=basic",
+-            str(home / ("A" + seed + ".txt"))]
++            str(home / target_name)]
+
+
+ def firefox(home, seed):
+@@ -82,7 +93,7 @@
+     def ready():
+         require(proc.poll() is None, "app exited")
+         title = active(proc.pid)
+-        if title and (title.startswith("Order desk") if browser else title == "A"+seed+".txt"):
++        if title and (title.startswith("Order desk") if browser else title == target_name):
+             return title
+     return proc.pid, web.observe(ready, 120, "window unavailable")
+
+@@ -229,13 +240,10 @@
+     return proof
+
+
+-def disk(seed):
+-    original = document("A"+seed).encode()
+-    home = Path.home()
+-    target = (home / ("A"+seed+".txt")).read_bytes()
+-    decoy = (home / ("B"+seed+".txt")).read_bytes()
+-    return [{original: "clean", b"x"+original: "edited"}.get(target, "other"),
+-            decoy == document("B"+seed).encode()]
++def disk(home):
++    target = (home / target_name).read_bytes()
++    decoy = (home / sibling_name).read_bytes()
++    return [{original: "clean", b"x"+original: "edited"}.get(target, "other"), decoy == sibling]
+
+
+ class MissingChild(Exception):
+@@ -293,23 +301,23 @@
+
+ def editor_task(row, driver, pid, title):
+     seed = row["seed"]
+-    prefix = "A"+seed
++    prefix = first_line
+     dirty = "● " + title
+     for key, value, current, goal in [("x", prefix, title, dirty),
+                                       ("Control+s", "x"+prefix, dirty, title)]:
+         if key != "x":
+             measured(row, "rebind", bind, driver, pid, current)
+         def audit():
+-            require(disk(seed) == ["clean", True], "disk changed")
++            require(disk(Path.home()) == ["clean", True], "disk changed")
+             require(editor_focus(pid, value) and active(pid) == current, "focus changed")
+         def check():
+-            require(disk(seed) == ["clean", True], "disk changed")
++            require(disk(Path.home()) == ["clean", True], "disk changed")
+             require(active(pid) == current, "focus changed")
+         act(row, driver, key, value, goal, False, audit, check)
+         web.observe(lambda: active(pid) == goal, 10, "title mismatch")
+         require(editor_focus(pid, "x"+prefix), "edit mismatch")
+         expected = "clean" if key == "x" else "edited"
+-        require(disk(seed) == [expected, True], "file mismatch")
++        require(disk(Path.home()) == [expected, True], "file mismatch")
+         row.setdefault("titles", []).append(goal)
+         row["audits"].append(key)
+     return grab()
+@@ -332,7 +340,7 @@
+                 if browser:
+                     row["after_failure"] = inspect(frame)
+                 else:
+-                    row["disk"] = disk(seed)
++                    row["disk"] = disk(Path.home())
+             except Exception:
+                 row["postmortem_failed"] = True
+
+@@ -341,7 +349,7 @@
+         if browser:
+             measured(row, "initial", screen, row, ["first", "intact", "closed"])
+         else:
+-            measured(row, "initial", web.observe, lambda: editor_focus(pid, "A"+seed),
++            measured(row, "initial", web.observe, lambda: editor_focus(pid, first_line),
+                      90, "editor not ready")
+         ticks, row["rss_start_kib"] = sample(driver.procs)
+         start = monotonic_ns()
+@@ -354,7 +362,7 @@
+             end, row["rss_end_kib"] = sample(driver.procs)
+             row["driver_cpu_ms"] = round((end-ticks)*1000/os.sysconf("SC_CLK_TCK"))
+             if not browser:
+-                row["disk"] = disk(seed)
++                row["disk"] = disk(Path.home())
+         complete = True
+         proof.save(Path.home() / "proof.png")
+
+@@ -379,6 +387,12 @@
+     h.require, h.stop, h.smoke = require, stop, smoke
+     arm, app, seed = sys.argv[1:]
+     row = dict(arm=arm, app=app, seed=seed, passed=False, audits=[], steps_us=[], tree_match=[], tree_bytes=[])
++    target_name, sibling_name, text = fixture(seed)
++    first_line = text.partition("\n")[0]
++    original = text.encode()
++    sibling = original + b"protected tail\n"
++    os.environ.update(HOLDOUT_NAME=target_name, **pages(text))
++    row.update(target=target_name, original_bytes=len(original), sibling_bytes=len(sibling))
+     if os.environ.get("DIAGNOSTIC") == "1":
+         if arm != "mako":
+             raise SystemExit("worker diagnostic only")
+--- a/local/desktop-matrix/trials.sh
++++ b/local/desktop-matrix/trials.sh
+@@ -3,9 +3,8 @@
+ export SHELL=/bin/sh GDK_BACKEND=x11 XDG_SESSION_TYPE=x11 NO_AT_BRIDGE=0 GTK_A11Y=always LANG=C.UTF-8
+ export CUA_DRIVER_RS_TELEMETRY_ENABLED=false CUA_DRIVER_RS_UPDATE_CHECK=0
+ export PYTHONPATH=/work:/work/engine:/work/local/conformance:/work/local/app-holdout
+-pairs="cua:4172 mako:4172 mako:8236 cua:8236"
+-if test "${DIAGNOSTIC:-0}" = 1; then pairs="mako:4172 mako:4172"; fi
+-export STUDY_DRIFT=stop
++pairs="mako:brief cua:brief cua:ledger mako:ledger"
++if test "${DIAGNOSTIC:-0}" = 1; then pairs="mako:${CONTROL_CASE:-ledger} mako:${CONTROL_CASE:-ledger}"; export STUDY_DRIFT=stop; fi
+ for pair in $pairs; do
+     export MD_EDITOR_PILOT=1
+     for app in vscode; do
+@@ -29,5 +28,5 @@
+             echo PROOFEND
+         fi
+     done
+-    export STUDY_DRIFT=refresh
++    if test "${DIAGNOSTIC:-0}" = 1; then export STUDY_DRIFT=refresh; fi
+ done
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -1731,6 +1731,10 @@
+             document |= id == ATSPI_ROLE_DOCUMENT_WEB;
+         }
+     }
++    const char *target = g_getenv("HOLDOUT_NAME");
++    if (!target || !*target || g_strcmp0(label, target) ||
++        strcmp(save ? s->title + strlen("● ") : s->title, target))
++        return MD_REFUSED;
+     if (!document || (name && strcmp(name, label)))
+         return MD_REFUSED;
+     g_autofree char *page = NULL;
+@@ -1743,6 +1747,8 @@
+     if (!g_variant_equal(list, confirm))
+         return MD_REFUSED;
+     g_autofree char *digest = g_compute_checksum_for_string(G_CHECKSUM_SHA256, page, -1);
++    if (g_strcmp0(page, g_getenv(save ? "HOLDOUT_DIRTY" : "HOLDOUT_CLEAN")))
++        return MD_REFUSED;
+     if (save && s->page_digest && strcmp(s->page_digest, digest))
+         return MD_REFUSED;
+     if (!tree && strcmp(value, page))
+--- a/worker-test.cpp
++++ b/worker-test.cpp
+@@ -19,7 +19,7 @@
+ uint64_t mw_long() { return 7; }
+ int32_t mw_string(uint32_t i) { return i < 2 ? -1 : 1; }
+ int32_t mw_complete() { return 1; }
+-int study_save() { return !is("other key"); }
++int study_save() { return is("bad document") ? -1 : !is("other key"); }
+ int32_t mw_wait(uint64_t, uint32_t) { ++waits; return MD_OK; }
+ uint64_t mw_generation() {
+     if (is("churn")) return 7 + waits;
+@@ -64,6 +64,7 @@
+ int main() {
+     check("old request", MD_STALE);
+     check("other key", MD_STALE);
++    check("bad document", MD_REFUSED);
+     check("before", MD_OK, 1);
+     check("during", MD_OK, 1);
+     check("churn", MD_STALE);
