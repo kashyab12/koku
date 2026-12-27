@@ -4,6 +4,7 @@
 
 #define AX(node) ((__bridge AXUIElementRef)(node))
 
+@class MDProbeIndex;
 @interface MDTarget : NSObject {
 @public
     pid_t pid;
@@ -22,9 +23,13 @@
     SCStream *stream;
     id sink;
     BOOL delivered;
+    BOOL incremental;
+    uint64_t topology;
+    MDProbeIndex *probe;
 }
 - (void)listen;
 - (void)change;
+- (void)notifyChange:(BOOL)structural;
 - (int)check:(uint64_t)expected;
 @end
 

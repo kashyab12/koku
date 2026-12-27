@@ -3,11 +3,17 @@
 
 @interface LabWindow : NSWindow
 @property BOOL simulatedModal;
+@property BOOL oversized;
 @property (strong) NSAccessibilityElement *simulatedSheet;
 @end
 @implementation LabWindow
 - (NSArray *)accessibilityChildren {
     NSArray *children = [super accessibilityChildren];
+    if (self.oversized) {
+        NSMutableArray *many = [children mutableCopy];
+        for (NSUInteger i = 0; i < 4096; ++i) [many addObject:children.firstObject];
+        return many;
+    }
     if (!self.simulatedSheet) return children;
     return [children arrayByAddingObject:self.simulatedSheet];
 }
@@ -32,10 +38,41 @@ static LabWindow *makeWindow(void) {
     return w;
 }
 
+// Change the AX answer without changing AppKit state or posting an event.
+@interface LabField : NSTextField
+@property BOOL protectedNow;
+@property BOOL renamed;
+@property BOOL updated;
+@property NSUInteger protectedReads;
+@end
+@implementation LabField
+- (NSString *)accessibilitySubrole {
+    return self.protectedNow ? NSAccessibilitySecureTextFieldSubrole : nil;
+}
+- (NSString *)accessibilityLabel {
+    return self.renamed ? @"Renamed" : @"Entry";
+}
+- (id)accessibilityValue {
+    if (self.protectedNow) self.protectedReads++;
+    return self.updated ? @"Revised" : self.stringValue;
+}
+@end
+
+@interface LabResult : NSTextField
+@property NSUInteger roleReads;
+@end
+@implementation LabResult
+- (NSString *)accessibilityRole {
+    self.roleReads++;
+    return NSAccessibilityStaticTextRole;
+}
+@end
+
 @interface Lab : NSObject {
     LabWindow *window, *other;
     NSButton *button, *duplicate;
-    NSTextField *field, *result;
+    LabField *field, *detached, *twin;
+    LabResult *result;
     int count;
 }
 @end
@@ -54,10 +91,10 @@ static LabWindow *makeWindow(void) {
     if ([cmd isEqual:@"start"]) {
         window = makeWindow();
         button = [self makeButton:20];
-        field = [[NSTextField alloc] initWithFrame:NSMakeRect(20,70,250,30)];
+        field = [[LabField alloc] initWithFrame:NSMakeRect(20,70,250,30)];
         field.stringValue = @"Empty";
         field.accessibilityLabel = @"Entry";
-        result = [NSTextField labelWithString:@"0"];
+        result = [LabResult labelWithString:@"0"];
         result.frame = NSMakeRect(20,110,120,30);
         result.accessibilityLabel = @"Result";
         NSSecureTextField *secure = [[NSSecureTextField alloc] initWithFrame:NSMakeRect(20,150,200,30)];
@@ -67,6 +104,33 @@ static LabWindow *makeWindow(void) {
         [window.contentView addSubview:field];
         [window.contentView addSubview:result];
     }
+    if ([cmd isEqual:@"oversize"]) window.oversized = YES;
+    if ([cmd isEqual:@"groups"]) {
+        for (int i = 0; i < 33; ++i) {
+            NSBox *box = [[NSBox alloc] initWithFrame:NSMakeRect(i, 0, 40, 40)];
+            [box addSubview:[NSTextField labelWithString:@"Child"]];
+            [window.contentView addSubview:box];
+        }
+    }
+    if ([cmd isEqual:@"silent"]) field.updated = YES;
+    if ([cmd isEqual:@"protect"]) field.protectedNow = YES;
+    if ([cmd isEqual:@"unprotect"]) field.protectedNow = NO;
+    if ([cmd isEqual:@"rename"]) field.renamed = YES;
+    if ([cmd isEqual:@"restore"]) field.renamed = NO;
+    if ([cmd isEqual:@"layout"])
+        NSAccessibilityPostNotification(window, NSAccessibilityLayoutChangedNotification);
+    if ([cmd isEqual:@"twin"] || [cmd isEqual:@"swap"]) {
+        twin = [[LabField alloc] initWithFrame:field.frame];
+        twin.accessibilityLabel = @"Entry";
+        twin.stringValue = @"Revised";
+        [window.contentView addSubview:twin];
+        if ([cmd isEqual:@"swap"]) {
+            detached = field;
+            [field removeFromSuperview];
+            field = twin;
+        }
+    }
+    if ([cmd isEqual:@"untwin"]) [twin removeFromSuperview];
     if ([cmd isEqual:@"blue"]) {
         window.backgroundColor = NSColor.blueColor;
         [window display];
@@ -96,6 +160,7 @@ static LabWindow *makeWindow(void) {
             if (w.visible && NSIntersectsRect(w.frame,s.frame)) exit(4);
     }
     NSData *data = [NSJSONSerialization dataWithJSONObject:@{@"count":@(count),@"value":field.stringValue,
+        @"reads":@(result.roleReads),@"protectedReads":@(field.protectedReads),
         @"sheet":@(window.simulatedSheet != nil),@"active":@(NSApp.active)} options:0 error:nil];
     fwrite(data.bytes,1,data.length,stdout);
     puts("");
