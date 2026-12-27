@@ -41,13 +41,26 @@ def check(proc):
                 changes.append(event.state)
         assert changes == [X.PropertyDelete, X.PropertyNewValue]
         print("PASS independent subscriber saw delete and restore before final read")
-        # Deliberately query the unmodified fixture for comparison. Never dispatch.
         tree = worker.call(TREE, words(65536))
-        if tree.status == 1 and tree.data:
-            print("GAP cooperating fixture returned a tree after transient marker removal")
-        else:
-            assert tree.status < 0 and not tree.data
-            print("REFUSED tree after transient marker removal", tree.status)
+        assert tree.status == -3 and not tree.data and not tree.used, tree.status
+        assert worker.wait().status == -5
+        print("PASS worker permanently refused tree after transient marker removal")
+    with patch.dict("os.environ", MD_FIXTURE_GRANT=proof):
+        with Worker(Path("out/worker"), Path("out/md_fixture_only.so")) as worker:
+            assert worker.bind_exact(proc.pid, "Mako fixture", xid, birth, tag).status == 1
+            target.change_property(x.intern_atom("_FIXTURE_OTHER"), Xatom.CARDINAL, 32, [1])
+            other, = (w for w in windows if w.id != xid)
+            other.change_property(atom, Xatom.CARDINAL, 32, [7, 5])
+            x.sync()
+            assert worker.call(TREE, words(65536)).status == 1
+            target.change_property(atom, Xatom.CARDINAL, 32, [7, 5])
+            x.sync()
+            tree = worker.call(TREE, words(65536))
+            assert tree.status == -3 and not tree.data and not tree.used, tree.status
+            print("PASS worker ignored unrelated atom and XID, refused identical rewrite")
+        subprocess.run(["out/direct", str(proc.pid), str(xid), str(birth), str(tag)], check=True)
+    observer.close()
+    x.close()
     proc.stdin.write("?")
     proc.stdin.flush()
     assert proc.stdout.readline().split()[0] == "0"

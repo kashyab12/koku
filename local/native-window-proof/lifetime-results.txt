@@ -1,0 +1,18 @@
+Disconnected Xvfb, 127e168 with fixture lifetime changes
+sh local/native-window-proof/run.sh
+PASS 1 XIDs, 1 paths, one verified process, exact unsupported, no tree
+PASS 2 XIDs, 2 paths, one verified process, exact unsupported, no tree
+PASS direct ABI refused identical rewrite, mask loss, disconnect and cancellation
+PASS independent subscriber saw delete and restore before final read
+PASS worker permanently refused tree after transient marker removal
+PASS worker ignored unrelated atom and XID, refused identical rewrite
+PASS swapped ATK names, missing/wrong mapping, general adapter: no tree, clicks=0
+PASS arm lifetime deleted during Add lookup 3, reads=4, stale, clicks=0
+PASS arm-restore lifetime deleted during Add lookup 3, reads=4, stale, clicks=0
+PASS post post-dispatch lifetime loss, unknown, clicks=1
+PASS post-restore post-dispatch lifetime loss, unknown, clicks=1
+PASS MD_LINUX_DELTA=1 refused in worker and direct ABI, no tree, clicks=0
+PASS MD_LINUX_GRAPH=1 refused in worker and direct ABI, no tree, clicks=0
+PASS Linux general adapter v1 bind and tree
+PASS cooperating GTK press 6.360 ms, verified=1, clicks=1
+PASS process birth, wrong XID, lifetime loss/restoration, same PID/title replacement

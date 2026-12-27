@@ -1,6 +1,23 @@
 --- a/platform/linux/driver.c
 +++ b/platform/linux/driver.c
-@@ -935,11 +935,13 @@
+@@ -577,6 +577,7 @@
+         g_clear_pointer(&s->changed_path, g_free);
+     }
+ }
++gboolean fixture_lifetime_valid(md_session *s);
+ int guard(md_session *s, uint64_t gen) {
+     if (!s)
+         return MD_REFUSED;
+@@ -588,7 +589,7 @@
+     if (g_cancellable_is_cancelled(s->cancel))
+         return MD_CANCELLED;
+-    if (s->lost)
++    if (s->lost || !fixture_lifetime_valid(s))
+         return MD_STALE;
+     if (g_dbus_connection_is_closed(s->bus))
+         return MD_UNKNOWN;
+     return gen && gen != s->generation ? MD_STALE : MD_OK;
+@@ -1725,11 +1726,13 @@
      g_variant_get(id, "(&s)", &a);
      return g_ascii_strcasecmp(a, "click") && g_ascii_strcasecmp(a, "press") ? MD_REFUSED : MD_OK;
  }
@@ -15,7 +32,7 @@
          return MD_UNSUPPORTED;
      gboolean press = op == MD_PRESS, insert = op == MD_TEXT;
      if ((op == MD_SET || insert || op == MD_KEY) && !valid(value))
-@@ -1003,6 +1005,9 @@
+@@ -1814,6 +1817,9 @@
          if (r != MD_OK)
              return r;
      }

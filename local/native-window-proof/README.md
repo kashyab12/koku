@@ -5,7 +5,33 @@ The image build installs Debian packages. Tests run as an unprivileged user
 with networking disconnected, no host volumes and fresh Xvfb and D-Bus
 sessions. The new probes send no action requests. The last stage runs the
 existing cooperating fixture suite, including its isolated semantic presses.
-A GAP line records a limitation of that fixture. It is not a positive proof.
+The GAP line in results.txt is historical. The current gap.py fails if a
+tree escapes after marker mutation.
+
+## Fixture regression on 127e168 with the lifetime fix
+
+See lifetime-results.txt for the disconnected run. Each cooperating exact
+open selects property and structure notifications on the granted XID before
+reading its marker or resolving accessible names. A dedicated XCB connection
+keeps these events separate from the adapter's normal destruction checks.
+It stays with the grant until session cleanup. A property reply fences prior
+notifications. Any write to the marker, including identical bytes, retires
+that binding. Other atoms and windows do not. Failed subscription, missing
+mask, connection failure, destruction or a failed marker read fail closed.
+The first guard that detects loss returns stale and cancels subsequent work.
+
+An independent observer confirms deletion and restoration between reads.
+The worker must return stale with zero bytes and then reject the next wait.
+The direct test compiles the same fixture source into a separate executable
+so it can remove the subscription and shut down the private monitor socket
+without adding test hooks to the ABI. Restoring the mask after detected
+loss cannot recover the session. Explicit cancellation remains cancelled.
+During lookup, both permanent deletion and immediate restoration give zero
+clicks. After dispatch, both give unknown with one click and no replay.
+
+Coverage starts at successful event selection. It cannot establish prior
+history, authenticate the parent association or make X11 and AT-SPI atomic.
+General Linux exact access remains unsupported.
 
 ## Observations on 7f13555
 

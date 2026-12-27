@@ -1,6 +1,7 @@
 // Disposable GTK fixture. Report the native association and click counter
 // through a private pipe independently of the worker's accessibility reads.
 #include <gtk/gtk.h>
+#include <X11/Xatom.h>
 #include <gdk/gdkx.h>
 #include <glib-unix.h>
 #include <stdio.h>
@@ -10,13 +11,18 @@ static GtkWidget *target, *count;
 static AtkObject *button;
 static const char *(*original_name)(AtkObject *);
 static unsigned clicks, reads;
-static gboolean armed, deleted, after_click;
+static gboolean armed, deleted, after_click, restore;
 
 static void delete_marker(void) {
     GdkWindow *window = gtk_widget_get_window(target);
     Display *display = GDK_WINDOW_XDISPLAY(window);
-    XDeleteProperty(display, GDK_WINDOW_XID(window),
-                    XInternAtom(display, "_MAKO_CU_LIFETIME_V1", False));
+    Atom marker = XInternAtom(display, "_MAKO_CU_LIFETIME_V1", False);
+    XDeleteProperty(display, GDK_WINDOW_XID(window), marker);
+    if (restore) {
+        unsigned long words[] = {7, 5};
+        XChangeProperty(display, GDK_WINDOW_XID(window), marker, XA_CARDINAL, 32,
+                        PropModeReplace, (unsigned char *)words, 2);
+    }
     XSync(display, False);
     deleted = TRUE;
 }
@@ -57,6 +63,7 @@ static gboolean control(int fd, GIOCondition condition, gpointer data) {
 
 int main(int argc, char **argv) {
     gtk_init(&argc, &argv);
+    restore = argc == 2 && g_str_has_suffix(argv[1], "-restore");
     gboolean swap = argc == 2 && !strcmp(argv[1], "swap");
     target = gtk_window_new(GTK_WINDOW_TOPLEVEL);
     GtkWidget *other = gtk_window_new(GTK_WINDOW_TOPLEVEL);

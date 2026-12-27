@@ -16,6 +16,10 @@ docker run --rm -i --network none --user 65534:65534 --tmpfs /tmp:exec \
     sh engine/build_linux_exact.sh out --fixture
     xvfb-run -a dbus-run-session -- env PYTHONPATH=engine python3 local/native-window-proof/probe.py zenity
     xvfb-run -a dbus-run-session -- env PYTHONPATH=engine python3 local/native-window-proof/probe.py ambiguous
+    cc -std=c11 -Wall -Wextra -Werror -O2 -Iinclude -Iplatform/linux -DMD_COOPERATING_FIXTURE \
+      out/fixture-driver.c local/native-window-proof/direct.c -o out/direct \
+      $(pkg-config --cflags atspi-2) \
+      $(pkg-config --cflags --libs gio-2.0 json-glib-1.0 xcb xcb-res xcb-composite xcb-keysyms)
     xvfb-run -a dbus-run-session -- env PYTHONPATH=engine python3 local/native-window-proof/gap.py
     xvfb-run -a dbus-run-session -- python3 engine/test_linux_exact.py out
   '

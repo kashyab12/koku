@@ -109,23 +109,28 @@ def test(app, mode):
         assert bound.status == 1, bound
         tree = w.call(TREE, words(65536))
         assert tree.status == 1 and b'"Add"' in tree.data, tree.status
-        if mode in ("arm", "post"):
+        phase = mode.removesuffix("-restore")
+        if phase in ("arm", "post"):
             assert control(app, mode[0])[:3] == (0, 0, 0)
         start = time.monotonic_ns()
         sent = w.run(press(tree.generation), budget=5000)
         elapsed = (time.monotonic_ns() - start) / 1e6
         count, reads, deleted, _ = control(app)
-        if mode == "arm":
+        if mode.endswith("-restore"):
+            value = subprocess.check_output(
+                ["xprop", "-id", str(xid), "_MAKO_CU_LIFETIME_V1"], text=True)
+            assert value.strip().endswith("= 7, 5"), value
+        if phase == "arm":
             assert (sent.status, sent.verified) == (-3, 0), (sent, count, reads, deleted)
             assert count == 0 and reads >= 3 and deleted == 1
             mark(xid, 7)
             assert w.wait().status < 0
-            print(f"PASS lifetime deleted during Add lookup 3, reads={reads}, stale, clicks=0")
+            print(f"PASS {mode} lifetime deleted during Add lookup 3, reads={reads}, stale, clicks=0")
             return
-        if mode == "post":
+        if phase == "post":
             assert (sent.status, sent.verified) == (-2, 0), sent
             assert count == 1 and deleted == 1
-            print("PASS post-dispatch lifetime loss, unknown, clicks=1")
+            print(f"PASS {mode} post-dispatch lifetime loss, unknown, clicks=1")
             return
         assert (sent.status, sent.verified, count) == (1, 1, 1), (sent, count)
         print(f"PASS cooperating GTK press {elapsed:.3f} ms, verified=1, clicks=1")
@@ -146,7 +151,7 @@ def test(app, mode):
 
 # Only the explicit refusal test above enables the application-wide cache.
 os.environ.pop("MD_LINUX_DELTA", None)
-for case in ["swap", "arm", "post", "normal"]:
+for case in ["swap", "arm", "arm-restore", "post", "post-restore", "normal"]:
     with subprocess.Popen([out / "fixture", case], stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE, text=True) as fixture:
         try:
