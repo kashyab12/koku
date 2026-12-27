@@ -1,0 +1,894 @@
+firefox-esr	153.9.0esr-1~deb12u1
+linux-image-cloud-arm64	6.1.195-1
+qemu-system-arm	1:7.2+dfsg-7+deb12u18+b3
+2075142 blocks
+OBS planned x:4027
+OBS fresh mako:4027 workflow
+OBS bind 28 begin flags=1
+OBS bind 155524 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 198744 reply GetAddress 1
+OBS bind 211956 bus 1
+OBS bind 217767 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 225490 reply GetChildren 1
+OBS bind 225946 registered 1
+OBS bind 226563 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 239075 reply GetConnectionUnixProcessID 1
+OBS bind 239343 owner :1.1 match=1
+OBS bind 239601 located 1
+OBS bind 241434 register Object
+OBS bind 241653 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 253498 reply RegisterEvent 1
+OBS bind 253781 register Window
+OBS bind 253926 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 260176 reply RegisterEvent 1
+OBS bind 260441 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 683770 reply GetChildren 1
+OBS bind 684257 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 693857 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 694365 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 708030 received GetRole 1
+OBS bind 711722 received GetState 1
+OBS bind 713986 received Get 1
+OBS bind 714418 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 714706 after_top 1
+OBS bind 853349 x_target 1
+OBS bind 853815 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 882954 reply Get 1
+OBS bind 883189 gecko 1
+OBS budget limit=1000 left=997 raw=1 checked=1 open_ms=886 first=1 end_ms=887
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/65 detail=accessible-name gen=81->82 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS approved End 82
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS final key=End approved=1 read=1 gen=82->82
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/89 detail=accessible-parent gen=103->104 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=104->105 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=105->106 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=106->107 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=107->108 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=108->109 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=109->110 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=110->111 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=111->112 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=1
+OBS approved x 115
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=116->117 tree=115 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=117->118 tree=115 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS discarded x 115 118 approved True
+OBS proof mako:4027 3466e2265950df2c49523fdd5a3fdee081ae3661d832c68f361537a05c2faeef
+OBS planned Enter:6193
+OBS fresh mako:6193 workflow
+OBS bind 26 begin flags=1
+OBS bind 188665 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 230358 reply GetAddress 1
+OBS bind 278766 bus 1
+OBS bind 279047 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 293919 reply GetChildren 1
+OBS bind 294126 registered 1
+OBS bind 294625 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 299212 reply GetConnectionUnixProcessID 1
+OBS bind 299411 owner :1.1 match=1
+OBS bind 299868 located 1
+OBS bind 304536 register Object
+OBS bind 304866 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 322536 reply RegisterEvent 1
+OBS bind 322702 register Window
+OBS bind 322830 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 332806 reply RegisterEvent 1
+OBS bind 333038 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 751110 reply GetChildren 1
+OBS bind 751593 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 752648 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 753199 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 767265 received GetRole 1
+OBS bind 767691 received GetState 1
+OBS bind 767828 received Get 1
+OBS bind 769379 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 769672 after_top 1
+OBS bind 1019066 x_target 1
+OBS bind 1019679 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 1381030 reply Get 1
+OBS bind 1381332 gecko 1
+OBS budget limit=1000 left=999 raw=1 checked=-6 open_ms=1383 first=-6 end_ms=1383
+OBS proof mako:6193 24700805ebbf5b6e86dd2c46e72dbb0d92fc987c491be1f1eb2a1f81e63001ef
+OBS planned Enter:7952
+OBS fresh mako:7952 workflow
+OBS bind 29 begin flags=1
+OBS bind 128087 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 163838 reply GetAddress 1
+OBS bind 265391 bus 1
+OBS bind 265583 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 285007 reply GetChildren 1
+OBS bind 285228 registered 1
+OBS bind 285848 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 290373 reply GetConnectionUnixProcessID 1
+OBS bind 290732 owner :1.1 match=1
+OBS bind 291173 located 1
+OBS bind 292817 register Object
+OBS bind 293079 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 301606 reply RegisterEvent 1
+OBS bind 301806 register Window
+OBS bind 301948 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 307053 reply RegisterEvent 1
+OBS bind 307243 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 667315 reply GetChildren 1
+OBS bind 667680 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 668426 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 668870 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 684649 received GetRole 1
+OBS bind 684928 received GetState 1
+OBS bind 685334 received Get 1
+OBS bind 685643 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 685882 after_top 1
+OBS bind 812354 x_target 1
+OBS bind 812750 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 820363 reply Get 1
+OBS bind 820572 gecko 1
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/86 detail=accessible-parent gen=79->80 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS budget limit=1000 left=999 raw=1 checked=1 open_ms=822 first=1 end_ms=826
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS approved End 85
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 85 0 1
+OBS probe 85 0 0
+OBS final key=End approved=1 read=1 gen=85->85
+OBS dispatch 86 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=106->107 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=107->108 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=108->109 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=109->110 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=110->111 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=111->112 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=112->113 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=113->114 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=114->115 tree=85 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 118 1 1
+OBS probe 118 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 118
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS probe 118 0 1
+OBS probe 118 0 0
+OBS final key=x approved=1 read=1 gen=118->118
+OBS dispatch 119 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/101 detail=accessible-parent gen=122->123 tree=118 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/100 detail=accessible-parent gen=123->124 tree=118 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS probe 124 1 -3
+OBS reading [(':1.1', '/org/a11y/atspi/accessible/85')] xA7952
+OBS reading [(':1.1', '/org/a11y/atspi/accessible/85')] xA7952
+OBS proof mako:7952 886576424a634a39ab98c17c41a5d858f3557b09df67ec2d587afdb2ff6f453e
+OBS planned x:1468
+OBS fresh mako:1468 workflow
+OBS bind 29 begin flags=1
+OBS bind 164636 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 195291 reply GetAddress 1
+OBS bind 230658 bus 1
+OBS bind 230975 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 249943 reply GetChildren 1
+OBS bind 250091 registered 1
+OBS bind 250705 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 257819 reply GetConnectionUnixProcessID 1
+OBS bind 257989 owner :1.1 match=1
+OBS bind 258109 located 1
+OBS bind 261593 register Object
+OBS bind 261883 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 301228 reply RegisterEvent 1
+OBS bind 301410 register Window
+OBS bind 301546 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 313921 reply RegisterEvent 1
+OBS bind 314118 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 645228 reply GetChildren 1
+OBS bind 645794 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 646614 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 647118 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 661576 received GetRole 1
+OBS bind 661913 received GetState 1
+OBS bind 662113 received Get 1
+OBS bind 662435 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 662693 after_top 1
+OBS bind 817061 x_target 1
+OBS bind 817499 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 854343 reply Get 1
+OBS bind 854544 gecko 1
+OBS budget limit=1000 left=999 raw=1 checked=1 open_ms=857 first=1 end_ms=857
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/65 detail=accessible-name gen=81->82 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS approved End 82
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS final key=End approved=1 read=1 gen=82->82
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/89 detail=accessible-parent gen=103->104 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=104->105 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=105->106 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=106->107 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=107->108 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=108->109 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=109->110 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=110->111 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=111->112 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 115
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=116->117 tree=115 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=117->118 tree=115 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS discarded x 115 118 approved True
+OBS approved x 118
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS probe 118 0 1
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/100 detail=accessible-parent gen=118->119 tree=118 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/101 detail=accessible-parent gen=119->120 tree=118 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/102 detail=accessible-parent gen=120->121 tree=118 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS probe 122 0 -3
+OBS stop phase=post issued=118 latest=118 result=-3
+OBS proof mako:1468 43f25e8b17d69466c6145e2c6d4a3e6bb056d35ea3c369c47e1dd7fca2f11b95
+OBS planned x:8691
+OBS fresh mako:8691 workflow
+OBS bind 26 begin flags=1
+OBS bind 136258 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 160949 reply GetAddress 1
+OBS bind 209967 bus 1
+OBS bind 210137 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 234045 reply GetChildren 1
+OBS bind 234187 registered 1
+OBS bind 234593 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 246802 reply GetConnectionUnixProcessID 1
+OBS bind 246960 owner :1.1 match=1
+OBS bind 247476 located 1
+OBS bind 248934 register Object
+OBS bind 249203 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 264353 reply RegisterEvent 1
+OBS bind 264516 register Window
+OBS bind 264636 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 269236 reply RegisterEvent 1
+OBS bind 269364 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 626618 reply GetChildren 1
+OBS bind 626952 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 627948 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 628344 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 634400 received GetRole 1
+OBS bind 634957 received GetState 1
+OBS bind 640618 received Get 1
+OBS bind 641132 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 641438 after_top 1
+OBS bind 846785 x_target 1
+OBS bind 847794 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 865321 reply Get 1
+OBS bind 868497 gecko 1
+OBS budget limit=1000 left=999 raw=1 checked=1 open_ms=871 first=1 end_ms=871
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS approved End 82
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS final key=End approved=1 read=1 gen=82->82
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/89 detail=accessible-parent gen=103->104 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=104->105 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=105->106 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=106->107 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=107->108 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=108->109 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=109->110 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=110->111 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=111->112 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 115
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS probe 115 0 1
+OBS probe 115 0 0
+OBS final key=x approved=1 read=1 gen=115->115
+OBS dispatch 116 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 118 1 1
+OBS probe 118 1 1
+OBS dropped x
+OBS reading [(':1.1', '/org/a11y/atspi/accessible/85')] xA8691
+OBS reading [(':1.1', '/org/a11y/atspi/accessible/85')] xA8691
+OBS proof mako:8691 33e54a0391157631f0e18d7cfe204fb191c3e74e2ec2ca3a49a7c56193529593
+OBS planned Enter:3874
+OBS fresh mako:3874 workflow
+OBS bind 32 begin flags=1
+OBS bind 121611 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 147373 reply GetAddress 1
+OBS bind 159271 bus 1
+OBS bind 159454 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 167918 reply GetChildren 1
+OBS bind 168119 registered 1
+OBS bind 168599 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 172059 reply GetConnectionUnixProcessID 1
+OBS bind 172253 owner :1.1 match=1
+OBS bind 172397 located 1
+OBS bind 174003 register Object
+OBS bind 175946 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 189149 reply RegisterEvent 1
+OBS bind 189349 register Window
+OBS bind 189484 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 197618 reply RegisterEvent 1
+OBS bind 197829 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 455437 reply GetChildren 1
+OBS bind 455877 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 456715 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 457175 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 470097 received GetRole 1
+OBS bind 471609 received GetState 1
+OBS bind 472670 received Get 1
+OBS bind 473347 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 473691 after_top 1
+OBS bind 623356 x_target 1
+OBS bind 623811 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 632097 reply Get 1
+OBS bind 632284 gecko 1
+OBS event StateChanged other
+OBS budget limit=1000 left=999 raw=1 checked=1 open_ms=633 first=1 end_ms=645
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/87 detail=accessible-parent gen=80->81 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS approved End 84
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 84 0 1
+OBS probe 84 0 0
+OBS final key=End approved=1 read=1 gen=84->84
+OBS dispatch 85 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=105->106 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=106->107 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=107->108 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=108->109 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=109->110 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=110->111 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=111->112 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=112->113 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=113->114 tree=84 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 117 1 1
+OBS probe 117 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 117
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS probe 117 0 1
+OBS probe 117 0 0
+OBS final key=x approved=1 read=1 gen=117->117
+OBS dispatch 118 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 120 1 1
+OBS probe 120 1 1
+OBS scope Enter False 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=121->122 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/100 detail=accessible-parent gen=122->123 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS approved Enter 123
+OBS scope Enter True 85 71 68 65 84 83 82 2
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/36 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=0 sent=0
+OBS probe 123 0 1
+OBS probe 123 0 0
+OBS final key=Enter approved=1 read=1 gen=123->123
+OBS enter :1.1 /org/a11y/atspi/accessible/85 /org/a11y/atspi/accessible/65 /org/a11y/atspi/accessible/2
+OBS dispatch 124 1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/64 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/70 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/72 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/67 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/102 detail=accessible-parent gen=130->131 tree=123 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/103 detail=accessible-parent gen=131->132 tree=123 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/104 detail=accessible-parent gen=132->133 tree=123 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/105 detail=accessible-parent gen=133->134 tree=123 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/101 detail=accessible-parent gen=134->135 tree=123 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/85 target=1 page=1 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/71 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/68 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 137 1 1
+OBS probe 137 1 1
+OBS dropped Enter
+OBS reading [(':1.1', '/org/a11y/atspi/accessible/101'), (':1.1', '/org/a11y/atspi/accessible/104')] memo
+OBS after :1.1 /org/a11y/atspi/accessible/85 org.freedesktop.DBus.Error.UnknownObject
+OBS after :1.1 /org/a11y/atspi/accessible/65 document web
+OBS after :1.1 /org/a11y/atspi/accessible/2 frame
+OBS proof mako:3874 d5af70940d9a73bed2c41881b19f053bfb48aaea704efa50854bb0e12ba0e00e
+OBS planned Enter:5129
+OBS fresh mako:5129 workflow
+OBS bind 27 begin flags=1
+OBS bind 175412 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 215850 reply GetAddress 1
+OBS bind 277982 bus 1
+OBS bind 278511 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 296070 reply GetChildren 1
+OBS bind 296235 registered 1
+OBS bind 297883 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 308564 reply GetConnectionUnixProcessID 1
+OBS bind 308726 owner :1.1 match=1
+OBS bind 308851 located 1
+OBS bind 311532 register Object
+OBS bind 311776 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 326454 reply RegisterEvent 1
+OBS bind 326673 register Window
+OBS bind 326812 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 347073 reply RegisterEvent 1
+OBS bind 347282 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 615274 reply GetChildren 1
+OBS bind 615701 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 616888 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 617392 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 742643 received GetRole 1
+OBS bind 742983 received GetState 1
+OBS bind 745671 received Get 1
+OBS bind 746093 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 746348 after_top 1
+OBS bind 930436 x_target 1
+OBS bind 931286 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 966863 reply Get 1
+OBS bind 967062 gecko 1
+OBS budget limit=1000 left=1000 raw=1 checked=1 open_ms=968 first=1 end_ms=968
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS event StateChanged other
+OBS event StateChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/65 detail=accessible-name gen=80->81 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS approved End 81
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 81 0 1
+OBS probe 81 0 0
+OBS final key=End approved=1 read=1 gen=81->81
+OBS dispatch 82 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/88 detail=accessible-parent gen=102->103 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/89 detail=accessible-parent gen=103->104 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=104->105 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=105->106 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=106->107 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=107->108 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=108->109 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=109->110 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=110->111 tree=81 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 114 1 1
+OBS probe 114 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 114
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS probe 114 0 1
+OBS probe 114 0 0
+OBS final key=x approved=1 read=1 gen=114->114
+OBS dispatch 115 1
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 117 1 1
+OBS probe 117 1 1
+OBS scope Enter False 85 71 68 65 84 83 82 2
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=118->119 tree=114 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=119->120 tree=114 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS approved Enter 120
+OBS scope Enter True 85 71 68 65 84 83 82 2
+OBS probe 120 0 1
+OBS probe 120 0 0
+OBS final key=Enter approved=1 read=1 gen=120->120
+OBS enter :1.1 /org/a11y/atspi/accessible/85 /org/a11y/atspi/accessible/65 /org/a11y/atspi/accessible/2
+OBS dispatch 121 1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/73 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/74 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/75 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/76 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/77 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/78 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/79 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/80 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/81 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/64 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/70 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/72 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/67 target=0 page=0 doc=0 dialog=0 chain=0 verified=0 validating=0 change=1 sent=1
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS event ChildrenChanged document
+OBS event TextChanged document
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/100 detail=accessible-parent gen=127->128 tree=120 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/101 detail=accessible-parent gen=128->129 tree=120 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/102 detail=accessible-parent gen=129->130 tree=120 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/103 detail=accessible-parent gen=130->131 tree=120 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=131->132 tree=120 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/85 target=1 page=1 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/71 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS remove /org/a11y/atspi/cache ((so)) bound=:1.1 sender=:1.1 owner=:1.1 item=/org/a11y/atspi/accessible/68 target=0 page=0 doc=0 dialog=0 chain=1 verified=0 validating=0 change=1 sent=1
+OBS event StateChanged other
+OBS event TextCaretMoved other
+OBS probe 134 1 1
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/104 detail=accessible-parent gen=134->135 tree=120 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS probe 135 1 -3
+OBS dropped Enter
+OBS after :1.1 /org/a11y/atspi/accessible/85 org.freedesktop.DBus.Error.UnknownObject
+OBS after :1.1 /org/a11y/atspi/accessible/65 document web
+OBS after :1.1 /org/a11y/atspi/accessible/2 frame
+OBS proof mako:5129 c9c3599fcbfb062d8798431bb5c27e38f4b4077246f20c08ae3aafe838ef9478
+OBS planned x:9537
+OBS fresh mako:9537 workflow
+OBS bind 27 begin flags=1
+OBS bind 121210 send org.a11y.Bus /org/a11y/bus GetAddress 1500
+OBS bind 153868 reply GetAddress 1
+OBS bind 213546 bus 1
+OBS bind 214581 send org.a11y.atspi.Registry /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 245023 reply GetChildren 1
+OBS bind 245266 registered 1
+OBS bind 245846 send org.freedesktop.DBus /org/freedesktop/DBus GetConnectionUnixProcessID 1500
+OBS bind 255383 reply GetConnectionUnixProcessID 1
+OBS bind 255617 owner :1.1 match=1
+OBS bind 255789 located 1
+OBS bind 259899 register Object
+OBS bind 261008 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 281236 reply RegisterEvent 1
+OBS bind 281435 register Window
+OBS bind 281581 send org.a11y.atspi.Registry /org/a11y/atspi/registry RegisterEvent 1500
+OBS bind 292784 reply RegisterEvent 1
+OBS bind 293005 send :1.1 /org/a11y/atspi/accessible/root GetChildren 1500
+OBS bind 431983 reply GetChildren 1
+OBS bind 432484 async /org/a11y/atspi/accessible/2 GetRole 1500
+OBS bind 433337 async /org/a11y/atspi/accessible/2 GetState 1500
+OBS bind 433900 async /org/a11y/atspi/accessible/2 Get 1500
+OBS bind 437937 received GetRole 1
+OBS bind 441787 received GetState 1
+OBS bind 443398 received Get 1
+OBS bind 443778 candidate /org/a11y/atspi/accessible/2 role=23 active=1 visible=1 showing=1 title=1
+OBS bind 444020 after_top 1
+OBS bind 521407 x_target 1
+OBS bind 521768 send :1.1 /org/a11y/atspi/accessible/root Get 1500
+OBS bind 650080 reply Get 1
+OBS bind 650388 gecko 1
+OBS event StateChanged other
+OBS event StateChanged other
+OBS event StateChanged other
+OBS budget limit=1000 left=999 raw=1 checked=1 open_ms=652 first=1 end_ms=667
+OBS scope End False 85 71 68 65 84 83 82 2
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/65 detail=accessible-name gen=81->82 tree=0 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS approved End 82
+OBS scope End True 85 71 68 65 84 83 82 2
+OBS probe 82 0 1
+OBS probe 82 0 0
+OBS final key=End approved=1 read=1 gen=82->82
+OBS dispatch 83 1
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event ChildrenChanged other
+OBS event TextChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/89 detail=accessible-parent gen=103->104 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/90 detail=accessible-parent gen=104->105 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/91 detail=accessible-parent gen=105->106 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/92 detail=accessible-parent gen=106->107 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/93 detail=accessible-parent gen=107->108 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/94 detail=accessible-parent gen=108->109 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/95 detail=accessible-parent gen=109->110 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/96 detail=accessible-parent gen=110->111 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/97 detail=accessible-parent gen=111->112 tree=82 chain=0 sealed=1 sent=1 outside=0
+OBS event PropertyChange other
+OBS event TextChanged target
+OBS event TextChanged target
+OBS event TextCaretMoved target
+OBS probe 115 1 1
+OBS probe 115 1 1
+OBS scope x False 85 71 68 65 84 83 82 2
+OBS approved x 115
+OBS scope x True 85 71 68 65 84 83 82 2
+OBS probe 115 0 1
+OBS event ChildrenChanged other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/98 detail=accessible-parent gen=116->117 tree=115 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS property sender=:1.1 bound=:1.1 path=/org/a11y/atspi/accessible/99 detail=accessible-parent gen=117->118 tree=115 chain=0 sealed=0 sent=0 outside=0
+OBS event PropertyChange other
+OBS probe 118 0 -3
+OBS stop phase=post issued=115 latest=115 result=-3
+OBS proof mako:9537 6baae6bdefd1133fd681477db8554d1634b10cd09db1252ddc08a92f7faab56e

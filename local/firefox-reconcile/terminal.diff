@@ -1,0 +1,72 @@
+--- a/local/desktop-matrix/tasks.py
++++ b/local/desktop-matrix/tasks.py
+@@ -200,7 +200,21 @@
+         post = client.condition("focused-textbox", "Reference", after)
+     require(pre != post, "already satisfied postcondition")
+     command = client.step(driver.generation, 6, pre, post, value=key)
+-    h.receipt(driver.worker.run(command, budget=20000))
++    worker = driver.worker
++    trace = Path.home() / "observe"
++    def dispatched():
++        return len(re.findall(r"^OBS dispatch [0-9]+ 1$", trace.read_text(), re.M))
++    count = dispatched()
++    worker.start(client.RUN, client.words(1) + command, budget=20000)
++    if key == os.environ["DROP"]:
++        # A one-step RUN has a fixed header and no data. Do not decode
++        # the receipt when the independent trace confirms dispatch.
++        worker.proc.stdout.peek(36)
++        if dispatched() == count+1:
++            worker.proc.stdout.read(36)
++            print("OBS dropped", key, file=sys.stderr, flush=True)
++            raise RuntimeError("RUN unknown, cause unknown, verified 0")
++    h.receipt(worker.receive())
+
+
+ def act(row, driver, key, value, goal, browser, audit):
+@@ -251,6 +265,9 @@
+     seed = row["seed"]
+     before = "A"+seed
+     scope = Scope(pid) if driver.worker else None
++    import observe
++    gate = observe.Gate(driver.worker.proc.stdin.close)
++    row["attempts"] = gate.calls
+     previous = ["first", "intact", "closed"]
+     for key, value, goal, modal in [("End", "Z"+seed, before, "closed"), *web.actions(before)]:
+         if scope:
+@@ -258,7 +275,26 @@
+         def audit():
+             require(inspect(grab()) == previous and active(pid) == title, "focus changed")
+         if scope:
+-            fresh(row, driver, key, value, goal, audit, scope)
++            if key == "End":
++                def allowed():
++                    return os.environ.get("READ_PAGE") == seed and (
++                        key != "Enter" or os.environ.get("READ_REVIEW") == seed)
++                reader = None
++                if allowed():
++                    try:
++                        reader = observe.Observer(sys.modules[__name__], scope, title, seed, False)
++                    except Exception as err:
++                        row["pin_error"] = type(err).__name__
++            try:
++                gate.run(fresh, key, row, driver, key, value, goal, audit, scope)
++            except RuntimeError as exc:
++                if str(exc).startswith("RUN unknown,"):
++                    row["unknown"] = key
++                    row["closed"] = driver.worker.proc.stdin.closed
++                    if reader and key in ("x", "Enter"):
++                        reader.modal = key == "Enter"
++                        row["observation"] = observe.reconcile(gate, key, seed, allowed, reader.read)
++                raise
+         else:
+             act(row, driver, key, value, goal, True, audit)
+         previous = ["initial" if key == "End" else "edited", "intact", modal]
+@@ -395,7 +431,7 @@
+     from gi.repository import Atspi
+     from PIL import ImageGrab
+     import holdout as h
+-    import smoke
++    smoke = None
+     import client
+     from suite import require, sample, stop
+     from holdout import measured

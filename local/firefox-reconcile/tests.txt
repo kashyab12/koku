@@ -1,0 +1,40 @@
+x ok expected further sends 0
+x wrong conflicting further sends 0
+x denied insufficient further sends 0
+x revoke insufficient further sends 0
+x late insufficient further sends 0
+x extra insufficient further sends 0
+x duplicate insufficient further sends 0
+x owner insufficient further sends 0
+x document insufficient further sends 0
+x window insufficient further sends 0
+x retired insufficient further sends 0
+x stale insufficient further sends 0
+x partial insufficient further sends 0
+x old insufficient further sends 0
+x error insufficient further sends 0
+x change insufficient further sends 0
+x decoy insufficient further sends 0
+x replace insufficient further sends 0
+Enter ok expected further sends 0
+Enter wrong conflicting further sends 0
+Enter denied insufficient further sends 0
+Enter revoke insufficient further sends 0
+Enter late insufficient further sends 0
+Enter extra insufficient further sends 0
+Enter duplicate insufficient further sends 0
+Enter owner insufficient further sends 0
+Enter document insufficient further sends 0
+Enter window insufficient further sends 0
+Enter retired insufficient further sends 0
+Enter stale insufficient further sends 0
+Enter partial insufficient further sends 0
+Enter old insufficient further sends 0
+Enter error insufficient further sends 0
+Enter change insufficient further sends 0
+Enter decoy insufficient further sends 0
+Enter dialog insufficient further sends 0
+Enter competing insufficient further sends 0
+active not sealed
+close error not sealed
+other key not sealed
