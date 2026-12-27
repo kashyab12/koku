@@ -1,0 +1,15 @@
+AT-SPI {'toolkit': 'gtk', 'window-type': 'dialog'} ['Accessible', 'Collection', 'Component']
+X11 ['WM_CLASS', 'WM_CLIENT_LEADER', 'WM_CLIENT_MACHINE', 'WM_HINTS', 'WM_ICON_NAME', 'WM_LOCALE_NAME', 'WM_NAME', 'WM_NORMAL_HINTS', 'WM_PROTOCOLS', 'XdndAware', '_GTK_THEME_VARIANT', '_NET_WM_ICON', '_NET_WM_ICON_NAME', '_NET_WM_NAME', '_NET_WM_OPAQUE_REGION', '_NET_WM_PID', '_NET_WM_SYNC_REQUEST_COUNTER', '_NET_WM_USER_TIME_WINDOW', '_NET_WM_WINDOW_TYPE']
+PASS 1 XIDs, 1 paths, one verified process, exact unsupported, no tree
+AT-SPI {'toolkit': 'gtk', 'window-type': 'normal'} ['Accessible', 'Collection', 'Component']
+X11 ['WM_CLASS', 'WM_CLIENT_LEADER', 'WM_CLIENT_MACHINE', 'WM_HINTS', 'WM_ICON_NAME', 'WM_LOCALE_NAME', 'WM_NAME', 'WM_NORMAL_HINTS', 'WM_PROTOCOLS', 'XdndAware', '_GTK_THEME_VARIANT', '_NET_WM_ICON_NAME', '_NET_WM_NAME', '_NET_WM_OPAQUE_REGION', '_NET_WM_PID', '_NET_WM_SYNC_REQUEST_COUNTER', '_NET_WM_USER_TIME_WINDOW', '_NET_WM_WINDOW_TYPE']
+PASS 2 XIDs, 2 paths, one verified process, exact unsupported, no tree
+PASS independent subscriber saw delete and restore before final read
+GAP cooperating fixture returned a tree after transient marker removal
+PASS swapped ATK names, missing/wrong mapping, general adapter: no tree, clicks=0
+PASS lifetime deleted during Add lookup 3, reads=4, stale, clicks=0
+PASS post-dispatch lifetime loss, unknown, clicks=1
+PASS MD_LINUX_DELTA=1 refused in worker and direct ABI, no tree, clicks=0
+PASS Linux general adapter v1 bind and tree
+PASS cooperating GTK press, verified=1, clicks=1
+PASS process birth, wrong XID, lifetime loss/restoration, same PID/title replacement
