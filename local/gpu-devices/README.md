@@ -24,12 +24,12 @@ trusts the installed Vulkan implementation and cannot attest physical
 hardware against spoofing. The check uses resident and advance directly,
 without CPU fallback. It verifies 48 maps against a byte oracle, including
 alpha, odd edges, sparse, dense and identical frames, plus a short map and
-a guard word. The generated probes depend on the source at 7f13555.
+a guard word. The generated probes depend on the source at ac4e052.
 Review insertion points when updating that source.
 
 ## Optional AMD router pilot
 
-Requires the capture-router changes to graphics and local/windows-stream.
+Requires the capture router included in ac4e052.
 Use x64 Visual Studio 2022 Build Tools and Windows SDK with C++/WinRT.
 In PowerShell from the driver root, with BUILD set to a fresh external path:
 
@@ -60,6 +60,9 @@ define const uint32_t tiles_spv[] and surface_spv[] from @webgpu/glslang
 surface.comp respectively. The default SDK shader build was untested.
 
 ## Windows pilot on 2026-12-27
+
+The pilot used 7f13555 with the capture-router changes. Every driver source,
+header, shader and fixture used in the build matched ac4e052 byte for byte.
 
 [Raw output](windows.txt) from one shared Windows host with Radeon RX 9070 XT.
 NVIDIA and Intel skipped after enumeration. Neither positive path was tested.
