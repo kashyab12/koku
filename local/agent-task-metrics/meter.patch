@@ -1,0 +1,42 @@
+--- original
++++ instrumented
+@@ -116 +116 @@
+-    model = subprocess.Popen([sys.executable, "local/task-startup/policy.py"],
++    model = subprocess.Popen([sys.executable, "local/agent-task-metrics/policy_meter.py", mode],
+@@ -128,5 +128,5 @@
+-    key, elapsed = model.stdout.readline().split()
+-    duration = monotonic_ns() - start
+-    trace["infer"] = int(elapsed) // 1000
+-    trace["ipc"] = (duration - int(elapsed)) // 1000
+-    return key.decode()
++    key, stats = json.loads(model.stdout.readline())
++    duration = (monotonic_ns() - start) // 1000
++    trace.update(stats)
++    trace["ipc"] = duration - sum(stats.get(k, 0) for k in ("plan", "tokenize", "inference"))
++    return key
+@@ -134,0 +135,16 @@
++def preflight(app, win, expected, title):
++    require(app.poll() is None, "editor exited")
++    current = h.unique(h.windows(app.pid), "window")
++    require(current == win and current.get_name() == title, "wrong active tab")
++    require(current.get_state_set().contains(Atspi.StateType.ACTIVE), "inactive editor")
++    require(h.content(current) == expected.rstrip("\n"), "observation")
++
++
++def peaks(groups):
++    for name, processes in groups.items():
++        for proc in processes:
++            status = Path(f"/proc/{proc.pid}/status").read_text()
++            peak = int(re.search(r"VmHWM:\s+(\d+)", status)[1])
++            row["peaks_kib"].setdefault(name, []).append(peak)
++
++
+@@ -205,0 +222 @@
++                timed(trace, "fresh", preflight, app, win, expected, title)
+@@ -220,0 +238 @@
++    peaks(groups)
+@@ -229,0 +248 @@
++row["peaks_kib"] = {}
+@@ -251,0 +271,2 @@
++row["peak_kib"] = max(resource.getrusage(who).ru_maxrss
++                      for who in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN))

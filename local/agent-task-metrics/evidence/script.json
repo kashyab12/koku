@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "kind": "real",
+  "scope": "end_to_end",
+  "tasks": [
+    "pluma-script"
+  ],
+  "sessions": [
+    {
+      "id": "script",
+      "pairs": 6,
+      "first": "cua"
+    }
+  ],
+  "source": "raw.jsonl sha256 571f8acd82bb3e210647f6f212f152c1e5ef48437190db7c996419863b52d7c1",
+  "revision": "7f13555fe3006fa262dc2f18aa00b325d2fc559c MD_LINUX_DELTA=1",
+  "fixture": "Debian arm64 Pluma, fresh Xvfb and home",
+  "method": "session.sh checks Linux arm64 CUA archive and version; independent buffer, disk and reopen audits",
+  "cua_version": "0.86.1-nightly.20261225.51723782266",
+  "pin_verified": true,
+  "cua_sha256": "b1250a39e215b1cce2c0cfe7c6c310e8db33b91ada12e353d49ed12a97348790",
+  "rows_sha256": "321bd601b9f77607790333672493bab8bc682c22dc0301aff14057569b6f9fdf",
+  "controls": "absent",
+  "load": "shared",
+  "independent": true,
+  "equivalent": true,
+  "units": {
+    "wall_ms": "setup through teardown",
+    "startup_ms": "setup through first app launch",
+    "cpu_ms": "runner plus reaped children",
+    "peak_bytes": "largest single process maxrss",
+    "bytes": "driver pipe traffic after MCP initialization"
+  }
+}
