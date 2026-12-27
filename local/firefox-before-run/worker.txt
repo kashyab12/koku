@@ -1,0 +1,8 @@
+PROBE raw=-3 start=118 status=-3 latest=118 waits=1 probes=1 sends=0
+PROBE raw=1 start=115 status=-3 latest=118 waits=2 probes=1 sends=0
+PROBE raw=-3 start=115 status=-3 latest=115 waits=1 probes=1 sends=0
+PROBE raw=1 start=115 status=-5 latest=115 waits=0 probes=0 sends=0
+PROBE raw=1 start=115 status=-5 latest=115 waits=0 probes=0 sends=0
+RUN pre stale and authority revoked sent zero. Unknown sent once and blocked.
+OBS stop phase=pre issued=115 latest=115 result=-3
+OBS stop phase=authority issued=115 latest=115 result=-1
