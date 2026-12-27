@@ -2,6 +2,8 @@
 
 Start with the [cross-platform scorecard](scorecard/SCORE.md) and its [measurement rules](scorecard/). It separates incomplete workflows, small pilots and repeated comparisons.
 
+The [Windows stream experiment](windows-stream/README.md) compares CPU and Vulkan processing on a cooperating renderer before presentation. Windows Graphics Capture did not provide a usable frame on the private desktop.
+
 The [macOS incremental probe study](mac-delta/README.md) measures repeated checks of one field. The opt-in reader can miss silent sibling changes until refresh. Keep it disabled for action workflows.
 
 The [macOS package checks](trust/) verify the worker and adapter against a pinned manifest before launch. They use a local test package and a private staging directory.

@@ -1,0 +1,26 @@
+window_faults
+present=087a0001
+WGC item=0x0
+WGC open=0
+PASS late cancellation, fallback continuity and destruction
+window_stream
+present=087a0001
+WGC item=0x0
+WGC open=0
+round=0 crop=0 accel=0 gpu=0 p50=5230.00 p95=6004.20
+round=0 crop=1 accel=0 gpu=0 p50=309.60 p95=422.20
+round=0 crop=0 accel=1 gpu=100 p50=815.70 p95=1044.30
+round=0 crop=1 accel=1 gpu=100 p50=431.40 p95=583.30
+round=1 crop=1 accel=1 gpu=100 p50=411.10 p95=536.20
+round=1 crop=0 accel=1 gpu=100 p50=817.70 p95=1182.90
+round=1 crop=1 accel=0 gpu=0 p50=299.60 p95=422.40
+round=1 crop=0 accel=0 gpu=0 p50=5206.10 p95=5619.40
+round=2 crop=0 accel=0 gpu=0 p50=5232.10 p95=5583.80
+round=2 crop=1 accel=0 gpu=0 p50=307.90 p95=408.50
+round=2 crop=0 accel=1 gpu=100 p50=876.30 p95=1437.40
+round=2 crop=1 accel=1 gpu=100 p50=419.10 p95=536.50
+round=3 crop=1 accel=1 gpu=100 p50=415.30 p95=563.10
+round=3 crop=0 accel=1 gpu=100 p50=836.60 p95=1018.70
+round=3 crop=1 accel=0 gpu=0 p50=320.90 p95=387.00
+round=3 crop=0 accel=0 gpu=0 p50=5283.20 p95=5747.30
+PASS
