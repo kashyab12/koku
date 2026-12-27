@@ -118,3 +118,36 @@ a failed postcondition. The precise AT-SPI event or object responsible
 was not isolated. A useful next diagnostic is to trace focused-textbox
 resolution across the initial modal focus transfer in platform/linux/driver.c
 and compare it with the generation checks in the worker.
+
+## In-page focus follow-up, 2026-12-26
+
+The original results above remain in results.jsonl. Four additional
+instrumented Mako trials on edc7d08 with the staged Writer changes are
+in focus-pilots.jsonl. All four stopped at Enter. The first Chromium
+trace reached a visible modal dialog directly under the web document
+and refused it in walk. The first Electron trial returned unknown.
+Two further Electron traces showed UnknownObject replies for disappearing
+children during a change from generation 7 to 11. All four postmortems
+showed the edited order, intact decoy and focused memo. No action was
+replayed.
+
+The [Linux driver](../../platform/linux/README.md#in-page-web-dialogs)
+now scopes observations to the embedded dialog and rechecks its focused
+editor before key dispatch. This does not add a browser interface or
+change the page, worker, actions, timing budgets or pixel oracle.
+
+The uninstrumented paired run in focus-results.jsonl passed all eight
+trials. Each arm completed both seeds in each app, including all 16
+key actions with the expected pixels. Mako found the expected textbox
+value on 16/16 reads. CUA's entry matcher found it on 0/16. The same
+limitations on known actions and emulator timing apply.
+
+| App | Driver | Workflow ms, 4172 | Workflow ms, 8236 |
+|---|---|---:|---:|
+| Chromium | CUA | 10257 | 12236 |
+| Chromium | Mako | 8620 | 8639 |
+| Electron | CUA | 5277 | 5963 |
+| Electron | Mako | 7461 | 8821 |
+
+Check only the complete paired run with
+`python3 -B local/chromium-matrix/check.py < local/chromium-matrix/focus-results.jsonl`.
