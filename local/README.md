@@ -21,6 +21,8 @@ The [Mac study](mac-verified-cost/) verifies four values from one fresh tree. Al
 
 The [chooser follow-up](chooser-cost/) reduced median driver CPU from 200 to 60 ms by waiting for layout changes after a stale plan. One-cycle median elapsed time rose from 427 to 441 ms and p95 rose from 511 to 709 ms. CUA used 30 ms of driver CPU and took 157 ms at the median. Each arm completed 12/12 single cycles. In a separate two-cycle test both Mako variants completed 12/12 and CUA completed 10/12. Keep the scheduling change opt-in for this fixture.
 
+The [GTK window graph](gtk-graph/) reduced asynchronous requests per Cancel lookup from 427 to 36. In the same pilot, chooser median time fell from 433 to 415 ms against CUA's 157 ms. Editor p95 rose from 265 to 396 ms. Keep this opt-in for trusted applications. The worker and direct fixture adapter reject graph and delta modes for window-only grants because the provider can return metadata about other windows.
+
 The [editor task study](editor-task-cost/) measured two edits with scripted decisions and independent disk and reopen checks. Waiting for two change bursts before a fresh Pluma read raised completion from 12/24 to 24/24. CUA also completed 24/24 and had a lower median of 1.360 s against 1.811 s. On FeatherPad the client completed 24/24 while CUA refused foreground input on every run. There is no paired FeatherPad speed comparison.
 
 The [Windows study](win-action-cost/) combines two initial textbox predicates in one fresh observation. Full worker medians improved 13–20% over the previous delta build. Only adapter timings are comparable with CUA. One default WPF worker session lost its log, leaving 12 planned steps unknown. Both patches remain experimental.
