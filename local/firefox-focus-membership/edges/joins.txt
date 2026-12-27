@@ -1,0 +1,16 @@
+mako:6372 workflow
+G 31 2 send 0 117 120 -3 final.guard 0 guard.generation
+A 62/web/T3G30/role79/focused,target,issued,verified
+B 62/web/T3G31/role79/focused,target,issued,verified,validating
+E 49 G 31 111 validating add/system 1 0 55/outside-web/T3G31/role39/issued,verified,validating 88/unseen/T0G0/role0/
+mako:9825 workflow
+G 30 2 pre 1 117 118 -3 final.guard 0 guard.generation
+A 62/web/T4G0/role79/focused,target,issued,verified
+B 62/web/T4G30/role79/focused,target,issued,verified,validating
+E 49 G 30 111 validating add/system 1 0 55/outside-web/T4G30/role39/issued,verified,validating 88/unseen/T0G0/role0/
+mako:4169 workflow
+G 48 3 verify 2 132 133 -3 final 0 confirm.count
+A 90/web/T4G46/role16/modal,verified 93/web/T4G46/role79/focused,verified
+B 90/web/T4G48/role16/modal,verified,validating 93/web/T4G48/role79/focused,verified,validating 95/unseen/T0G0/role0/
+E 54 G 46 100 generation add/system 0 0 58/document/T4G44/role95/doc,issued 90/unseen/T0G0/role0/
+Counter({'add/system': 33, 'remove': 30})

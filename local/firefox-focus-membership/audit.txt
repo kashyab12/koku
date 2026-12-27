@@ -1,0 +1,166 @@
+screens 20 distinct slips 6
+launch 6 / 6
+bind 5 / 6
+End 5 / 5
+x 3 / 5
+Enter 2 / 3
+y 2 / 2
+Escape 2 / 2
+final 2 / 6
+exit decoy Counter({'intact': 6})
+paths 0 sets 0 changes 0 Counter()
+6238 bind timeout audits 0 events 0 first action failure None
+paths 87 sets 12 changes 19 Counter({'same': 6})
+G 32 guard.generation same lost [] gained []
+A 62/web/T4G0/role79/focused,target,issued,verified
+B 62/web/T4G32/role79/focused,target,issued,verified,validating
+E 5 G 21 remove 0 0 67/web/T3G0/role31/ - 68/web/T3G0/role32/ -
+E 6 G 21 remove 0 0 67/web/T3G0/role31/ - 69/web/T3G0/role32/ -
+E 7 G 21 remove 0 0 67/web/T3G0/role31/ - 70/web/T3G0/role32/ -
+E 8 G 21 remove 0 0 67/web/T3G0/role31/ - 71/web/T3G0/role32/ -
+E 9 G 21 remove 0 0 67/web/T3G0/role31/ - 72/web/T3G0/role32/ -
+E 10 G 21 remove 0 0 67/web/T3G0/role31/ - 73/web/T3G0/role32/ -
+E 11 G 21 remove 0 0 67/web/T3G0/role31/ - 74/web/T3G0/role32/ -
+E 12 G 21 remove 0 0 67/web/T3G0/role31/ - 75/web/T3G0/role32/ -
+E 13 G 21 remove 0 0 67/web/T3G0/role31/ - 76/web/T3G0/role32/ -
+E 15 G 21 unknown 0 0 67/web/T3G0/role31/ - 78/unseen/T0G0/role0/ -
+E 16 G 21 unknown 1 0 67/web/T3G0/role31/ - 79/unseen/T0G0/role0/ -
+E 17 G 21 unknown 2 0 67/web/T3G0/role31/ - 80/unseen/T0G0/role0/ -
+E 18 G 21 unknown 3 0 67/web/T3G0/role31/ - 81/unseen/T0G0/role0/ -
+E 19 G 21 unknown 4 0 67/web/T3G0/role31/ - 82/unseen/T0G0/role0/ -
+E 20 G 21 unknown 5 0 67/web/T3G0/role31/ - 83/unseen/T0G0/role0/ -
+E 21 G 21 unknown 6 0 67/web/T3G0/role31/ - 84/unseen/T0G0/role0/ -
+E 22 G 21 unknown 7 0 67/web/T3G0/role31/ - 85/unseen/T0G0/role0/ -
+E 23 G 21 unknown 8 0 67/web/T3G0/role31/ - 86/unseen/T0G0/role0/ -
+E 46 G 32 unknown 1 0 55/outside-web/T4G32/role39/issued,verified,validating - 87/unseen/T0G0/role0/ -
+events in failed call Counter({('PropertyChange', '000', 'generation'): 2, ('other', '000', '-'): 2, ('ChildrenChanged', '111', 'validating'): 1})
+9581 RUN stale, cause none, verified 0 audits 1 events 50 first action failure ['32', '2', 'pre', '1', '115', '118', '-3', 'final.guard', '0', 'guard.generation']
+OBS stop phase=pre issued=115 latest=115 result=-3
+paths 87 sets 14 changes 19 Counter({'same': 7})
+G 29 guard.generation incomplete lost [] gained []
+E 5 G 16 remove 0 0 67/web/T2G0/role31/ - 68/web/T2G0/role32/ -
+E 6 G 16 remove 0 0 67/web/T2G0/role31/ - 69/web/T2G0/role32/ -
+E 7 G 16 remove 0 0 67/web/T2G0/role31/ - 70/web/T2G0/role32/ -
+E 8 G 16 remove 0 0 67/web/T2G0/role31/ - 71/web/T2G0/role32/ -
+E 9 G 16 remove 0 0 67/web/T2G0/role31/ - 72/web/T2G0/role32/ -
+E 10 G 16 remove 0 0 67/web/T2G0/role31/ - 73/web/T2G0/role32/ -
+E 11 G 16 remove 0 0 67/web/T2G0/role31/ - 74/web/T2G0/role32/ -
+E 12 G 16 remove 0 0 67/web/T2G0/role31/ - 75/web/T2G0/role32/ -
+E 13 G 16 remove 0 0 67/web/T2G0/role31/ - 76/web/T2G0/role32/ -
+E 15 G 16 unknown 0 0 67/web/T2G0/role31/ - 78/unseen/T0G0/role0/ -
+E 16 G 16 unknown 1 0 67/web/T2G0/role31/ - 79/unseen/T0G0/role0/ -
+E 17 G 16 unknown 2 0 67/web/T2G0/role31/ - 80/unseen/T0G0/role0/ -
+E 18 G 16 unknown 3 0 67/web/T2G0/role31/ - 81/unseen/T0G0/role0/ -
+E 19 G 16 unknown 4 0 67/web/T2G0/role31/ - 82/unseen/T0G0/role0/ -
+E 20 G 16 unknown 5 0 67/web/T2G0/role31/ - 83/unseen/T0G0/role0/ -
+E 21 G 16 unknown 6 0 67/web/T2G0/role31/ - 84/unseen/T0G0/role0/ -
+E 22 G 16 unknown 7 0 67/web/T2G0/role31/ - 85/unseen/T0G0/role0/ -
+E 23 G 16 unknown 8 0 67/web/T2G0/role31/ - 86/unseen/T0G0/role0/ -
+E 46 G 29 unknown 1 0 55/outside-web/T3G28/role39/issued,verified - 87/unseen/T0G0/role0/ -
+events in failed call Counter({('ChildrenChanged', '110', 'generation'): 1})
+7413 RUN stale, cause none, verified 0 audits 1 events 46 first action failure ['29', '2', 'send', '0', '115', '116', '-3', 'begin', '0', 'guard.generation']
+OBS stop phase=send issued=115 latest=115 result=-3
+paths 91 sets 31 changes 24 Counter({'same': 15, 'incomplete': 1})
+G 53 focus.ambiguous incomplete lost [] gained []
+A 88/web/T4G51/role16/modal,verified 89/web/T4G51/role79/focused,verified 91/unseen/T0G0/role0/
+E 1 G 1 unknown 2 0 1/unseen/T0G0/role0/ - 2/unseen/T0G0/role0/ -
+E 8 G 13 remove 0 0 67/web/T1G0/role31/ - 68/web/T1G0/role32/ -
+E 9 G 13 remove 0 0 67/web/T1G0/role31/ - 69/web/T1G0/role32/ -
+E 10 G 13 remove 0 0 67/web/T1G0/role31/ - 70/web/T1G0/role32/ -
+E 11 G 13 remove 0 0 67/web/T1G0/role31/ - 71/web/T1G0/role32/ -
+E 12 G 13 remove 0 0 67/web/T1G0/role31/ - 72/web/T1G0/role32/ -
+E 13 G 13 remove 0 0 67/web/T1G0/role31/ - 73/web/T1G0/role32/ -
+E 14 G 13 remove 0 0 67/web/T1G0/role31/ - 74/web/T1G0/role32/ -
+E 15 G 13 remove 0 0 67/web/T1G0/role31/ - 75/web/T1G0/role32/ -
+E 16 G 13 remove 0 0 67/web/T1G0/role31/ - 76/web/T1G0/role32/ -
+E 18 G 13 unknown 0 0 67/web/T1G0/role31/ - 78/unseen/T0G0/role0/ -
+E 19 G 13 unknown 1 0 67/web/T1G0/role31/ - 79/unseen/T0G0/role0/ -
+E 20 G 13 unknown 2 0 67/web/T1G0/role31/ - 80/unseen/T0G0/role0/ -
+E 21 G 13 unknown 3 0 67/web/T1G0/role31/ - 81/unseen/T0G0/role0/ -
+E 22 G 13 unknown 4 0 67/web/T1G0/role31/ - 82/unseen/T0G0/role0/ -
+E 23 G 13 unknown 5 0 67/web/T1G0/role31/ - 83/unseen/T0G0/role0/ -
+E 24 G 13 unknown 6 0 67/web/T1G0/role31/ - 84/unseen/T0G0/role0/ -
+E 25 G 13 unknown 7 0 67/web/T1G0/role31/ - 85/unseen/T0G0/role0/ -
+E 26 G 13 unknown 8 0 67/web/T1G0/role31/ - 86/unseen/T0G0/role0/ -
+E 51 G 37 unknown 1 0 55/outside-web/T3G0/role39/issued,verified - 87/unseen/T0G0/role0/ -
+E 66 G 49 remove 0 0 58/document/T4G47/role95/doc,issued - 59/web/T4G0/role83/ -
+E 68 G 49 remove 0 0 58/document/T4G47/role95/doc,issued - 60/web/T4G47/role87/issued -
+E 72 G 49 remove 0 0 58/document/T4G47/role95/doc,issued - 66/web/T4G0/role110/ -
+E 74 G 49 unknown 0 0 58/document/T4G47/role95/doc,issued - 88/unseen/T0G0/role0/ AB
+events in failed call Counter()
+2864 RUN unknown, cause refused, verified 0 audits 2 events 91 first action failure ['53', '3', 'verify', '3', '135', '135', '-1', 'search', '0', 'focus.ambiguous']
+OBS discarded Enter 117 120 approved True
+paths 105 sets 50 changes 34 Counter({'same': 25})
+E 1 G 0 unknown 2 0 1/unseen/T0G0/role0/ - 2/unseen/T0G0/role0/ -
+E 8 G 24 remove 0 0 67/web/T4G0/role31/ - 68/web/T4G0/role32/ -
+E 9 G 24 remove 0 0 67/web/T4G0/role31/ - 69/web/T4G0/role32/ -
+E 10 G 24 remove 0 0 67/web/T4G0/role31/ - 70/web/T4G0/role32/ -
+E 11 G 24 remove 0 0 67/web/T4G0/role31/ - 71/web/T4G0/role32/ -
+E 12 G 24 remove 0 0 67/web/T4G0/role31/ - 72/web/T4G0/role32/ -
+E 13 G 24 remove 0 0 67/web/T4G0/role31/ - 73/web/T4G0/role32/ -
+E 14 G 24 remove 0 0 67/web/T4G0/role31/ - 74/web/T4G0/role32/ -
+E 15 G 24 remove 0 0 67/web/T4G0/role31/ - 75/web/T4G0/role32/ -
+E 16 G 24 remove 0 0 67/web/T4G0/role31/ - 76/web/T4G0/role32/ -
+E 18 G 24 unknown 0 0 67/web/T4G0/role31/ - 78/unseen/T0G0/role0/ -
+E 19 G 24 unknown 1 0 67/web/T4G0/role31/ - 79/unseen/T0G0/role0/ -
+E 20 G 24 unknown 2 0 67/web/T4G0/role31/ - 80/unseen/T0G0/role0/ -
+E 21 G 24 unknown 3 0 67/web/T4G0/role31/ - 81/unseen/T0G0/role0/ -
+E 22 G 24 unknown 4 0 67/web/T4G0/role31/ - 82/unseen/T0G0/role0/ -
+E 23 G 24 unknown 5 0 67/web/T4G0/role31/ - 83/unseen/T0G0/role0/ -
+E 24 G 24 unknown 6 0 67/web/T4G0/role31/ - 84/unseen/T0G0/role0/ -
+E 25 G 24 unknown 7 0 67/web/T4G0/role31/ - 85/unseen/T0G0/role0/ -
+E 26 G 24 unknown 8 0 67/web/T4G0/role31/ - 86/unseen/T0G0/role0/ -
+E 49 G 33 unknown 1 0 55/outside-web/T5G0/role39/issued,verified - 87/unseen/T0G0/role0/ -
+E 67 G 53 unknown 0 0 88/unseen/T0G0/role0/ - 89/unseen/T0G0/role0/ -
+E 69 G 54 unknown 0 0 88/unseen/T0G0/role0/ - 90/unseen/T0G0/role0/ -
+E 71 G 0 unknown 0 0 91/unseen/T0G0/role0/ - 92/unseen/T0G0/role0/ -
+E 73 G 0 unknown -1 0 93/unseen/T0G0/role0/ - 94/unseen/T0G0/role0/ -
+E 75 G 61 unknown -1 0 93/unseen/T0G0/role0/ - 94/unseen/T0G0/role0/ -
+E 77 G 61 unknown -1 0 93/unseen/T0G0/role0/ - 95/unseen/T0G0/role0/ -
+E 125 G 79 remove 0 0 58/document/T11G77/role95/doc,issued - 59/web/T11G0/role83/ -
+E 127 G 79 remove 0 0 58/document/T11G77/role95/doc,issued - 60/web/T11G77/role87/issued -
+E 131 G 79 remove 0 0 58/document/T11G77/role95/doc,issued - 66/web/T11G0/role110/ -
+E 133 G 79 unknown 0 0 58/document/T11G77/role95/doc,issued - 96/unseen/T0G0/role0/ AB
+E 163 G 109 unknown 0 0 58/document/T13G107/role95/doc,issued - 96/web/T13G107/role16/modal,dialog,issued -
+E 165 G 109 unknown 0 0 58/document/T13G107/role95/doc,issued - 101/unseen/T0G0/role0/ -
+E 166 G 109 unknown 1 0 58/document/T13G107/role95/doc,issued - 102/unseen/T0G0/role0/ -
+E 167 G 109 unknown 2 0 58/document/T13G107/role95/doc,issued - 103/unseen/T0G0/role0/ -
+5397 pass audits 5 events 206 first action failure None
+OBS discarded x 117 120 approved True
+OBS discarded Enter 137 182 approved True
+paths 105 sets 50 changes 32 Counter({'same': 25})
+E 1 G 2 unknown 2 0 1/unseen/T0G0/role0/ - 2/unseen/T0G0/role0/ -
+E 8 G 18 remove 0 0 67/web/T2G0/role31/ - 68/web/T2G0/role32/ -
+E 9 G 18 remove 0 0 67/web/T2G0/role31/ - 69/web/T2G0/role32/ -
+E 10 G 18 remove 0 0 67/web/T2G0/role31/ - 70/web/T2G0/role32/ -
+E 11 G 18 remove 0 0 67/web/T2G0/role31/ - 71/web/T2G0/role32/ -
+E 12 G 18 remove 0 0 67/web/T2G0/role31/ - 72/web/T2G0/role32/ -
+E 13 G 18 remove 0 0 67/web/T2G0/role31/ - 73/web/T2G0/role32/ -
+E 14 G 18 remove 0 0 67/web/T2G0/role31/ - 74/web/T2G0/role32/ -
+E 15 G 18 remove 0 0 67/web/T2G0/role31/ - 75/web/T2G0/role32/ -
+E 16 G 18 remove 0 0 67/web/T2G0/role31/ - 76/web/T2G0/role32/ -
+E 18 G 18 unknown 0 0 67/web/T2G0/role31/ - 78/unseen/T0G0/role0/ -
+E 19 G 18 unknown 1 0 67/web/T2G0/role31/ - 79/unseen/T0G0/role0/ -
+E 20 G 18 unknown 2 0 67/web/T2G0/role31/ - 80/unseen/T0G0/role0/ -
+E 21 G 18 unknown 3 0 67/web/T2G0/role31/ - 81/unseen/T0G0/role0/ -
+E 22 G 18 unknown 4 0 67/web/T2G0/role31/ - 82/unseen/T0G0/role0/ -
+E 23 G 18 unknown 5 0 67/web/T2G0/role31/ - 83/unseen/T0G0/role0/ -
+E 24 G 18 unknown 6 0 67/web/T2G0/role31/ - 84/unseen/T0G0/role0/ -
+E 25 G 18 unknown 7 0 67/web/T2G0/role31/ - 85/unseen/T0G0/role0/ -
+E 26 G 18 unknown 8 0 67/web/T2G0/role31/ - 86/unseen/T0G0/role0/ -
+E 52 G 0 unknown 1 0 55/outside-web/T3G35/role39/verified - 87/unseen/T0G0/role0/ -
+E 66 G 51 remove 0 0 58/document/T5G49/role95/doc,issued - 59/web/T5G0/role83/ -
+E 68 G 51 remove 0 0 58/document/T5G49/role95/doc,issued - 60/web/T5G49/role87/issued -
+E 72 G 51 remove 0 0 58/document/T5G49/role95/doc,issued - 66/web/T5G0/role110/ -
+E 74 G 51 unknown 0 0 58/document/T5G49/role95/doc,issued - 88/unseen/T0G0/role0/ AB
+E 134 G 0 unknown -1 0 91/unseen/T0G0/role0/ - 92/unseen/T0G0/role0/ -
+E 136 G 0 unknown 0 0 93/unseen/T0G0/role0/ - 94/unseen/T0G0/role0/ -
+E 138 G 0 unknown -1 0 95/unseen/T0G0/role0/ - 96/unseen/T0G0/role0/ -
+E 142 G 59 unknown -1 0 97/unseen/T0G0/role0/ - 98/unseen/T0G0/role0/ -
+E 159 G 92 unknown 0 0 58/document/T9G90/role95/doc,issued - 88/web/T9G90/role16/modal,dialog,issued -
+E 161 G 92 unknown 0 0 58/document/T9G90/role95/doc,issued - 101/unseen/T0G0/role0/ -
+E 162 G 92 unknown 1 0 58/document/T9G90/role95/doc,issued - 102/unseen/T0G0/role0/ -
+E 163 G 92 unknown 2 0 58/document/T9G90/role95/doc,issued - 103/unseen/T0G0/role0/ -
+8146 pass audits 5 events 202 first action failure None
+OBS discarded y 190 192 approved True
+Counter({'events': 595, 'wait': 241, 'verify': 31, 'pre': 17, 'negative': 16, 'send': 16, 'delivered': 15})

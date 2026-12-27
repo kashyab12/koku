@@ -14,6 +14,8 @@ A [separate six-profile diagnostic](firefox-guard-trace/report.md) recorded whic
 
 The [paired Firefox scheduling study](firefox-event-schedule/report.md) found no improvement. Serial and event-driven observation each completed 1/6 workflows. Four of the 12 sessions timed out during window identification before scheduling began. Only two pairs reached the scheduler in both runs, and each approach won one. Keep the scheduler disabled.
 
+The [Firefox focus membership study](firefox-focus-membership/report.md) tracked the objects returned by each query. In three failed Enter confirmations, the dialog and its focused field remained present and a third object appeared. The traces do not establish its role or state. All three actions remain unverified. The three fresh groups completed 2/6, 0/3 and 0/3 workflows with scheduling disabled.
+
 The [Firefox and VS Code matrix](desktop-matrix/) and [follow-up investigation](desktop-verification/) use offline guest sessions. In the three complete follow-up matrices, Mako verified 0/6 tasks in each application and CUA verified 6/6 in each. One additional container was lost and its outcomes are unknown. A separate Firefox trace completed once. Keep the verification experiments isolated. A visible edit alone cannot confirm which target received the action.
 
 Later studies kept the adapter changes in disposable builds.

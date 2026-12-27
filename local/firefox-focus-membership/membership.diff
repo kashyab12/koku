@@ -1,0 +1,190 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -69,7 +69,9 @@
+     return bad("confirm.encoding");
+ }
+
++static void flush_membership(void);
+ static void flush_log(void) {
++    flush_membership();
+     for (guint i = 0; i < logbook.n; ++i) {
+         Sample *a = &logbook.samples[i];
+         fprintf(stderr, "OBS G %u %u %s %u %lu %lu %d %s %u %s\n",
+@@ -632,6 +634,126 @@
+     gboolean matched, negative, sent, trace, lost;
+     enum { SAME_FIELD, OPEN_MODAL, CLOSE_MODAL } change;
+ } WebFocus;
++// Per worker. Paths stay in memory only, never serialize the lookup table.
++typedef struct {
++    guint id, bits, role, scope, tree, sample;
++    guint64 state;
++} Mark;
++typedef struct {
++    char path[128];
++    Mark last;
++} Slot;
++typedef struct {
++    guint seq, count;
++    char side;
++    Mark rows[3];
++} Search;
++typedef struct {
++    guint event;
++    int index, detail;
++    const char *op;
++    Mark source, child;
++} Change;
++static struct {
++    Slot slots[4096];
++    Search searches[512];
++    Change changes[4096];
++    guint paths, tree, n, m, dropped;
++} book;
++
++static Slot *lookup(const char *path) {
++    if (!path) return NULL;
++    if (strlen(path) < sizeof book.slots[0].path) {
++        guint hash = g_str_hash(path);
++        for (guint i = 0; i < G_N_ELEMENTS(book.slots); i++) {
++            Slot *slot = &book.slots[(hash+i) % G_N_ELEMENTS(book.slots)];
++            if (!slot->last.id) {
++                strcpy(slot->path, path);
++                slot->last.id = ++book.paths;
++            }
++            if (!strcmp(slot->path, path)) return slot;
++        }
++    }
++    ++book.dropped;
++    return NULL;
++}
++static void remember(const char *path, guint role, guint64 state, guint scope, guint sample) {
++    Slot *slot = lookup(path);
++    if (slot) slot->last = (Mark){slot->last.id, 0, role, scope, book.tree, sample, state};
++}
++static Mark mark(WebFocus *f, const char *path) {
++    Slot *slot = lookup(path);
++    if (!slot) return (Mark){0};
++    Mark m = slot->last;
++    m.bits = (!g_strcmp0(path, f->target)) |
++        (!g_strcmp0(path, f->document) << 1) | (!g_strcmp0(path, f->dialog) << 2) |
++        (!g_strcmp0(path, f->page) << 3) |
++        ((f->chain && g_strv_contains((const char *const *)f->chain, path)) << 4) |
++        ((f->verified && g_strv_contains((const char *const *)f->verified, path)) << 5) |
++        ((f->validating && g_strv_contains(f->validating, path)) << 6);
++    return m;
++}
++static void record_set(md_session *s, char side, GVariant *list) {
++    if (!list || !logbook.active) return;
++    if (book.n == G_N_ELEMENTS(book.searches)) {
++        ++book.dropped;
++        return;
++    }
++    Search *a = &book.searches[book.n++];
++    a->seq = logbook.n;
++    a->side = side;
++    gsize count = g_variant_n_children(list);
++    if (count > 3) ++book.dropped;
++    a->count = MIN(count, 3);
++    for (guint i = 0; i < a->count; ++i) {
++        const char *owner, *path;
++        g_variant_get_child(list, i, "(&s&o)", &owner, &path);
++        if (!strcmp(owner, s->owner)) a->rows[i] = mark(s->web, path);
++    }
++}
++static void record_change(md_session *s, const char *path, GVariant *params) {
++    Change *c = &book.changes[book.m++];
++    c->event = logbook.m;
++    c->source = mark(s->web, path);
++    c->op = "unknown";
++    if (!params || !g_variant_is_of_type(params, G_VARIANT_TYPE("(siiva{sv})"))) return;
++    const char *detail;
++    g_variant_get_child(params, 0, "&s", &detail);
++    if (!strcmp(detail, "add")) c->op = "add";
++    if (!strcmp(detail, "remove")) c->op = "remove";
++    g_variant_get_child(params, 1, "i", &c->index);
++    g_variant_get_child(params, 2, "i", &c->detail);
++    g_autoptr(GVariant) child = NULL;
++    g_variant_get_child(params, 3, "v", &child);
++    if (g_variant_is_of_type(child, G_VARIANT_TYPE("(so)"))) {
++        const char *owner, *item;
++        g_variant_get(child, "(&s&o)", &owner, &item);
++        if (!strcmp(owner, s->owner) && strcmp(item, "/org/a11y/atspi/null"))
++            c->child = mark(s->web, item);
++    }
++}
++static void print_mark(Mark m) {
++    fprintf(stderr, " %u:%u:%u:%u:%u:%u:%" G_GUINT64_FORMAT,
++            m.id, m.bits, m.scope, m.tree, m.sample, m.role, m.state);
++}
++static void flush_membership(void) {
++    for (guint i = 0; i < book.n; ++i) {
++        Search *a = &book.searches[i];
++        fprintf(stderr, "OBS M %u %c %u", a->seq, a->side, a->count);
++        for (guint j = 0; j < a->count; ++j) print_mark(a->rows[j]);
++        fputc('\n', stderr);
++    }
++    for (guint i = 0; i < book.m; ++i) {
++        Change *c = &book.changes[i];
++        fprintf(stderr, "OBS C %u %s %d %d", c->event, c->op, c->index, c->detail);
++        print_mark(c->source);
++        print_mark(c->child);
++        fputc('\n', stderr);
++    }
++    fprintf(stderr, "OBS MEnd %u %u %u %u\n", book.paths, book.n, book.m, book.dropped);
++    memset(&book, 0, sizeof book);
++}
++
+ static guint key_number(WebFocus *f) {
+     return MIN(5u, f->step + !f->sent);
+ }
+@@ -689,6 +811,8 @@
+         g_str_has_prefix(iface, SPI "Event.") || (s->edges && !strcmp(iface, SPI "Cache"))
+         ? "generation" : "-"};
+     logbook.current = e;
++    if (!strcmp(iface, SPI "Event.Object") && !strcmp(signal, "ChildrenChanged"))
++        record_change(s, path, params);
+ }
+
+ static gboolean retired(WebFocus *f, char **chain) {
+@@ -1474,6 +1598,8 @@
+         if (r != MD_OK)
+             return r;
+         gboolean repair = FALSE;
++        if (s->web && q->tree)
++            remember(path, id, state, id == ATSPI_ROLE_DOCUMENT_WEB ? 2 : web ? 3 : 1, 0);
+         if (s->graph) {
+             r = observe_vertex(s, q, depth, slot++, path, id, state, name, &repair);
+             if (r != MD_OK)
+@@ -1896,6 +2022,7 @@
+     if (!used)
+         return MD_REFUSED;
+     *used = 0;
++    if (s && s->web) ++book.tree;
+     // During a layout animation, each new allocation invalidates a full
+     // traversal. Skip that traversal on notification. A timeout only
+     // permits a fresh scan and never establishes a successful predicate.
+@@ -2098,6 +2225,7 @@
+     }
+     site("search", 0);
+     g_autoptr(GVariant) list = focus_set(s);
++    record_set(s, 'A', list);
+     if (FAIL("focus.reply", !list))
+         return failure(s);
+     guint count = g_variant_n_children(list);
+@@ -2195,6 +2323,8 @@
+         r = inspect(s, node, &id, &state, &actual);
+         if (r != MD_OK)
+             return r;
++        remember(node->path, id, state, !strcmp(node->path, f->document) ? 2 :
++                 document ? 1 : 3, logbook.n);
+         if (FAIL("hidden", !HAS(state, SHOWING)) ||
+             FAIL("invisible", !HAS(state, VISIBLE)) ||
+             FAIL("focus", !!HAS(state, FOCUSED) != (i == 0)) ||
+@@ -2258,6 +2388,7 @@
+         f->sealed = TRUE;
+     site("confirm", 0);
+     g_autoptr(GVariant) confirm = r == MD_OK ? focus_set(s) : NULL;
++    record_set(s, 'B', confirm);
+     if (r == MD_OK) {
+         site("x.validate", 0);
+         r = x_validate(s, TRUE);
