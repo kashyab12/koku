@@ -30,7 +30,7 @@ docker exec "$c" sh -ec '
 baseline=f803dcee07f77670885789136c55a82be4f05cb3
 git archive "$baseline" include/md_driver.h platform/linux | docker exec -i "$c" tar xf -
 docker exec "$c" sh -ec 'sh platform/linux/build.sh; mv platform/linux/libmd_linux.so before.so'
-COPYFILE_DISABLE=1 tar -cf - include/md_driver.h platform/linux/*.c platform/linux/internal.h \
+COPYFILE_DISABLE=1 tar -cf - include/md_driver.h include/md_exact.h platform/linux/*.c platform/linux/internal.h \
     platform/linux/build.sh platform/linux/run.sh engine/build.sh engine/worker.cpp \
     engine/bridge.c engine/bridge.h engine/client.py local/linux-cpp/fixture.c "$here/session.sh" \
     "$study/build.sh" "$study/bench.py" | docker exec -i "$c" tar xf -

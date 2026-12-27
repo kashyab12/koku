@@ -29,7 +29,7 @@ docker exec "$container" sh -ec '
 docker network disconnect bridge "$container"
 docker cp "$tmp/smoke.py" "$container:/work/"
 docker cp "$tmp/cua.gz" "$container:/work/"
-COPYFILE_DISABLE=1 tar -cf "$tmp/source.tar" include/md_driver.h platform/linux/driver.c \
+COPYFILE_DISABLE=1 tar -cf "$tmp/source.tar" include/md_driver.h include/md_exact.h platform/linux/driver.c \
     platform/linux/x11.c platform/linux/internal.h platform/linux/build.sh engine/build.sh \
     engine/bridge.c engine/bridge.h engine/worker.cpp engine/client.py local/conformance/suite.py \
     local/app-holdout/holdout.py "$here/Notes.java" "$here/office.py" "$here/session.sh"

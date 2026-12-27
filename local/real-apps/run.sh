@@ -25,7 +25,7 @@ docker exec "$container" sh -ec '
 ' >&2
 docker network disconnect bridge "$container"
 docker cp "$tmp/." "$container:/work/"
-COPYFILE_DISABLE=1 tar -cf "$tmp/source.tar" include/md_driver.h platform/linux/driver.c \
+COPYFILE_DISABLE=1 tar -cf "$tmp/source.tar" include/md_driver.h include/md_exact.h platform/linux/driver.c \
     platform/linux/x11.c platform/linux/internal.h platform/linux/build.sh engine/build.sh \
     engine/bridge.c engine/bridge.h engine/worker.cpp engine/client.py local/conformance/suite.py "$here/flows.py" "$here/paired.py" "$here/session.sh"
 docker exec -i "$container" tar xf - < "$tmp/source.tar"

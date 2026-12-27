@@ -32,7 +32,7 @@ docker network disconnect bridge "$container"
 docker cp "$tmp/." "$container:/work/"
 git show bbc4f63da9436ee5bcc4afcead56aa49c8d2fb52:platform/linux/driver.c > "$tmp/original.c"
 docker cp "$tmp/original.c" "$container:/work/"
-COPYFILE_DISABLE=1 tar cf "$tmp/src.tar" include/md_driver.h platform/linux/*.c platform/linux/internal.h \
+COPYFILE_DISABLE=1 tar cf "$tmp/src.tar" include/md_driver.h include/md_exact.h platform/linux/*.c platform/linux/internal.h \
     platform/linux/build.sh platform/linux/run.sh engine/build.sh engine/worker.cpp engine/bridge.c \
     engine/bridge.h engine/client.py experiments/linux-latest-benchmark/session.sh \
     local/linux-cpp/fixture.c local/linux-cpp/build.sh local/linux-cpp/bench.py \

@@ -26,7 +26,7 @@ docker network disconnect bridge "$container"
 docker cp "$tmp/." "$container:/work/"
 git archive --prefix=reference/ d334dfffa3c7af3ca7ab241e8b064b7808a2372b include platform/linux >"$tmp/base.tar"
 docker exec -i "$container" tar xf - <"$tmp/base.tar"
-COPYFILE_DISABLE=1 tar -cf "$tmp/current.tar" include/md_driver.h platform/linux/driver.c platform/linux/x11.c \
+COPYFILE_DISABLE=1 tar -cf "$tmp/current.tar" include/md_driver.h include/md_exact.h platform/linux/driver.c platform/linux/x11.c \
     platform/linux/internal.h platform/linux/build.sh engine/build.sh engine/bridge.c engine/bridge.h engine/worker.cpp engine/client.py \
     local/conformance/suite.py local/real-apps/flows.py local/app-holdout/holdout.py local/linux-delta/*.py \
     local/linux-delta/session.sh local/linux-delta/*.c
