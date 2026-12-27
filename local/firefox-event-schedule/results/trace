@@ -1,0 +1,1311 @@
+smoke.py: OK
+firefox-esr	153.9.0esr-1~deb12u1
+linux-image-cloud-arm64	6.1.195-1
+qemu-system-arm	1:7.2+dfsg-7+deb12u18+b3
+2075485 blocks
+OBS fresh mako:9274 workflow
+OBS arm serial
+OBS G 1 1 wait 0 78 78 1 entry 0 -
+OBS G 2 1 wait 0 78 81 1 entry 0 -
+OBS G 3 1 wait 0 81 81 -6 entry 0 wait.expired
+OBS G 4 1 wait 0 81 81 1 entry 0 -
+OBS G 5 1 wait 0 82 82 1 entry 0 -
+OBS G 6 1 wait 0 82 82 -6 entry 0 wait.expired
+OBS G 7 1 wait 0 82 82 1 entry 0 -
+OBS G 8 1 wait 0 82 82 1 entry 0 -
+OBS G 9 1 wait 0 82 82 1 entry 0 -
+OBS G 10 1 wait 0 82 82 1 entry 0 -
+OBS G 11 1 wait 0 82 82 1 entry 0 -
+OBS G 12 1 pre 1 82 82 1 final 0 -
+OBS G 13 1 negative 1 82 82 0 final 0 expected.text
+OBS G 14 1 send 0 82 83 1 x.send 0 -
+OBS G 15 1 wait 0 83 83 1 entry 0 -
+OBS G 16 1 verify 1 83 115 1 final 0 -
+OBS G 17 1 wait 0 115 115 1 entry 0 -
+OBS G 18 1 verify 2 115 115 1 final 0 -
+OBS G 19 1 wait 0 115 115 1 entry 0 -
+OBS G 20 1 wait 0 115 115 1 entry 0 -
+OBS G 21 1 wait 0 115 115 -6 entry 0 wait.expired
+OBS G 22 1 wait 0 115 115 1 entry 0 -
+OBS G 23 2 wait 0 118 118 1 entry 0 -
+OBS G 24 2 wait 0 118 118 -6 entry 0 wait.expired
+OBS G 25 2 wait 0 118 118 1 entry 0 -
+OBS G 26 2 wait 0 118 118 1 entry 0 -
+OBS G 27 2 wait 0 118 118 1 entry 0 -
+OBS G 28 2 wait 0 118 118 1 entry 0 -
+OBS G 29 2 wait 0 118 118 1 entry 0 -
+OBS G 30 2 pre 1 118 118 1 final 0 -
+OBS G 31 2 negative 1 118 118 0 final 0 expected.text
+OBS G 32 2 send 0 118 119 1 x.send 0 -
+OBS G 33 2 wait 0 119 119 1 entry 0 -
+OBS G 34 2 verify 1 119 121 1 final 0 -
+OBS G 35 2 wait 0 121 121 1 entry 0 -
+OBS G 36 2 verify 2 121 164 -3 final 0 confirm.count
+OBS E 2 1 78 StateChanged 000 generation
+OBS E 2 1 79 StateChanged 000 generation
+OBS E 2 1 80 StateChanged 000 generation
+OBS E 0 1 81 PropertyChange 000 generation
+OBS E 16 1 83 ChildrenChanged 000 generation
+OBS E 16 1 84 ChildrenChanged 000 generation
+OBS E 16 1 85 ChildrenChanged 000 generation
+OBS E 16 1 86 ChildrenChanged 000 generation
+OBS E 16 1 87 ChildrenChanged 000 generation
+OBS E 16 1 88 ChildrenChanged 000 generation
+OBS E 16 1 89 ChildrenChanged 000 generation
+OBS E 16 1 90 ChildrenChanged 000 generation
+OBS E 16 1 91 ChildrenChanged 000 generation
+OBS E 16 1 92 TextChanged 000 generation
+OBS E 16 1 93 ChildrenChanged 000 generation
+OBS E 16 1 94 ChildrenChanged 000 generation
+OBS E 16 1 95 ChildrenChanged 000 generation
+OBS E 16 1 96 ChildrenChanged 000 generation
+OBS E 16 1 97 ChildrenChanged 000 generation
+OBS E 16 1 98 ChildrenChanged 000 generation
+OBS E 16 1 99 ChildrenChanged 000 generation
+OBS E 16 1 100 ChildrenChanged 000 generation
+OBS E 16 1 101 ChildrenChanged 000 generation
+OBS E 16 1 102 TextChanged 000 generation
+OBS E 16 1 103 PropertyChange 000 generation
+OBS E 16 1 104 other 000 -
+OBS E 16 1 104 PropertyChange 000 generation
+OBS E 16 1 105 other 000 -
+OBS E 16 1 105 PropertyChange 000 generation
+OBS E 16 1 106 other 000 -
+OBS E 16 1 106 PropertyChange 000 generation
+OBS E 16 1 107 other 000 -
+OBS E 16 1 107 PropertyChange 000 generation
+OBS E 16 1 108 other 000 -
+OBS E 16 1 108 PropertyChange 000 generation
+OBS E 16 1 109 other 000 -
+OBS E 16 1 109 PropertyChange 000 generation
+OBS E 16 1 110 other 000 -
+OBS E 16 1 110 PropertyChange 000 generation
+OBS E 16 1 111 other 000 -
+OBS E 16 1 111 PropertyChange 000 generation
+OBS E 16 1 112 other 000 -
+OBS E 16 1 112 TextChanged 100 generation
+OBS E 16 1 113 TextChanged 100 generation
+OBS E 16 1 114 TextCaretMoved 100 generation
+OBS E 0 2 115 ChildrenChanged 110 generation
+OBS E 0 2 116 PropertyChange 000 generation
+OBS E 0 2 117 PropertyChange 000 generation
+OBS E 0 2 118 other 000 -
+OBS E 0 2 118 other 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 32 2 118 RemoveAccessible 000 -
+OBS E 34 2 119 TextChanged 100 generation
+OBS E 34 2 120 TextCaretMoved 100 generation
+OBS E 36 2 121 PropertyChange 000 generation
+OBS E 36 2 122 PropertyChange 000 generation
+OBS E 36 2 123 PropertyChange 000 generation
+OBS E 36 2 124 PropertyChange 000 generation
+OBS E 36 2 125 PropertyChange 000 generation
+OBS E 36 2 126 PropertyChange 000 generation
+OBS E 36 2 127 PropertyChange 000 generation
+OBS E 36 2 128 PropertyChange 000 generation
+OBS E 36 2 129 PropertyChange 000 generation
+OBS E 36 2 130 PropertyChange 000 generation
+OBS E 36 2 131 PropertyChange 000 generation
+OBS E 36 2 132 PropertyChange 000 generation
+OBS E 36 2 133 PropertyChange 000 generation
+OBS E 36 2 134 PropertyChange 000 generation
+OBS E 36 2 135 PropertyChange 000 generation
+OBS E 36 2 136 PropertyChange 000 generation
+OBS E 36 2 137 PropertyChange 000 generation
+OBS E 36 2 138 PropertyChange 000 generation
+OBS E 36 2 139 PropertyChange 000 generation
+OBS E 36 2 140 PropertyChange 000 generation
+OBS E 36 2 141 PropertyChange 000 generation
+OBS E 36 2 142 PropertyChange 000 generation
+OBS E 36 2 143 PropertyChange 000 generation
+OBS E 36 2 144 PropertyChange 000 generation
+OBS E 36 2 145 PropertyChange 000 generation
+OBS E 36 2 146 PropertyChange 000 generation
+OBS E 36 2 147 PropertyChange 000 generation
+OBS E 36 2 148 PropertyChange 000 generation
+OBS E 36 2 149 PropertyChange 000 generation
+OBS E 36 2 150 PropertyChange 000 generation
+OBS E 36 2 151 PropertyChange 000 generation
+OBS E 36 2 152 PropertyChange 000 generation
+OBS E 36 2 153 PropertyChange 000 generation
+OBS E 36 2 154 PropertyChange 000 generation
+OBS E 36 2 155 PropertyChange 000 generation
+OBS E 36 2 156 PropertyChange 000 generation
+OBS E 36 2 157 PropertyChange 000 generation
+OBS E 36 2 158 PropertyChange 000 generation
+OBS E 36 2 159 PropertyChange 000 generation
+OBS E 36 2 160 PropertyChange 000 generation
+OBS E 36 2 161 PropertyChange 000 generation
+OBS E 36 2 162 PropertyChange 000 generation
+OBS E 36 2 163 PropertyChange 000 generation
+OBS overflow 0 0
+OBS S 1 tree 3 3 110692 100000 0 32 control 1
+OBS S 1 tree 4 4 106558 100000 0 2 control 1
+OBS S 1 verify 43 43 159 100000 0 1 control 1
+OBS S 1 verify 45 45 234663 100000 0 1 control 1
+OBS S 2 tree 45 45 1408470 100000 0 1 control 1
+OBS S 2 tree 50 50 116906 100000 0 1 control 1
+OBS S 2 verify 60 60 350 100000 0 1 control 1
+OBS S 2 verify 61 61 242912 100000 0 1 control 1
+OBS proof mako:9274 d3c21b263e6f65f8f738daf3921717dc5dfe36738d04c9446af4a7262e745db8
+OBS fresh mako:9274 workflow
+OBS arm event
+OBS overflow 0 0
+OBS proof mako:9274 bdf393e4612a60f426cd25b3470ec67322132dbe218f21d7b057c1a26d4f77fc
+OBS fresh mako:6381 workflow
+OBS arm event
+OBS stop phase=send issued=117 latest=117 result=-3
+OBS G 1 1 wait 0 78 81 1 entry 0 -
+OBS G 2 1 wait 0 81 81 1 entry 0 -
+OBS G 3 1 wait 0 81 81 -6 entry 0 wait.expired
+OBS G 4 1 wait 0 81 81 1 entry 0 -
+OBS G 5 1 wait 0 82 82 1 entry 0 -
+OBS G 6 1 wait 0 82 83 1 entry 0 -
+OBS G 7 1 wait 0 83 83 1 entry 0 -
+OBS G 8 1 wait 0 83 84 1 entry 0 -
+OBS G 9 1 wait 0 84 84 1 entry 0 -
+OBS G 10 1 wait 0 84 84 -6 entry 0 wait.expired
+OBS G 11 1 wait 0 84 84 1 entry 0 -
+OBS G 12 1 wait 0 84 84 1 entry 0 -
+OBS G 13 1 wait 0 84 84 1 entry 0 -
+OBS G 14 1 wait 0 84 84 1 entry 0 -
+OBS G 15 1 wait 0 84 84 1 entry 0 -
+OBS G 16 1 pre 1 84 84 1 final 0 -
+OBS G 17 1 negative 1 84 84 0 final 0 expected.text
+OBS G 18 1 send 0 84 85 1 x.send 0 -
+OBS G 19 1 wait 0 85 85 1 entry 0 -
+OBS G 20 1 verify 1 85 117 1 final 0 -
+OBS G 21 1 wait 0 117 117 1 entry 0 -
+OBS G 22 1 verify 2 117 117 1 final 0 -
+OBS G 23 1 wait 0 117 117 1 entry 0 -
+OBS G 24 1 wait 0 117 117 1 entry 0 -
+OBS G 25 1 wait 0 117 117 -6 entry 0 wait.expired
+OBS G 26 1 wait 0 117 117 1 entry 0 -
+OBS G 27 2 wait 0 117 117 1 entry 0 -
+OBS G 28 2 wait 0 117 117 1 entry 0 -
+OBS G 29 2 wait 0 117 117 1 entry 0 -
+OBS G 30 2 wait 0 117 117 1 entry 0 -
+OBS G 31 2 pre 1 117 117 1 final 0 -
+OBS G 32 2 negative 1 117 117 0 final 0 expected.text
+OBS G 33 2 send 0 117 120 -3 final.guard 0 guard.generation
+OBS E 1 1 78 ChildrenChanged 000 generation
+OBS E 1 1 79 PropertyChange 000 generation
+OBS E 1 1 80 other 000 -
+OBS E 1 1 80 StateChanged 000 generation
+OBS E 0 1 81 StateChanged 000 generation
+OBS E 6 1 82 StateChanged 000 generation
+OBS E 8 1 83 StateChanged 000 generation
+OBS E 20 1 85 ChildrenChanged 000 generation
+OBS E 20 1 86 ChildrenChanged 000 generation
+OBS E 20 1 87 ChildrenChanged 000 generation
+OBS E 20 1 88 ChildrenChanged 000 generation
+OBS E 20 1 89 ChildrenChanged 000 generation
+OBS E 20 1 90 ChildrenChanged 000 generation
+OBS E 20 1 91 ChildrenChanged 000 generation
+OBS E 20 1 92 ChildrenChanged 000 generation
+OBS E 20 1 93 ChildrenChanged 000 generation
+OBS E 20 1 94 TextChanged 000 generation
+OBS E 20 1 95 ChildrenChanged 000 generation
+OBS E 20 1 96 ChildrenChanged 000 generation
+OBS E 20 1 97 ChildrenChanged 000 generation
+OBS E 20 1 98 ChildrenChanged 000 generation
+OBS E 20 1 99 ChildrenChanged 000 generation
+OBS E 20 1 100 ChildrenChanged 000 generation
+OBS E 20 1 101 ChildrenChanged 000 generation
+OBS E 20 1 102 ChildrenChanged 000 generation
+OBS E 20 1 103 ChildrenChanged 000 generation
+OBS E 20 1 104 TextChanged 000 generation
+OBS E 20 1 105 PropertyChange 000 generation
+OBS E 20 1 106 other 000 -
+OBS E 20 1 106 PropertyChange 000 generation
+OBS E 20 1 107 other 000 -
+OBS E 20 1 107 PropertyChange 000 generation
+OBS E 20 1 108 other 000 -
+OBS E 20 1 108 PropertyChange 000 generation
+OBS E 20 1 109 other 000 -
+OBS E 20 1 109 PropertyChange 000 generation
+OBS E 20 1 110 other 000 -
+OBS E 20 1 110 PropertyChange 000 generation
+OBS E 20 1 111 other 000 -
+OBS E 20 1 111 PropertyChange 000 generation
+OBS E 20 1 112 other 000 -
+OBS E 20 1 112 PropertyChange 000 generation
+OBS E 20 1 113 other 000 -
+OBS E 20 1 113 PropertyChange 000 generation
+OBS E 20 1 114 other 000 -
+OBS E 20 1 114 TextChanged 100 generation
+OBS E 20 1 115 TextChanged 100 generation
+OBS E 20 1 116 TextCaretMoved 100 generation
+OBS E 33 2 117 ChildrenChanged 111 validating
+OBS E 33 2 118 PropertyChange 000 generation
+OBS E 33 2 119 PropertyChange 000 generation
+OBS E 33 2 120 other 000 -
+OBS E 33 2 120 other 000 -
+OBS overflow 0 0
+OBS S 1 tree 4 4 1216787 100000 0 47 quiet 1
+OBS S 1 tree 7 7 400198 109956 0 1 quiet 1
+OBS S 1 verify 46 48 524 100000 3 102769 quiet 1
+OBS S 1 verify 48 48 379388 100000 0 2 quiet 1
+OBS S 2 tree 48 48 1612162 100000 0 1 quiet 1
+OBS proof mako:6381 db592d6f59f77f9676627369bbf3a894f23804505b10a44de819cf055717f9e0
+OBS fresh mako:6381 workflow
+OBS arm serial
+OBS overflow 0 0
+OBS proof mako:6381 078327e62cefa37c285ba27f8f272243ec46fd26b8d153cce88397062eec344c
+OBS fresh mako:4527 workflow
+OBS arm serial
+OBS discarded x 115 118 approved True
+OBS discarded Enter 179 181 approved True
+OBS G 1 1 wait 0 78 78 1 entry 0 -
+OBS G 2 1 wait 0 78 81 1 entry 0 -
+OBS G 3 1 wait 0 81 81 -6 entry 0 wait.expired
+OBS G 4 1 wait 0 81 81 1 entry 0 -
+OBS G 5 1 wait 0 82 82 1 entry 0 -
+OBS G 6 1 wait 0 82 82 -6 entry 0 wait.expired
+OBS G 7 1 wait 0 82 82 1 entry 0 -
+OBS G 8 1 wait 0 82 82 1 entry 0 -
+OBS G 9 1 wait 0 82 82 1 entry 0 -
+OBS G 10 1 wait 0 82 82 1 entry 0 -
+OBS G 11 1 wait 0 82 82 1 entry 0 -
+OBS G 12 1 pre 1 82 82 1 final 0 -
+OBS G 13 1 negative 1 82 82 0 final 0 expected.text
+OBS G 14 1 send 0 82 83 1 x.send 0 -
+OBS G 15 1 wait 0 83 83 1 entry 0 -
+OBS G 16 1 verify 1 83 115 1 final 0 -
+OBS G 17 1 wait 0 115 115 1 entry 0 -
+OBS G 18 1 verify 2 115 115 1 final 0 -
+OBS G 19 1 wait 0 115 115 1 entry 0 -
+OBS G 20 1 wait 0 115 115 1 entry 0 -
+OBS G 21 1 wait 0 115 115 -6 entry 0 wait.expired
+OBS G 22 1 wait 0 115 115 1 entry 0 -
+OBS G 23 2 wait 0 115 115 1 entry 0 -
+OBS G 24 2 wait 0 115 115 1 entry 0 -
+OBS G 25 2 wait 0 115 118 1 entry 0 -
+OBS G 26 2 wait 0 118 118 1 entry 0 -
+OBS G 27 2 wait 0 118 118 -6 entry 0 wait.expired
+OBS G 28 2 wait 0 118 118 1 entry 0 -
+OBS G 29 2 wait 0 118 118 1 entry 0 -
+OBS G 30 2 wait 0 118 118 1 entry 0 -
+OBS G 31 2 wait 0 118 118 1 entry 0 -
+OBS G 32 2 wait 0 118 118 1 entry 0 -
+OBS G 33 2 pre 1 118 118 1 final 0 -
+OBS G 34 2 negative 1 118 118 0 final 0 expected.text
+OBS G 35 2 send 0 118 119 1 x.send 0 -
+OBS G 36 2 wait 0 119 119 1 entry 0 -
+OBS G 37 2 verify 1 119 121 1 final 0 -
+OBS G 38 2 wait 0 121 121 1 entry 0 -
+OBS G 39 2 verify 2 121 121 1 final 0 -
+OBS G 40 2 wait 0 121 121 1 entry 0 -
+OBS G 41 2 wait 0 121 164 1 entry 0 -
+OBS G 42 2 wait 0 164 164 -6 entry 0 wait.expired
+OBS G 43 2 wait 0 164 164 1 entry 0 -
+OBS G 44 3 wait 0 170 170 1 entry 0 -
+OBS G 45 3 wait 0 170 171 1 entry 0 -
+OBS G 46 3 wait 0 171 172 1 entry 0 -
+OBS G 47 3 wait 0 172 172 -6 entry 0 wait.expired
+OBS G 48 3 wait 0 172 172 1 entry 0 -
+OBS G 49 3 wait 0 174 174 1 entry 0 -
+OBS G 50 3 wait 0 174 175 1 entry 0 -
+OBS G 51 3 wait 0 175 179 1 entry 0 -
+OBS G 52 3 wait 0 179 179 -6 entry 0 wait.expired
+OBS G 53 3 wait 0 179 179 1 entry 0 -
+OBS G 54 3 wait 0 179 179 1 entry 0 -
+OBS G 55 3 wait 0 179 179 1 entry 0 -
+OBS G 56 3 wait 0 179 181 1 entry 0 -
+OBS G 57 3 wait 0 181 181 1 entry 0 -
+OBS G 58 3 wait 0 181 181 -6 entry 0 wait.expired
+OBS G 59 3 wait 0 181 181 1 entry 0 -
+OBS G 60 3 wait 0 181 181 1 entry 0 -
+OBS G 61 3 wait 0 181 181 1 entry 0 -
+OBS G 62 3 wait 0 181 181 1 entry 0 -
+OBS G 63 3 wait 0 181 181 1 entry 0 -
+OBS G 64 3 pre 1 181 181 1 final 0 -
+OBS G 65 3 negative 1 181 181 0 final 0 expected.text
+OBS G 66 3 send 0 181 182 1 x.send 0 -
+OBS G 67 3 wait 0 182 182 1 entry 0 -
+OBS G 68 3 verify 1 182 195 1 final 0 -
+OBS G 69 3 wait 0 195 195 1 entry 0 -
+OBS G 70 3 verify 2 195 195 1 final 0 -
+OBS G 71 3 wait 0 195 195 1 entry 0 -
+OBS G 72 3 wait 0 195 195 1 entry 0 -
+OBS G 73 3 wait 0 195 195 -6 entry 0 wait.expired
+OBS G 74 3 wait 0 195 195 1 entry 0 -
+OBS G 75 4 wait 0 195 195 1 entry 0 -
+OBS G 76 4 wait 0 195 195 1 entry 0 -
+OBS G 77 4 wait 0 195 195 1 entry 0 -
+OBS G 78 4 wait 0 195 195 1 entry 0 -
+OBS G 79 4 pre 1 195 195 1 final 0 -
+OBS G 80 4 negative 1 195 195 0 final 0 expected.text
+OBS G 81 4 send 0 195 196 1 x.send 0 -
+OBS G 82 4 wait 0 196 196 1 entry 0 -
+OBS G 83 4 verify 1 196 198 1 final 0 -
+OBS G 84 4 wait 0 198 198 1 entry 0 -
+OBS G 85 4 verify 2 198 198 1 final 0 -
+OBS G 86 4 wait 0 198 198 1 entry 0 -
+OBS G 87 4 wait 0 198 198 1 entry 0 -
+OBS G 88 4 wait 0 198 198 -6 entry 0 wait.expired
+OBS G 89 4 wait 0 198 198 1 entry 0 -
+OBS G 90 5 wait 0 198 198 1 entry 0 -
+OBS G 91 5 wait 0 198 198 1 entry 0 -
+OBS G 92 5 wait 0 198 198 1 entry 0 -
+OBS G 93 5 wait 0 198 198 1 entry 0 -
+OBS G 94 5 pre 1 198 198 1 final 0 -
+OBS G 95 5 negative 1 198 198 0 final 0 expected.text
+OBS G 96 5 send 0 198 199 1 x.send 0 -
+OBS G 97 5 wait 0 199 199 1 entry 0 -
+OBS G 98 5 verify 1 199 225 1 final 0 -
+OBS G 99 5 wait 0 225 225 1 entry 0 -
+OBS G 100 5 verify 2 225 225 1 final 0 -
+OBS G 101 5 wait 0 225 225 1 entry 0 -
+OBS E 2 1 78 StateChanged 000 generation
+OBS E 2 1 79 StateChanged 000 generation
+OBS E 2 1 80 StateChanged 000 generation
+OBS E 0 1 81 PropertyChange 000 generation
+OBS E 16 1 83 ChildrenChanged 000 generation
+OBS E 16 1 84 ChildrenChanged 000 generation
+OBS E 16 1 85 ChildrenChanged 000 generation
+OBS E 16 1 86 ChildrenChanged 000 generation
+OBS E 16 1 87 ChildrenChanged 000 generation
+OBS E 16 1 88 ChildrenChanged 000 generation
+OBS E 16 1 89 ChildrenChanged 000 generation
+OBS E 16 1 90 ChildrenChanged 000 generation
+OBS E 16 1 91 ChildrenChanged 000 generation
+OBS E 16 1 92 TextChanged 000 generation
+OBS E 16 1 93 ChildrenChanged 000 generation
+OBS E 16 1 94 ChildrenChanged 000 generation
+OBS E 16 1 95 ChildrenChanged 000 generation
+OBS E 16 1 96 ChildrenChanged 000 generation
+OBS E 16 1 97 ChildrenChanged 000 generation
+OBS E 16 1 98 ChildrenChanged 000 generation
+OBS E 16 1 99 ChildrenChanged 000 generation
+OBS E 16 1 100 ChildrenChanged 000 generation
+OBS E 16 1 101 ChildrenChanged 000 generation
+OBS E 16 1 102 TextChanged 000 generation
+OBS E 16 1 103 PropertyChange 000 generation
+OBS E 16 1 104 other 000 -
+OBS E 16 1 104 PropertyChange 000 generation
+OBS E 16 1 105 other 000 -
+OBS E 16 1 105 PropertyChange 000 generation
+OBS E 16 1 106 other 000 -
+OBS E 16 1 106 PropertyChange 000 generation
+OBS E 16 1 107 other 000 -
+OBS E 16 1 107 PropertyChange 000 generation
+OBS E 16 1 108 other 000 -
+OBS E 16 1 108 PropertyChange 000 generation
+OBS E 16 1 109 other 000 -
+OBS E 16 1 109 PropertyChange 000 generation
+OBS E 16 1 110 other 000 -
+OBS E 16 1 110 PropertyChange 000 generation
+OBS E 16 1 111 other 000 -
+OBS E 16 1 111 PropertyChange 000 generation
+OBS E 16 1 112 other 000 -
+OBS E 16 1 112 TextChanged 100 generation
+OBS E 16 1 113 TextChanged 100 generation
+OBS E 16 1 114 TextCaretMoved 100 generation
+OBS E 25 2 115 ChildrenChanged 110 generation
+OBS E 25 2 116 PropertyChange 000 generation
+OBS E 25 2 117 PropertyChange 000 generation
+OBS E 25 2 118 other 000 -
+OBS E 25 2 118 other 000 -
+OBS E 37 2 119 TextChanged 100 generation
+OBS E 37 2 120 TextCaretMoved 100 generation
+OBS E 41 2 121 PropertyChange 000 generation
+OBS E 41 2 122 PropertyChange 000 generation
+OBS E 41 2 123 PropertyChange 000 generation
+OBS E 41 2 124 PropertyChange 000 generation
+OBS E 41 2 125 PropertyChange 000 generation
+OBS E 41 2 126 PropertyChange 000 generation
+OBS E 41 2 127 PropertyChange 000 generation
+OBS E 41 2 128 PropertyChange 000 generation
+OBS E 41 2 129 PropertyChange 000 generation
+OBS E 41 2 130 PropertyChange 000 generation
+OBS E 41 2 131 PropertyChange 000 generation
+OBS E 41 2 132 PropertyChange 000 generation
+OBS E 41 2 133 PropertyChange 000 generation
+OBS E 41 2 134 PropertyChange 000 generation
+OBS E 41 2 135 PropertyChange 000 generation
+OBS E 41 2 136 PropertyChange 000 generation
+OBS E 41 2 137 PropertyChange 000 generation
+OBS E 41 2 138 PropertyChange 000 generation
+OBS E 41 2 139 PropertyChange 000 generation
+OBS E 41 2 140 PropertyChange 000 generation
+OBS E 41 2 141 PropertyChange 000 generation
+OBS E 41 2 142 PropertyChange 000 generation
+OBS E 41 2 143 PropertyChange 000 generation
+OBS E 41 2 144 PropertyChange 000 generation
+OBS E 41 2 145 PropertyChange 000 generation
+OBS E 41 2 146 PropertyChange 000 generation
+OBS E 41 2 147 PropertyChange 000 generation
+OBS E 41 2 148 PropertyChange 000 generation
+OBS E 41 2 149 PropertyChange 000 generation
+OBS E 41 2 150 PropertyChange 000 generation
+OBS E 41 2 151 PropertyChange 000 generation
+OBS E 41 2 152 PropertyChange 000 generation
+OBS E 41 2 153 PropertyChange 000 generation
+OBS E 41 2 154 PropertyChange 000 generation
+OBS E 41 2 155 PropertyChange 000 generation
+OBS E 41 2 156 PropertyChange 000 generation
+OBS E 41 2 157 PropertyChange 000 generation
+OBS E 41 2 158 PropertyChange 000 generation
+OBS E 41 2 159 PropertyChange 000 generation
+OBS E 41 2 160 PropertyChange 000 generation
+OBS E 41 2 161 PropertyChange 000 generation
+OBS E 41 2 162 PropertyChange 000 generation
+OBS E 41 2 163 PropertyChange 000 generation
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 RemoveAccessible 000 -
+OBS E 0 3 164 ChildrenChanged 000 generation
+OBS E 0 3 165 TextChanged 000 generation
+OBS E 0 3 166 ChildrenChanged 000 generation
+OBS E 0 3 167 TextChanged 000 generation
+OBS E 0 3 168 ChildrenChanged 000 generation
+OBS E 0 3 169 TextChanged 000 generation
+OBS E 45 3 170 StateChanged 000 generation
+OBS E 46 3 171 PropertyChange 000 generation
+OBS E 0 3 172 ChildrenChanged 000 generation
+OBS E 0 3 173 TextChanged 000 generation
+OBS E 50 3 174 ChildrenChanged 000 generation
+OBS E 51 3 175 TextChanged 000 generation
+OBS E 51 3 176 ChildrenChanged 000 generation
+OBS E 51 3 177 TextChanged 000 generation
+OBS E 51 3 178 PropertyChange 000 generation
+OBS E 56 3 179 PropertyChange 000 generation
+OBS E 56 3 180 PropertyChange 000 generation
+OBS E 68 3 182 ChildrenChanged 100 generation
+OBS E 68 3 183 RemoveAccessible 000 -
+OBS E 68 3 183 ChildrenChanged 100 generation
+OBS E 68 3 184 RemoveAccessible 000 -
+OBS E 68 3 184 RemoveAccessible 000 -
+OBS E 68 3 184 RemoveAccessible 000 -
+OBS E 68 3 184 ChildrenChanged 100 generation
+OBS E 68 3 185 TextChanged 100 generation
+OBS E 68 3 186 ChildrenChanged 100 generation
+OBS E 68 3 187 TextChanged 100 generation
+OBS E 68 3 188 PropertyChange 000 generation
+OBS E 68 3 189 PropertyChange 000 generation
+OBS E 68 3 190 PropertyChange 000 generation
+OBS E 68 3 191 PropertyChange 000 generation
+OBS E 68 3 192 PropertyChange 000 generation
+OBS E 68 3 193 other 000 -
+OBS E 68 3 193 other 000 -
+OBS E 68 3 193 other 000 -
+OBS E 68 3 193 other 000 -
+OBS E 68 3 193 other 000 -
+OBS E 68 3 193 RemoveAccessible 100 -
+OBS E 68 3 193 RemoveAccessible 100 -
+OBS E 68 3 193 RemoveAccessible 100 -
+OBS E 68 3 193 StateChanged 000 generation
+OBS E 68 3 194 TextCaretMoved 000 generation
+OBS E 83 4 196 TextChanged 100 generation
+OBS E 83 4 197 TextCaretMoved 100 generation
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 0 5 198 RemoveAccessible 000 -
+OBS E 98 5 199 ChildrenChanged 100 generation
+OBS E 98 5 200 TextChanged 100 generation
+OBS E 98 5 201 ChildrenChanged 100 generation
+OBS E 98 5 202 ChildrenChanged 100 generation
+OBS E 98 5 203 ChildrenChanged 100 generation
+OBS E 98 5 204 TextChanged 100 generation
+OBS E 98 5 205 PropertyChange 000 generation
+OBS E 98 5 206 PropertyChange 000 generation
+OBS E 98 5 207 PropertyChange 000 generation
+OBS E 98 5 208 PropertyChange 000 generation
+OBS E 98 5 209 PropertyChange 000 generation
+OBS E 98 5 210 PropertyChange 000 generation
+OBS E 98 5 211 PropertyChange 000 generation
+OBS E 98 5 212 PropertyChange 000 generation
+OBS E 98 5 213 PropertyChange 000 generation
+OBS E 98 5 214 PropertyChange 000 generation
+OBS E 98 5 215 PropertyChange 000 generation
+OBS E 98 5 216 PropertyChange 000 generation
+OBS E 98 5 217 PropertyChange 000 generation
+OBS E 98 5 218 PropertyChange 000 generation
+OBS E 98 5 219 PropertyChange 000 generation
+OBS E 98 5 220 PropertyChange 000 generation
+OBS E 98 5 221 other 000 -
+OBS E 98 5 221 PropertyChange 000 generation
+OBS E 98 5 222 other 000 -
+OBS E 98 5 222 PropertyChange 000 generation
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 other 000 -
+OBS E 98 5 223 StateChanged 000 generation
+OBS E 98 5 224 TextCaretMoved 000 generation
+OBS overflow 0 0
+OBS S 1 tree 3 3 200334 100000 0 31 control 1
+OBS S 1 tree 4 4 135178 100000 0 2 control 1
+OBS S 1 verify 43 43 169 100000 0 14 control 1
+OBS S 1 verify 45 45 537132 100000 0 1 control 1
+OBS S 2 tree 45 45 1711137 100000 0 2 control 1
+OBS S 2 tree 50 50 103908 100000 0 1 control 1
+OBS S 2 verify 51 51 247 100000 0 1 control 1
+OBS S 2 verify 52 52 193901 100000 0 1 control 1
+OBS S 3 tree 95 95 228445 100000 0 30 control 1
+OBS S 3 tree 112 112 89375 100000 0 1 control 1
+OBS S 3 tree 119 119 90116 153620 0 1 control 1
+OBS S 3 tree 121 121 95266 100000 0 1 control 1
+OBS S 3 verify 145 145 153 100000 0 1 control 1
+OBS S 3 verify 146 146 73955 117158 0 1 control 1
+OBS S 4 tree 146 146 907374 117158 0 1 control 1
+OBS S 4 verify 148 148 94 100000 0 1 control 1
+OBS S 4 verify 148 148 108413 100000 0 1 control 1
+OBS S 5 tree 148 148 537568 100000 0 2 control 1
+OBS S 5 verify 202 202 818 100000 0 1 control 1
+OBS S 5 verify 203 203 62642 100000 0 1 control 1
+OBS proof mako:4527 014ce03389baa9ae8435dbd6560d9387a343c11483688892b86af9ea23cfdfe9
+OBS fresh mako:4527 workflow
+OBS arm event
+OBS stop phase=pre issued=126 latest=126 result=-3
+OBS G 1 1 wait 0 78 81 1 entry 0 -
+OBS G 2 1 wait 0 81 84 1 entry 0 -
+OBS G 3 1 wait 0 84 84 -6 entry 0 wait.expired
+OBS G 4 1 wait 0 84 84 1 entry 0 -
+OBS G 5 1 wait 0 85 85 1 entry 0 -
+OBS G 6 1 wait 0 85 85 -6 entry 0 wait.expired
+OBS G 7 1 wait 0 85 85 1 entry 0 -
+OBS G 8 1 wait 0 87 87 1 entry 0 -
+OBS G 9 1 wait 0 87 87 -6 entry 0 wait.expired
+OBS G 10 1 wait 0 87 87 1 entry 0 -
+OBS G 11 1 wait 0 87 87 1 entry 0 -
+OBS G 12 1 wait 0 87 87 1 entry 0 -
+OBS G 13 1 wait 0 87 87 1 entry 0 -
+OBS G 14 1 wait 0 87 87 1 entry 0 -
+OBS G 15 1 pre 1 87 87 1 final 0 -
+OBS G 16 1 negative 1 87 87 0 final 0 expected.text
+OBS G 17 1 send 0 87 88 1 x.send 0 -
+OBS G 18 1 wait 0 88 88 1 entry 0 -
+OBS G 19 1 verify 1 88 120 1 final 0 -
+OBS G 20 1 wait 0 120 120 1 entry 0 -
+OBS G 21 1 verify 2 120 120 1 final 0 -
+OBS G 22 1 wait 0 120 120 1 entry 0 -
+OBS G 23 1 wait 0 120 120 1 entry 0 -
+OBS G 24 1 wait 0 120 120 -6 entry 0 wait.expired
+OBS G 25 1 wait 0 120 120 1 entry 0 -
+OBS G 26 2 wait 0 120 120 1 entry 0 -
+OBS G 27 2 wait 0 120 120 1 entry 0 -
+OBS G 28 2 wait 0 120 120 1 entry 0 -
+OBS G 29 2 wait 0 120 120 1 entry 0 -
+OBS G 30 2 pre 1 120 120 1 final 0 -
+OBS G 31 2 negative 1 120 120 0 final 0 expected.text
+OBS G 32 2 send 0 120 121 1 x.send 0 -
+OBS G 33 2 wait 0 121 121 1 entry 0 -
+OBS G 34 2 verify 1 121 126 1 final 0 -
+OBS G 35 2 wait 0 126 126 1 entry 0 -
+OBS G 36 2 verify 2 126 126 1 final 0 -
+OBS G 37 2 wait 0 126 126 1 entry 0 -
+OBS G 38 2 wait 0 126 126 1 entry 0 -
+OBS G 39 2 wait 0 126 126 -6 entry 0 wait.expired
+OBS G 40 2 wait 0 126 126 1 entry 0 -
+OBS G 41 3 wait 0 126 126 1 entry 0 -
+OBS G 42 3 wait 0 126 126 1 entry 0 -
+OBS G 43 3 wait 0 126 126 1 entry 0 -
+OBS G 44 3 wait 0 126 126 1 entry 0 -
+OBS G 45 3 pre 1 126 127 -3 before.batch 0 guard.generation
+OBS E 1 1 78 ChildrenChanged 000 generation
+OBS E 1 1 79 PropertyChange 000 generation
+OBS E 1 1 80 other 000 -
+OBS E 1 1 80 StateChanged 000 generation
+OBS E 2 1 81 StateChanged 000 generation
+OBS E 2 1 82 StateChanged 000 generation
+OBS E 2 1 83 StateChanged 000 generation
+OBS E 0 1 84 StateChanged 000 generation
+OBS E 0 1 85 StateChanged 000 generation
+OBS E 0 1 86 StateChanged 000 generation
+OBS E 19 1 88 ChildrenChanged 000 generation
+OBS E 19 1 89 ChildrenChanged 000 generation
+OBS E 19 1 90 ChildrenChanged 000 generation
+OBS E 19 1 91 ChildrenChanged 000 generation
+OBS E 19 1 92 ChildrenChanged 000 generation
+OBS E 19 1 93 ChildrenChanged 000 generation
+OBS E 19 1 94 ChildrenChanged 000 generation
+OBS E 19 1 95 ChildrenChanged 000 generation
+OBS E 19 1 96 ChildrenChanged 000 generation
+OBS E 19 1 97 TextChanged 000 generation
+OBS E 19 1 98 ChildrenChanged 000 generation
+OBS E 19 1 99 ChildrenChanged 000 generation
+OBS E 19 1 100 ChildrenChanged 000 generation
+OBS E 19 1 101 ChildrenChanged 000 generation
+OBS E 19 1 102 ChildrenChanged 000 generation
+OBS E 19 1 103 ChildrenChanged 000 generation
+OBS E 19 1 104 ChildrenChanged 000 generation
+OBS E 19 1 105 ChildrenChanged 000 generation
+OBS E 19 1 106 ChildrenChanged 000 generation
+OBS E 19 1 107 TextChanged 000 generation
+OBS E 19 1 108 PropertyChange 000 generation
+OBS E 19 1 109 other 000 -
+OBS E 19 1 109 PropertyChange 000 generation
+OBS E 19 1 110 other 000 -
+OBS E 19 1 110 PropertyChange 000 generation
+OBS E 19 1 111 other 000 -
+OBS E 19 1 111 PropertyChange 000 generation
+OBS E 19 1 112 other 000 -
+OBS E 19 1 112 PropertyChange 000 generation
+OBS E 19 1 113 other 000 -
+OBS E 19 1 113 PropertyChange 000 generation
+OBS E 19 1 114 other 000 -
+OBS E 19 1 114 PropertyChange 000 generation
+OBS E 19 1 115 other 000 -
+OBS E 19 1 115 PropertyChange 000 generation
+OBS E 19 1 116 other 000 -
+OBS E 19 1 116 PropertyChange 000 generation
+OBS E 19 1 117 other 000 -
+OBS E 19 1 117 TextChanged 100 generation
+OBS E 19 1 118 TextChanged 100 generation
+OBS E 19 1 119 TextCaretMoved 100 generation
+OBS E 34 2 121 ChildrenChanged 100 generation
+OBS E 34 2 122 PropertyChange 000 generation
+OBS E 34 2 123 PropertyChange 000 generation
+OBS E 34 2 124 other 000 -
+OBS E 34 2 124 other 000 -
+OBS E 34 2 124 TextChanged 100 generation
+OBS E 34 2 125 TextCaretMoved 100 generation
+OBS E 42 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 43 3 126 RemoveAccessible 000 -
+OBS E 45 3 126 PropertyChange 000 generation
+OBS overflow 0 0
+OBS S 1 tree 7 7 577648 100000 0 44 quiet 1
+OBS S 1 tree 8 8 293467 100000 0 3 quiet 1
+OBS S 1 tree 10 10 164189 100000 0 1 quiet 1
+OBS S 1 verify 49 51 120 100000 3 103172 quiet 1
+OBS S 1 verify 51 51 289457 100000 0 2 quiet 1
+OBS S 2 tree 51 51 1492725 100000 0 1 quiet 1
+OBS S 2 verify 58 58 548 145382 1 149035 quiet 1
+OBS S 2 verify 58 58 1163016 145382 0 2 quiet 1
+OBS S 3 tree 58 58 2736771 145382 0 2 quiet 1
+OBS proof mako:4527 5d26fd2d7157212b71591d920dca9c8f3045db60babb0413400eb4a88a7b11ae
+OBS fresh mako:7952 workflow
+OBS arm event
+OBS overflow 0 0
+OBS proof mako:7952 e8de25ba6e9f6e988aa3d35539461263a4ad780636e869f9882fe41b4b343c05
+OBS fresh mako:7952 workflow
+OBS arm serial
+OBS stop phase=pre issued=114 latest=114 result=-3
+OBS G 1 1 wait 0 78 78 1 entry 0 -
+OBS G 2 1 wait 0 78 80 1 entry 0 -
+OBS G 3 1 wait 0 80 80 -6 entry 0 wait.expired
+OBS G 4 1 wait 0 80 80 1 entry 0 -
+OBS G 5 1 wait 0 81 81 1 entry 0 -
+OBS G 6 1 wait 0 81 81 -6 entry 0 wait.expired
+OBS G 7 1 wait 0 81 81 1 entry 0 -
+OBS G 8 1 wait 0 81 81 1 entry 0 -
+OBS G 9 1 wait 0 81 81 1 entry 0 -
+OBS G 10 1 wait 0 81 81 1 entry 0 -
+OBS G 11 1 wait 0 81 81 1 entry 0 -
+OBS G 12 1 pre 1 81 81 1 final 0 -
+OBS G 13 1 negative 1 81 81 0 final 0 expected.text
+OBS G 14 1 send 0 81 82 1 x.send 0 -
+OBS G 15 1 wait 0 82 82 1 entry 0 -
+OBS G 16 1 verify 1 82 114 1 final 0 -
+OBS G 17 1 wait 0 114 114 1 entry 0 -
+OBS G 18 1 verify 2 114 114 1 final 0 -
+OBS G 19 1 wait 0 114 114 1 entry 0 -
+OBS G 20 1 wait 0 114 114 1 entry 0 -
+OBS G 21 1 wait 0 114 114 -6 entry 0 wait.expired
+OBS G 22 1 wait 0 114 114 1 entry 0 -
+OBS G 23 2 wait 0 114 114 1 entry 0 -
+OBS G 24 2 wait 0 114 114 1 entry 0 -
+OBS G 25 2 wait 0 114 114 1 entry 0 -
+OBS G 26 2 wait 0 114 114 1 entry 0 -
+OBS G 27 2 pre 1 114 117 -3 before.text 0 guard.generation
+OBS E 2 1 78 StateChanged 000 generation
+OBS E 2 1 79 StateChanged 000 generation
+OBS E 0 1 80 PropertyChange 000 generation
+OBS E 16 1 82 ChildrenChanged 000 generation
+OBS E 16 1 83 ChildrenChanged 000 generation
+OBS E 16 1 84 ChildrenChanged 000 generation
+OBS E 16 1 85 ChildrenChanged 000 generation
+OBS E 16 1 86 ChildrenChanged 000 generation
+OBS E 16 1 87 ChildrenChanged 000 generation
+OBS E 16 1 88 ChildrenChanged 000 generation
+OBS E 16 1 89 ChildrenChanged 000 generation
+OBS E 16 1 90 ChildrenChanged 000 generation
+OBS E 16 1 91 TextChanged 000 generation
+OBS E 16 1 92 ChildrenChanged 000 generation
+OBS E 16 1 93 ChildrenChanged 000 generation
+OBS E 16 1 94 ChildrenChanged 000 generation
+OBS E 16 1 95 ChildrenChanged 000 generation
+OBS E 16 1 96 ChildrenChanged 000 generation
+OBS E 16 1 97 ChildrenChanged 000 generation
+OBS E 16 1 98 ChildrenChanged 000 generation
+OBS E 16 1 99 ChildrenChanged 000 generation
+OBS E 16 1 100 ChildrenChanged 000 generation
+OBS E 16 1 101 TextChanged 000 generation
+OBS E 16 1 102 PropertyChange 000 generation
+OBS E 16 1 103 other 000 -
+OBS E 16 1 103 PropertyChange 000 generation
+OBS E 16 1 104 other 000 -
+OBS E 16 1 104 PropertyChange 000 generation
+OBS E 16 1 105 other 000 -
+OBS E 16 1 105 PropertyChange 000 generation
+OBS E 16 1 106 other 000 -
+OBS E 16 1 106 PropertyChange 000 generation
+OBS E 16 1 107 other 000 -
+OBS E 16 1 107 PropertyChange 000 generation
+OBS E 16 1 108 other 000 -
+OBS E 16 1 108 PropertyChange 000 generation
+OBS E 16 1 109 other 000 -
+OBS E 16 1 109 PropertyChange 000 generation
+OBS E 16 1 110 other 000 -
+OBS E 16 1 110 PropertyChange 000 generation
+OBS E 16 1 111 other 000 -
+OBS E 16 1 111 TextChanged 100 generation
+OBS E 16 1 112 TextChanged 100 generation
+OBS E 16 1 113 TextCaretMoved 100 generation
+OBS E 27 2 114 ChildrenChanged 110 generation
+OBS E 27 2 115 PropertyChange 000 generation
+OBS E 27 2 116 PropertyChange 000 generation
+OBS E 27 2 117 other 000 -
+OBS E 27 2 117 other 000 -
+OBS overflow 0 0
+OBS S 1 tree 2 2 155193 100000 0 31 control 1
+OBS S 1 tree 3 3 104352 100000 0 2 control 1
+OBS S 1 verify 42 42 113 100000 0 1 control 1
+OBS S 1 verify 44 44 143532 100000 0 1 control 1
+OBS S 2 tree 44 44 1215051 100000 0 2 control 1
+OBS proof mako:7952 8f439f1d1d90a84b79740df1cbc2642a0d49d4c10e9032ffa56437514133a307
+OBS fresh mako:3186 workflow
+OBS arm serial
+OBS G 1 1 wait 0 78 78 1 entry 0 -
+OBS G 2 1 wait 0 78 80 1 entry 0 -
+OBS G 3 1 wait 0 80 80 -6 entry 0 wait.expired
+OBS G 4 1 wait 0 80 80 1 entry 0 -
+OBS G 5 1 wait 0 81 81 1 entry 0 -
+OBS G 6 1 wait 0 81 81 -6 entry 0 wait.expired
+OBS G 7 1 wait 0 81 81 1 entry 0 -
+OBS G 8 1 wait 0 81 81 1 entry 0 -
+OBS G 9 1 wait 0 81 81 1 entry 0 -
+OBS G 10 1 wait 0 81 81 1 entry 0 -
+OBS G 11 1 wait 0 81 81 1 entry 0 -
+OBS G 12 1 pre 1 81 81 1 final 0 -
+OBS G 13 1 negative 1 81 81 0 final 0 expected.text
+OBS G 14 1 send 0 81 82 1 x.send 0 -
+OBS G 15 1 wait 0 82 82 1 entry 0 -
+OBS G 16 1 verify 1 82 114 1 final 0 -
+OBS G 17 1 wait 0 114 114 1 entry 0 -
+OBS G 18 1 verify 2 114 114 1 final 0 -
+OBS G 19 1 wait 0 114 114 1 entry 0 -
+OBS G 20 1 wait 0 114 114 1 entry 0 -
+OBS G 21 1 wait 0 114 114 -6 entry 0 wait.expired
+OBS G 22 1 wait 0 114 114 1 entry 0 -
+OBS G 23 2 wait 0 114 114 1 entry 0 -
+OBS G 24 2 wait 0 114 114 1 entry 0 -
+OBS G 25 2 wait 0 114 114 1 entry 0 -
+OBS G 26 2 wait 0 114 114 1 entry 0 -
+OBS G 27 2 pre 1 114 114 1 final 0 -
+OBS G 28 2 negative 1 114 114 0 final 0 expected.text
+OBS G 29 2 send 0 114 115 1 x.send 0 -
+OBS G 30 2 wait 0 115 115 1 entry 0 -
+OBS G 31 2 verify 1 115 120 -3 final 0 invalidated
+OBS E 2 1 78 StateChanged 000 generation
+OBS E 2 1 79 StateChanged 000 generation
+OBS E 0 1 80 PropertyChange 000 generation
+OBS E 16 1 82 ChildrenChanged 000 generation
+OBS E 16 1 83 ChildrenChanged 000 generation
+OBS E 16 1 84 ChildrenChanged 000 generation
+OBS E 16 1 85 ChildrenChanged 000 generation
+OBS E 16 1 86 ChildrenChanged 000 generation
+OBS E 16 1 87 ChildrenChanged 000 generation
+OBS E 16 1 88 ChildrenChanged 000 generation
+OBS E 16 1 89 ChildrenChanged 000 generation
+OBS E 16 1 90 ChildrenChanged 000 generation
+OBS E 16 1 91 TextChanged 000 generation
+OBS E 16 1 92 ChildrenChanged 000 generation
+OBS E 16 1 93 ChildrenChanged 000 generation
+OBS E 16 1 94 ChildrenChanged 000 generation
+OBS E 16 1 95 ChildrenChanged 000 generation
+OBS E 16 1 96 ChildrenChanged 000 generation
+OBS E 16 1 97 ChildrenChanged 000 generation
+OBS E 16 1 98 ChildrenChanged 000 generation
+OBS E 16 1 99 ChildrenChanged 000 generation
+OBS E 16 1 100 ChildrenChanged 000 generation
+OBS E 16 1 101 TextChanged 000 generation
+OBS E 16 1 102 PropertyChange 000 generation
+OBS E 16 1 103 other 000 -
+OBS E 16 1 103 PropertyChange 000 generation
+OBS E 16 1 104 other 000 -
+OBS E 16 1 104 PropertyChange 000 generation
+OBS E 16 1 105 other 000 -
+OBS E 16 1 105 PropertyChange 000 generation
+OBS E 16 1 106 other 000 -
+OBS E 16 1 106 PropertyChange 000 generation
+OBS E 16 1 107 other 000 -
+OBS E 16 1 107 PropertyChange 000 generation
+OBS E 16 1 108 other 000 -
+OBS E 16 1 108 PropertyChange 000 generation
+OBS E 16 1 109 other 000 -
+OBS E 16 1 109 PropertyChange 000 generation
+OBS E 16 1 110 other 000 -
+OBS E 16 1 110 PropertyChange 000 generation
+OBS E 16 1 111 other 000 -
+OBS E 16 1 111 TextChanged 100 generation
+OBS E 16 1 112 TextChanged 100 generation
+OBS E 16 1 113 TextCaretMoved 100 generation
+OBS E 31 2 115 TextChanged 100 generation
+OBS E 31 2 116 TextCaretMoved 100 generation
+OBS E 31 2 117 ChildrenChanged 101 validating
+OBS E 31 2 118 PropertyChange 000 generation
+OBS E 31 2 119 PropertyChange 000 generation
+OBS E 31 2 120 other 000 -
+OBS E 31 2 120 other 000 -
+OBS overflow 0 0
+OBS S 1 tree 2 2 147594 100000 0 29 control 1
+OBS S 1 tree 3 3 215411 100000 0 1 control 1
+OBS S 1 verify 42 42 164 100000 0 3 control 1
+OBS S 1 verify 44 44 186410 100000 0 1 control 1
+OBS S 2 tree 44 44 1948319 100000 0 20 control 1
+OBS S 2 verify 45 45 310 100000 0 1 control 1
+OBS proof mako:3186 5c7fd661a510a3ec812ddbc9f5ca108e2948ce2a411e3a8aa8066893f747926a
+OBS fresh mako:3186 workflow
+OBS arm event
+OBS G 1 1 wait 0 78 79 1 entry 0 -
+OBS G 2 1 wait 0 79 82 1 entry 0 -
+OBS G 3 1 wait 0 82 83 1 entry 0 -
+OBS G 4 1 wait 0 83 83 1 entry 0 -
+OBS G 5 1 wait 0 83 83 -6 entry 0 wait.expired
+OBS G 6 1 wait 0 83 83 1 entry 0 -
+OBS G 7 1 wait 0 84 84 1 entry 0 -
+OBS G 8 1 wait 0 84 85 1 entry 0 -
+OBS G 9 1 wait 0 85 85 1 entry 0 -
+OBS G 10 1 wait 0 85 85 -6 entry 0 wait.expired
+OBS G 11 1 wait 0 85 85 1 entry 0 -
+OBS G 12 1 wait 0 86 86 1 entry 0 -
+OBS G 13 1 wait 0 86 86 1 entry 0 -
+OBS G 14 1 wait 0 86 86 -6 entry 0 wait.expired
+OBS G 15 1 wait 0 86 86 1 entry 0 -
+OBS G 16 1 wait 0 86 86 1 entry 0 -
+OBS G 17 1 wait 0 86 86 1 entry 0 -
+OBS G 18 1 wait 0 86 86 1 entry 0 -
+OBS G 19 1 wait 0 86 86 1 entry 0 -
+OBS G 20 1 pre 1 86 86 1 final 0 -
+OBS G 21 1 negative 1 86 86 0 final 0 expected.text
+OBS G 22 1 send 0 86 87 1 x.send 0 -
+OBS G 23 1 wait 0 87 87 1 entry 0 -
+OBS G 24 1 verify 1 87 119 1 final 0 -
+OBS G 25 1 wait 0 119 119 1 entry 0 -
+OBS G 26 1 verify 2 119 119 1 final 0 -
+OBS G 27 1 wait 0 119 119 1 entry 0 -
+OBS G 28 1 wait 0 119 119 1 entry 0 -
+OBS G 29 1 wait 0 119 119 -6 entry 0 wait.expired
+OBS G 30 1 wait 0 119 119 1 entry 0 -
+OBS G 31 2 wait 0 119 119 1 entry 0 -
+OBS G 32 2 wait 0 119 119 1 entry 0 -
+OBS G 33 2 wait 0 119 119 1 entry 0 -
+OBS G 34 2 wait 0 119 119 1 entry 0 -
+OBS G 35 2 pre 1 119 119 1 final 0 -
+OBS G 36 2 negative 1 119 119 0 final 0 expected.text
+OBS G 37 2 send 0 119 120 1 x.send 0 -
+OBS G 38 2 wait 0 120 120 1 entry 0 -
+OBS G 39 2 verify 1 120 122 1 final 0 -
+OBS G 40 2 wait 0 122 122 1 entry 0 -
+OBS G 41 2 verify 2 122 122 1 final 0 -
+OBS G 42 2 wait 0 122 122 1 entry 0 -
+OBS G 43 2 wait 0 122 125 1 entry 0 -
+OBS G 44 2 wait 0 125 125 -6 entry 0 wait.expired
+OBS G 45 2 wait 0 125 125 1 entry 0 -
+OBS G 46 3 wait 0 125 125 1 entry 0 -
+OBS G 47 3 wait 0 125 125 1 entry 0 -
+OBS G 48 3 wait 0 125 125 1 entry 0 -
+OBS G 49 3 wait 0 125 125 1 entry 0 -
+OBS G 50 3 pre 1 125 125 1 final 0 -
+OBS G 51 3 negative 1 125 125 0 final 0 expected.text
+OBS G 52 3 send 0 125 126 1 x.send 0 -
+OBS G 53 3 wait 0 126 126 1 entry 0 -
+OBS G 54 3 verify 1 126 139 1 final 0 -
+OBS G 55 3 wait 0 139 139 1 entry 0 -
+OBS G 56 3 verify 2 139 139 1 final 0 -
+OBS G 57 3 wait 0 139 139 1 entry 0 -
+OBS G 58 3 wait 0 139 200 1 entry 0 -
+OBS G 59 3 wait 0 200 200 -6 entry 0 wait.expired
+OBS G 60 3 wait 0 200 200 1 entry 0 -
+OBS G 61 4 wait 0 200 200 1 entry 0 -
+OBS G 62 4 wait 0 200 200 1 entry 0 -
+OBS G 63 4 wait 0 200 200 1 entry 0 -
+OBS G 64 4 wait 0 200 200 1 entry 0 -
+OBS G 65 4 pre 1 200 200 1 final 0 -
+OBS G 66 4 negative 1 200 200 0 final 0 expected.text
+OBS G 67 4 send 0 200 201 1 x.send 0 -
+OBS G 68 4 wait 0 201 201 1 entry 0 -
+OBS G 69 4 verify 1 201 203 1 final 0 -
+OBS G 70 4 wait 0 203 203 1 entry 0 -
+OBS G 71 4 verify 2 203 203 1 final 0 -
+OBS G 72 4 wait 0 203 203 1 entry 0 -
+OBS G 73 4 wait 0 203 203 1 entry 0 -
+OBS G 74 4 wait 0 203 203 -6 entry 0 wait.expired
+OBS G 75 4 wait 0 203 203 1 entry 0 -
+OBS G 76 5 wait 0 203 203 1 entry 0 -
+OBS G 77 5 wait 0 203 203 1 entry 0 -
+OBS G 78 5 wait 0 203 203 1 entry 0 -
+OBS G 79 5 wait 0 203 203 1 entry 0 -
+OBS G 80 5 pre 1 203 203 1 final 0 -
+OBS G 81 5 negative 1 203 203 0 final 0 expected.text
+OBS G 82 5 send 0 203 204 1 x.send 0 -
+OBS G 83 5 wait 0 204 204 1 entry 0 -
+OBS G 84 5 verify 1 204 230 1 final 0 -
+OBS G 85 5 wait 0 230 230 1 entry 0 -
+OBS G 86 5 verify 2 230 230 1 final 0 -
+OBS G 87 5 wait 0 230 230 1 entry 0 -
+OBS E 1 1 78 StateChanged 000 generation
+OBS E 2 1 79 ChildrenChanged 000 generation
+OBS E 2 1 80 PropertyChange 000 generation
+OBS E 2 1 81 other 000 -
+OBS E 2 1 81 StateChanged 000 generation
+OBS E 3 1 82 StateChanged 000 generation
+OBS E 0 1 83 StateChanged 000 generation
+OBS E 8 1 84 StateChanged 000 generation
+OBS E 0 1 85 StateChanged 000 generation
+OBS E 24 1 87 ChildrenChanged 000 generation
+OBS E 24 1 88 ChildrenChanged 000 generation
+OBS E 24 1 89 ChildrenChanged 000 generation
+OBS E 24 1 90 ChildrenChanged 000 generation
+OBS E 24 1 91 ChildrenChanged 000 generation
+OBS E 24 1 92 ChildrenChanged 000 generation
+OBS E 24 1 93 ChildrenChanged 000 generation
+OBS E 24 1 94 ChildrenChanged 000 generation
+OBS E 24 1 95 ChildrenChanged 000 generation
+OBS E 24 1 96 TextChanged 000 generation
+OBS E 24 1 97 ChildrenChanged 000 generation
+OBS E 24 1 98 ChildrenChanged 000 generation
+OBS E 24 1 99 ChildrenChanged 000 generation
+OBS E 24 1 100 ChildrenChanged 000 generation
+OBS E 24 1 101 ChildrenChanged 000 generation
+OBS E 24 1 102 ChildrenChanged 000 generation
+OBS E 24 1 103 ChildrenChanged 000 generation
+OBS E 24 1 104 ChildrenChanged 000 generation
+OBS E 24 1 105 ChildrenChanged 000 generation
+OBS E 24 1 106 TextChanged 000 generation
+OBS E 24 1 107 PropertyChange 000 generation
+OBS E 24 1 108 other 000 -
+OBS E 24 1 108 PropertyChange 000 generation
+OBS E 24 1 109 other 000 -
+OBS E 24 1 109 PropertyChange 000 generation
+OBS E 24 1 110 other 000 -
+OBS E 24 1 110 PropertyChange 000 generation
+OBS E 24 1 111 other 000 -
+OBS E 24 1 111 PropertyChange 000 generation
+OBS E 24 1 112 other 000 -
+OBS E 24 1 112 PropertyChange 000 generation
+OBS E 24 1 113 other 000 -
+OBS E 24 1 113 PropertyChange 000 generation
+OBS E 24 1 114 other 000 -
+OBS E 24 1 114 PropertyChange 000 generation
+OBS E 24 1 115 other 000 -
+OBS E 24 1 115 PropertyChange 000 generation
+OBS E 24 1 116 other 000 -
+OBS E 24 1 116 TextChanged 100 generation
+OBS E 24 1 117 TextChanged 100 generation
+OBS E 24 1 118 TextCaretMoved 100 generation
+OBS E 39 2 120 TextChanged 100 generation
+OBS E 39 2 121 TextCaretMoved 100 generation
+OBS E 43 2 122 ChildrenChanged 110 generation
+OBS E 43 2 123 PropertyChange 000 generation
+OBS E 43 2 124 PropertyChange 000 generation
+OBS E 43 2 125 other 000 -
+OBS E 43 2 125 other 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 0 3 125 RemoveAccessible 000 -
+OBS E 54 3 126 ChildrenChanged 100 generation
+OBS E 54 3 127 RemoveAccessible 000 -
+OBS E 54 3 127 ChildrenChanged 100 generation
+OBS E 54 3 128 RemoveAccessible 000 -
+OBS E 54 3 128 RemoveAccessible 000 -
+OBS E 54 3 128 RemoveAccessible 000 -
+OBS E 54 3 128 ChildrenChanged 100 generation
+OBS E 54 3 129 TextChanged 100 generation
+OBS E 54 3 130 ChildrenChanged 100 generation
+OBS E 54 3 131 TextChanged 100 generation
+OBS E 54 3 132 PropertyChange 000 generation
+OBS E 54 3 133 PropertyChange 000 generation
+OBS E 54 3 134 PropertyChange 000 generation
+OBS E 54 3 135 PropertyChange 000 generation
+OBS E 54 3 136 PropertyChange 000 generation
+OBS E 54 3 137 other 000 -
+OBS E 54 3 137 other 000 -
+OBS E 54 3 137 other 000 -
+OBS E 54 3 137 other 000 -
+OBS E 54 3 137 other 000 -
+OBS E 54 3 137 RemoveAccessible 100 -
+OBS E 54 3 137 RemoveAccessible 100 -
+OBS E 54 3 137 RemoveAccessible 100 -
+OBS E 54 3 137 StateChanged 000 generation
+OBS E 54 3 138 TextCaretMoved 000 generation
+OBS E 58 3 139 StateChanged 000 generation
+OBS E 58 3 140 PropertyChange 000 generation
+OBS E 58 3 141 PropertyChange 000 generation
+OBS E 58 3 142 PropertyChange 000 generation
+OBS E 58 3 143 PropertyChange 000 generation
+OBS E 58 3 144 PropertyChange 000 generation
+OBS E 58 3 145 PropertyChange 000 generation
+OBS E 58 3 146 PropertyChange 000 generation
+OBS E 58 3 147 PropertyChange 000 generation
+OBS E 58 3 148 PropertyChange 000 generation
+OBS E 58 3 149 PropertyChange 000 generation
+OBS E 58 3 150 PropertyChange 000 generation
+OBS E 58 3 151 PropertyChange 000 generation
+OBS E 58 3 152 PropertyChange 000 generation
+OBS E 58 3 153 PropertyChange 000 generation
+OBS E 58 3 154 PropertyChange 000 generation
+OBS E 58 3 155 PropertyChange 000 generation
+OBS E 58 3 156 PropertyChange 000 generation
+OBS E 58 3 157 PropertyChange 000 generation
+OBS E 58 3 158 PropertyChange 000 generation
+OBS E 58 3 159 PropertyChange 000 generation
+OBS E 58 3 160 PropertyChange 000 generation
+OBS E 58 3 161 PropertyChange 000 generation
+OBS E 58 3 162 PropertyChange 000 generation
+OBS E 58 3 163 PropertyChange 000 generation
+OBS E 58 3 164 PropertyChange 000 generation
+OBS E 58 3 165 PropertyChange 000 generation
+OBS E 58 3 166 PropertyChange 000 generation
+OBS E 58 3 167 PropertyChange 000 generation
+OBS E 58 3 168 PropertyChange 000 generation
+OBS E 58 3 169 PropertyChange 000 generation
+OBS E 58 3 170 PropertyChange 000 generation
+OBS E 58 3 171 PropertyChange 000 generation
+OBS E 58 3 172 PropertyChange 000 generation
+OBS E 58 3 173 PropertyChange 000 generation
+OBS E 58 3 174 PropertyChange 000 generation
+OBS E 58 3 175 PropertyChange 000 generation
+OBS E 58 3 176 PropertyChange 000 generation
+OBS E 58 3 177 PropertyChange 000 generation
+OBS E 58 3 178 PropertyChange 000 generation
+OBS E 58 3 179 PropertyChange 000 generation
+OBS E 58 3 180 PropertyChange 000 generation
+OBS E 58 3 181 PropertyChange 000 generation
+OBS E 58 3 182 PropertyChange 000 generation
+OBS E 58 3 183 ChildrenChanged 000 generation
+OBS E 58 3 184 TextChanged 000 generation
+OBS E 58 3 185 ChildrenChanged 000 generation
+OBS E 58 3 186 TextChanged 000 generation
+OBS E 58 3 187 PropertyChange 000 generation
+OBS E 58 3 188 PropertyChange 000 generation
+OBS E 58 3 189 ChildrenChanged 000 generation
+OBS E 58 3 190 TextChanged 000 generation
+OBS E 58 3 191 PropertyChange 000 generation
+OBS E 58 3 192 PropertyChange 000 generation
+OBS E 58 3 193 ChildrenChanged 000 generation
+OBS E 58 3 194 TextChanged 000 generation
+OBS E 58 3 195 ChildrenChanged 000 generation
+OBS E 58 3 196 TextChanged 000 generation
+OBS E 58 3 197 ChildrenChanged 000 generation
+OBS E 58 3 198 TextChanged 000 generation
+OBS E 58 3 199 PropertyChange 000 generation
+OBS E 69 4 201 TextChanged 100 generation
+OBS E 69 4 202 TextCaretMoved 100 generation
+OBS E 84 5 204 ChildrenChanged 100 generation
+OBS E 84 5 205 TextChanged 100 generation
+OBS E 84 5 206 ChildrenChanged 100 generation
+OBS E 84 5 207 ChildrenChanged 100 generation
+OBS E 84 5 208 ChildrenChanged 100 generation
+OBS E 84 5 209 TextChanged 100 generation
+OBS E 84 5 210 PropertyChange 000 generation
+OBS E 84 5 211 PropertyChange 000 generation
+OBS E 84 5 212 PropertyChange 000 generation
+OBS E 84 5 213 PropertyChange 000 generation
+OBS E 84 5 214 PropertyChange 000 generation
+OBS E 84 5 215 PropertyChange 000 generation
+OBS E 84 5 216 PropertyChange 000 generation
+OBS E 84 5 217 PropertyChange 000 generation
+OBS E 84 5 218 PropertyChange 000 generation
+OBS E 84 5 219 PropertyChange 000 generation
+OBS E 84 5 220 PropertyChange 000 generation
+OBS E 84 5 221 PropertyChange 000 generation
+OBS E 84 5 222 PropertyChange 000 generation
+OBS E 84 5 223 PropertyChange 000 generation
+OBS E 84 5 224 PropertyChange 000 generation
+OBS E 84 5 225 PropertyChange 000 generation
+OBS E 84 5 226 other 000 -
+OBS E 84 5 226 PropertyChange 000 generation
+OBS E 84 5 227 other 000 -
+OBS E 84 5 227 PropertyChange 000 generation
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 other 000 -
+OBS E 84 5 228 StateChanged 000 generation
+OBS E 84 5 229 TextCaretMoved 000 generation
+OBS overflow 0 0
+OBS S 1 tree 6 6 149092 117956 0 49 quiet 1
+OBS S 1 tree 8 9 164840 100000 2 137366 quiet 1
+OBS S 1 tree 9 9 2059984 100000 0 2 quiet 1
+OBS S 1 verify 48 50 1280 100000 3 165616 quiet 1
+OBS S 1 verify 50 50 804195 100000 0 1 quiet 1
+OBS S 2 tree 50 50 1579905 100000 0 2 quiet 1
+OBS S 2 verify 51 52 197 100000 2 108067 quiet 1
+OBS S 2 verify 52 52 266533 100000 0 1 quiet 1
+OBS S 3 tree 57 57 98276 100000 1 2297 quiet 1
+OBS S 3 verify 91 92 95 100000 2 101885 quiet 1
+OBS S 3 verify 92 92 1233557 100000 0 1 quiet 1
+OBS S 4 tree 153 153 93073 100000 1 7409 quiet 1
+OBS S 4 verify 154 155 137 100000 2 101770 quiet 1
+OBS S 4 verify 155 155 211996 100000 0 2 quiet 1
+OBS S 5 tree 155 155 683296 100000 0 2 quiet 1
+OBS S 5 verify 199 199 95 100000 1 100584 quiet 1
+OBS S 5 verify 199 199 323729 100000 0 2 quiet 1
+OBS proof mako:3186 45e2573b83211b36adbbecab3d1595b75a5c2727c94068e3cfeef1b54979e210
+OBS fresh mako:8642 workflow
+OBS arm event
+OBS overflow 0 0
+OBS proof mako:8642 8a6002bcd3056f90f55024267f6bdf1e3c33521b98c7ea6f48155ea4973a4718
+OBS fresh mako:8642 workflow
+OBS arm serial
+OBS discarded x 115 118 approved False
+OBS stop phase=post issued=118 latest=118 result=-3
+OBS G 1 1 wait 0 78 78 1 entry 0 -
+OBS G 2 1 wait 0 78 81 1 entry 0 -
+OBS G 3 1 wait 0 81 81 -6 entry 0 wait.expired
+OBS G 4 1 wait 0 81 81 1 entry 0 -
+OBS G 5 1 wait 0 82 82 1 entry 0 -
+OBS G 6 1 wait 0 82 82 -6 entry 0 wait.expired
+OBS G 7 1 wait 0 82 82 1 entry 0 -
+OBS G 8 1 wait 0 82 82 1 entry 0 -
+OBS G 9 1 wait 0 82 82 1 entry 0 -
+OBS G 10 1 wait 0 82 82 1 entry 0 -
+OBS G 11 1 wait 0 82 82 1 entry 0 -
+OBS G 12 1 pre 1 82 82 1 final 0 -
+OBS G 13 1 negative 1 82 82 0 final 0 expected.text
+OBS G 14 1 send 0 82 83 1 x.send 0 -
+OBS G 15 1 wait 0 83 83 1 entry 0 -
+OBS G 16 1 verify 1 83 115 1 final 0 -
+OBS G 17 1 wait 0 115 115 1 entry 0 -
+OBS G 18 1 verify 2 115 115 1 final 0 -
+OBS G 19 1 wait 0 115 115 1 entry 0 -
+OBS G 20 1 wait 0 115 115 1 entry 0 -
+OBS G 21 1 wait 0 115 115 -6 entry 0 wait.expired
+OBS G 22 1 wait 0 115 115 1 entry 0 -
+OBS G 23 2 wait 0 115 115 1 entry 0 -
+OBS G 24 2 wait 0 115 118 1 entry 0 -
+OBS G 25 2 wait 0 118 118 1 entry 0 -
+OBS G 26 2 wait 0 118 118 -6 entry 0 wait.expired
+OBS G 27 2 wait 0 118 118 1 entry 0 -
+OBS G 28 2 wait 0 118 118 1 entry 0 -
+OBS G 29 2 wait 0 118 118 1 entry 0 -
+OBS G 30 2 wait 0 118 118 1 entry 0 -
+OBS G 31 2 wait 0 118 118 1 entry 0 -
+OBS G 32 2 pre 1 118 118 1 final 0 -
+OBS G 33 2 negative 1 118 121 -3 final.guard 0 guard.generation
+OBS E 2 1 78 StateChanged 000 generation
+OBS E 2 1 79 StateChanged 000 generation
+OBS E 2 1 80 StateChanged 000 generation
+OBS E 0 1 81 PropertyChange 000 generation
+OBS E 16 1 83 ChildrenChanged 000 generation
+OBS E 16 1 84 ChildrenChanged 000 generation
+OBS E 16 1 85 ChildrenChanged 000 generation
+OBS E 16 1 86 ChildrenChanged 000 generation
+OBS E 16 1 87 ChildrenChanged 000 generation
+OBS E 16 1 88 ChildrenChanged 000 generation
+OBS E 16 1 89 ChildrenChanged 000 generation
+OBS E 16 1 90 ChildrenChanged 000 generation
+OBS E 16 1 91 ChildrenChanged 000 generation
+OBS E 16 1 92 TextChanged 000 generation
+OBS E 16 1 93 ChildrenChanged 000 generation
+OBS E 16 1 94 ChildrenChanged 000 generation
+OBS E 16 1 95 ChildrenChanged 000 generation
+OBS E 16 1 96 ChildrenChanged 000 generation
+OBS E 16 1 97 ChildrenChanged 000 generation
+OBS E 16 1 98 ChildrenChanged 000 generation
+OBS E 16 1 99 ChildrenChanged 000 generation
+OBS E 16 1 100 ChildrenChanged 000 generation
+OBS E 16 1 101 ChildrenChanged 000 generation
+OBS E 16 1 102 TextChanged 000 generation
+OBS E 16 1 103 PropertyChange 000 generation
+OBS E 16 1 104 other 000 -
+OBS E 16 1 104 PropertyChange 000 generation
+OBS E 16 1 105 other 000 -
+OBS E 16 1 105 PropertyChange 000 generation
+OBS E 16 1 106 other 000 -
+OBS E 16 1 106 PropertyChange 000 generation
+OBS E 16 1 107 other 000 -
+OBS E 16 1 107 PropertyChange 000 generation
+OBS E 16 1 108 other 000 -
+OBS E 16 1 108 PropertyChange 000 generation
+OBS E 16 1 109 other 000 -
+OBS E 16 1 109 PropertyChange 000 generation
+OBS E 16 1 110 other 000 -
+OBS E 16 1 110 PropertyChange 000 generation
+OBS E 16 1 111 other 000 -
+OBS E 16 1 111 PropertyChange 000 generation
+OBS E 16 1 112 other 000 -
+OBS E 16 1 112 TextChanged 100 generation
+OBS E 16 1 113 TextChanged 100 generation
+OBS E 16 1 114 TextCaretMoved 100 generation
+OBS E 24 2 115 ChildrenChanged 110 generation
+OBS E 24 2 116 PropertyChange 000 generation
+OBS E 24 2 117 PropertyChange 000 generation
+OBS E 24 2 118 other 000 -
+OBS E 24 2 118 other 000 -
+OBS E 33 2 118 StateChanged 000 filtered
+OBS E 33 2 118 PropertyChange 000 generation
+OBS E 33 2 119 PropertyChange 000 generation
+OBS E 33 2 120 PropertyChange 000 generation
+OBS overflow 0 0
+OBS S 1 tree 3 3 184328 100000 0 31 control 1
+OBS S 1 tree 4 4 102241 100000 0 1 control 1
+OBS S 1 verify 45 45 121 100000 0 1 control 1
+OBS S 1 verify 45 45 337867 100000 0 1 control 1
+OBS S 2 tree 45 45 1662165 100000 0 2 control 1
+OBS S 2 tree 50 50 101565 100000 0 1 control 1
+OBS proof mako:8642 b2c601c5b04f7538c8cf6ebd1f6c4cc993bb8920cd47055abfa90e6c0ddc9e97

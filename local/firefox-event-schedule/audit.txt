@@ -1,0 +1,67 @@
+screens 32 distinct slips 6
+launch 12 / 12
+bind 8 / 12
+End 8 / 8
+x 3 / 8
+Enter 2 / 3
+y 2 / 2
+Escape 2 / 2
+final 2 / 12
+exit decoy Counter({'intact': 12})
+events in failed call Counter({('PropertyChange', '000', 'generation'): 43})
+9274 RUN unknown, cause stale, verified 0 audits 1 events 104 first action failure ['36', '2', 'verify', '2', '121', '164', '-3', 'final', '0', 'confirm.count']
+9274 bind timeout audits 0 events 0 first action failure None
+events in failed call Counter({('PropertyChange', '000', 'generation'): 2, ('other', '000', '-'): 2, ('ChildrenChanged', '111', 'validating'): 1})
+6381 RUN stale, cause none, verified 0 audits 1 events 53 first action failure ['33', '2', 'send', '0', '117', '120', '-3', 'final.guard', '0', 'guard.generation']
+OBS stop phase=send issued=117 latest=117 result=-3
+6381 bind timeout audits 0 events 0 first action failure None
+4527 pass audits 5 events 203 first action failure None
+OBS discarded x 115 118 approved True
+OBS discarded Enter 179 181 approved True
+events in failed call Counter({('PropertyChange', '000', 'generation'): 1})
+4527 RUN stale, cause none, verified 0 audits 2 events 69 first action failure ['45', '3', 'pre', '1', '126', '127', '-3', 'before.batch', '0', 'guard.generation']
+OBS stop phase=pre issued=126 latest=126 result=-3
+7952 bind timeout audits 0 events 0 first action failure None
+events in failed call Counter({('PropertyChange', '000', 'generation'): 2, ('other', '000', '-'): 2, ('ChildrenChanged', '110', 'generation'): 1})
+7952 RUN stale, cause none, verified 0 audits 1 events 49 first action failure ['27', '2', 'pre', '1', '114', '117', '-3', 'before.text', '0', 'guard.generation']
+OBS stop phase=pre issued=114 latest=114 result=-3
+events in failed call Counter({('PropertyChange', '000', 'generation'): 2, ('other', '000', '-'): 2, ('TextChanged', '100', 'generation'): 1, ('TextCaretMoved', '100', 'generation'): 1, ('ChildrenChanged', '101', 'validating'): 1})
+3186 RUN unknown, cause stale, verified 0 audits 1 events 51 first action failure ['31', '2', 'verify', '1', '115', '120', '-3', 'final', '0', 'invalidated']
+3186 pass audits 5 events 199 first action failure None
+8642 bind timeout audits 0 events 0 first action failure None
+events in failed call Counter({('PropertyChange', '000', 'generation'): 3, ('StateChanged', '000', 'filtered'): 1})
+8642 RUN stale, cause none, verified 0 audits 1 events 54 first action failure ['33', '2', 'negative', '1', '118', '121', '-3', 'final.guard', '0', 'guard.generation']
+OBS discarded x 115 118 approved False
+OBS stop phase=post issued=118 latest=118 result=-3
+Counter({'events': 782, 'wait': 292, 'verify': 37, 'pre': 23, 'negative': 21, 'send': 20, 'delivered': 19})
+pairs Counter({'neither': 4, 'serial': 1, 'event': 1})
+serial 9274 scheduler_us 40 workflow_us 17349167 RUN unknown, cause stale, verified 0
+serial 6381 scheduler_us 0 workflow_us 1734052 bind timeout
+serial 4527 scheduler_us 95 workflow_us 23577533 pass
+serial 7952 scheduler_us 37 workflow_us 11014349 RUN stale, cause none, verified 0
+serial 3186 scheduler_us 55 workflow_us 13278438 RUN unknown, cause stale, verified 0
+serial 8642 scheduler_us 37 workflow_us 15063662 RUN stale, cause none, verified 0
+serial launch 6 / 6
+serial bind 5 / 6
+serial End 5 / 5
+serial x 1 / 5
+serial Enter 1 / 1
+serial y 1 / 1
+serial Escape 1 / 1
+serial final 1 / 6
+serial Counter({'events': 461, 'tree_us': 228, 'wait': 171, 'verify_us': 36, 'verify': 21, 'pre': 13, 'negative': 12, 'send': 11, 'delivered': 11, 'tree_wakes': 0, 'tree_waited': 0, 'tree_callbacks': 0, 'verify_wakes': 0, 'verify_waited': 0, 'verify_callbacks': 0}) Counter({('tree', 'control'): 24, ('verify', 'control'): 21}) median workflow_us 14171050.0
+event 9274 scheduler_us 0 workflow_us 1075328 bind timeout
+event 6381 scheduler_us 102820 workflow_us 11467273 RUN stale, cause none, verified 0
+event 4527 scheduler_us 252262 workflow_us 17689529 RUN stale, cause none, verified 0
+event 7952 scheduler_us 0 workflow_us 1254457 bind timeout
+event 3186 scheduler_us 725056 workflow_us 24949850 pass
+event 8642 scheduler_us 0 workflow_us 2494032 bind timeout
+event launch 6 / 6
+event bind 3 / 6
+event End 3 / 3
+event x 2 / 3
+event Enter 1 / 2
+event y 1 / 1
+event Escape 1 / 1
+event final 1 / 6
+event Counter({'verify_us': 932911, 'tree_us': 147227, 'events': 321, 'wait': 121, 'verify_wakes': 17, 'verify': 16, 'pre': 10, 'negative': 9, 'send': 9, 'verify_callbacks': 9, 'delivered': 8, 'verify_waited': 8, 'tree_wakes': 4, 'tree_waited': 3, 'tree_callbacks': 1}) Counter({('verify', 'quiet'): 16, ('tree', 'quiet'): 15}) median workflow_us 6980652.5
