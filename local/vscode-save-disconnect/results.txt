@@ -1,0 +1,12 @@
+control acknowledged verified 1 PASS
+disconnect unknown unknown 1 PASS
+cancel cancelled cancelled 0 PASS
+test_coverage (test_audit.Audit.test_coverage) ... ok
+test_exclusivity (test_audit.Audit.test_exclusivity) ... ok
+test_failed_boot_is_rejected (test_audit.Audit.test_failed_boot_is_rejected) ... ok
+test_interrupted (test_audit.Audit.test_interrupted) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.620s
+
+OK

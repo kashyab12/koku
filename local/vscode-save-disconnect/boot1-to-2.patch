@@ -1,0 +1,20 @@
+--- tasks.py
++++ tasks.py
+@@ -91,7 +91,7 @@
+         raise ValueError(phase)
+
+
+-import client, socket, sys
++import client, socket
+ from contextlib import ExitStack
+
+
+@@ -107,7 +107,7 @@
+             raise RuntimeError(event)
+         mark(event)
+     def command(mode):
+-        return [sys.executable,'-B','client.py',mode]
++        return ['/usr/bin/python3','-B','client.py',mode]
+     def receive(proc):
+         value = json.loads(proc.stdout.readline())
+         row.setdefault('clients',[]).append(value)
