@@ -9,7 +9,8 @@ An experimental native desktop driver for [Mako](https://github.com/Verbiflow/ma
 For the worker, [C++20 client](client/README.md) and platform adapters, run the following
 from a committed checkout. The [manifest](packaging/native.paths) lists
 every included file. The archive contains no Python, fixtures, benchmark
-runners, captured evidence or optional GPU experiments.
+runners or captured evidence. See the [CMake SDK guide](docs/sdk.md) for
+CPU comparison, optional Metal and Vulkan, and window capture.
 
 ```sh
 sh packaging/native.sh > mako-cu.tar
