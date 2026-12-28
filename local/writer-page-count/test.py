@@ -56,6 +56,7 @@ def assess(row, crops):
     frames = [(t, crops[v]) for t, k, v in e if k == 'frame']
     capture = [(k, v if k == 'begin' else None) for _, k, v in e if k in ('frame', 'begin')]
     need(capture == [pair for i in range(61) for pair in [('begin', i), ('frame', None)]], 'coverage')
+    starts = [t for t, k, v in e if k == 'begin']
     changes = [t for t, k, v in e if k == 'event' and v in ('OnLayoutFinished', 'OnPageCountChange')]
     queries = [(t, k, v) for t, k, v in e if k in ('query', 'at', 'uno')]
     if mode == 'passive':
@@ -69,7 +70,7 @@ def assess(row, crops):
         order = ['uno', 'at'] if mode == 'uno' else ['at', 'uno']
         need([(k, v if k == 'query' else None) for _, k, v in queries] ==
              [item for kind in order*2 for item in [('query', kind), (kind, None)]], 'sequence')
-        need(queries[3][0] < frames[-2][0] and queries[4][0] >= frames[-1][0], 'bracket')
+        need(queries[3][0] < starts[-2] and queries[4][0] >= frames[-1][0], 'bracket')
         for _, k, value in queries:
             if k == 'uno':
                 need(value == row['pdf'], 'controller')
@@ -82,7 +83,6 @@ def assess(row, crops):
                 need(len(internal) == pages-1 and internal == [2806, 5588] and
                      (mode == 'plain' or internal == row['xml']), 'offsets')
     # Invalidate prior crops on each event. Only use whole acquisition intervals.
-    starts = [t for t, k, v in e if k == 'begin']
     need(starts[-2] > max(changes, default=0) and
          all(n == row['pdf'] for _, n in frames[-2:]), 'unresolved display')
     return [(n, len(list(g))) for n, g in groupby(n for _, n in frames)]
@@ -105,6 +105,13 @@ def main():
     def late(e):
         e.insert(-1, [e[-1][0], 'event', 'OnPageCountChange'])
 
+    def overlap(e):
+        last_early_read = next(item for item in e if item[1] == 'uno')
+        e.remove(last_early_read)
+        i = next(i for i, item in enumerate(e) if item[1:] == ['begin', 59])
+        last_early_read[0] = e[i][0]
+        e.insert(i+1, last_early_read)
+
     def contaminate(e):
         e.insert(-1, [e[-1][0], 'query', 'uno'])
 
@@ -116,6 +123,7 @@ def main():
         ('at', lambda r: replace_last(r['events'], 'at', [3, [2805, 2588, 195, 275]])),
         ('at', lambda r: r.update(xml=[2806, 5589])),
         ('at', lambda r: r.update(pdf=2)),
+        ('at', lambda r: overlap(r['events'])),
         ('at', lambda r: late(r['events'])),
         ('passive', lambda r: contaminate(r['events'])),
         ('listen', lambda r: contaminate(r['events'])),

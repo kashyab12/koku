@@ -77,7 +77,7 @@ refused and exact opcode 8 disabled.
 Offline in this directory run `python3 -B test.py` with Python 3.10+.
 The test verifies source hashes, body lengths and XML offsets, visually
 classified crop hashes, event and query order, final agreement and flat
-PDF counts. It rejects ten mutations including a final two, late change,
+PDF counts. It rejects eleven mutations including an overlapping read, a final two, late change,
 baseline query, shifted flow and missing evidence. Runtime observations
 and document identity cannot be re-established offline.
 
