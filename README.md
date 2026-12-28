@@ -4,6 +4,36 @@ An experimental native desktop driver for [Mako](https://github.com/Verbiflow/ma
 
 **Status** — The [C interface](include/md_driver.h) is a draft. Platform support and performance are under development. There is no production release yet.
 
+## Native driver and local tests
+
+For a standalone worker and platform adapter source tree, run the following
+from a committed checkout. The [manifest](packaging/native.paths) lists
+every included file. The archive contains no Python, fixtures, benchmark
+runners, captured evidence or optional GPU experiments.
+
+```sh
+sh packaging/native.sh > mako-cu.tar
+```
+
+Extract into a fresh directory and build from its `mako-cu/` root.
+Run `sh engine/build.sh "$out"` with a private absolute output directory.
+For the adapter use `MAKO_THREAD_SCRATCH_DIR="$out" sh platform/macos/build.sh`
+on macOS or `sh platform/linux/build.sh` on Linux with the
+[development packages](platform/linux/) installed. On Windows configure
+`cmake -S platform/windows -B build -DBUILD_TESTING=OFF` and run
+`cmake --build build --target md_driver`. Use the full checkout for tests.
+
+| Area | Contents |
+|---|---|
+| [engine](engine/), [include](include/), [platform](platform/) | C++20 worker, C interface and OS adapters. The reference Python client and GTK helper are outside the package. |
+| [graphics](graphics/) | Optional frame comparison and capture libraries, separate from the worker |
+| [local/tests](local/tests/) | Worker and macOS Python checks and the native package build check |
+| [local](local/), [bench](bench/), [experiments](experiments/) | Local comparisons, prototypes and historical records. Some scripts replay pinned paths from older revisions. |
+| [Skydive research](docs/skydive/) | Interface investigation and an offline contract test. No live inference integration. |
+
+Use `sh local/tests/native-package.sh` with a private `MAKO_THREAD_SCRATCH_DIR`
+to verify the archive and compile it on the current platform.
+
 ## Build the worker
 
 From the repository root on macOS or Linux, use Clang and a C++20 standard

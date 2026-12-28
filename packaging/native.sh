@@ -1,0 +1,16 @@
+#!/bin/sh
+# Export a single committed revision. Never sweep a directory of test data.
+set -eu
+cd "$(dirname "$0")/.."
+rev=$(git rev-parse --verify HEAD)
+set --
+while IFS= read -r path; do
+    case "$path" in
+        engine/*|include/*|platform/*) ;;
+        *) echo "Unexpected runtime path $path" >&2; exit 1 ;;
+    esac
+    test "$(git cat-file -t "$rev:$path")" = blob
+    set -- "$@" "$path"
+done < packaging/native.paths
+test "$#" -gt 0
+exec git --literal-pathspecs archive --format=tar --prefix=mako-cu/ "$rev" -- "$@"
