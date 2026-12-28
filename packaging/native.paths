@@ -7,6 +7,8 @@ client/session.hpp
 client/session.md
 client/session_pool.hpp
 client/session_pool.md
+client/workflow.hpp
+client/workflow.md
 components/browser/CMakeLists.txt
 components/browser/README.md
 components/browser/browser.cpp

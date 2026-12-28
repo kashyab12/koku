@@ -63,3 +63,10 @@ with standard descriptors open, normal SIGCHLD handling, Clang, shasum and a
 private absolute TMPDIR. The test builds a disposable worker with only the v1
 fake adapter. It compares five exchanges with historical request and reply
 hashes and checks foreground bytes separately. No desktop access is needed.
+
+## Run a workflow in one host call
+
+Use [host-authored workflows](workflow.md) to choose between preapproved
+batches after a verified probe. The caller owns authorization, serializes
+the lane and supervises the worker deadline. This header adds no runtime
+dependency. The MCP observer remains read-only.
