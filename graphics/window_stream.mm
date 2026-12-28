@@ -163,25 +163,20 @@ public:
 };
 }
 
-static std::unique_ptr<WindowStream> startStream(SCWindow* window, Size size,
-                                                 WindowStream::Guard guard, bool adaptive) {
+std::unique_ptr<WindowStream> WindowStream::open(SCWindow* window, Size size, Guard guard) {
     if (!window || !size.tiles() || !guard || !CGPreflightScreenCaptureAccess() || !guard()) return {};
-    auto gpu = adaptive ? detail::make_stream_metal(size) : make_surface_metal(size);
+    auto gpu = detail::make_stream_metal(size);
     if (!guard()) return {};
     auto session = std::make_unique<Session>(size, guard, [MDWindowSlot new], std::move(gpu));
     if (!session->start(window)) return {};
     return session;
 }
 
-std::unique_ptr<WindowStream> WindowStream::open(SCWindow* window, Size size, Guard guard) {
-    return startStream(window, size, guard, false);
-}
-
 std::unique_ptr<routing::Stream> routing::open_metal(SCWindow* window, Size size,
                                                      WindowStream::Guard guard,
                                                      WindowStream::Accept accept) {
     if (!accept) return {};
-    auto stream = startStream(window, size, guard, true);
+    auto stream = WindowStream::open(window, size, guard);
     if (!stream) return {};
     return wrap(size, [s = std::move(stream), accept = [accept copy]](
         Request req, Map out, std::stop_token stop) -> routing::Reading {

@@ -178,6 +178,10 @@ static std::unique_ptr<WindowStream> start(WindowGrant grant, std::optional<Vulk
     return stream;
 }
 
+std::unique_ptr<WindowStream> open_window(WindowGrant grant) {
+    return start(grant, VulkanTarget::hardware, true);
+}
+
 std::unique_ptr<WindowStream> open_window(WindowGrant grant, std::optional<VulkanTarget> target) {
     return start(grant, target, false);
 }

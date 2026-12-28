@@ -4,5 +4,5 @@
 
 namespace md::graphics::routing {
 std::unique_ptr<Stream> open_windows(IDXGISwapChain*, windows::Source, unsigned x, unsigned y,
-                                     Size requested, bool tryVulkan);
+                                     Size requested, bool tryVulkan = true);
 }

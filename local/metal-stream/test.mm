@@ -254,7 +254,8 @@ static void run(bool persistent) {
         if (r.state!=Observation::initial && r.state!=Observation::compared)
             fprintf(stderr,"state %d value %u\n",int(r.state),value);
         if (value==1) assert(r.state==Observation::initial);
-        else assert(r.state==Observation::compared && (r.path==Result::accelerated || (!fence && r.path==Result::cpu)));
+        else assert(r.state==Observation::compared &&
+                    (r.path==Result::accelerated || r.path==Result::cpu || r.path==Result::fallback));
         assert(r.display>fence);
     };
     read(1,0);

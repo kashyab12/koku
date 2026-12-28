@@ -17,6 +17,9 @@ struct Stream {
 
 // Borderless, unscaled client. Clip a positive region at right/bottom.
 // A null result never grants permission to try another source.
+// Omit the backend for adaptive comparison. An explicit bool keeps the
+// original fixed preference (true tries Vulkan, false uses CPU).
+std::unique_ptr<Stream> open(IDXGISwapChain *, Source, unsigned x, unsigned y, Size requested) noexcept;
 std::unique_ptr<Stream> open(IDXGISwapChain *, Source, unsigned x, unsigned y, Size requested,
                              bool tryVulkan) noexcept;
 } // namespace md::graphics::windows

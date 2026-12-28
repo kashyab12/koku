@@ -226,7 +226,13 @@ class Capture final : public Stream {
             cpu();
             return Result::cpu;
         };
-        if (router && last) {
+        const bool baseline = router && !last;
+        if (baseline) {
+            // The first frame is identical to itself. Keep its texture for
+            // the first real pair without dispatching or staging a copy.
+            std::fill(map.begin(), map.end(), 0u);
+            path = Result::cpu;
+        } else if (router) {
             size_t bytes = region.width * region.height * 4;
             path = router->compare({routing::Storage::device, bytes * (staged ? 1 : 2),
                                     map.size() * 4}, map, bool(gpu), host, accelerate);
@@ -244,31 +250,40 @@ class Capture final : public Stream {
         std::copy(map.begin(), map.end(), out.begin());
         last = seq;
         slot ^= 1;
-        staged = path != Result::accelerated;
-        return staged ? Status::cpu : Status::vulkan;
+        staged = !baseline && path != Result::accelerated;
+        return path == Result::accelerated ? Status::vulkan : Status::cpu;
     } catch (...) {
         return retire();
     }
 };
-} // namespace
 
-std::unique_ptr<Stream> open(IDXGISwapChain *sc, Source src, unsigned x, unsigned y, Size req,
-                             bool accel) noexcept try {
+std::unique_ptr<Capture> start(IDXGISwapChain *sc, Source src, unsigned x, unsigned y, Size req,
+                               bool accel, bool adaptive) noexcept try {
     auto stream = std::make_unique<Capture>();
     if (!stream->init(sc, src, x, y, req, accel))
         return {};
+    if (adaptive) stream->adaptive();
     return stream;
 } catch (...) {
     return {};
+}
+} // namespace
+
+std::unique_ptr<Stream> open(IDXGISwapChain *sc, Source src, unsigned x, unsigned y, Size req) noexcept {
+    return start(sc, src, x, y, req, true, true);
+}
+
+std::unique_ptr<Stream> open(IDXGISwapChain *sc, Source src, unsigned x, unsigned y, Size req,
+                             bool accel) noexcept {
+    return start(sc, src, x, y, req, accel, false);
 }
 } // namespace md::graphics::windows
 
 namespace md::graphics::routing {
 std::unique_ptr<Stream> open_windows(IDXGISwapChain* sc, windows::Source src, unsigned x,
                                      unsigned y, Size req, bool accel) try {
-    auto stream = std::make_unique<windows::Capture>();
-    if (!stream->init(sc, src, x, y, req, accel)) return {};
-    stream->adaptive();
+    auto stream = windows::start(sc, src, x, y, req, accel, true);
+    if (!stream) return {};
     auto size = stream->size();
     return wrap(size, [s = std::move(stream), initial = true](
         Request request, Map out, std::stop_token stop) mutable -> Reading {

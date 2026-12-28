@@ -33,7 +33,8 @@ public:
 };
 
 // X11 only. No root capture, input, window search or implicit rebinding.
-std::unique_ptr<WindowStream> open_window(WindowGrant,
-    std::optional<VulkanTarget> target = std::nullopt);
+// Omit the target for adaptive hardware comparison. Explicit nullopt selects CPU.
+std::unique_ptr<WindowStream> open_window(WindowGrant);
+std::unique_ptr<WindowStream> open_window(WindowGrant, std::optional<VulkanTarget> target);
 
 } // namespace md::graphics::x11

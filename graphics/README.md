@@ -27,7 +27,33 @@ or short output returns `invalid`. Ignore the map on error. Extra output
 words stay untouched. Supply readable stable input spans and separate
 writable output storage. The two inputs may overlap.
 
-## Optional accelerator
+## Automatic window comparison
+
+When the platform stream is built, omit the backend. These calls use
+`md::graphics` names and each applies to its own platform.
+
+| Header | Routed stream | Native stream |
+| --- | --- | --- |
+| `capture_metal.hpp` | `routing::open_metal(window, size, guard, accept)` | `WindowStream::open(window, size, guard)` |
+| `capture_windows.hpp` | `routing::open_windows(chain, source, x, y, size)` | `windows::open(chain, source, x, y, size)` |
+| `capture_x11.hpp` | `routing::open_x11(grant)` | `x11::open_window(grant)` |
+
+Building a stream makes its code available. At runtime, macOS probes
+unified-memory Metal for eligible surfaces, Windows tries Vulkan on the
+swap chain's adapter and X11 tries hardware Vulkan. The stream chooses
+between CPU and GPU for each comparison. If setup fails it uses CPU.
+If dispatch fails it compares the same originals on CPU and retires
+the accelerator. A missing or revoked capture grant never selects
+another source. Keep the same native identity, authorization checks,
+frame fences, cancellation and owner-thread rules.
+
+Existing callers can still pass a final Windows bool or X11 target.
+`false` and `std::nullopt` select CPU. Native calls with `true` or
+a named target keep their fixed preference. Routed calls with those
+arguments still adapt. Recompile one-argument native X11 callers to
+pick up the new default.
+
+## Low-level accelerator interfaces
 
 On Windows, the [D3D11 surface experiment](vulkan/surface.hpp)
 imports a pair of shared textures once on the same GPU. Ordinary D3D11
