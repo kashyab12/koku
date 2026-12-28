@@ -5,6 +5,8 @@ client/observation.hpp
 client/pipes.hpp
 client/session.hpp
 client/session.md
+client/session_pool.hpp
+client/session_pool.md
 components/calc/CMakeLists.txt
 components/calc/README.md
 components/calc/calc.cpp

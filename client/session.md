@@ -2,7 +2,8 @@
 
 Include session.hpp alongside the [stock client](README.md). Use a fresh
 exclusive transport per worker and one serialized owner per session.
-Independent sessions can have requests in flight simultaneously.
+Use the optional [session pool](session_pool.md) to coordinate multiple
+agents sharing a desktop while independent desktops progress concurrently.
 
 1. Construct `native_cu::Session session(io)` and check
    `session.bind(pid, title).status == MD_OK`. Only ordinary binds are exposed.
