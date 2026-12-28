@@ -1,0 +1,11 @@
+Driver c2cccf5660aeb2ca87a75c68ed7f42da282e3b28. Four serial cold guest boots
+4 2 2 4 vCPUs in one disconnected builder. Compare by boot pair 1/2 and 3/4,
+matching seed and position within pair. Reverse runner order between pairs.
+Fresh home and one attempt per slot, including failures. No retry or replacement.
+Keep original form-readiness probes, flags, workers, deadlines and oracles.
+Only treatment is -smp. Print online CPUs at boot. Exact 8 disabled.
+Report by boot and CPU count: constructor, title within original launch check
+(primary outcome), explicit 15 s connection termination by sampled role,
+network restart, DOM start, binding and validated full completion. Preserve
+stage, missingness and unknown outcomes. Compare launch times separately
+for matched successes. No significance or causal claims. Boots are clusters.
