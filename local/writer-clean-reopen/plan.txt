@@ -1,0 +1,9 @@
+5d41dcd28608a467e2781e0456dbbf2726cb8af0
+Inherit writer-cooperative-save/plan.json unchanged, including order and grants.
+One fresh home, X server and bus per case. No resume or retries.
+Require split, suffix, wrong and stale refusals before primary.
+Primary exactly one edit and one store. Expect one empty break at 3788.
+Caret 0, 0, 1, 1, 1, 0. Saved fragments 3788 + 2060.
+Require probe lifecycle for target, same-path fresh process and guard.
+After each target exit the original guard must regain foreground and focus.
+Retain any failure. Never count fixture teardown as clean exit.

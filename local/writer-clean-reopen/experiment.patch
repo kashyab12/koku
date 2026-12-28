@@ -1,0 +1,70 @@
+--- experiment.py
++++ experiment.py
+@@ -6,6 +6,8 @@
+ from audit import Grant, disk, require
+ from run import launch, Atspi, direct, o
+ from observe import read
++from lifecycle import shutdown
++from saved import exact
+ from compare import fingerprint
+ 
+ plan = json.loads(Path(__file__).with_name("plan.json").read_text())
+@@ -27,8 +29,9 @@
+     elif case == "suffix":
+         expected = [original.replace(nonce, "z"+nonce[1:])]
+     a, b = Path.home()/"order-10.fodt", Path.home()/"order-01.fodt"
+-    a.write_bytes(source)
+-    b.write_bytes(protected)
++    for path, data in ((a, source), (b, protected)):
++        with path.open("xb") as stream:
++            stream.write(data)
+     initial, other = disk(a, expected), disk(b, [guard])
+     Atspi.get_desktop(0)
+     sibling = launch(b, "guard")
+@@ -49,7 +52,10 @@
+         require(model == live and sizes == ["12"]*len(parts), "live mismatch")
+         if live != [changed]:
+             require(list(map(len, parts)) == plan["fragments"], "original layout")
+-        stamp = disk(a, stored)
++        else:
++            require(parts == [changed[:3788], changed[3788:]]
++                    and offset == int(label != "reopened"), "edited layout")
++        stamp = exact(a, changed) if stored == [changed] else disk(a, stored)
+         owner.verify(True, dirty)
+         row["samples"].append(dict(label=label, model=fingerprint(model), parts=fingerprint(parts),
+                                    dirty=dirty, offset=offset, file=stamp[1]))
+@@ -97,16 +103,28 @@
+     approved.store()
+     persisted = sample("saved", target, [changed], [changed])
+     require(persisted[-1][1] != initial[1], "not saved")
+-    model.close(True)
+-    require(target.proc.wait(timeout=15) == 0 and disk(a, [changed]) == persisted[-1], "close")
++    events = row["events"] = []
++
++    def finish(owner, label):
++        require(exact(a, changed) == persisted[-1] and disk(b, [guard]) == other, "before close")
++        shutdown(owner, a, label, True, events)
++        require(exact(a, changed) == persisted[-1] and disk(b, [guard]) == other
++                and read(sibling, True) == guard_state, "after close")
++
++    finish(target, "target")
++    require(not os.path.lexists(Path.home()/"fresh"), "existing profile")
+     fresh = launch(a, "fresh")
+-    require(fresh.pid not in (target.pid, sibling.pid) and fresh.pipe != target.pipe, "reused")
++    require(fresh.pid not in (target.pid, sibling.pid) and fresh.proc.pid != target.proc.pid
++            and fresh.pipe not in (target.pipe, sibling.pipe) and fresh.inode != target.inode
++            and fresh.url == target.url == a.as_uri(), "reused")
++    row["samePath"] = True
+     reopened = sample("reopened", fresh, [changed], [changed])
+     require(reopened[-1] == persisted[-1] and reopened[1] == persisted[1], "reopen drift")
+     o.proof("primary")
+-    fresh.handles[0].close(True)
+-    require(fresh.proc.wait(timeout=15) == 0 and disk(a, [changed]) == persisted[-1]
+-            and disk(b, [guard]) == other, "final disk")
++    finish(fresh, "fresh")
++    shutdown(sibling, b, "guard", True, events)
++    require(exact(a, changed) == persisted[-1] and disk(b, [guard]) == other, "final disk")
++    row["final"] = [persisted[-1][1], other[1]]
+     return "reopened"
+ 
+ 
