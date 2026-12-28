@@ -1,0 +1,25 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+at-spi2-core	2.46.0-5
+g++	4:12.2.0-3
+pluma	1.26.0-1+deb12u1
+xvfb	2:21.1.7-3+deb12u13
+local/native-client-pluma/run.cpp: In function 'void exercise(Editor&, std::string&, std::string)':
+local/native-client-pluma/run.cpp:218:56: error: 'x27lx27' was not declared in this scope
+  218 |         if (title==e.clean && (ch==keys.front() || ch==x27lx27 || ch==x27hx27)) coalesce(c,ch!=keys.front());
+      |                                                        ^~~~~~~
+local/native-client-pluma/run.cpp:218:71: error: 'x27hx27' was not declared in this scope
+  218 |         if (title==e.clean && (ch==keys.front() || ch==x27lx27 || ch==x27hx27)) coalesce(c,ch!=keys.front());
+      |                                                                       ^~~~~~~
