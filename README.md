@@ -6,7 +6,7 @@ An experimental native desktop driver for [Mako](https://github.com/Verbiflow/ma
 
 ## Native driver and local tests
 
-For a standalone worker and platform adapter source tree, run the following
+For the worker, [C++20 client](client/README.md) and platform adapters, run the following
 from a committed checkout. The [manifest](packaging/native.paths) lists
 every included file. The archive contains no Python, fixtures, benchmark
 runners, captured evidence or optional GPU experiments.

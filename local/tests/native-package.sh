@@ -12,6 +12,9 @@ if grep -Ei '(^|/)(local|experiments|bench|tests)/|fixture|test|fake|\.py$' "$d/
     exit 1
 fi
 cd "$d/mako-cu"
+case "$(uname -s)" in
+    Darwin|Linux) printf '#include "client/pipes.hpp"\n' | "${CXX:-c++}" -std=c++20 -pthread -x c++ -fsyntax-only - ;;
+esac
 sh engine/build.sh "$d/out"
 case "$(uname -s)" in
     Darwin) MAKO_THREAD_SCRATCH_DIR="$d/out" sh platform/macos/build.sh ;;
