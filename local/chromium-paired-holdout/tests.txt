@@ -1,0 +1,25 @@
+PASS reject base final active
+PASS reject base final focused
+PASS reject base final guard
+PASS reject base final open
+PASS reject base final range
+PASS reject base final memo
+PASS reject base final value
+PASS reject base untrusted
+PASS reject base missing audit
+PASS reject base extra action
+PASS reject second renewal read
+PASS reject cua final active
+PASS reject cua final focused
+PASS reject cua final guard
+PASS reject cua final open
+PASS reject cua final range
+PASS reject cua final memo
+PASS reject cua final value
+PASS reject cua untrusted
+PASS reject cua missing audit
+PASS reject cua extra action
+PASS controls on successful arms ['base', 'cua']
+PASS shared page, browser workflow and pixel oracle
+PASS unchanged renewal files outside boot and schedule
+PASS unchanged CUA runner files

@@ -1,0 +1,2 @@
+base:6439 cua:6439 cua:8714 base:8714 cua:5927 base:5927 base:3846 cua:3846
+cua:9624 base:9624 base:7185 cua:7185 base:4568 cua:4568 cua:2379 base:2379

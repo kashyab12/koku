@@ -1,0 +1,31 @@
+boot seed arm attempt ack pixel trusted_down discard read renewed_RUN first_failure key_witnessed outcome
+1 6439 base 5 5 5 5 0 0 0 - - complete
+1 6439 cua 5 5 5 5 0 0 0 - - complete
+1 8714 cua 5 5 5 5 0 0 0 - - complete
+1 8714 base 5 5 5 5 0 0 0 - - complete
+1 5927 cua 5 5 5 5 0 0 0 - - complete
+1 5927 base 1 0 0 1 0 0 0 End/End True RUN unknown, cause stale, verified 0
+1 3846 base 5 5 5 5 1 1 1 - - complete
+1 3846 cua 5 5 5 5 0 0 0 - - complete
+2 9624 cua 5 5 5 5 0 0 0 - - complete
+2 9624 base 5 5 5 5 0 0 0 - - complete
+2 7185 base 5 5 5 5 0 0 0 - - complete
+2 7185 cua 5 5 5 5 0 0 0 - - complete
+2 4568 base 5 5 5 5 0 0 0 - - complete
+2 4568 cua 5 5 5 5 0 0 0 - - complete
+2 2379 cua 5 5 5 5 0 0 0 - - complete
+2 2379 base 1 0 0 1 0 0 0 End/End True RUN unknown, cause stale, verified 0
+base {'scheduled': 8, 'complete': 6, 'missing': 0, 'unknown': 2, 'discard': 1, 'read': 1, 'renewed': 1, 'tree_matches': 32, 'trees': 32}
+base attempt 8 6 6 6 6
+base ack 6 6 6 6 6
+base pixel 6 6 6 6 6
+base down 8 6 6 6 6
+cua {'scheduled': 8, 'complete': 8, 'missing': 0, 'unknown': 0, 'discard': 0, 'read': 0, 'renewed': 0, 'tree_matches': 0, 'trees': 40}
+cua attempt 8 8 8 8 8
+cua ack 8 8 8 8 8
+cua pixel 8 8 8 8 8
+cua down 8 8 8 8 8
+base True cua True ['6439', '8714', '3846', '9624', '7185', '4568']
+base True cua False []
+base False cua True ['5927', '2379']
+base False cua False []
