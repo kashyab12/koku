@@ -1,0 +1,47 @@
+--- engine/worker.cpp
++++ engine/event.cpp
+@@ -48,10 +48,10 @@
+     }
+ };
+ 
+-int32_t observe(Binding& b, uint64_t after, Budget budget) {
++int32_t observe(Binding& b, uint64_t after, Budget budget, int reserve = 0) {
+     const auto left = budget.remaining();
+     if (left < 0) return left;
+-    const auto timeout = after == 0 ? 0u : static_cast<uint32_t>(left);
++    const auto timeout = after == 0 ? 0u : static_cast<uint32_t>(left > reserve ? left - reserve : 0);
+     const auto status = budget.checked(mw_wait(after, timeout));
+     if (status != MD_OK) return status;
+     const auto generation = mw_generation();
+@@ -103,8 +103,20 @@
+     }
+ };
+ 
+-int32_t verify(Binding& b, uint32_t slot, Budget budget) {
+-    const auto first = observe(b, 0, budget);
++int32_t verify(Binding& b, uint32_t slot, Budget budget, bool end) {
++    int32_t first;
++    if (end && b.latest < UINT64_MAX - 1) {
++        // X11 accounts for the dispatch itself. Observe the next change
++        // even if queued before this call. Leave one native begin_read
++        // budget for the original probe, including its invalidation path.
++        const auto floor = b.latest + 1;
++        first = observe(b, floor, budget, 5000);
++        std::fprintf(stderr, "VERIFY_START %llu %d %llu\n",
++                     (unsigned long long)floor, first, (unsigned long long)b.latest);
++        if (first == MD_TIMEOUT) first = observe(b, 0, budget);
++    } else {
++        first = observe(b, 0, budget);
++    }
+     if (first != MD_OK) { std::fprintf(stderr, "MW_EXIT=%d\n", 99); return first; }
+     for (;;) {
+         const auto before = b.latest;
+@@ -181,7 +193,7 @@
+         if (sent == MD_OK) mark_phase("verify");
+         std::fprintf(stderr, "MW_SEND=%d\n", int(sent));
+         if (sent == MD_REFUSED || sent == MD_STALE || sent == MD_UNSUPPORTED) { std::fprintf(stderr, "MW_EXIT=%d\n", 151); return sent; }
+-        const auto result = sent == MD_OK ? verify(b, s.post(), budget) : sent;
++        const auto result = sent == MD_OK ? verify(b, s.post(), budget, count == 1 && s.op == MD_KEY && fixture_end()) : sent;
+         if (result != MD_OK) {
+             b.blocked = true;
+             receipt.cause = result;
