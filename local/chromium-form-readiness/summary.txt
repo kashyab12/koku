@@ -1,0 +1,274 @@
+1 base:4062 window unavailable 120464322 {'no_active': 81, 'other_title': 145} 0
+   [(504, 'window', 'found.'), (10849, 'window', 'found.'), (21203, 'window', 'found.'), (31382, 'window', 'found.'), (39107, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 152 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.WRBj7o6SZB/orders.html" '), (51339, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 152 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.WRBj7o6SZB/orders.html" '), (61537, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 152 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.WRBj7o6SZB/orders.html" '), (71849, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 152 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.WRBj7o6SZB/orders.html" '), (82120, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 152 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.WRBj7o6SZB/orders.html" '), (92230, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 152 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.WRBj7o6SZB/orders.html" '), (102446, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 152 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.WRBj7o6SZB/orders.html" '), (112605, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 152 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.WRBj7o6SZB/orders.html" '), (120324, 'launch_failed', 'window unavailable'), (121866, 'failed', 'launch window unavailable')]
+mem 2472944 2626200 tmpKiB 2001220 2011744 shmKiB 2011872 2011872 oom 0 0 
+1 event:4062 window unavailable 120606142 {'no_active': 82, 'other_title': 182} 0
+   [(506, 'window', 'found.'), (10613, 'window', 'found.'), (20740, 'window', 'found.'), (31061, 'window', 'found.'), (37206, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (47893, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (58240, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (68245, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (78475, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (88621, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (98917, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (109204, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (119532, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 713 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.CO3Nf4wycs/orders.html" '), (120492, 'launch_failed', 'window unavailable'), (122141, 'failed', 'launch window unavailable')]
+mem 2454188 2616908 tmpKiB 1994624 2005068 shmKiB 2011872 2011872 oom 0 0 
+1 cua:4062 complete 40398226 None 5
+   [(339, 'window', 'found.'), (10474, 'window', 'found.'), (20522, 'window', 'found.'), (28747, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 1389 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.YpK1mOcovG/orders.html" '), (38848, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 1389 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.YpK1mOcovG/orders.html" '), (39957, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 1389 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (40172, 'ready', 'Order desk'), (49789, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 1389 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (60159, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 1389 _NET_WM_NAME(UTF8_STRING) = "Order desk" ')]
+mem 2350036 2612440 tmpKiB 1991964 1998548 shmKiB 2011872 2011872 oom 0 0 
+2 cua:7951 complete 31763435 None 5
+   [(202, 'window', 'found.'), (10292, 'window', 'found.'), (20717, 'window', 'found.'), (23352, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 187 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.a9oydX6CBV/orders.html" '), (31614, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 187 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (31654, 'ready', 'Order desk'), (38722, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 187 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (52462, 'window', '0x800002 _NET_WM_PID(CARDINAL) = 187 _NET_WM_NAME(UTF8_STRING) = "Order desk" ')]
+mem 2355564 2627544 tmpKiB 2005136 2011740 shmKiB 2011872 2011872 oom 0 0 
+2 event:7951 RUN unknown, cause timeout, verified 0 29780244 {'no_active': 68, 'other_title': 7, 'desk': 1} 2
+   [(621, 'window', 'found.'), (11175, 'window', 'found.'), (21346, 'window', 'found.'), (24384, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 453 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.IxCvh8sltP/orders.html" '), (29567, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 453 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (29691, 'ready', 'Order desk'), (39280, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 453 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (53584, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 453 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (64920, 'failed', 'x RUN unknown, cause timeout, verified 0')]
+mem 2438848 2624640 tmpKiB 2002244 2008824 shmKiB 2011872 2011872 oom 0 0 
+2 base:7951 complete 30160424 {'no_active': 68, 'other_title': 9, 'desk': 1} 5
+   [(257, 'window', 'found.'), (10494, 'window', 'found.'), (20679, 'window', 'found.'), (22878, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 718 _NET_WM_NAME(UTF8_STRING) = "_/tmp/tmp.qecoBLAS39/orders.html" '), (29999, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 718 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (30075, 'ready', 'Order desk'), (36049, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 718 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (47780, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 718 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (63579, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 718 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (74134, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 718 _NET_WM_NAME(UTF8_STRING) = "Order desk" '), (85851, 'window', '0x400002 _NET_WM_PID(CARDINAL) = 718 _NET_WM_NAME(UTF8_STRING) = "Order desk" ')]
+mem 2407964 2620604 tmpKiB 1999468 2006080 shmKiB 2011872 2011872 oom 0 0 
+chromium-form-readiness {'window unavailable': 2, 'complete': 3, 'RUN unknown, cause timeout, verified 0': 1}
+base:4062
+0 seen 152 main?
+7222 seen 183 --type=zygote
+7222 seen 185 --type=zygote
+11710 seen 183 --type=zygote
+11710 seen 185 --type=zygote
+11710 seen 194 --type=zygote
+18965 seen 232 --type=gpu-process
+21203 seen 240 --type=broker
+23406 seen 235 --utility-sub-type=network.mojom.NetworkService
+23406 seen 254 --utility-sub-type=storage.mojom.StorageService
+34627 seen 313 --type=renderer
+34627 seen 315 --type=renderer
+39107 seen 235 main?
+39107 seen 254 main?
+39107 seen 344 --utility-sub-type=tracing.mojom.TracingService
+45129 seen 365 --utility-sub-type=storage.mojom.StorageService
+51339 seen 366 --utility-sub-type=network.mojom.NetworkService
+51339 absent 235 main?
+51339 absent 254 main?
+121866 seen 366 main?
+121866 absent 152 main?
+121866 absent 183 --type=zygote
+121866 absent 185 --type=zygote
+121866 absent 194 --type=zygote
+121866 absent 232 --type=gpu-process
+121866 absent 240 --type=broker
+121866 absent 313 --type=renderer
+121866 absent 315 --type=renderer
+121866 absent 344 --utility-sub-type=tracing.mojom.TracingService
+121866 absent 365 --utility-sub-type=storage.mojom.StorageService
+TRACE missing
+33838 renderer [313:1:1228/071757.335226:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+33952 renderer [315:1:1228/071757.449363:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+34707 - [152:152:1228/071758.204393:VERBOSE1:chrome/browser/enterprise/data_protection/data_protection_navigation_observer.cc:261] enterprise.data_protection: URL to scan: file:///tmp/tmp.WRBj7o6SZB/orders.html
+38209 network.mojom.NetworkService [235:235:1228/071801.706030:INFO:content/child/child_thread_impl.cc:931] Terminating current process after 15 seconds with no connection.
+38485 storage.mojom.StorageService [254:1:1228/071801.982262:INFO:content/child/child_thread_impl.cc:931] Terminating current process after 15 seconds with no connection.
+41254 - [152:201:1228/071804.751171:VERBOSE1:content/browser/loader/file_url_loader_factory.cc:477] FileURLLoader::Start: file:///tmp/tmp.WRBj7o6SZB/orders.html
+42708 - [152:152:1228/071806.205787:ERROR:content/browser/network_service_instance_impl.cc:652] Network service crashed or was terminated, restarting service.
+event:4062
+0 seen 713 main?
+4395 seen 743 --type=zygote
+4395 seen 744 --type=zygote
+6667 seen 743 --type=zygote
+6667 seen 744 --type=zygote
+6667 seen 753 --type=zygote
+15321 seen 793 --type=gpu-process
+17645 seen 796 --utility-sub-type=network.mojom.NetworkService
+17645 seen 802 --type=broker
+17645 seen 816 --utility-sub-type=storage.mojom.StorageService
+31061 seen 874 --type=renderer
+31061 seen 876 --type=renderer
+33361 seen 796 main?
+35716 seen 816 main?
+35716 seen 906 --utility-sub-type=tracing.mojom.TracingService
+40811 seen 921 --utility-sub-type=storage.mojom.StorageService
+45585 seen 933 --utility-sub-type=network.mojom.NetworkService
+45585 absent 796 main?
+45585 absent 816 main?
+122141 absent 713 main?
+122141 absent 743 --type=zygote
+122141 absent 744 --type=zygote
+122141 absent 753 --type=zygote
+122141 absent 793 --type=gpu-process
+122141 absent 802 --type=broker
+122141 absent 874 --type=renderer
+122141 absent 876 --type=renderer
+122141 absent 906 --utility-sub-type=tracing.mojom.TracingService
+122141 absent 921 --utility-sub-type=storage.mojom.StorageService
+TRACE missing
+30700 renderer [876:1:1228/072015.232143:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+30701 renderer [874:1:1228/072015.233869:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+31052 - [713:713:1228/072015.584210:VERBOSE1:chrome/browser/enterprise/data_protection/data_protection_navigation_observer.cc:261] enterprise.data_protection: URL to scan: file:///tmp/tmp.CO3Nf4wycs/orders.html
+32709 network.mojom.NetworkService [796:796:1228/072017.241367:INFO:content/child/child_thread_impl.cc:931] Terminating current process after 15 seconds with no connection.
+33456 storage.mojom.StorageService [816:1:1228/072017.988414:INFO:content/child/child_thread_impl.cc:931] Terminating current process after 15 seconds with no connection.
+37808 - [713:760:1228/072022.340646:VERBOSE1:content/browser/loader/file_url_loader_factory.cc:477] FileURLLoader::Start: file:///tmp/tmp.CO3Nf4wycs/orders.html
+40016 - [713:713:1228/072024.548548:ERROR:content/browser/network_service_instance_impl.cc:652] Network service crashed or was terminated, restarting service.
+cua:4062
+0 seen 1389 main?
+4380 seen 1407 --type=zygote
+4380 seen 1408 --type=zygote
+6514 seen 1407 --type=zygote
+6514 seen 1408 --type=zygote
+6514 seen 1418 --type=zygote
+13083 seen 1453 --type=gpu-process
+15328 seen 1456 --utility-sub-type=network.mojom.NetworkService
+15328 seen 1462 --type=broker
+17516 seen 1474 --utility-sub-type=storage.mojom.StorageService
+26123 seen 1527 --type=renderer
+26123 seen 1528 --type=renderer
+28747 seen 1556 --utility-sub-type=tracing.mojom.TracingService
+TRACE missing
+25567 renderer [1527:1:1228/072229.350241:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+25659 renderer [1528:1:1228/072229.442001:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+25995 - [1389:1389:1228/072229.778754:VERBOSE1:chrome/browser/enterprise/data_protection/data_protection_navigation_observer.cc:261] enterprise.data_protection: URL to scan: file:///tmp/tmp.YpK1mOcovG/orders.html
+30506 - [1389:1424:1228/072234.289153:VERBOSE1:content/browser/loader/file_url_loader_factory.cc:477] FileURLLoader::Start: file:///tmp/tmp.YpK1mOcovG/orders.html
+35329 renderer [1528:1:1228/072239.111933:VERBOSE1:extensions/renderer/script_context.cc:150] Created context:
+35395 renderer [1528:1:1228/072239.178634:VERBOSE1:extensions/renderer/script_context.cc:150] Created context:
+41022 DOM 1 start
+41197 DOM 2 pageshow
+50987 DOM 3 keydown
+51384 DOM 4 mutation
+51414 DOM 5 keyup
+56079 DOM 6 keydown
+56210 DOM 7 input
+56217 DOM 8 keyup
+60722 DOM 9 keydown
+61146 DOM 10 focusout
+61204 DOM 11 focusin
+61389 DOM 12 mutation
+61415 DOM 13 keyup
+61546 DOM 14 toggle
+65310 DOM 15 keydown
+65420 DOM 16 input
+65454 DOM 17 keyup
+70001 DOM 18 keydown
+70004 DOM 19 cancel
+70063 DOM 20 focusout
+70067 DOM 21 mutation
+70082 DOM 22 focusin
+70172 DOM 23 keyup
+70177 DOM 24 close
+70446 DOM 25 toggle
+cua:7951
+0 seen 187 main?
+2014 seen 204 --type=zygote
+2014 seen 205 --type=zygote
+4410 seen 204 --type=zygote
+4410 seen 205 --type=zygote
+4410 seen 214 --type=zygote
+11032 seen 249 --type=gpu-process
+11032 seen 257 --type=broker
+13479 seen 252 --utility-sub-type=network.mojom.NetworkService
+13479 seen 270 --utility-sub-type=storage.mojom.StorageService
+20275 seen 321 --type=renderer
+20275 seen 323 --type=renderer
+23352 seen 350 --utility-sub-type=tracing.mojom.TracingService
+TRACE missing
+19419 renderer [321:1:1228/072432.950737:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+19523 renderer [323:1:1228/072433.054369:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+20063 - [187:187:1228/072433.594544:VERBOSE1:chrome/browser/enterprise/data_protection/data_protection_navigation_observer.cc:261] enterprise.data_protection: URL to scan: file:///tmp/tmp.a9oydX6CBV/orders.html
+24936 - [187:220:1228/072438.466902:VERBOSE1:content/browser/loader/file_url_loader_factory.cc:477] FileURLLoader::Start: file:///tmp/tmp.a9oydX6CBV/orders.html
+27731 renderer [323:1:1228/072441.262691:VERBOSE1:extensions/renderer/script_context.cc:150] Created context:
+27782 renderer [323:1:1228/072441.313127:VERBOSE1:extensions/renderer/script_context.cc:150] Created context:
+31996 DOM 1 start
+32037 DOM 2 pageshow
+39613 DOM 3 keydown
+39908 DOM 4 mutation
+39964 DOM 5 keyup
+44045 DOM 6 keydown
+44210 DOM 7 input
+44270 DOM 8 keyup
+47873 DOM 9 keydown
+48019 DOM 10 focusout
+48064 DOM 11 focusin
+48173 DOM 12 mutation
+48177 DOM 13 keyup
+48305 DOM 14 toggle
+52991 DOM 15 keydown
+53059 DOM 16 input
+53076 DOM 17 keyup
+57737 DOM 18 keydown
+57741 DOM 19 cancel
+57951 DOM 20 focusout
+57954 DOM 21 mutation
+57957 DOM 22 focusin
+57994 DOM 23 keyup
+57996 DOM 24 close
+58232 DOM 25 toggle
+event:7951
+0 seen 453 main?
+4446 seen 483 --type=zygote
+4446 seen 484 --type=zygote
+6495 seen 483 --type=zygote
+6495 seen 484 --type=zygote
+6495 seen 493 --type=zygote
+11175 seen 530 --type=gpu-process
+13490 seen 531 --utility-sub-type=network.mojom.NetworkService
+13490 seen 536 --type=broker
+13490 seen 548 --utility-sub-type=storage.mojom.StorageService
+20177 seen 603 --type=renderer
+22573 seen 604 --type=renderer
+25489 seen 632 --utility-sub-type=tracing.mojom.TracingService
+64920 absent 453 main?
+64920 absent 483 --type=zygote
+64920 absent 484 --type=zygote
+64920 absent 493 --type=zygote
+64920 absent 530 --type=gpu-process
+64920 absent 531 --utility-sub-type=network.mojom.NetworkService
+64920 absent 536 --type=broker
+64920 absent 548 --utility-sub-type=storage.mojom.StorageService
+64920 absent 603 --type=renderer
+64920 absent 604 --type=renderer
+64920 absent 632 --utility-sub-type=tracing.mojom.TracingService
+TRACE missing
+20729 renderer [604:1:1228/072554.056654:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+20729 renderer [603:1:1228/072554.056616:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+20783 - [453:453:1228/072554.110197:VERBOSE1:chrome/browser/enterprise/data_protection/data_protection_navigation_observer.cc:261] enterprise.data_protection: URL to scan: file:///tmp/tmp.IxCvh8sltP/orders.html
+25694 - [453:499:1228/072559.021414:VERBOSE1:content/browser/loader/file_url_loader_factory.cc:477] FileURLLoader::Start: file:///tmp/tmp.IxCvh8sltP/orders.html
+27562 renderer [604:1:1228/072600.888974:VERBOSE1:extensions/renderer/script_context.cc:150] Created context:
+27592 renderer [604:1:1228/072600.919578:VERBOSE1:extensions/renderer/script_context.cc:150] Created context:
+30682 DOM 1 start
+31069 DOM 2 pageshow
+44643 DOM 3 keydown
+44764 DOM 4 mutation
+44770 DOM 5 keyup
+57446 DOM 6 keydown
+57563 DOM 7 input
+57586 DOM 8 keyup
+base:7951
+0 seen 718 main?
+4217 seen 747 --type=zygote
+4217 seen 749 --type=zygote
+6341 seen 747 --type=zygote
+6341 seen 749 --type=zygote
+6341 seen 758 --type=zygote
+10494 seen 795 --type=gpu-process
+12818 seen 802 --type=broker
+14874 seen 797 --utility-sub-type=network.mojom.NetworkService
+14874 seen 814 --utility-sub-type=storage.mojom.StorageService
+21212 seen 870 --type=renderer
+21212 seen 871 --type=renderer
+23684 seen 901 --utility-sub-type=tracing.mojom.TracingService
+TRACE missing
+19611 renderer [870:1:1228/072709.812450:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+19622 renderer [871:1:1228/072709.823803:VERBOSE1:sandbox/policy/linux/sandbox_linux.cc:78] Activated seccomp-bpf sandbox for process type: renderer.
+19958 - [718:718:1228/072710.159321:VERBOSE1:chrome/browser/enterprise/data_protection/data_protection_navigation_observer.cc:261] enterprise.data_protection: URL to scan: file:///tmp/tmp.qecoBLAS39/orders.html
+23981 - [718:765:1228/072714.182555:VERBOSE1:content/browser/loader/file_url_loader_factory.cc:477] FileURLLoader::Start: file:///tmp/tmp.qecoBLAS39/orders.html
+26516 renderer [871:1:1228/072716.718139:VERBOSE1:extensions/renderer/script_context.cc:150] Created context:
+26579 renderer [871:1:1228/072716.780896:VERBOSE1:extensions/renderer/script_context.cc:150] Created context:
+30773 DOM 1 start
+30931 DOM 2 pageshow
+40091 DOM 3 keydown
+40227 DOM 4 mutation
+40250 DOM 5 keyup
+52790 DOM 6 keydown
+52838 DOM 7 input
+52862 DOM 8 keyup
+66498 DOM 9 keydown
+66975 DOM 10 focusout
+67058 DOM 11 focusin
+67179 DOM 12 mutation
+67190 DOM 13 keyup
+67531 DOM 14 toggle
+78920 DOM 15 keydown
+79104 DOM 16 input
+79106 DOM 17 keyup
+89990 DOM 18 keydown
+89994 DOM 19 cancel
+90122 DOM 20 focusout
+90123 DOM 21 mutation
+90143 DOM 22 focusin
+90196 DOM 23 keyup
+90198 DOM 24 close
+90749 DOM 25 toggle
