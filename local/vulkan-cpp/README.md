@@ -10,10 +10,10 @@ fence precedes the CPU copy of the map. There is no frame readback.
 
 Include `graphics/vulkan/diff.hpp`. Call `md::graphics::make_vulkan(size)` once
 per fixed size on a single owner. It dynamically loads Vulkan 1.0, tries the
-first discrete GPU with compute, or integrated if none, and requires coherent
-host-visible device-local storage for both frames and coherent cached output.
-Setup failure returns null. In that case use the free CPU `compare` function.
-The factory does not try another adapter after a device or allocation failure.
+matching discrete GPUs before integrated GPUs and can try another matching adapter
+after setup failure. Inputs use direct mappings or persistent staging per slot.
+Non-coherent mappings use explicit synchronization. Output prefers cached memory.
+If setup returns null, use the free CPU compare function.
 
 Use `pair->compare(a, b, out)` for two exact packed BGRA8 byte spans. Hold both
 stable and disjoint from the output through completion. This uploads both and

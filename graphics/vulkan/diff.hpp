@@ -4,6 +4,7 @@
 namespace md::graphics {
 
 // Fixed-size, single-owner pair of device-local packed BGRA8 images.
+// A resize (including a new shape with the same byte count) needs a new pair.
 // Keep originals for fallback. A lost device can invalidate its mappings.
 class VulkanPair {
 public:
@@ -27,7 +28,7 @@ protected:
 std::unique_ptr<VulkanPair> make_vulkan(Size) noexcept;
 
 // Selection is strict so a software run cannot satisfy a hardware check.
-enum class VulkanTarget { hardware, nvidia, intel, software };
+enum class VulkanTarget { hardware, nvidia, intel, software, amd };
 
 class VulkanStream : public VulkanPair {
 public:

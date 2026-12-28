@@ -33,6 +33,7 @@ static_assert(tile == 32 && sizeof(Size) == 8);
     F(DestroyPipeline) F(CreateCommandPool) F(DestroyCommandPool) \
     F(AllocateCommandBuffers) F(BeginCommandBuffer) F(CmdBindPipeline) \
     F(CmdBindDescriptorSets) F(CmdPushConstants) F(CmdDispatch) \
+    F(CmdCopyBuffer) F(FlushMappedMemoryRanges) F(InvalidateMappedMemoryRanges) \
     F(CmdPipelineBarrier) F(EndCommandBuffer) F(CreateFence) F(DestroyFence) \
     F(ResetFences) F(QueueSubmit) F(WaitForFences)
 
@@ -40,6 +41,7 @@ struct Buffer {
     VkBuffer handle{};
     VkDeviceMemory memory{};
     void* mapped{};
+    bool coherent{};
 };
 
 class Vulkan final : public VulkanStream {
@@ -60,50 +62,108 @@ class Vulkan final : public VulkanStream {
     VkPipelineLayout layout{};
     VkPipeline pipeline{};
     VkCommandPool commands{};
-    VkCommandBuffer command{};
+    // Each bit selects a staged input to copy before the same shader dispatch.
+    std::array<VkCommandBuffer, 4> recorded{};
+    std::array<Buffer, 2> staging{};
+    unsigned staged = 0, pending = 0;
     VkFence fence{};
     std::array<Buffer, 3> buffers{};
     std::size_t bytes = 0;
     unsigned oldest = 0;
     bool ready = false, retired = false;
 
-    bool allocate(Buffer& buffer, VkDeviceSize length, VkMemoryPropertyFlags flags) {
+    void release(Buffer& b) {
+        if (b.mapped) UnmapMemory(device, b.memory);
+        DestroyBuffer(device, b.handle, nullptr);
+        FreeMemory(device, b.memory, nullptr);
+        b = {};
+    }
+
+    // A failed create can leave its output undefined. Publish only owned handles.
+    template<class Create, class Info, class Handle>
+    bool create_resource(Create create, const Info& info, Handle& owned) {
+        Handle handle{};
+        if (create(device, &info, nullptr, &handle) != VK_SUCCESS) return false;
+        owned = handle;
+        return true;
+    }
+
+    bool allocate(Buffer& buffer, VkDeviceSize length, VkBufferUsageFlags usage,
+                  VkMemoryPropertyFlags required, VkMemoryPropertyFlags preferred = 0) {
         VkBufferCreateInfo info{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};
         info.size = length;
-        info.usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
-        if (CreateBuffer(device, &info, nullptr, &buffer.handle) != VK_SUCCESS) return false;
+        info.usage = usage;
+        if (!create_resource(CreateBuffer, info, buffer.handle)) return false;
         VkMemoryRequirements req;
         GetBufferMemoryRequirements(device, buffer.handle, &req);
-        flags |= VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
-        for (unsigned i = 0; i < memory.memoryTypeCount; ++i) {
-            if (!(req.memoryTypeBits & (1u << i)) ||
-                (memory.memoryTypes[i].propertyFlags & flags) != flags) continue;
-            VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
-            alloc.allocationSize = req.size;
-            alloc.memoryTypeIndex = i;
-            if (AllocateMemory(device, &alloc, nullptr, &buffer.memory) != VK_SUCCESS)
-                return false;
-            bytes += req.size;
-            return BindBufferMemory(device, buffer.handle, buffer.memory, 0) == VK_SUCCESS &&
-                   MapMemory(device, buffer.memory, 0, length, 0, &buffer.mapped) == VK_SUCCESS;
+        for (unsigned pass = 0; pass < (preferred ? 2u : 1u); ++pass) {
+            for (unsigned i = 0; i < memory.memoryTypeCount; ++i) {
+                auto flags = memory.memoryTypes[i].propertyFlags;
+                const bool preferredType = (flags & preferred) == preferred;
+                if (!(req.memoryTypeBits & (1u << i)) || (flags & required) != required ||
+                    preferredType != (pass == 0)) continue;
+                VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
+                alloc.allocationSize = req.size;
+                alloc.memoryTypeIndex = i;
+                VkDeviceMemory storage{};
+                if (AllocateMemory(device, &alloc, nullptr, &storage) != VK_SUCCESS) continue;
+                void* mapped = nullptr;
+                if ((required & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) &&
+                    MapMemory(device, storage, 0, VK_WHOLE_SIZE, 0, &mapped) != VK_SUCCESS) {
+                    FreeMemory(device, storage, nullptr);
+                    continue;
+                }
+                buffer.memory = storage;
+                buffer.mapped = mapped;
+                buffer.coherent = flags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
+                bytes += req.size;
+                return BindBufferMemory(device, buffer.handle, storage, 0) == VK_SUCCESS;
+            }
         }
         return false;
+    }
+
+    bool input(unsigned i) {
+        const auto length = extent.width * extent.height * 4;
+        constexpr auto local = VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
+        constexpr auto host = VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT;
+        constexpr auto coherent = VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
+        constexpr auto storage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
+        if (allocate(buffers[i], length, storage, local | host, coherent)) return true;
+        // Discrete GPUs may have no mappable VRAM or only a small aperture.
+        if (buffers[i].memory) return false;
+        release(buffers[i]);
+        staged |= 1u << i;
+        return allocate(buffers[i], length, storage | VK_BUFFER_USAGE_TRANSFER_DST_BIT, local) &&
+               allocate(staging[i], length, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, host, coherent);
+    }
+
+    bool sync(const Buffer& buffer, bool read) {
+        if (buffer.coherent) return true;
+        // Each mapping covers a dedicated allocation, including the last partial atom.
+        VkMappedMemoryRange range{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE};
+        range.memory = buffer.memory;
+        range.size = VK_WHOLE_SIZE;
+        return (read ? InvalidateMappedMemoryRanges(device, 1, &range)
+                     : FlushMappedMemoryRanges(device, 1, &range)) == VK_SUCCESS;
+    }
+
+    bool write(unsigned i, std::span<const std::uint8_t> frame) {
+        const auto& dst = staging[i].mapped ? staging[i] : buffers[i];
+        std::memcpy(dst.mapped, frame.data(), frame.size());
+        pending |= staged & (1u << i);
+        return sync(dst, false);
     }
 
     bool record(unsigned family) {
         VkCommandPoolCreateInfo pool{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
         pool.queueFamilyIndex = family;
-        if (CreateCommandPool(device, &pool, nullptr, &commands) != VK_SUCCESS) return false;
-        VkCommandBufferAllocateInfo alloc{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
-        alloc.commandPool = commands;
-        alloc.commandBufferCount = 1;
-        if (AllocateCommandBuffers(device, &alloc, &command) != VK_SUCCESS) return false;
-
+        if (!create_resource(CreateCommandPool, pool, commands)) return false;
         VkDescriptorPoolSize capacity{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 3};
         VkDescriptorPoolCreateInfo storage{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
         storage.maxSets = storage.poolSizeCount = 1;
         storage.pPoolSizes = &capacity;
-        if (CreateDescriptorPool(device, &storage, nullptr, &descriptors) != VK_SUCCESS)
+        if (!create_resource(CreateDescriptorPool, storage, descriptors))
             return false;
         VkDescriptorSet set;
         VkDescriptorSetAllocateInfo sets{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
@@ -122,8 +182,34 @@ class Vulkan final : public VulkanStream {
             UpdateDescriptorSets(device, 1, &write, 0, nullptr);
         }
 
+        for (unsigned mask = 0; mask < recorded.size(); ++mask) {
+            if ((mask & staged) == mask && !encode(set, mask)) return false;
+        }
+        VkFenceCreateInfo syncInfo{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
+        return create_resource(CreateFence, syncInfo, fence);
+    }
+
+    bool encode(VkDescriptorSet set, unsigned mask) {
+        VkCommandBufferAllocateInfo alloc{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+        alloc.commandPool = commands;
+        alloc.commandBufferCount = 1;
+        auto& command = recorded[mask];
+        if (AllocateCommandBuffers(device, &alloc, &command) != VK_SUCCESS) return false;
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
         if (BeginCommandBuffer(command, &begin) != VK_SUCCESS) return false;
+        if (mask) {
+            VkBufferCopy copy{0, 0, extent.width * extent.height * 4};
+            for (unsigned i = 0; i < staging.size(); ++i) {
+                if (mask & (1u << i))
+                    CmdCopyBuffer(command, staging[i].handle, buffers[i].handle, 1, &copy);
+            }
+            VkMemoryBarrier visible{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+            visible.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            visible.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+            CmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                               VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1, &visible,
+                               0, nullptr, 0, nullptr);
+        }
         CmdBindPipeline(command, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline);
         CmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_COMPUTE, layout, 0, 1,
                               &set, 0, nullptr);
@@ -134,9 +220,7 @@ class Vulkan final : public VulkanStream {
         barrier.dstAccessMask = VK_ACCESS_HOST_READ_BIT;
         CmdPipelineBarrier(command, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
                            VK_PIPELINE_STAGE_HOST_BIT, 0, 1, &barrier, 0, nullptr, 0, nullptr);
-        VkFenceCreateInfo sync{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
-        return EndCommandBuffer(command) == VK_SUCCESS &&
-               CreateFence(device, &sync, nullptr, &fence) == VK_SUCCESS;
+        return EndCommandBuffer(command) == VK_SUCCESS;
     }
 
     bool prepare(unsigned family) {
@@ -146,14 +230,14 @@ class Vulkan final : public VulkanStream {
         VkDescriptorSetLayoutCreateInfo spec{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
         spec.bindingCount = 3;
         spec.pBindings = slots;
-        if (CreateDescriptorSetLayout(device, &spec, nullptr, &bindings) != VK_SUCCESS)
+        if (!create_resource(CreateDescriptorSetLayout, spec, bindings))
             return false;
         VkPushConstantRange range{VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(Size)};
         VkPipelineLayoutCreateInfo params{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
         params.setLayoutCount = params.pushConstantRangeCount = 1;
         params.pSetLayouts = &bindings;
         params.pPushConstantRanges = &range;
-        if (CreatePipelineLayout(device, &params, nullptr, &layout) != VK_SUCCESS) return false;
+        if (!create_resource(CreatePipelineLayout, params, layout)) return false;
         VkShaderModuleCreateInfo code{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
         code.codeSize = sizeof(tiles_spv);
         code.pCode = tiles_spv;
@@ -172,13 +256,15 @@ class Vulkan final : public VulkanStream {
     bool dispatch(Map out) noexcept {
         VkSubmitInfo work{VK_STRUCTURE_TYPE_SUBMIT_INFO};
         work.commandBufferCount = 1;
-        work.pCommandBuffers = &command;
+        work.pCommandBuffers = &recorded[pending];
         if (ResetFences(device, 1, &fence) != VK_SUCCESS ||
             QueueSubmit(queue, 1, &work, fence) != VK_SUCCESS) return false;
         if (WaitForFences(device, 1, &fence, VK_TRUE, UINT64_MAX) != VK_SUCCESS) {
             DeviceWaitIdle(device);
             return false;
         }
+        pending = 0;
+        if (!sync(buffers[2], true)) return false;
         std::memcpy(out.data(), buffers[2].mapped, out.size_bytes());
         return true;
     }
@@ -190,8 +276,10 @@ public:
         ready = false;
         const auto length = extent.width * extent.height * 4;
         if (retired || a.size() != length || b.size() != length) return false;
-        std::memcpy(buffers[0].mapped, a.data(), length);
-        std::memcpy(buffers[1].mapped, b.data(), length);
+        if (!write(0, a) || !write(1, b)) {
+            retired = true;
+            return false;
+        }
         oldest = 0;
         ready = true;
         return true;
@@ -201,7 +289,11 @@ public:
         if (!ready || out.size() < extent.tiles() ||
             next.size() != extent.width * extent.height * 4) return false;
         // The preceding fence has completed. Rewrite only the older slot.
-        std::memcpy(buffers[oldest].mapped, next.data(), next.size());
+        if (!write(oldest, next)) {
+            ready = false;
+            retired = true;
+            return false;
+        }
         oldest ^= 1;
         return resident(out);
     }
@@ -237,6 +329,7 @@ public:
             return false;
         std::vector<VkPhysicalDevice> devices(count);
         if (EnumeratePhysicalDevices(instance, &count, devices.data()) != VK_SUCCESS) return false;
+        devices.resize(count);
         for (auto kind : {VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU, VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU,
                           VK_PHYSICAL_DEVICE_TYPE_CPU}) {
             if ((kind == VK_PHYSICAL_DEVICE_TYPE_CPU) != (target == VulkanTarget::software))
@@ -244,8 +337,12 @@ public:
             for (auto gpu : devices) {
                 VkPhysicalDeviceProperties props;
                 GetPhysicalDeviceProperties(gpu, &props);
+                // The grid, 128 lanes and three storage bindings fit Vulkan 1.0
+                // minimum limits. Keep the descriptor range check tied to our frame cap.
+                if (extent.width * extent.height * 4 > props.limits.maxStorageBufferRange) continue;
                 if (props.deviceType != kind ||
                     (target == VulkanTarget::nvidia && props.vendorID != 0x10de) ||
+                    (target == VulkanTarget::amd && props.vendorID != 0x1002) ||
                     (target == VulkanTarget::intel && props.vendorID != 0x8086)) continue;
                 GetPhysicalDeviceQueueFamilyProperties(gpu, &count, nullptr);
                 std::vector<VkQueueFamilyProperties> families(count);
@@ -260,35 +357,47 @@ public:
                     VkDeviceCreateInfo request{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
                     request.queueCreateInfoCount = 1;
                     request.pQueueCreateInfos = &q;
-                    if (CreateDevice(gpu, &request, nullptr, &device) != VK_SUCCESS) return false;
+                    VkDevice candidate{};
+                    if (CreateDevice(gpu, &request, nullptr, &candidate) != VK_SUCCESS) break;
+                    device = candidate;
                     GetDeviceQueue(device, i, 0, &queue);
                     GetPhysicalDeviceMemoryProperties(gpu, &memory);
-                    auto length = extent.width * extent.height * 4;
-                    return allocate(buffers[0], length, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) &&
-                           allocate(buffers[1], length, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) &&
-                           allocate(buffers[2], extent.tiles() * 4, VK_MEMORY_PROPERTY_HOST_CACHED_BIT) &&
-                           prepare(i);
+                    if (input(0) && input(1) &&
+                        allocate(buffers[2], extent.tiles() * 4, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
+                                 VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT, VK_MEMORY_PROPERTY_HOST_CACHED_BIT) &&
+                        prepare(i)) return true;
+                    reset_device();
+                    break;
                 }
             }
         }
         return false;
     }
 
+    void reset_device() {
+        DestroyFence(device, fence, nullptr);
+        DestroyCommandPool(device, commands, nullptr);
+        DestroyDescriptorPool(device, descriptors, nullptr);
+        DestroyPipeline(device, pipeline, nullptr);
+        DestroyPipelineLayout(device, layout, nullptr);
+        DestroyDescriptorSetLayout(device, bindings, nullptr);
+        for (auto& b : buffers) release(b);
+        for (auto& b : staging) release(b);
+        DestroyDevice(device, nullptr);
+        device = {};
+        fence = {};
+        commands = {};
+        descriptors = {};
+        pipeline = {};
+        layout = {};
+        bindings = {};
+        recorded = {};
+        bytes = 0;
+        staged = 0;
+    }
+
     ~Vulkan() override {
-        if (device) {
-            DestroyFence(device, fence, nullptr);
-            DestroyCommandPool(device, commands, nullptr);
-            DestroyDescriptorPool(device, descriptors, nullptr);
-            DestroyPipeline(device, pipeline, nullptr);
-            DestroyPipelineLayout(device, layout, nullptr);
-            DestroyDescriptorSetLayout(device, bindings, nullptr);
-            for (auto& b : buffers) {
-                if (b.mapped) UnmapMemory(device, b.memory);
-                DestroyBuffer(device, b.handle, nullptr);
-                FreeMemory(device, b.memory, nullptr);
-            }
-            DestroyDevice(device, nullptr);
-        }
+        if (device) reset_device();
         if (instance && DestroyInstance) DestroyInstance(instance, nullptr);
 #ifdef _WIN32
         if (library) FreeLibrary(library);
