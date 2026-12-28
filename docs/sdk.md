@@ -134,3 +134,10 @@ the exact accepted and incoming pixels. Discard results based on a skipped
 frame. Tags and binary checks cannot detect a lying producer or a missing
 change in this mode. A false negative can corrupt all subsequent consumer
 images until a full update.
+
+## Offline inference proposals
+
+With simdjson 4.6.4 installed, configure `-DMAKO_CU_RESPONSES=ON`, link
+`Mako::responses` and include `<inference/responses.hpp>`. The
+[adapter](../components/inference/responses.md) parses a narrow subset of
+completed Responses calls. It does not connect to Skydive or send input.

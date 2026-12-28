@@ -1,4 +1,4 @@
-#include "../inference/proposal.hpp"
+#include "../../components/inference/proposal.hpp"
 
 #include <cstdlib>
 #include <iostream>

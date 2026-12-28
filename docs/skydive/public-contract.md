@@ -10,7 +10,7 @@ Public documentation review, 2026-12-28. This updates the public interface quest
 
 ## Offline scope
 
-The [C++20 sketch](../../local/inference/proposal.hpp) models one outstanding observation and one proposed action. No frame bytes, OS handles, credentials or provider IDs cross this local boundary. It is outside the driver build. Run the [synthetic cases](../../local/tests/inference-proposal.cpp) from the repository root with a private temporary output path.
+The [C++20 sketch](../../components/inference/proposal.hpp) models one outstanding observation and one proposed action. No frame bytes, OS handles, credentials or provider IDs cross this local boundary. The adapter is optional and has no execution path. Run the [synthetic cases](../../local/tests/inference-proposal.cpp) from the repository root with a private temporary output path.
 
 ```sh
 c++ -std=c++20 -Wall -Wextra -Werror -pedantic local/tests/inference-proposal.cpp -o "$MAKO_THREAD_SCRATCH_DIR/probe"

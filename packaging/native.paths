@@ -9,6 +9,9 @@ components/calc/calc.hpp
 components/calc/gtk.cpp
 components/calc/once.hpp
 components/calc/uno.hpp
+components/inference/proposal.hpp
+components/inference/responses.hpp
+components/inference/responses.md
 docs/sdk.md
 engine/bridge.c
 engine/bridge.h
