@@ -22,6 +22,7 @@ graphics/diff.hpp
 graphics/linux/window.cpp
 graphics/linux/window.hpp
 graphics/metal.mm
+graphics/metal_stream_private.hpp
 graphics/metal_surface.hpp
 graphics/metal_surface.mm
 graphics/vulkan/diff.comp

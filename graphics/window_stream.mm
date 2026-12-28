@@ -1,4 +1,5 @@
 #include "capture_metal.hpp"
+#include "metal_stream_private.hpp"
 #include <condition_variable>
 #include <mutex>
 #include <algorithm>
@@ -57,19 +58,19 @@ struct Slot {
 namespace md::graphics {
 namespace {
 class Session final : public WindowStream {
-    MDWindowSlot* sink = [MDWindowSlot new];
+    MDWindowSlot* sink;
     SCStream* stream = nil;
     std::once_flag stopped;
     Guard valid;
     Size size;
     std::unique_ptr<SurfaceMetal> gpu;
-    std::unique_ptr<routing::Router> router;
+    std::vector<uint32_t> pending;
     id baseline = nil;
 
 public:
-    Session(Size s, Guard guard) : valid([guard copy]), size(s) {}
-    bool start(SCWindow* window, bool adaptive = false) {
-        if (adaptive) router = std::make_unique<routing::Router>(size);
+    Session(Size s, Guard guard, MDWindowSlot* output, std::unique_ptr<SurfaceMetal> device)
+        : sink(output), valid([guard copy]), size(s), gpu(std::move(device)), pending(s.tiles()) {}
+    bool start(SCWindow* window) {
         auto filter = [[SCContentFilter alloc] initWithDesktopIndependentWindow:window];
         auto config = [SCStreamConfiguration new];
         config.width = size.width;
@@ -89,7 +90,6 @@ public:
         [stream startCaptureWithCompletionHandler:^(NSError* error) {
             if (error) output->slot.stop(Observation::failed);
         }];
-        gpu = make_surface_metal(size);
         return true;
     }
 
@@ -144,18 +144,18 @@ public:
             Result path = Result::invalid;
             if (candidate == baseline) {
                 // The exact same retained sample is immutable.
-                std::fill_n(out.begin(), size.tiles(), 0u);
+                std::fill(pending.begin(), pending.end(), 0u);
                 path = Result::cpu;
             } else if (baseline) {
                 auto prior = (__bridge CMSampleBufferRef)baseline;
-                path = router ? routing::metal(*router, size, gpu.get(), prior, sample, out)
-                              : compare_samples(size, gpu.get(), prior, sample, out);
+                path = compare_samples(size, gpu.get(), prior, sample, pending);
             }
             if (baseline && path == Result::invalid) box.stop(Observation::failed);
             if (!valid()) box.stop(Observation::stale);
             lock.lock();
             if (box.state != Observation::initial) return {box.state};
             auto result = baseline ? Observation::compared : Observation::initial;
+            if (baseline) std::copy(pending.begin(), pending.end(), out.begin());
             baseline = candidate;
             return {result, fence, path};
         }
@@ -166,8 +166,10 @@ public:
 static std::unique_ptr<WindowStream> startStream(SCWindow* window, Size size,
                                                  WindowStream::Guard guard, bool adaptive) {
     if (!window || !size.tiles() || !guard || !CGPreflightScreenCaptureAccess() || !guard()) return {};
-    auto session = std::make_unique<Session>(size, guard);
-    if (!session->start(window, adaptive)) return {};
+    auto gpu = adaptive ? detail::make_stream_metal(size) : make_surface_metal(size);
+    if (!guard()) return {};
+    auto session = std::make_unique<Session>(size, guard, [MDWindowSlot new], std::move(gpu));
+    if (!session->start(window)) return {};
     return session;
 }
 

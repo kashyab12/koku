@@ -83,3 +83,17 @@ No graphics path sends input. Keep each pair within one
 authorized target, coordinate system and generation. Discard on changes in
 ownership, identity, modality, geometry or freshness. A map can narrow a
 search. It cannot prove an action succeeded or authorize a replay.
+
+For adaptive comparison, use `routing::open_metal`. On a unified-memory
+device it retains the last accepted Metal view for adjacent GPU pairs.
+Small frames (under 262144 pixels), host buffers and pairs with changes
+on at least nine of twelve sampled tile first rows run on CPU. Other
+pairs alternate during calibration and compare rolling medians, probing
+the alternative every 24 visits. Samples only select a comparator. Both
+paths produce the full map. A failed GPU comparison retires acceleration
+for that stream. Reopen after resize or target changes.
+
+The stream publishes the map only after the final guard and cancellation
+checks. Standalone `make_surface_metal` comparisons still borrow both inputs
+only until return. The separate `routing::metal` helper uses its caller's
+generic router and does not cache input views across calls.
