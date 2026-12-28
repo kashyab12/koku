@@ -1,0 +1,7 @@
+Diagnostic only. Two independent boots, one generated triplet each in slots.txt order.
+Original full workflows and gates. Stop each trial as originally, retain all failures,
+never replace a slot. Separate startup, launch, initial, bind and later failures.
+Inspect PID, xprop title and guest resource samples. Do not infer a cause from
+elapsed time alone. Only test a correction under a separate preregistration if
+the evidence identifies a specific fixture defect. No comparison of performance.
+New seeds after a probe binding collision stopped the abandoned schedule before driver startup. No carry-over.

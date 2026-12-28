@@ -1,0 +1,124 @@
+BOOT
+PASS pin and proof
+PASS plan boundaries
+MW_SEND=1
+VERIFY_START 4 1 7
+DETAIL verify 1 1 100
+MW_EXIT=108
+CONTROL 0 cause=0 probes=3 sends=1 verified=1
+MW_SEND=1
+VERIFY_START 4 -6 3
+DETAIL verify 1 1 15000
+MW_EXIT=108
+CONTROL 1 cause=0 probes=3 sends=1 verified=1
+MW_SEND=1
+VERIFY_START 4 1 7
+DETAIL verify 0 0 100
+DETAIL verify 1 1 100
+MW_EXIT=108
+CONTROL 2 cause=0 probes=4 sends=1 verified=1
+MW_SEND=1
+VERIFY_START 4 -5 3
+MW_EXIT=99
+CONTROL 3 cause=-5 probes=2 sends=1 verified=0
+MW_SEND=1
+VERIFY_START 4 -6 3
+MW_EXIT=99
+CONTROL 4 cause=-6 probes=2 sends=1 verified=0
+MW_SEND=1
+VERIFY_START 4 1 7
+DETAIL verify 0 0 100
+MW_EXIT=107
+CONTROL 5 cause=-6 probes=3 sends=1 verified=0
+MW_SEND=-2
+CONTROL 6 cause=-2 probes=2 sends=1 verified=0
+MW_SEND=1
+VERIFY_START 4 1 7
+DETAIL verify -3 -3 100
+MW_EXIT=103
+CONTROL 7 cause=-3 probes=3 sends=1 verified=0
+MW_SEND=1
+VERIFY_START 4 -3 3
+MW_EXIT=99
+CONTROL 8 cause=-3 probes=2 sends=1 verified=0
+MW_SEND=1
+VERIFY_START 4 -2 3
+MW_EXIT=99
+CONTROL 9 cause=-2 probes=2 sends=1 verified=0
+MW_SEND=1
+VERIFY_START 4 -6 3
+DETAIL verify 1 1 16000
+MW_EXIT=108
+CONTROL 10 cause=0 probes=3 sends=1 verified=1
+MW_SEND=1
+DETAIL verify 1 1 100
+MW_EXIT=108
+CONTROL 11 cause=0 probes=3 sends=1 verified=1
+MW_SEND=1
+VERIFY_START 4 1 7
+DETAIL verify 1 -6 20000
+MW_EXIT=103
+CONTROL 12 cause=-6 probes=3 sends=1 verified=0
+PASS 13 controls
+SLOT event:3481
+dbus-daemon[131]: [session uid=65534 pid=131] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=133 comm="gdbus call --session --dest org.a11y.Bus --object-")
+dbus-daemon[131]: [session uid=65534 pid=131] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[131]: [session uid=65534 pid=131] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=65534 pid=137 comm="/usr/libexec/at-spi-bus-launcher")
+dbus-daemon[131]: [session uid=65534 pid=131] Successfully activated service 'ca.desrt.dconf'
+()
+Traceback (most recent call last):
+  File "/work/local/desktop-matrix/tasks.py", line 394, in <module>
+    execute(row)
+  File "/work/local/desktop-matrix/tasks.py", line 315, in execute
+    sample(b"startup",os.getpid(),b"")
+TypeError: sample() takes 1 positional argument but 3 were given
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/work/local/desktop-matrix/tasks.py", line 398, in <module>
+    sample(b"failed",os.getpid(),(row.get("stage","?")+" "+message[:200]).encode())
+TypeError: sample() takes 1 positional argument but 3 were given
+SLOT_FAILED event:3481
+SLOT base:3481
+dbus-daemon[186]: [session uid=65534 pid=186] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=188 comm="gdbus call --session --dest org.a11y.Bus --object-")
+dbus-daemon[186]: [session uid=65534 pid=186] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[186]: [session uid=65534 pid=186] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=65534 pid=192 comm="/usr/libexec/at-spi-bus-launcher")
+dbus-daemon[186]: [session uid=65534 pid=186] Successfully activated service 'ca.desrt.dconf'
+()
+Traceback (most recent call last):
+  File "/work/local/desktop-matrix/tasks.py", line 394, in <module>
+    execute(row)
+  File "/work/local/desktop-matrix/tasks.py", line 315, in execute
+    sample(b"startup",os.getpid(),b"")
+TypeError: sample() takes 1 positional argument but 3 were given
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/work/local/desktop-matrix/tasks.py", line 398, in <module>
+    sample(b"failed",os.getpid(),(row.get("stage","?")+" "+message[:200]).encode())
+TypeError: sample() takes 1 positional argument but 3 were given
+SLOT_FAILED base:3481
+SLOT cua:3481
+dbus-daemon[240]: [session uid=65534 pid=240] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=242 comm="gdbus call --session --dest org.a11y.Bus --object-")
+dbus-daemon[240]: [session uid=65534 pid=240] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[240]: [session uid=65534 pid=240] Activating service name='ca.desrt.dconf' requested by ':1.1' (uid=65534 pid=246 comm="/usr/libexec/at-spi-bus-launcher")
+dbus-daemon[240]: [session uid=65534 pid=240] Successfully activated service 'ca.desrt.dconf'
+()
+Traceback (most recent call last):
+  File "/work/local/cua/tasks.py", line 372, in <module>
+    execute(row)
+  File "/work/local/cua/tasks.py", line 305, in execute
+    sample(b"startup",os.getpid(),b"")
+TypeError: sample() takes 1 positional argument but 3 were given
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/work/local/cua/tasks.py", line 376, in <module>
+    sample(b"failed",os.getpid(),(row.get("stage","?")+" "+message[:200]).encode())
+TypeError: sample() takes 1 positional argument but 3 were given
+SLOT_FAILED cua:3481
+COMPLETE
+[   99.784824] reboot: Power down
