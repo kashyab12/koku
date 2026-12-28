@@ -1,0 +1,5 @@
+dbus-daemon[9328]: [session uid=65534 pid=9328] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=9331 comm="python3 local/calc-workbook-reliability/trial.py S")
+dbus-daemon[9328]: [session uid=65534 pid=9328] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[9340]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=9331 comm="python3 local/calc-workbook-reliability/trial.py S")
+dbus-daemon[9340]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry

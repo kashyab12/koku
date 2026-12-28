@@ -1,0 +1,6 @@
+libreoffice-calc	4:7.4.7-1+deb12u14
+cua.gz: OK
+smoke.py: OK
+libreoffice-gtk3	4:7.4.7-1+deb12u14
+libreoffice-writer	4:7.4.7-1+deb12u14
+patching file platform/linux/driver.c

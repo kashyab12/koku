@@ -1,0 +1,70 @@
+dbus-daemon[7264]: [session uid=65534 pid=7264] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=7267 comm="python3 local/calc-workbook-reliability/trial.py s")
+dbus-daemon[7264]: [session uid=65534 pid=7264] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[7288]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=7267 comm="python3 local/calc-workbook-reliability/trial.py s")
+dbus-daemon[7288]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+grid 2147483647 Sheet Order order.ods - LibreOffice Calc
+((':1.3', objectpath '/org/a11y/atspi/accessible/1972'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2235'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2236'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2237'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2238'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2239'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2240'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2241'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2242'),)
+cell /org/a11y/atspi/accessible/1972 1 A1
+cell /org/a11y/atspi/accessible/2235 1 B1
+cell /org/a11y/atspi/accessible/2236 1 C1
+cell /org/a11y/atspi/accessible/2237 1 A2
+cell /org/a11y/atspi/accessible/2238 1 B2
+cell /org/a11y/atspi/accessible/2239 1 C2
+cell /org/a11y/atspi/accessible/2240 1 A3
+cell /org/a11y/atspi/accessible/2241 1 B3
+cell /org/a11y/atspi/accessible/2242 1 C3
+cell /org/a11y/atspi/accessible/1740 -1 (null)
+grid 2147483647 Sheet Order order.ods - LibreOffice Calc
+((':1.3', objectpath '/org/a11y/atspi/accessible/1972'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2244'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2245'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2246'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2247'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2248'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2249'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2250'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2251'),)
+cell /org/a11y/atspi/accessible/1972 1 A1
+cell /org/a11y/atspi/accessible/2244 1 B1
+cell /org/a11y/atspi/accessible/2245 1 C1
+cell /org/a11y/atspi/accessible/2246 1 A2
+cell /org/a11y/atspi/accessible/2247 1 B2
+cell /org/a11y/atspi/accessible/2248 1 C2
+cell /org/a11y/atspi/accessible/2249 1 A3
+cell /org/a11y/atspi/accessible/2250 1 B3
+cell /org/a11y/atspi/accessible/2251 1 C3
+cell /org/a11y/atspi/accessible/1740 -1 (null)
+grid 2147483647 Sheet Order order.ods - LibreOffice Calc
+((':1.3', objectpath '/org/a11y/atspi/accessible/1972'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2252'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2253'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2254'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2255'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2256'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2257'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2258'),)
+((':1.3', objectpath '/org/a11y/atspi/accessible/2259'),)
+cell /org/a11y/atspi/accessible/1972 1 A1
+cell /org/a11y/atspi/accessible/2252 1 B1
+cell /org/a11y/atspi/accessible/2253 1 C1
+cell /org/a11y/atspi/accessible/2254 1 A2
+cell /org/a11y/atspi/accessible/2255 1 B2
+cell /org/a11y/atspi/accessible/2256 1 C2
+cell /org/a11y/atspi/accessible/2257 1 A3
+cell /org/a11y/atspi/accessible/2258 1 B3
+cell /org/a11y/atspi/accessible/2259 1 C3
+cell /org/a11y/atspi/accessible/1740 -1 (null)
+order.ods - LibreOffice Calc 0x600075
+frame 1 1280 1005
+focused paragraph -1
+Save -1
+Accept -1

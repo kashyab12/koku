@@ -1,0 +1,9 @@
+dbus-daemon[6760]: [session uid=65534 pid=6760] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=6763 comm="python3 local/calc-workbook-reliability/trial.py t")
+dbus-daemon[6760]: [session uid=65534 pid=6760] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[6784]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=6763 comm="python3 local/calc-workbook-reliability/trial.py t")
+dbus-daemon[6784]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+inspect=1 parent=92 id=55 name=Sheet Order children=0
+order.ods - LibreOffice Calc 0x600075
+frame 1 1280 1005
+focused paragraph -2

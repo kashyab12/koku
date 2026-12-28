@@ -1,0 +1,13 @@
+dbus-daemon[6890]: [session uid=65534 pid=6890] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=6893 comm="python3 local/calc-workbook-reliability/trial.py s")
+dbus-daemon[6890]: [session uid=65534 pid=6890] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[6914]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=6893 comm="python3 local/calc-workbook-reliability/trial.py s")
+dbus-daemon[6914]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+order.ods - LibreOffice Calc 0x600075
+frame -3 1280 1005
+Traceback (most recent call last):
+  File "/work/local/calc-workbook-reliability/trial.py", line 39, in <module>
+    require(f.status==1 and o.state(cell,S.FOCUSED) and cell.get_text(0,-1)=='4' and o.active(win,title),'target')
+  File "/work/local/conformance/suite.py", line 16, in require
+    raise RuntimeError(reason)
+RuntimeError: target

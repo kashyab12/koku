@@ -1,0 +1,13 @@
+6e8cc815e6be00b0370ccfcd5dbb80167e3373c337c0b1cf22cb982260331b90 https://deb.debian.org/debian/pool/main/libr/libreoffice/libreoffice-calc_7.4.7-1+deb12u14_arm64.deb
+45679ea62f519c251a4019b085cf278543db39dbd70e45db248ef78b8d7baec4 https://deb.debian.org/debian/pool/main/l/lp-solve/lp-solve_5.5.2.5-2_arm64.deb
+7f2fadf09ed8f6f41cc56eed4acd892fef9a7912d2d83e395eaaac3cc4f09d3a https://deb.debian.org/debian/pool/main/s/suitesparse/libcolamd2_5.12.0+dfsg-2_arm64.deb
+4004b1aba7bf6c94284d844c626daa7cb17d79fc96e7654bd292daa49d77d600 https://deb.debian.org/debian/pool/main/s/suitesparse/libsuitesparseconfig5_5.12.0+dfsg-2_arm64.deb
+7b680558a6983ae0470fe45e878b71319aa8cfb2855daf42b467629ed56d6df9 https://deb.debian.org/debian/pool/main/c/coinmp/coinor-libcoinmp1v5_1.8.3-3_arm64.deb
+af063b5f574b266df437d2bd3a30cbbd4d2a49039043b1abd96a57176a30c8b1 https://deb.debian.org/debian/pool/main/c/coinor-cbc/coinor-libcbc3_2.10.8+ds1-1_arm64.deb
+9892aa87864ed65ba8ad675afec44e3b8e68f25f412ff64f1f9d94f1afa3275d https://deb.debian.org/debian/pool/main/c/coinor-cgl/coinor-libcgl1_0.60.3+repack1-4_arm64.deb
+1432fb9bd07f7f47d21213da9c7cbe2841612efbbc195eda46497f32d53d9a01 https://deb.debian.org/debian/pool/main/c/clp/coinor-libclp1_1.17.6-3_arm64.deb
+04c0336572db2ebdd3a3aaa113afd1a6ab9cc6e055955083258b0ba3a15d4fb0 https://deb.debian.org/debian/pool/main/c/coinutils/coinor-libcoinutils3v5_2.11.4+repack1-2_arm64.deb
+7f6310fbd910326a63dedd87da046cd6eff3f644e9c00173f3afce20b7b2a93e https://deb.debian.org/debian/pool/main/l/lapack/liblapack3_3.11.0-2_arm64.deb
+054aec63b247d157b4b475ca26763538d5dcbd32894734db6b5cae6c7aa335f2 https://deb.debian.org/debian/pool/main/l/lapack/libblas3_3.11.0-2_arm64.deb
+583497cf5a95960c11f2006586050375c4adbc4b0c569a7e7df346f2bf380cbc https://deb.debian.org/debian/pool/main/g/gcc-12/libgfortran5_12.2.0-14+deb12u1_arm64.deb
+dbcaec89a5b7c596400d54a2e34853382321c26c1a5d3f0b57038fbf9923912e https://deb.debian.org/debian/pool/main/c/coinor-osi/coinor-libosi1v5_0.108.6+repack1-2_arm64.deb
