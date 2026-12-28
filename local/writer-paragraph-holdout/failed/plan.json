@@ -1,0 +1,11 @@
+{
+ "base":"594bbff6561ba5c9de515e8eea6db4bb8dcc390d",
+ "nonce":"9ac6714ef2198b43",
+ "controls":["split","merge","suffix","wrong","stale"],
+ "layouts":{
+  "crossing":[12,52,"Second ledger  entry. "],
+  "twins":[12,66,"Repeated  line."],
+  "voyage":[14,79,"Last record. "]
+ },
+ "require":"Split at Section 53 or merge there with identical flattened content. Crossing must have exactly one logical and page break at the same offset. Twins ends with two identical paragraphs. Voyage continues over at least three pages. One x on retained first paragraph, one explicit store per positive, clean same path reopen. Stop on failure."
+}

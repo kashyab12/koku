@@ -1,0 +1,12 @@
+{
+ "base":"594bbff6561ba5c9de515e8eea6db4bb8dcc390d",
+ "nonce":"3edf6a74b985f2c0",
+ "controls":["split","merge","suffix","wrong","stale"],
+ "controlTail":"Third register  entry for the night shift. ",
+ "layouts":{
+  "crossing":[12,52,"West shed  count for the late shift. "],
+  "twins":[12,69,"Same  tally for both shifts."],
+  "voyage":[14,74,"Next  manifest. "]
+ },
+ "require":"Control pair splits or merges at Section 53 with identical flattened content. Positive crossing ends at the full stop of Section 52, exactly one logical and page break at the same offset. Twins ends with two identical paragraphs. Voyage continues over at least three pages. One x on retained first paragraph, one explicit store per positive, clean same path reopen. Stop on failure."
+}

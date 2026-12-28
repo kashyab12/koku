@@ -1,0 +1,151 @@
+--- original.py
++++ experiment.py
+@@ -4,13 +4,13 @@
+ import sys
+ 
+ from audit import Grant, disk, require
+-from run import launch, Atspi, direct, o
++from run import launch, Atspi, o
+ from observe import read
+ from lifecycle import shutdown
+-from layout import exact, fixture, layouts, nonce, offsets
++from layout import exact, fixture, layouts, boundaries
+ from compare import fingerprint
+ 
+-outcomes = dict(split="logical mismatch", suffix="logical mismatch", wrong="wrong recipient",
++outcomes = dict(merge="logical mismatch", split="logical mismatch", suffix="logical mismatch", wrong="wrong recipient",
+                 stale="disk changed after save grant", **dict.fromkeys(layouts, "reopened"))
+ case, = sys.argv[1:]
+ row = dict(case=case, calls=[], samples=[], outcome="unknown")
+@@ -20,15 +20,10 @@
+     require(Path("/.dockerenv").is_file() and Path.cwd() == Path("/work")
+             and os.getuid() == 65534 and os.environ["HOME"] == os.environ["XDG_RUNTIME_DIR"]
+             and os.listdir("/sys/class/net") == ["lo"] and case in outcomes, "fixture")
+-    font, original, guard, source, protected = fixture(case, direct, o)
++    font, original, expected, guard, source, protected = fixture(case, o)
+     row["font"] = font
+-    changed = "x" + original
+-    expected = [original]
+-    if case == "split":
+-        boundary = original.index("Section 53")
+-        expected = [original[:boundary], original[boundary:]]
+-    elif case == "suffix":
+-        expected = [original.replace(nonce, "z"+nonce[1:])]
++    row["wanted"] = fingerprint(original)
++    changed = ["x"+original[0], *original[1:]]
+     a, b = Path.home()/"order-10.fodt", Path.home()/"order-01.fodt"
+     for path, data in ((a, source), (b, protected)):
+         with path.open("xb") as stream:
+@@ -48,31 +43,35 @@
+         cursor = owner.handles[1].ViewCursor
+         body = owner.handles[4]
+         offset = int(body.compareRegionStarts(cursor, body.Start) != 0)
+-        require(not offset or live == [changed], "unexpected caret")
++        require(not offset or live == changed, "unexpected caret")
+         model, parts, sizes, focus = read(owner, True, dirty, offset)
+         pages = focus[-1]
+         require(model == live and sizes == [str(font)]*len(parts), "live mismatch")
+-        require(offset == int(live == [changed] and label != "reopened"), "caret")
+-        if case in layouts:
+-            require(pages == len(parts) >= 2, "page coverage")
+-        saved = stored == [changed]
+-        stamp = exact(a, model, parts) if saved else disk(a, stored)
++        require(offset == int(live == changed and label != "reopened"), "caret")
++        breaks = boundaries(model, parts, pages)
++        require(pages >= 2, "page coverage")
++        saved = stored == changed
++        stamp, xml = exact(a, stored, breaks if saved else [])
++        if case == "crossing":
++            require(pages == len(parts) == len(model) == 2, "coincidence")
++        if case == "voyage":
++            require(pages >= 3 and len(parts) > len(model), "continuation")
+         owner.verify(True, dirty)
+-        row["samples"].append(dict(label=label, model=fingerprint(model), parts=fingerprint(parts),
+-                                   pages=pages, breaks=offsets(parts) if saved else None,
++        row["samples"].append(dict(label=label, model=model, flow=parts,
++                                   pages=pages, breaks=breaks, xml=xml,
+                                    dirty=dirty, offset=offset, file=stamp[1], bytes=stamp[0][2]))
+         return model, parts, sizes, focus, dirty, offset, stamp
+ 
+     first = sample("before", target, expected, expected)
+     require(first[-1] == initial, "initial drift")
+-    if first[0] != [original]:
++    if first[0] != original:
+         require(sample("refused", target, expected, expected) == first, "refusal drift")
+         return "logical mismatch"
+-    require(0 < len(original) < 8192, "length")
++    require(0 < len(original[0]) < 8192, "length")
+     edit = Grant(target, "edit", first)
+     try:
+         model = edit.consume(sibling if case == "wrong" else target, "edit",
+-                             lambda: sample("edit", target, [original], [original]))
++                             lambda: sample("edit", target, original, original))
+     except ValueError as exc:
+         if case != "wrong" or str(exc) != "wrong recipient":
+             raise
+@@ -81,36 +80,43 @@
+     require(case in layouts or case == "stale", "unexpected authorization")
+     row["calls"].append("edit")
+     model.Text.insertString(model.Text.Start, "x", False)
+-    before_save = sample("edited", target, [changed], [original], True)
++    before_save = sample("edited", target, changed, original, True)
+     require(before_save[-1] == initial, "early save")
+     save = Grant(target, "save", before_save)
+     if case == "stale":
+         replacement = a.with_suffix(".tmp")
+         replacement.write_bytes(source)
+         replacement.replace(a)
+-        swapped = disk(a, [original])
++        swapped = disk(a, original)
+         require(swapped[0][1] != initial[0][1] and swapped[1] == initial[1], "replacement")
+     try:
+         approved = save.consume(target, "save",
+-                                lambda: sample("save", target, [changed], [original], True))
++                                lambda: sample("save", target, changed, original, True))
+     except ValueError as exc:
+         if case != "stale" or str(exc) != "disk changed after save grant":
+             raise
+-        require(sample("refused", target, [changed], [original], True) ==
++        require(sample("refused", target, changed, original, True) ==
+                 (*before_save[:-1], swapped), "refusal drift")
+         row["newInode"] = True
+         return str(exc)
+     require(case in layouts and approved is model, "save binding")
+     row["calls"].append("save")
+     approved.store()
+-    persisted = sample("saved", target, [changed], [changed])
++    persisted = sample("saved", target, changed, changed)
+     require(persisted[-1][1] != initial[1], "not saved")
++
++    persisted_breaks = boundaries(changed, persisted[1], persisted[3][-1])
++
++    def unchanged():
++        return (exact(a, changed, persisted_breaks)[0] == persisted[-1]
++                and disk(b, [guard]) == other)
++
+     events = row["events"] = []
+ 
+     def finish(owner, label):
+-        require(exact(a, persisted[0], persisted[1]) == persisted[-1] and disk(b, [guard]) == other, "before close")
++        require(unchanged(), "before close")
+         shutdown(owner, a, label, True, events)
+-        require(exact(a, persisted[0], persisted[1]) == persisted[-1] and disk(b, [guard]) == other
++        require(unchanged()
+                 and read(sibling, True) == guard_state, "after close")
+ 
+     finish(target, "target")
+@@ -120,12 +126,12 @@
+             and fresh.pipe not in (target.pipe, sibling.pipe) and fresh.inode != target.inode
+             and fresh.url == target.url == a.as_uri(), "reused")
+     row["samePath"] = True
+-    reopened = sample("reopened", fresh, [changed], [changed])
++    reopened = sample("reopened", fresh, changed, changed)
+     require(reopened[-1] == persisted[-1] and reopened[1] == persisted[1], "reopen drift")
+     o.proof("primary")
+     finish(fresh, "fresh")
+     shutdown(sibling, b, "guard", True, events)
+-    require(exact(a, persisted[0], persisted[1]) == persisted[-1] and disk(b, [guard]) == other, "final disk")
++    require(unchanged(), "final disk")
+     row["final"] = [persisted[-1][1], other[1]]
+     return "reopened"
+ 
