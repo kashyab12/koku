@@ -1,0 +1,60 @@
+TEST session idle OK :1.3 /org/a11y/atspi/accessible/554 /org/a11y/atspi/accessible/565 /org/a11y/atspi/accessible/1238 Sheet Order selection=A1 explicit=0 |A1=4() |B1=8(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=A1 mode=idle ; rc=0 phase=final gen=1,1,1 cached=0 us=400005
+TEST session same BLOCK generation status=-3 ; rc=2 phase=final gen=1,19,53 cached=0 us=533885
+TEST session invalid0 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=26
+TEST session invalid1 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=7
+TEST session invalid2 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=6
+TEST session invalid3 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=8
+TEST session invalid4 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=8
+TEST session invalid5 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=6
+TEST session invalid6 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=8
+TEST session invalid7 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=9
+TEST session invalid8 BLOCK invalid or unsupported address ; rc=2 phase=target gen=53,53,53 cached=0 us=8
+TEST session no-sheet BLOCK explicit sheet ; rc=2 phase=target gen=53,53,53 cached=0 us=26
+TEST session defunct BLOCK injected defunct status=-1 ; rc=2 phase=first gen=53,53,53 cached=0 us=269428
+TEST session duplicate BLOCK ambiguous focus ; rc=2 phase=first gen=53,53,53 cached=0 us=319522
+TEST session stale BLOCK generation status=-3 ; rc=2 phase=final gen=53,53,53 cached=0 us=384771
+TEST session missing BLOCK MissingProperty ; rc=2 phase=first gen=53,53,53 cached=0 us=46988
+TEST session replacement BLOCK document identity ; rc=2 phase=first gen=53,53,53 cached=0 us=74869
+TEST session mismatch BLOCK changed snapshot ; rc=2 phase=second gen=53,53,53 cached=0 us=516629
+TEST session wrong-uri BLOCK document ; rc=2 phase=first gen=53,53,53 cached=0 us=68158
+TEST session editing BLOCK generation status=-3 ; rc=2 phase=final gen=53,790,798 cached=0 us=497741
+TEST session commit BLOCK generation status=-3 ; rc=2 phase=final gen=798,1016,1036 cached=0 us=498566
+TEST session first BLOCK generation status=-3 ; rc=2 phase=final gen=1036,1041,1049 cached=0 us=298303
+TEST session interleave BLOCK interleaved generation status=-3 ; rc=2 phase=first gen=1049,1049,1054 cached=0 us=289911
+TEST session wrong-row selection=C2 explicit=0 BLOCK selection ; rc=2 phase=first gen=1054,1054,1054 cached=0 us=130961
+TEST session second OK :1.3 /org/a11y/atspi/accessible/554 /org/a11y/atspi/accessible/565 /org/a11y/atspi/accessible/1238 Sheet Order selection=C2 explicit=0 |A1=7() |B1=14(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=C2 mode=idle ; rc=0 phase=final gen=1054,1054,1054 cached=0 us=326983
+TEST session range selection=B2:C2 explicit=2 BLOCK selection ; rc=2 phase=first gen=1054,1058,1058 cached=0 us=114078
+TEST session home BLOCK generation status=-3 ; rc=2 phase=final gen=1058,1066,1074 cached=0 us=329254
+TEST session wrong-sheet BLOCK sheet ; rc=2 phase=first gen=1074,1080,1088 cached=0 us=74532
+TEST session other OK :1.3 /org/a11y/atspi/accessible/554 /org/a11y/atspi/accessible/565 /org/a11y/atspi/accessible/2681 Sheet Other selection=A1 explicit=0 |A1=4() |B1=8(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=A1 mode=idle ; rc=0 phase=final gen=1088,1088,1088 cached=0 us=190018
+TEST session dialog BLOCK foreground status=-1 ; rc=2 phase=foreground gen=1088,2388,2445 cached=0 us=17003
+TEST fresh idle OK :1.3 /org/a11y/atspi/accessible/554 /org/a11y/atspi/accessible/565 /org/a11y/atspi/accessible/1238 Sheet Order selection=A1 explicit=0 |A1=4() |B1=8(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=A1 mode=idle ; rc=0 phase=final gen=1,1,1 cached=0 us=250442
+TEST fresh same BLOCK generation status=-3 ; rc=2 phase=final gen=1,1,53 cached=0 us=600861
+TEST fresh invalid0 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=74
+TEST fresh invalid1 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=86
+TEST fresh invalid2 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=99
+TEST fresh invalid3 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=124
+TEST fresh invalid4 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=60
+TEST fresh invalid5 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=96
+TEST fresh invalid6 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=71
+TEST fresh invalid7 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=51
+TEST fresh invalid8 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=72
+TEST fresh no-sheet BLOCK explicit sheet ; rc=2 phase=target gen=1,1,1 cached=0 us=98
+TEST fresh defunct BLOCK injected defunct status=-1 ; rc=2 phase=first gen=1,1,1 cached=0 us=90101
+TEST fresh duplicate BLOCK ambiguous focus ; rc=2 phase=first gen=1,1,1 cached=0 us=224786
+TEST fresh stale BLOCK generation status=-3 ; rc=2 phase=final gen=1,1,1 cached=0 us=578898
+TEST fresh missing BLOCK MissingProperty ; rc=2 phase=first gen=1,1,1 cached=0 us=134862
+TEST fresh replacement BLOCK document identity ; rc=2 phase=first gen=1,1,1 cached=0 us=83809
+TEST fresh mismatch BLOCK changed snapshot ; rc=2 phase=second gen=1,1,1 cached=0 us=443768
+TEST fresh wrong-uri BLOCK document ; rc=2 phase=first gen=1,1,1 cached=0 us=85192
+TEST fresh editing OK :1.3 /org/a11y/atspi/accessible/554 /org/a11y/atspi/accessible/565 /org/a11y/atspi/accessible/1238 Sheet Order selection=A1 explicit=0 |A1=4() |B1=8(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=A1 mode=editing buffer=7 ; rc=0 phase=final gen=1,1,1 cached=0 us=443297
+TEST fresh commit BLOCK generation status=-3 ; rc=2 phase=final gen=23,23,45 cached=0 us=527301
+TEST fresh first BLOCK generation status=-3 ; rc=2 phase=final gen=1,1,3 cached=0 us=1092267
+TEST fresh interleave BLOCK interleaved generation status=-3 ; rc=2 phase=first gen=1,1,12 cached=0 us=183486
+TEST fresh wrong-row selection=C2 explicit=0 BLOCK selection ; rc=2 phase=first gen=1,1,1 cached=0 us=110721
+TEST fresh second BLOCK generation status=-3 ; rc=2 phase=final gen=1,1,7 cached=0 us=442693
+TEST fresh range selection=B2:C2 explicit=2 BLOCK selection ; rc=2 phase=first gen=1,1,1 cached=0 us=179789
+TEST fresh home OK :1.3 /org/a11y/atspi/accessible/554 /org/a11y/atspi/accessible/565 /org/a11y/atspi/accessible/1238 Sheet Order selection=A1 explicit=0 |A1=7() |B1=14(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=A1 mode=idle ; rc=0 phase=final gen=1,1,1 cached=0 us=329664
+TEST fresh wrong-sheet BLOCK sheet ; rc=2 phase=first gen=1,1,1 cached=0 us=94998
+TEST fresh other BLOCK generation status=-3 ; rc=2 phase=final gen=1,1,17 cached=0 us=428609
+TEST fresh dialog BLOCK bind status=-1

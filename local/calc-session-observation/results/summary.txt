@@ -1,0 +1,24 @@
+session stage, ok/4, requests with pre-read increments, with in-read increments, outcomes
+idle 2 0 2 ok stale ok stale
+editing 1 4 3 stale ok stale stale
+commit 1 4 3 stale stale stale ok
+first 1 4 3 stale ok stale stale
+second 3 1 1 ok stale ok ok
+home 1 4 3 stale ok stale stale
+other 3 3 1 ok ok stale ok
+same 2 4 2 stale ok stale ok
+interleave 0 2 4 blocked blocked blocked blocked
+dialog 0 4 2 blocked blocked blocked blocked
+session 12 /28 observed, 88 expected blocks
+fresh stage, ok/4, requests with pre-read increments, with in-read increments, outcomes
+idle 2 0 2 stale ok stale ok
+editing 2 0 2 stale ok stale ok
+commit 0 0 4 stale stale stale stale
+first 3 2 1 stale ok ok ok
+second 1 0 3 stale ok stale stale
+home 2 1 2 ok stale stale ok
+other 2 0 2 ok stale ok stale
+same 2 0 2 ok stale ok stale
+interleave 0 0 4 blocked blocked blocked blocked
+dialog 0 0 0 blocked blocked blocked blocked
+fresh 12 /28 observed, 88 expected blocks

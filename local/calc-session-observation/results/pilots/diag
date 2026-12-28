@@ -1,0 +1,47 @@
+BRIDGE /org/a11y/atspi/accessible/1 frame 12 /org/a11y/atspi/accessible/4
+BRIDGE /org/a11y/atspi/accessible/1733 viewport 1 /org/a11y/atspi/accessible/699
+TEST session idle BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=8260
+TEST fresh idle BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=14336
+TEST session same BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=12786
+TEST fresh same BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=10231
+TEST session invalid0 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=18
+TEST fresh invalid0 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=76
+TEST session invalid1 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=20
+TEST fresh invalid1 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=85
+TEST session invalid2 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=17
+TEST fresh invalid2 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=285
+TEST session invalid3 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=28
+TEST fresh invalid3 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=54
+TEST session invalid4 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=101
+TEST fresh invalid4 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=50
+TEST session invalid5 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=19
+TEST fresh invalid5 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=49
+TEST session invalid6 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=16
+TEST fresh invalid6 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=53
+TEST session invalid7 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=20
+TEST fresh invalid7 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=48
+TEST session invalid8 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=24
+TEST fresh invalid8 BLOCK invalid or unsupported address ; rc=2 phase=target gen=1,1,1 cached=0 us=45
+TEST session no-sheet BLOCK explicit sheet ; rc=2 phase=target gen=1,1,1 cached=0 us=19
+TEST fresh no-sheet BLOCK explicit sheet ; rc=2 phase=target gen=1,1,1 cached=0 us=155
+TEST session defunct BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=12375
+TEST fresh defunct BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=10849
+TEST session duplicate BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=7090
+TEST fresh duplicate BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=10838
+TEST session stale BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=8021
+TEST fresh stale BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=8909
+TEST session missing BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=11881
+TEST fresh missing BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=9809
+TEST session replacement BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=7947
+TEST fresh replacement BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,32 cached=0 us=36949
+TEST session mismatch BLOCK ambiguous bridge ; rc=2 phase=first gen=1,32,32 cached=0 us=10859
+TEST fresh mismatch BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=10033
+TEST session wrong-uri BLOCK ambiguous bridge ; rc=2 phase=first gen=32,32,32 cached=0 us=9444
+TEST fresh wrong-uri BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=13540
+TEST session editing BLOCK ambiguous bridge ; rc=2 phase=first gen=32,777,785 cached=0 us=24606
+TEST fresh editing BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=11623
+TEST session commit BLOCK ambiguous bridge ; rc=2 phase=first gen=785,973,1003 cached=0 us=30746
+TEST fresh commit BLOCK ambiguous bridge ; rc=2 phase=first gen=1,1,1 cached=0 us=11950
+TEST session first BLOCK ambiguous bridge ; rc=2 phase=first gen=1003,1008,1008 cached=0 us=7410
+TEST fresh first BLOCK ambiguous bridge ; rc=2 phase=first gen=9,9,9 cached=0 us=9326
+AssertionError: BLOCK ambiguous bridge ; rc=2 phase=first gen=1008,1016,1016 cached=0 us=10324
