@@ -1,0 +1,12 @@
+test_all_rows (__main__.GuardEvidence.test_all_rows) ... ok
+test_cancelled_cannot_count_as_verified (__main__.GuardEvidence.test_cancelled_cannot_count_as_verified) ... ok
+test_entry_drift (__main__.GuardEvidence.test_entry_drift) ... ok
+test_generation_comparison_and_emission (__main__.GuardEvidence.test_generation_comparison_and_emission) ... ok
+test_replacement_focus_and_trust (__main__.GuardEvidence.test_replacement_focus_and_trust) ... ok
+test_source_classification (__main__.GuardEvidence.test_source_classification) ... ok
+test_uncertain_stays_unknown (__main__.GuardEvidence.test_uncertain_stays_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.519s
+
+OK
