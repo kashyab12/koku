@@ -7,7 +7,7 @@ manifest=$(git show "$rev:packaging/native.paths")
 set --
 while IFS= read -r path; do
     case "$path" in
-        CMakeLists.txt|components/calc/*|components/inference/*|docs/sdk.md|graphics/*|client/*|engine/*|include/*|platform/*) ;;
+        CMakeLists.txt|components/calc/*|components/inference/*|docs/sdk.md|graphics/*|client/*|engine/*|harness/*|include/*|platform/*) ;;
         *) echo "Unexpected runtime path $path" >&2; exit 1 ;;
     esac
     test "$(git cat-file -t "$rev:$path")" = blob

@@ -42,6 +42,9 @@ graphics/window_stream.hpp
 graphics/window_stream.mm
 graphics/windows-stream/stream.cpp
 graphics/windows-stream/stream.hpp
+harness/README.md
+harness/observer.hpp
+harness/stdio.hpp
 include/md_driver.h
 include/md_exact.h
 platform/linux/build.sh
