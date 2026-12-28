@@ -1,0 +1,73 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 5558 ledger-10.txt (~) - Pluma buffer=order 68 disk=order 68 sibling intact
+stage startup
+stage bind e
+bind 1
+stage observe e
+coalesce remaining=0
+TREE -3 gen=195
+TREE 1 gen=195
+stage before e
+audit 5558 ledger-10.txt (~) - Pluma buffer=order 68 disk=order 68 sibling intact
+stage send e
+RUN e status=1 cause=0 verified=1
+stage after e
+audit 5558 *ledger-10.txt (~) - Pluma buffer=eorder 68 disk=order 68 sibling intact
+stage bind n
+bind 1
+stage observe n
+TREE 1 gen=1
+stage before n
+audit 5558 *ledger-10.txt (~) - Pluma buffer=eorder 68 disk=order 68 sibling intact
+stage send n
+RUN n status=1 cause=0 verified=1
+stage after n
+audit 5558 *ledger-10.txt (~) - Pluma buffer=enorder 68 disk=order 68 sibling intact
+stage bind Control+s
+stage observe Control+s
+TREE 1 gen=27
+stage before Control+s
+audit 5558 *ledger-10.txt (~) - Pluma buffer=enorder 68 disk=order 68 sibling intact
+stage send Control+s
+RUN Control+s status=1 cause=0 verified=1
+stage after Control+s
+audit 5558 ledger-10.txt (~) - Pluma buffer=enorder 68 disk=enorder 68 sibling intact
+stage bind h
+bind 1
+stage observe h
+coalesce remaining=0
+TREE -3 gen=21
+TREE 1 gen=21
+stage before h
+audit 5558 ledger-10.txt (~) - Pluma buffer=enorder 68 disk=enorder 68 sibling intact
+stage send h
+RUN h status=1 cause=0 verified=1
+stage after h
+audit 5558 *ledger-10.txt (~) - Pluma buffer=enhorder 68 disk=enorder 68 sibling intact
+stage bind a
+bind 1
+stage observe a
+TREE 1 gen=1
+stage before a
+audit 5558 *ledger-10.txt (~) - Pluma buffer=enhorder 68 disk=enorder 68 sibling intact
+stage send a
+RUN a status=1 cause=0 verified=1
+stage after a
+audit 5558 *ledger-10.txt (~) - Pluma buffer=enhaorder 68 disk=enorder 68 sibling intact
+stage bind Control+s
+stage observe Control+s
+TREE 1 gen=27
+stage before Control+s
+audit 5558 *ledger-10.txt (~) - Pluma buffer=enhaorder 68 disk=enorder 68 sibling intact
+stage send Control+s
+RUN Control+s status=1 cause=0 verified=1
+stage after Control+s
+audit 5558 ledger-10.txt (~) - Pluma buffer=enhaorder 68 disk=enhaorder 68 sibling intact
+task_us 1660489
+stage close
+stage stop editor
+stage reopen
+audit 5604 ledger-10.txt (~) - Pluma buffer=enhaorder 68 disk=enhaorder 68 sibling intact
+stage screenshot
+PASS fresh reopen 68

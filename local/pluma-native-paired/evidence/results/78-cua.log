@@ -1,0 +1,19 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 6332 ledger-10.txt (~) - Pluma buffer=order 78 disk=order 78 sibling intact
+stage startup
+stage bind
+stage observe z
+stage before z
+audit 6332 ledger-10.txt (~) - Pluma buffer=order 78 disk=order 78 sibling intact
+stage send z
+CUA z stale_element_token
+stage after z
+audit 6332 ledger-10.txt (~) - Pluma buffer=order 78 disk=order 78 sibling intact
+task_us 62181
+stage close
+stage stop editor
+stage reopen
+audit 6418 ledger-10.txt (~) - Pluma buffer=order 78 disk=order 78 sibling intact
+stage screenshot
+PASS fresh reopen 78

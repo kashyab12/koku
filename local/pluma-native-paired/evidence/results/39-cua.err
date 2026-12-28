@@ -1,0 +1,655 @@
+dbus-daemon[5262]: [session uid=65534 pid=5262] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=5265 comm="/work/out/pair 39 cua ws!lb!")
+dbus-daemon[5262]: [session uid=65534 pid=5262] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[5272]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=5265 comm="/work/out/pair 39 cua ws!lb!")
+dbus-daemon[5272]: Successfully activated service 'org.a11y.atspi.Registry'
+dbus-daemon[5262]: [session uid=65534 pid=5262] Activating service name='ca.desrt.dconf' requested by ':1.3' (uid=65534 pid=5273 comm="/usr/bin/pluma /tmp/tmp.ixX4itn93h/ledger-10.txt /")
+dbus-daemon[5262]: [session uid=65534 pid=5262] Successfully activated service 'ca.desrt.dconf'
+Cua Driver daemon listening on /tmp/tmp.ixX4itn93h/driver.sock
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.227: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.227: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.227: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.227: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.227: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.227: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.227: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.227: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.227: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.227: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.227: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.227: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.228: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.228: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.229: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.229: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.304: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.305: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.305: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.305: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.305: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.305: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.305: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.305: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.305: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.306: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.306: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.307: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.307: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.429: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.429: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.429: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.430: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.430: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.431: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.431: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.597: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.597: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.597: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.597: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.597: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.597: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.597: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.597: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.597: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.597: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.597: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.597: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.598: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.598: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.599: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.599: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.599: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.599: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.599: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.599: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.599: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.599: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.599: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.599: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.599: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.599: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.599: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.599: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.726: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.726: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.726: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.726: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.726: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.726: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.726: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.726: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.726: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.726: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.726: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.726: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.727: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.727: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.727: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.727: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.727: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.727: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.727: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.727: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.727: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.727: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.727: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.727: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.727: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.727: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.728: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.728: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.839: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.839: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.839: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.839: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.839: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.839: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.839: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.839: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.839: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.839: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.839: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.839: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.840: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.840: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed
+
+(pluma:5273): Gtk-CRITICAL **: 07:57:46.841: gtk_tree_view_get_cell_area: assertion 'gtk_widget_get_realized (GTK_WIDGET (tree_view))' failed
+
+(pluma:5273): Gdk-CRITICAL **: 07:57:46.841: gdk_window_get_origin: assertion 'GDK_IS_WINDOW (window)' failed

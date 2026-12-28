@@ -1,0 +1,54 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 5754 ledger-10.txt (~) - Pluma buffer=order 47 disk=order 47 sibling intact
+stage startup
+stage bind
+stage observe e
+stage before e
+audit 5754 ledger-10.txt (~) - Pluma buffer=order 47 disk=order 47 sibling intact
+stage send e
+CUA e ok
+stage after e
+audit 5754 *ledger-10.txt (~) - Pluma buffer=eorder 47 disk=order 47 sibling intact
+stage observe s
+stage before s
+audit 5754 *ledger-10.txt (~) - Pluma buffer=eorder 47 disk=order 47 sibling intact
+stage send s
+CUA s ok
+stage after s
+audit 5754 *ledger-10.txt (~) - Pluma buffer=esorder 47 disk=order 47 sibling intact
+stage observe Control+s
+stage before Control+s
+audit 5754 *ledger-10.txt (~) - Pluma buffer=esorder 47 disk=order 47 sibling intact
+stage send Control+s
+CUA Control+s ok
+stage after Control+s
+audit 5754 ledger-10.txt (~) - Pluma buffer=esorder 47 disk=esorder 47 sibling intact
+stage observe l
+stage before l
+audit 5754 ledger-10.txt (~) - Pluma buffer=esorder 47 disk=esorder 47 sibling intact
+stage send l
+CUA l ok
+stage after l
+audit 5754 *ledger-10.txt (~) - Pluma buffer=eslorder 47 disk=esorder 47 sibling intact
+stage observe a
+stage before a
+audit 5754 *ledger-10.txt (~) - Pluma buffer=eslorder 47 disk=esorder 47 sibling intact
+stage send a
+CUA a ok
+stage after a
+audit 5754 *ledger-10.txt (~) - Pluma buffer=eslaorder 47 disk=esorder 47 sibling intact
+stage observe Control+s
+stage before Control+s
+audit 5754 *ledger-10.txt (~) - Pluma buffer=eslaorder 47 disk=esorder 47 sibling intact
+stage send Control+s
+CUA Control+s ok
+stage after Control+s
+audit 5754 ledger-10.txt (~) - Pluma buffer=eslaorder 47 disk=eslaorder 47 sibling intact
+task_us 772130
+stage close
+stage stop editor
+stage reopen
+audit 5844 ledger-10.txt (~) - Pluma buffer=eslaorder 47 disk=eslaorder 47 sibling intact
+stage screenshot
+PASS fresh reopen 47

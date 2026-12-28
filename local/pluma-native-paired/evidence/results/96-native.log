@@ -1,0 +1,73 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 6038 ledger-10.txt (~) - Pluma buffer=order 96 disk=order 96 sibling intact
+stage startup
+stage bind w
+bind 1
+stage observe w
+coalesce remaining=0
+TREE -3 gen=195
+TREE 1 gen=195
+stage before w
+audit 6038 ledger-10.txt (~) - Pluma buffer=order 96 disk=order 96 sibling intact
+stage send w
+RUN w status=1 cause=0 verified=1
+stage after w
+audit 6038 *ledger-10.txt (~) - Pluma buffer=worder 96 disk=order 96 sibling intact
+stage bind n
+bind 1
+stage observe n
+TREE 1 gen=1
+stage before n
+audit 6038 *ledger-10.txt (~) - Pluma buffer=worder 96 disk=order 96 sibling intact
+stage send n
+RUN n status=1 cause=0 verified=1
+stage after n
+audit 6038 *ledger-10.txt (~) - Pluma buffer=wnorder 96 disk=order 96 sibling intact
+stage bind Control+s
+stage observe Control+s
+TREE 1 gen=27
+stage before Control+s
+audit 6038 *ledger-10.txt (~) - Pluma buffer=wnorder 96 disk=order 96 sibling intact
+stage send Control+s
+RUN Control+s status=1 cause=0 verified=1
+stage after Control+s
+audit 6038 ledger-10.txt (~) - Pluma buffer=wnorder 96 disk=wnorder 96 sibling intact
+stage bind h
+bind 1
+stage observe h
+coalesce remaining=0
+TREE -3 gen=21
+TREE 1 gen=21
+stage before h
+audit 6038 ledger-10.txt (~) - Pluma buffer=wnorder 96 disk=wnorder 96 sibling intact
+stage send h
+RUN h status=1 cause=0 verified=1
+stage after h
+audit 6038 *ledger-10.txt (~) - Pluma buffer=wnhorder 96 disk=wnorder 96 sibling intact
+stage bind b
+bind 1
+stage observe b
+TREE 1 gen=1
+stage before b
+audit 6038 *ledger-10.txt (~) - Pluma buffer=wnhorder 96 disk=wnorder 96 sibling intact
+stage send b
+RUN b status=1 cause=0 verified=1
+stage after b
+audit 6038 *ledger-10.txt (~) - Pluma buffer=wnhborder 96 disk=wnorder 96 sibling intact
+stage bind Control+s
+stage observe Control+s
+TREE 1 gen=27
+stage before Control+s
+audit 6038 *ledger-10.txt (~) - Pluma buffer=wnhborder 96 disk=wnorder 96 sibling intact
+stage send Control+s
+RUN Control+s status=1 cause=0 verified=1
+stage after Control+s
+audit 6038 ledger-10.txt (~) - Pluma buffer=wnhborder 96 disk=wnhborder 96 sibling intact
+task_us 1702715
+stage close
+stage stop editor
+stage reopen
+audit 6084 ledger-10.txt (~) - Pluma buffer=wnhborder 96 disk=wnhborder 96 sibling intact
+stage screenshot
+PASS fresh reopen 96

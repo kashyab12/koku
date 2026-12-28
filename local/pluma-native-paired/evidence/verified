@@ -1,0 +1,15 @@
+24 native pass 14 audits 2 stale reads 1762924 us
+24 cua pass 14 audits 0 stale reads 800615 us
+73 cua pass 14 audits 0 stale reads 769767 us
+73 native pass 14 audits 2 stale reads 1765785 us
+39 native pass 14 audits 2 stale reads 1767865 us
+39 cua pass 14 audits 0 stale reads 752879 us
+68 cua pass 14 audits 0 stale reads 788757 us
+68 native pass 14 audits 2 stale reads 1660489 us
+47 native pass 14 audits 2 stale reads 1841852 us
+47 cua pass 14 audits 0 stale reads 772130 us
+96 cua pass 14 audits 0 stale reads 754892 us
+96 native pass 14 audits 2 stale reads 1702715 us
+16 native pass 4 audits 1 stale reads 527156 us
+53 native pass 6 audits 1 stale reads 690592 us
+78 cua pass 4 audits 0 stale reads 62181 us
