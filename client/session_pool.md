@@ -29,6 +29,50 @@ to their original owner. Revoke on disconnect or loss of authority.
   N includes detached slots awaiting cleanup. Use deadline-aware transports.
   Keep the pool alive until calls finish and every worker has been reaped.
 
+## Background-only actions
+
+For background requests, use a separate host routing decision before opening
+a lane. Pass only host evidence about the actual worker and target.
+
+```cpp
+using Pool = native_cu::SessionPool<native_cu::Pipes, 8>;
+// Only after verifying a dedicated guest and the private worker connection.
+auto h = pool.admit_background({agent, desktop, stream}, std::move(io),
+                               Pool::Isolation::host_isolated);
+```
+
+Shared or unknown isolation throws std::invalid_argument before any bind
+and leaves io with the host. Stop there. Never fall back to ordinary admit,
+activate a window or try to restore focus. The host must maintain isolation
+through cleanup, including input, display, clipboard, notifications and
+application services. Disable guest integration that can affect the user.
+Never accept the isolation claim from an agent. A private profile, hidden
+window, zero foreground flags or a separate lane cannot establish it.
+
+Use the same bind, probe, plan and begin calls. Only button PRESS without
+a payload and textbox SET with a value are eligible. Both require a name
+field and zero coordinates. One unsupported step
+rejects the entire plan before RUN. The immutable plan belongs to that
+session. Keep checking authorization for every target, predicate, value
+and effect. Isolation grants no permission. Revoke if authority changes.
+Already admitted work may finish, so keep the boundary in place. The usual
+cancellation, unknown outcome and retirement rules below apply.
+
+No bundled adapter proves shared desktop actions cannot interrupt the user.
+
+* On macOS, AXPress and AX value changes can trigger UI or focus changes
+  in the target. PID-directed events require foreground permission.
+* On Windows, UI Automation providers can activate a window, even when
+  SendInput is disabled. Disabling automatic UIA focus gives no guarantee
+  about the provider.
+* On Linux, AT-SPI actions can open dialogs or move focus. X11 key and
+  pointer operations and focused insertion require foreground permission.
+
+Browser WebDriver and Calc UNO are separate components outside SessionPool.
+Verify their isolation and authorization independently. A private browser
+session alone gives no desktop isolation. The Calc workflow also checks
+foreground state. Neither component grants a background lane.
+
 ## Dispatch
 
 For example, with a fresh std::unique_ptr<Pipes> named io and host IDs,

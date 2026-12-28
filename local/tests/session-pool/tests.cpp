@@ -119,6 +119,7 @@ struct Script {
         }
         id = wire::get(b.data()+4);
         cmd = wire::get(b.data()+8);
+        if (cmd == wire::Open) check(b.size() >= 28 && wire::get(b.data()+24) == 0);
     }
     void read(std::span<uint8_t> out, Clock::time_point end) {
         if (gate.valid()) {
@@ -193,12 +194,63 @@ static void blocked() {
     std::cout << "PASS blocked read, independent progress, revoke, cap, stale handle and plan\n";
 }
 
-enum class Fault { lost, write, cancel_write, abandoned, cancel_won_by_run, close };
-static void fault(Fault f) {
+static void background() {
     Pool p;
     auto io = std::make_unique<Script>();
     auto& script = *io;
-    auto x = p.admit({1, 10, 1}, std::move(io));
+    using I = Pool::Isolation;
+    for (auto scope : {I{}, I::shared, static_cast<I>(99)}) {
+        rejects<std::invalid_argument>([&]{ p.admit_background({1, 10, 1}, std::move(io), scope); });
+        check(io && !script.writes);
+    }
+    auto h = p.admit_background({1, 10, 1}, std::move(io), I::host_isolated);
+    check(p.bind(1, h, 42, "Fixture").status == MD_OK);
+    for (auto kind : {MD_CLICK, MD_DRAG, MD_SCROLL, MD_KEY, MD_TEXT, MD_MOVE, static_cast<md_op>(0)}) {
+        auto blocked = press();
+        blocked.op = kind;
+        rejects<std::invalid_argument>([&]{ p.plan(1, h, std::array{press(), blocked}); });
+    }
+    Step key{G, MD_KEY, op(0), op(1), {{}, {}, "Control+V"}};
+    Step set{G, MD_SET, op(0), op(1), {"textbox", "Field", "value"}};
+    auto ordinary = add(p, 2, 20);
+    auto foreign = p.plan(2, ordinary, std::array{key});
+    rejects([&]{ p.begin(1, h, foreign); });
+    auto bad = set;
+    bad.target.role = "button";
+    rejects<std::invalid_argument>([&]{ p.plan(1, h, std::array{bad}); });
+    for (auto step : {set, press()}) {
+        auto malformed = step;
+        malformed.target.name.reset();
+        rejects<std::invalid_argument>([&]{ p.plan(1, h, std::array{malformed}); });
+        malformed = step;
+        malformed.x2 = 1;
+        rejects<std::invalid_argument>([&]{ p.plan(1, h, std::array{malformed}); });
+        malformed = step;
+        malformed.target.expected = step.op == MD_SET ? Text{} : Text{"payload"};
+        rejects<std::invalid_argument>([&]{ p.plan(1, h, std::array{malformed}); });
+    }
+    auto plan = p.plan(1, h, std::array{set});
+    rejects([&]{ p.begin(2, h, plan); });
+    check(script.writes == 1);
+    p.begin(1, h, plan);
+    check(p.receive(1, h).verified == 1);
+    auto next = p.plan(1, h, std::array{press()});
+    p.revoke(h);
+    rejects([&]{ p.begin(1, h, next); });
+    check(script.writes == 2);
+    finish(p, h);
+    finish(p, ordinary);
+    std::cout << "PASS background admission, mixed plans, zero flags, ownership and revoke\n";
+}
+
+enum class Fault { lost, write, cancel_write, abandoned, cancel_won_by_run, close };
+static void fault(Fault f, bool background) {
+    Pool p;
+    auto io = std::make_unique<Script>();
+    auto& script = *io;
+    auto x = background
+        ? p.admit_background({1, 10, 1}, std::move(io), Pool::Isolation::host_isolated)
+        : p.admit({1, 10, 1}, std::move(io));
     check(p.bind(1, x, 42, "Fixture").status == MD_OK);
     auto y = add(p, 2, 10);
     auto plan = p.plan(1, x, std::array{press()});
@@ -278,7 +330,11 @@ int main(int argc, char** argv) {
     workers(argv[1]);
     blocked();
     contend();
+    background();
     for (auto f : {Fault::lost, Fault::write, Fault::cancel_write, Fault::abandoned,
-                   Fault::cancel_won_by_run, Fault::close}) fault(f);
+                   Fault::cancel_won_by_run, Fault::close}) {
+        fault(f, false);
+        fault(f, true);
+    }
     std::cout << "PASS six terminal paths, sizeof(pool of 3) " << sizeof(Pool) << "\n";
 }

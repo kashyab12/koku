@@ -10,7 +10,7 @@ namespace native_cu {
 template<class Transport, size_t Capacity>
 class SessionPool {
     static_assert(Capacity > 0);
-    struct Token {};
+    struct Token { bool background; };
     using Identity = std::shared_ptr<const Token>;
     using SessionType = Session<Transport>;
 
@@ -112,10 +112,9 @@ private:
         catch (...) { call.lost(); throw; }
     }
 
-public:
     // Host only. Transfer a fresh stream after admission. Rejections leave
     // the caller's unique_ptr intact, even on session allocation failure.
-    Handle admit(Owner owner, std::unique_ptr<Transport>&& io) {
+    Handle reserve(Owner owner, std::unique_ptr<Transport>&& io, bool background) {
         if (!owner.agent || !owner.desktop || !owner.stream || !io)
             throw std::invalid_argument("Missing owner or stream");
         std::lock_guard lock(mutex);
@@ -126,13 +125,27 @@ public:
             else if (l.owner.stream == owner.stream) throw Busy();
         }
         if (index == Capacity) throw Busy();
-        auto token = std::make_shared<Token>();
+        auto token = std::make_shared<Token>(Token{background});
         auto& l = lanes[index];
         l.session.emplace(*io);
         l.transport = std::move(io);
         l.owner = owner;
         l.token = token;
         return Handle(std::move(token), index);
+    }
+
+public:
+    Handle admit(Owner owner, std::unique_ptr<Transport>&& io) {
+        return reserve(owner, std::move(io), false);
+    }
+
+    // The host attests isolation of this worker and its targets for the
+    // full lane lifetime. A desktop ID alone proves nothing about isolation.
+    enum class Isolation { unknown, shared, host_isolated };
+    Handle admit_background(Owner owner, std::unique_ptr<Transport>&& io, Isolation isolation) {
+        if (isolation != Isolation::host_isolated)
+            throw std::invalid_argument("Background use requires an isolated backend");
+        return reserve(owner, std::move(io), true);
     }
 
     Reply bind(uint64_t agent, const Handle& h, uint32_t pid, const Text& title) {
@@ -143,6 +156,17 @@ public:
     }
     Plan plan(uint64_t agent, const Handle& h, std::span<const Step> steps) {
         Call call(*this, agent, h, Op::plan);
+        // Session copies the steps and rejects foreign plans at begin.
+        if (h.token->background) {
+            if (steps.size() > 32) throw std::invalid_argument("Too many steps");
+            for (const auto& s : steps) {
+                if (!s.target.name || s.x || s.y || s.x2 || s.y2)
+                    throw std::invalid_argument("Expected a named background target without coordinates");
+                if (s.op == MD_PRESS && s.target.role == "button" && !s.target.expected) continue;
+                if (s.op == MD_SET && s.target.role == "textbox" && s.target.expected) continue;
+                throw std::invalid_argument("Unsupported background action");
+            }
+        }
         return call.session().plan(steps);
     }
     void begin(uint64_t agent, const Handle& h, const Plan& plan, uint32_t ms = 1000) {
