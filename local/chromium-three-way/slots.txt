@@ -1,0 +1,4 @@
+event:6830 base:6830 cua:6830 base:4918 cua:4918 event:4918 cua:1742 event:1742 base:1742
+base:8975 event:8975 cua:8975 cua:6205 base:6205 event:6205 event:6294 cua:6294 base:6294
+cua:1023 event:1023 base:1023 event:9620 base:9620 cua:9620 base:7254 cua:7254 event:7254
+event:9648 cua:9648 base:9648 base:7690 event:7690 cua:7690 cua:6054 base:6054 event:6054

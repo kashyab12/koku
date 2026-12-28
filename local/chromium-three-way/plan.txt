@@ -1,0 +1,8 @@
+e3c45dfb3bf112ca3edaffbe0def0d7ffb9b80ea
+Four offline boots, three consecutive triplets each. All 36 scheduled slots count.
+No substitution or resumption. No injected drift in live trials.
+Completion requires original verification-start or paired CUA checks, all five
+audits, trusted DOM evidence and successful slot. Missing or incomplete is
+noncompletion. Report setup, first stop, unknown, wake branch, discards,
+renewal reads and second RUNs. Compare event with base and CUA by order.
+No timing, causal, production or generalization claims.
