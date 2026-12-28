@@ -2,3 +2,9 @@
 build/
 __pycache__/
 *.pyc
+
+# Historical benchmark suites and generated reports stay local.
+/bench/
+/experiments/
+/local/*
+!/local/tests/

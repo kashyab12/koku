@@ -24,7 +24,7 @@ A focused editable paragraph can expose text through the tree and the
 `focused-paragraph` predicate. This grants no text replacement or insertion.
 On X11, `button-pixels` compares the named button region against a lowercase
 SHA-256 digest after an explicit frame capture. A matching rendering does
-not establish that a document reached disk. The [Writer study](../../local/office-matrix/)
+not establish that a document reached disk. The [Writer study](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/office-matrix/README.md)
 also checks the saved file, reopens it and checks a second document for unintended changes.
 
 Object and window events from the application wake `md_wait`. The owning thread
@@ -96,8 +96,8 @@ value probe. It excludes the preceding fixture quiet interval. The frame timer
 includes eligibility checks, capture and pixel copy into an existing buffer.
 The measurements exclude inference, encoding and worker transport.
 
-For an opt-in [paired GTK3 suite](../../local/linux/README.md), run
-`sh local/linux/run.sh /tmp/linux-matched-new` from the repository root on
+To reproduce the historical [paired GTK3 suite](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/linux/README.md), run
+`sh local/linux/run.sh /tmp/linux-matched-new` from the [pinned checkout](https://github.com/kashyab12/mako-cu/tree/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/) root on
 ARM64 with Docker. It compares the previous lookup sequence with a caller
 that brackets the tree with generation reads. Discard an inconsistent tree
 before choosing a target. Keep the generation that preceded the accepted tree
@@ -106,7 +106,7 @@ for the single send. Never advance a stale observation to a newer generation.
 ## Optional observation experiments
 
 Both switches default off and are read when opening a handle. The ABI and
-worker protocol stay the same. See the [manual comparison](../../local/linux-cpp/)
+worker protocol stay the same. See the [manual comparison](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/linux-cpp/README.md)
 for the measurements and limitations.
 
 * `MD_LINUX_PIPELINE=1` overlaps single-window enumeration with the bound
@@ -175,7 +175,7 @@ report an unknown role as unmet, which is unsafe as a capability test.
 The checks and dispatch are separate calls. Toolkit events can arrive late,
 and an application can change state after validation. A stale result ends
 the action. Never infer success from generation movement or replay uncertain
-input. See the [disposable comparison](../../local/real-apps/README.md).
+input. See the [disposable comparison](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/real-apps/README.md).
 
 ## Exact text reads and keyboard preconditions
 

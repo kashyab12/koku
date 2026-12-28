@@ -1,7 +1,0 @@
-1 1 normal completed ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'save4', 'acknowledged4', 'closed4', 'edit5', 'acknowledged5', 'closed5', 'save6', 'acknowledged6', 'closed6']
-1 2 normal completed ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'save4', 'acknowledged4', 'closed4', 'edit5', 'acknowledged5', 'closed5', 'save6', 'acknowledged6', 'closed6']
-1 3 disconnect completed ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'save4', 'closed4', 'acknowledged4', 'undeliverable']
-2 1 normal completed ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'save4', 'acknowledged4', 'closed4', 'edit5', 'acknowledged5', 'closed5', 'save6', 'acknowledged6', 'closed6']
-2 2 normal completed ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'save4', 'acknowledged4', 'closed4', 'edit5', 'acknowledged5', 'closed5', 'save6', 'acknowledged6', 'closed6']
-2 3 disconnect completed ['edit1', 'acknowledged1', 'closed1', 'save2', 'acknowledged2', 'closed2', 'edit3', 'acknowledged3', 'closed3', 'save4', 'closed4', 'acknowledged4', 'undeliverable']
-Validated six records including stops. Completed 6

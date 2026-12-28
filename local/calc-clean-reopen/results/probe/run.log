@@ -1,9 +1,0 @@
-/tmp/tmp.RnovVomxGg
-dbus-daemon[6380]: [session uid=65534 pid=6380] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=6383 comm="python3 -u -")
-dbus-daemon[6380]: [session uid=65534 pid=6380] Successfully activated service 'org.a11y.Bus'
-dbus-daemon[6392]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=6383 comm="python3 -u -")
-dbus-daemon[6392]: Successfully activated service 'org.a11y.atspi.Registry'
-SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
-Warning: failed to launch javaldx - java may not function correctly
-STABLE 78dc861620736ca889745c5d3ee574a177a1010a8ebbf7775fa7e412c8de22a2
-LIFE [{"file": "order.ods", "launcher": 6397, "pid": 6970, "inode": "944059", "soleClean": true, "closed": true, "emptyListening": true, "documentUnlocked": true, "accepted": true, "exit": 0, "gone": true, "elapsedMs": 151.6}]

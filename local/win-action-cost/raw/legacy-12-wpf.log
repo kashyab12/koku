@@ -1,6 +1,0 @@
-adapter ready ms 10.303
-server connected ms 43.574
-read ["seed",0,0]
-edit ["v0016",0,8]
-press ["clicked",8,9]
-complete

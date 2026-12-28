@@ -1,6 +1,0 @@
-adapter ready ms 429.0953
-server connected ms 706.9279
-read ["seed",0,0] cuaBytes 0
-edit ["v0004",0,2] cuaBytes 0
-press ["clicked",2,3] cuaBytes 0
-complete

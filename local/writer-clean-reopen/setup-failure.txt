@@ -1,4 +1,0 @@
-Reading package lists...
-E: Invalid archive member header
-E: Could not read meta data from /tmp/debs/libreoffice-common_7.4.7-1+deb12u14_all.deb
-E: The package lists or status file could not be parsed or opened.

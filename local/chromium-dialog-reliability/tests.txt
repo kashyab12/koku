@@ -1,6 +1,0 @@
-....Control guard, nested modal, return, clone ['guard', 'page', 'memo', 'other6', 'memo', 'page', 'other7']
-.
-----------------------------------------------------------------------
-Ran 5 tests in 0.002s
-
-OK

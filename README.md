@@ -28,8 +28,8 @@ on macOS or `sh platform/linux/build.sh` on Linux with the
 |---|---|
 | [engine](engine/), [include](include/), [platform](platform/) | C++20 worker, C interface and OS adapters. The reference Python client and GTK helper are outside the package. |
 | [graphics](graphics/) | Optional frame comparison and capture libraries, separate from the worker |
-| [local/tests](local/tests/) | Worker and macOS Python checks and the native package build check |
-| [local](local/), [bench](bench/), [experiments](experiments/) | Local comparisons, prototypes and historical records. Some scripts replay pinned paths from older revisions. |
+| [local/tests](local/tests/) | Worker, macOS, native client, package and SDK consumer checks |
+| [local](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/README.md), [bench](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/bench/README.md), [experiments](https://github.com/kashyab12/mako-cu/tree/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/experiments) | Local comparisons, prototypes and historical records. Some scripts replay pinned paths from older revisions. |
 | [Skydive research](docs/skydive/) | Interface investigation and an offline contract test. No live inference integration. |
 
 Use `sh local/tests/native-package.sh` with a private `MAKO_THREAD_SCRATCH_DIR`
@@ -57,12 +57,14 @@ OS-specific libraries and [optional frame comparison](graphics/).
 Mako Control integration remains separate. The worker does not link the
 graphics module or initialize a GPU.
 
-## Local comparisons
+## Historical comparisons
 
-The [manual suite](local/) records paired timings, failures and negative controls.
-Run `python3 -B local/report.py` to summarize the archived measurements offline.
+The [manual suite](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/README.md) records paired timings, failures and negative controls.
+The [offline report](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/report.py) needs the full [historical checkout](https://github.com/kashyab12/mako-cu/tree/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/).
+Run `python3 -B local/report.py` from that revision’s root.
+The native client tests embed the [reference hashes](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/native-cu-client/release.txt).
 The live benchmarks are opt-in and have no CI job. The
-[upstream GTK smoke comparison](local/conformance/) identifies the exact
+[upstream GTK smoke comparison](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/conformance/README.md) identifies the exact
 upstream functions exercised and where the adapter translates requests.
 
 ## Implementation and measurements
@@ -73,9 +75,9 @@ The [C++20 worker](engine/) loads one native library and checks each action agai
 |---|---|---|
 | [macOS](platform/macos/) | Offscreen AppKit reads and edits, press, ScreenCaptureKit repaint | Foreground event delivery and real modal transitions |
 | [Linux](platform/linux/) | GTK on Xvfb and Weston, XComposite capture on X11 | Wayland capture and raw input, broader toolkit coverage |
-| [Windows](platform/windows/) | x64 and ARM64 cross-builds, [x64 private desktop UI Automation](experiments/windows-benchmark/) | Popup compatibility, foreground delivery and capture |
+| [Windows](platform/windows/) | x64 and ARM64 cross-builds, [x64 private desktop UI Automation](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/experiments/windows-benchmark/README.md) | Popup compatibility, foreground delivery and capture |
 
-See the [paired Mac comparison with CUA](bench/RESULTS.md), [four-language experiments](https://github.com/kashyab12/mako-cu/tree/f803dcee07f77670885789136c55a82be4f05cb3/experiments/languages) and [Skydive integration research](docs/skydive/). The Mac speedups cover reading and checking application state. Full visual task speed remains unmeasured.
+See the [paired Mac comparison with CUA](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/bench/RESULTS.md), [four-language experiments](https://github.com/kashyab12/mako-cu/tree/f803dcee07f77670885789136c55a82be4f05cb3/experiments/languages) and [Skydive integration research](docs/skydive/). The Mac speedups cover reading and checking application state. Full visual task speed remains unmeasured.
 
 ## How a session works
 

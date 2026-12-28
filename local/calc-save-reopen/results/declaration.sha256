@@ -1,8 +1,0 @@
-37df79c78ff03e787de4ea737a772b64ec0c5b2bee27f391b9500fc0ae4664aa  local/calc-save-reopen/measure.sh
-ddbef3dff300fa94fd0392eb5ad9f6ebd573d990af109f16ac0cb4d0f670dad4  local/calc-save-reopen/setup.sh
-9506401b5695fcc777df073c30e6167a04dc6076bf4f51e63d5b62b52196625f  local/calc-save-reopen/stage.sh
-923a73b52ab968c925d8b36d400b9ac41cd37c377c15dc1d0d21938bf90c9b76  local/calc-save-reopen/audit.py
-7c7476dc2f0ad8f63389995c6ec4c402d8c733e82c2fdab0b98f5506d0892ee8  local/calc-save-reopen/fixture.py
-9e90c631110f49e1b7576d326585d019e7fe8161d6fb23a346273ea3cf174681  local/calc-save-reopen/recheck.py
-8537f0fa94e80ad08274f1fa6e55d07e0f43ecd927cb693312f55edf9e6aa1fe  local/calc-save-reopen/gate.cc
-04f7906b7540b5a21768671990f03aea32a268380af896ef4538ae3c71aa8621  local/calc-save-reopen/plan.txt

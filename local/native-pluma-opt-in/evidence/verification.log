@@ -1,9 +1,0 @@
-Verified all four attempts including keys, receipts, audits and new PIDs
-Rejected missing refusal
-Rejected verified stale input
-Rejected unknown delivery
-Rejected wrong buffer
-Rejected wrong disk
-Rejected sibling change
-Rejected same PID on reopen
-Rejected duplicate save

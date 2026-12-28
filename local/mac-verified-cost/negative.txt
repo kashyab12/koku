@@ -1,2 +1,0 @@
-pin accepted silent duplicate (unsafe for uniqueness)
-duplicate, mismatch, protected, modal, sheet and safety checks passed

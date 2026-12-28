@@ -1,6 +1,0 @@
-driver.c: In function 'metadata':
-driver.c:909:93: error: 'node' undeclared (first use in this function); did you mean 'Node'?
-  909 |     if (r == MD_REFUSED) g_printerr("bad role %u name %s state %lx\n",*role,g_variant_print(node->name.reply,1), *state);
-      |                                                                                             ^~~~
-      |                                                                                             Node
-driver.c:909:93: note: each undeclared identifier is reported only once for each function it appears in

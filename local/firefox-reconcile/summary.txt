@@ -1,9 +1,0 @@
-x:4027 no drop TREE timeout - - ['initial', 'intact', 'closed'] dispatch checks ['End']
-Enter:6193 no drop bind timeout - - ['first', 'intact', 'closed'] dispatch checks []
-Enter:7952 no drop RUN unknown, cause stale, verified 0 expected - ['edited', 'intact', 'closed'] dispatch checks ['End', 'x']
-x:1468 no drop RUN stale, cause none, verified 0 - - ['initial', 'intact', 'closed'] dispatch checks ['End']
-x:8691 dropped RUN unknown, cause unknown, verified 0 expected - ['edited', 'intact', 'closed'] dispatch checks ['End', 'x']
-Enter:3874 dropped RUN unknown, cause unknown, verified 0 insufficient Error ['edited', 'intact', 'memo'] dispatch checks ['End', 'x', 'Enter']
-Enter:5129 dropped RUN unknown, cause unknown, verified 0 insufficient combined rows ['edited', 'intact', 'memo'] dispatch checks ['End', 'x', 'Enter']
-x:9537 no drop RUN stale, cause none, verified 0 - - ['initial', 'intact', 'closed'] dispatch checks ['End']
-22 unique PNGs

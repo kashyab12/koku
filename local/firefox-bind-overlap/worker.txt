@@ -1,3 +1,0 @@
-OBS stop phase=observed issued=195 latest=197 result=-3
-OBS stop phase=authority issued=195 latest=195 result=-1
-stale before probes, revoked before send and unknown blocks binding passed

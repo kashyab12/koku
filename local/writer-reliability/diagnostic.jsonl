@@ -1,4 +1,0 @@
-{"arm": "mako", "read": 1, "expected": 5847, "independent": 3787, "independent_prefix": 3787, "driver_prefix": 3787, "status": ["961 words, 5,847 characters"]}
-{"arm": "mako", "read": 2, "expected": 5847, "independent": 3787, "independent_prefix": 3787, "driver_prefix": 3787, "status": ["961 words, 5,847 characters"]}
-{"arm": "cua", "read": 1, "expected": 5847, "independent": 3787, "independent_prefix": 3787, "driver_prefix": 3787, "status": ["961 words, 5,847 characters"]}
-{"arm": "cua", "read": 2, "expected": 5847, "independent": 3787, "independent_prefix": 3787, "driver_prefix": 3787, "status": ["961 words, 5,847 characters"]}

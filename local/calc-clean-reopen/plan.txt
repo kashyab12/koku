@@ -1,9 +1,0 @@
-Pinned public driver 5b0554ba86af649e5e452d278e153d124ed50ca2, fresh disconnected guest.
-Probe N00001a, no input or save. Verify owned clean single document, close once, verify unlocked
-document, empty desktop, still-owned listener and profile lock. Only then terminate via Desktop,
-require zero and no processes, listener or locks within 15s total. Verify bytes.
-If supported run N76543d (71/77), N98765e (104/110), in order once each, independent homes.
-Each has byte-identical distinct original sibling. Same double formula, same ten refusals and
-paired checks as calc-save-reopen, one store per target, continuous through same-path reopen
-and clean shutdown of both target instances and the original sibling. No forensic fallback.
-Keep all failures, no repeat. No exact 8 or dispatch.

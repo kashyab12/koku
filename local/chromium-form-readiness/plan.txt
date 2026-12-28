@@ -1,7 +1,0 @@
-Two independent offline boots. Each uses a new generated home per slot in slots.txt.
-One attempt per slot. Preserve any incomplete output. No retries, deadline or acceptance changes.
-Compare title check, startup, bind and later failures separately via the three-way oracle.
-Look for explicit termination reasons before teardown, network replacement, renderer,
-file request and commit evidence. Absence in diagnostics is inconclusive.
-No correction unless a specific fixture defect is demonstrated. Any correction needs a
-new frozen schedule, independent seeds and the same validators. Exact 8 stays disabled.

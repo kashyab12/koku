@@ -1,2 +1,0 @@
-property filter and retired path passed
-dispatch, missed events, revocation, modal, navigation and cancel passed

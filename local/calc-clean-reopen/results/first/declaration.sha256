@@ -1,6 +1,0 @@
-8254cf4646c8d230c95078e2548876b88d0323b27297592091acd5e0b77d9295  local/calc-clean-reopen/fixture.py
-e625630e8b02c496aba2d813a70dd2b737b720b62b2f050a36dd772a996977e8  local/calc-clean-reopen/lifecycle.py
-911b5f034778dcd145084173d104f6d7be5cf6038cb07daf478c12f3174d8934  local/calc-clean-reopen/probe.py
-5351a46ef7568a54c993f3ecfa7ec479f657cd2ba0d8716a66f6ed06dd06e64b  local/calc-clean-reopen/build.sh
-a36930a320338334c1a1a6d314e751e4e1cc46f58e92984c028d6f1ceb8cc8a8  local/calc-clean-reopen/run.sh
-b83bcb6b3679de8a531a268318c1133795c9d3f803c55996d92c66c51bb4504b  local/calc-clean-reopen/plan.txt

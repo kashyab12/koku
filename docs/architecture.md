@@ -26,7 +26,7 @@ Graphics is an independent library. Building or running the worker does
 not create a graphics workspace. An application that owns validated BGRA
 frames can use the CPU comparator directly. A producer that can fill both
 Metal buffers without staging copies can reuse an explicit workspace.
-The [Vulkan adapter](../local/vulkan-cpp/) keeps an uploaded pair on one device.
+The [Vulkan adapter](../graphics/vulkan/diff.hpp) keeps an uploaded pair on one device.
 It waits on a fence, so keep it off the input thread. Dense changes can
 make CPU comparison faster because it stops at the first difference per tile.
 Measure the whole transfer path before enabling an accelerator. A changed
@@ -47,11 +47,11 @@ possibility that input was delivered before the process exited.
 ## How to decide whether a change wins
 
 First run [protocol tests](../engine/) and negative controls. Then use
-[upstream smoke scenarios](../local/conformance/) and the native platform
+[upstream smoke scenarios](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/conformance/README.md) and the native platform
 fixtures. Separate unchanged upstream checks from adaptations. Use both
 driver orders and preserve unsuccessful runs. Count refused actions and
 unavailable features before comparing matched timings. Compare CPU time
 for the whole request, idle and peak memory, transferred bytes and installed
 size with matching dependencies. Do not infer installed size from a single
-executable or total CPU from one helper. The [local reports](../local/)
+executable or total CPU from one helper. The [local reports](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/README.md)
 describe which parts of each path were measured.

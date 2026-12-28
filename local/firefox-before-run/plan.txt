@@ -1,9 +1,0 @@
-0 serial:7253 probe:7253 probe:3681 serial:3681
-1 serial:3681 probe:3681 probe:7253 serial:7253
-
-Two new boots. Independent homes per slot. No injection in guest workflows.
-Primary: after the second successful wait, count standalone stale replies
-with strictly advanced generation followed by new approval and verified
-x in the same row. Record all keys, unknowns, five-step completions,
-DOM continuity and pixel audits separately. No replacement slots.
-No promotion based on counts or injected results.

@@ -1,6 +1,0 @@
-read ["seed",0]
-edit ["v0080",0]
-press ["v0080",20]
-stale ["v0080",20]
-minimized ["v0080",20]
-complete

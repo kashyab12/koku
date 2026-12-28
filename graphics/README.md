@@ -25,7 +25,7 @@ writable output storage. The two inputs may overlap.
 
 ## Optional accelerator
 
-On Windows, the [D3D11 surface experiment](../local/vulkan-surface/)
+On Windows, the [D3D11 surface experiment](vulkan/surface.hpp)
 imports a pair of shared textures once on the same GPU. Ordinary D3D11
 sources still require GPU copies. Keep independent originals for fallback.
 Run outside the input thread because GPU completion can block indefinitely.
@@ -55,27 +55,27 @@ No device is created by loading this code or comparing CPU frames.
   Each input uses at most 32 MiB plus allocator rounding. The output is one
   word per tile. Driver and pipeline memory are additional.
 
-The [optional Vulkan adapter](../local/vulkan-cpp/) loads the GPU library
+The [optional Vulkan adapter](vulkan/diff.hpp) loads the GPU library
 only when requested. Use its packed input path for CPU-owned frames. For
 a previously uploaded pair, check that both frames are still current before
 using the resident map. Keep the original bytes for CPU fallback. The
 resident benchmark excludes uploads and repeats a fixed pair. The Vulkan adapter does
 not import live capture textures.
 
-On Windows, the [D3D11 surface experiment](../local/vulkan-surface/)
+On Windows, the [D3D11 surface experiment](vulkan/surface.hpp)
 imports a pair of shared textures once on the same GPU. Ordinary D3D11
 sources still require GPU copies. Keep independent originals for fallback.
 Run outside the input thread because GPU completion can block indefinitely.
 Testing used generated textures. Windows Graphics Capture returned no frames.
 
-On unified-memory Macs, [direct Metal comparison](../local/metal-surface/)
+On unified-memory Macs, [direct Metal comparison](metal_surface.hpp)
 can read two complete ScreenCaptureKit samples through Core Video texture
 views. Retain both immutable samples until the comparison finishes. Check
 the capture status, target and dimensions before comparing. Run the
 synchronous comparison off the input thread. Pass a null workspace to
 select CPU comparison.
 
-The [optional window stream](../local/metal-stream/) captures a single
+The [optional window stream](window_stream.hpp) captures a single
 authorized window and compares successive accepted frames. Use a nonzero
 display fence for fresh observations. A static window may time out.
 

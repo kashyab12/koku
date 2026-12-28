@@ -1,8 +1,0 @@
-test_evidence (test_audit.Audit.test_evidence) ... ok
-test_incomplete_boot_rejected (test_audit.Audit.test_incomplete_boot_rejected) ... ok
-test_synthetic_stop_is_a_failure (test_audit.Audit.test_synthetic_stop_is_a_failure) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 3.303s
-
-OK
