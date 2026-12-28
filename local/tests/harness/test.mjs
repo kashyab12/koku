@@ -26,6 +26,9 @@ function tests(){
     assert.deepEqual(rows[0].result.capabilities,{tools:{}})
     assert.equal(rows[1].error.code,-32600)
     assert.deepEqual(rows[2].result.tools.map(x=>x.name),['observe_tree'])
+    const [observer] = rows[2].result.tools
+    assert.equal(observer.annotations.readOnlyHint,true)
+    assert.deepEqual(observer.inputSchema,{type:'object',properties:{},additionalProperties:false})
     assert.equal(rows[3].id,id)
     for(const r of rows.slice(4)) assert.equal(r.result.content[0].text,tree)
     const bad=['{\n','[]\n',request('run',5),request('tools/call',6,{}),call(7,{pid:42}),call(8,{worker:'/other'}),call(9,null),call(10,[]),call(11).replace('"arguments":','"arguments":{},"argum\\u0065nts":'),init,request('tools/call',12,{name:'run'})]
