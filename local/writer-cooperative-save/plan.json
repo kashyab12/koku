@@ -1,0 +1,16 @@
+{
+ "base":"a3b9e0a6b5127a12e147bd9929925580cdee5ba3",
+ "nonce":"95e7c7c7452ab9be",
+ "original":[5847],
+ "fragments":[3787,2060],
+ "guard":[26],
+ "edit":"insert one ASCII x at body start on retained model",
+ "save":"store once on retained model, then close and independently reopen",
+ "cases":{
+  "split":"logical mismatch",
+  "suffix":"logical mismatch",
+  "wrong":"wrong recipient",
+  "stale":"disk changed after save grant",
+  "primary":"reopened"
+ }
+}

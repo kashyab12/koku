@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/work/local/writer-cooperative-save/experiment.py", line 114, in <module>
+    row["outcome"] = execute()
+                     ^^^^^^^^^
+  File "/work/local/writer-cooperative-save/experiment.py", line 98, in execute
+    persisted = sample("saved", target, [changed], [changed])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/local/writer-cooperative-save/experiment.py", line 52, in sample
+    stamp = disk(a, stored)
+            ^^^^^^^^^^^^^^^
+  File "/work/local/writer-cooperative-save/audit.py", line 55, in disk
+    require(paragraphs(data) == expected, "XML paragraphs")
+            ^^^^^^^^^^^^^^^^
+  File "/work/local/writer-cooperative-save/audit.py", line 35, in paragraphs
+    require(not len(c) and c.tag in (t+"s", t+"span"), "inline")
+  File "/work/local/writer-cooperative-save/audit.py", line 10, in require
+    raise ValueError(reason)
+ValueError: inline

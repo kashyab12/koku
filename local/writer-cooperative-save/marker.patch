@@ -1,0 +1,15 @@
+--- audit.py	2026-12-27 16:20:40
++++ fixed	2026-12-27 16:22:34
+@@ -32,8 +32,10 @@
+         require(p.tag == t+"p", "nonparagraph")
+         value = p.text or ""
+         for c in p:
+-            require(not len(c) and c.tag in (t+"s", t+"span"), "inline")
+-            if c.tag == t+"s":
++            require(not len(c) and c.tag in (t+"s", t+"span", t+"soft-page-break"), "inline")
++            if c.tag == t+"soft-page-break":
++                require(not c.attrib and not c.text, "marker")
++            elif c.tag == t+"s":
+                 require(not c.attrib and not c.text, "space")
+                 value += " "
+             else:
