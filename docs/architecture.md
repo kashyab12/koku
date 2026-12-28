@@ -47,11 +47,11 @@ possibility that input was delivered before the process exited.
 ## How to decide whether a change wins
 
 First run [protocol tests](../engine/) and negative controls. Then use
-[upstream smoke scenarios](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/conformance/README.md) and the native platform
+[upstream smoke scenarios](https://github.com/kashyab12/koku/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/conformance/README.md) and the native platform
 fixtures. Separate unchanged upstream checks from adaptations. Use both
 driver orders and preserve unsuccessful runs. Count refused actions and
 unavailable features before comparing matched timings. Compare CPU time
 for the whole request, idle and peak memory, transferred bytes and installed
 size with matching dependencies. Do not infer installed size from a single
-executable or total CPU from one helper. The [local reports](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/README.md)
+executable or total CPU from one helper. The [local reports](https://github.com/kashyab12/koku/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/README.md)
 describe which parts of each path were measured.

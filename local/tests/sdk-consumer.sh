@@ -7,8 +7,8 @@ trap 'rm -r "$d"' EXIT
 sh packaging/native.sh > "$d/source.tar"
 cd "$d"
 tar xf source.tar
-awk '/^```cmake/{p=1;next}/^```/{p=0}p' mako-cu/docs/sdk.md > CMakeLists.txt
-awk '/^```cpp/{p=1;next}/^```/{p=0}p' mako-cu/docs/sdk.md > main.cpp
+awk '/^```cmake/{p=1;next}/^```/{p=0}p' koku/docs/sdk.md > CMakeLists.txt
+awk '/^```cpp/{p=1;next}/^```/{p=0}p' koku/docs/sdk.md > main.cpp
 cmake -S . -B out -DCMAKE_BUILD_TYPE=Release "$@"
 cmake --build out --config Release --parallel 4
 if test -f out/Release/example.exe; then

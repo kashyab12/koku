@@ -50,7 +50,7 @@ interaction properties veto this path. Other pattern failures still fail
 closed. Unsupported properties can return default values. Custom modal
 state that a provider hides from both Win32 and UIA cannot be detected.
 
-The [private desktop tests](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/windows-targeting/README.md)
+The [private desktop tests](https://github.com/kashyab12/koku/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/windows-targeting/README.md)
 exercise this case without foreground input. Use those tests for the current
 driver. The older local Windows suite asserts historical popup refusals.
 
@@ -62,14 +62,14 @@ same worker owns the client. Every write still resolves twice, checks for
 modal or duplicate matches on both passes, compares identity and validates
 the generation before dispatch. A failed operation never switches clients.
 The default stays unchanged pending broader provider tests. See the
-[Windows comparison](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/windows-cpp/README.md) for measured costs
+[Windows comparison](https://github.com/kashyab12/koku/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/windows-cpp/README.md) for measured costs
 and private desktop checks.
 
 ## Batched validation
 
 Add `-DMD_UIA_CACHE=ON` in CMake or define `MD_UIA_CACHE=1` when compiling
 driver.cpp to request fresh root and target properties together on each
-resolution. The flag defaults off. The [comparison](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/windows-cache/README.md)
+resolution. The flag defaults off. The [comparison](https://github.com/kashyab12/koku/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/windows-cache/README.md)
 measured this option with UIA8. It leaves the tree, ABI, dispatch patterns,
 two independent searches and final live checks in place.
 
@@ -85,4 +85,4 @@ With UIA8, add `-DMD_UIA_NO_AUTOFOCUS=ON` to turn off UIA's automatic
 focus step. A provider can still change focus itself. Apps that rely
 on focus events may behave differently. Both options default off.
 For direct builds define the corresponding macros as 1. See the
-[private desktop measurements](https://github.com/kashyab12/mako-cu/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/windows-query/README.md).
+[private desktop measurements](https://github.com/kashyab12/koku/blob/ff4d5ca13e71f422ec87017e15b8aed6fcec829e/local/windows-query/README.md).

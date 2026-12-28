@@ -4,11 +4,11 @@ The root CMake build is optional. Existing platform builds remain independent.
 From a committed checkout, export the runtime source list to a fresh directory.
 
 ```sh
-sh packaging/native.sh > mako-cu.tar
+sh packaging/native.sh > koku.tar
 mkdir consumer
-tar xf mako-cu.tar -C consumer
+tar xf koku.tar -C consumer
 cd consumer
-cmake -S mako-cu -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S koku -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
@@ -25,9 +25,9 @@ Save this as `consumer/CMakeLists.txt`.
 ```cmake
 cmake_minimum_required(VERSION 3.20)
 project(example LANGUAGES C CXX)
-add_subdirectory(mako-cu)
+add_subdirectory(koku)
 add_executable(example main.cpp)
-target_link_libraries(example PRIVATE Mako::client Mako::graphics)
+target_link_libraries(example PRIVATE Koku::client Koku::graphics)
 ```
 
 Save this as `consumer/main.cpp`.
@@ -48,14 +48,14 @@ From `consumer`, run `cmake -S . -B out && cmake --build out`. Run
 `./out/example` (or the executable in the generator's configuration folder).
 Exit zero means the CPU detected the changed alpha byte.
 
-- `Mako::client` exposes the header-only codec and, on macOS and Linux,
+- `Koku::client` exposes the header-only codec and, on macOS and Linux,
   `pipes.hpp`. Own one private pipe pair per trusted worker. Keep diagnostics
   separate, close unused descriptors and reap the process.
-- Use `$<TARGET_FILE:Mako::worker>` and `$<TARGET_FILE:Mako::adapter>`
+- Use `$<TARGET_FILE:Koku::worker>` and `$<TARGET_FILE:Koku::adapter>`
   in CMake commands to locate the executable and shared library. Pass the
   absolute trusted adapter path in the child's `MD_ADAPTER` environment.
   Use commands 1–7 only. The bundled adapters have no exact binding.
-- `Mako::graphics` always provides CPU comparison. GPU builds add factories.
+- `Koku::graphics` always provides CPU comparison. GPU builds add factories.
   The caller requests a workspace explicitly, retains original frames and
   uses CPU comparison if acceleration is unavailable. Linking does not start
   capture, grant access or change worker routing.
@@ -84,7 +84,7 @@ Pass the platform options above to test a GPU build.
 
 ## Cooperative spreadsheet access
 
-On Linux, set `-DMAKO_CU_CALC=ON` and link `Mako::calc` to use the
+On Linux, set `-DMAKO_CU_CALC=ON` and link `Koku::calc` to use the
 [LibreOffice component](../components/calc/README.md) with a private UNO pipe.
 The worker does not link this component. The caller owns workbook selection,
 authorization and independent persistence checks.
@@ -138,12 +138,12 @@ images until a full update.
 ## Offline inference proposals
 
 With simdjson 4.6.4 installed, configure `-DMAKO_CU_RESPONSES=ON`, link
-`Mako::responses` and include `<inference/responses.hpp>`. The
+`Koku::responses` and include `<inference/responses.hpp>`. The
 [adapter](../components/inference/responses.md) parses a narrow subset of
 completed Responses calls. It does not connect to Skydive or send input.
 
 ## Independent sessions
 
-Include `session.hpp` and link `Mako::client` to run [verified batches](../client/session.md).
+Include `session.hpp` and link `Koku::client` to run [verified batches](../client/session.md).
 Use one worker and transport per binding. A cancelled batch ends that session's
 action eligibility even when completion wins the race.

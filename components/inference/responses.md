@@ -1,7 +1,7 @@
 # Offline Responses adapter
 
 This optional C++20 header requires simdjson with exceptions (tested with 4.6.4).
-Enable MAKO_CU_RESPONSES and link Mako::responses. Transport stays external. From the repository root run
+Enable MAKO_CU_RESPONSES and link Koku::responses. Transport stays external. From the repository root run
 
 ```sh
 c++ -std=c++20 -Wall -Wextra -Werror -pedantic local/tests/inference-responses.cpp $(pkg-config --cflags --libs simdjson) -o "$MAKO_THREAD_SCRATCH_DIR/responses"

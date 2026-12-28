@@ -6,12 +6,13 @@ d=$(mktemp -d "${MAKO_THREAD_SCRATCH_DIR:?}/native-package.XXXXXX")
 trap 'rm -r "$d"' EXIT
 sh packaging/native.sh > "$d/source.tar"
 tar xf "$d/source.tar" -C "$d"
-(cd "$d/mako-cu" && find . -type f | sed 's|^./||' | LC_ALL=C sort) > "$d/files"
-LC_ALL=C sort packaging/native.paths | diff - "$d/files"
+(cd "$d/koku" && find . -type f | sed 's|^./||' | LC_ALL=C sort) > "$d/files"
+git show HEAD:packaging/native.paths > "$d/manifest"
+LC_ALL=C sort "$d/manifest" | diff - "$d/files"
 if grep -Ei '(^|/)(local|experiments|bench|tests)/|fixture|test|fake|\.py$' "$d/files"; then
     exit 1
 fi
-cd "$d/mako-cu"
+cd "$d/koku"
 case "$(uname -s)" in
     Darwin|Linux) printf '#include "client/pipes.hpp"\n' | "${CXX:-c++}" -std=c++20 -pthread -x c++ -fsyntax-only - ;;
 esac

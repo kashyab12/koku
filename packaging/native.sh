@@ -3,6 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 rev=$(git rev-parse --verify HEAD)
+manifest=$(git show "$rev:packaging/native.paths")
 set --
 while IFS= read -r path; do
     case "$path" in
@@ -11,6 +12,8 @@ while IFS= read -r path; do
     esac
     test "$(git cat-file -t "$rev:$path")" = blob
     set -- "$@" "$path"
-done < packaging/native.paths
+done <<EOF
+$manifest
+EOF
 test "$#" -gt 0
-exec git --literal-pathspecs archive --format=tar --prefix=mako-cu/ "$rev" -- "$@"
+exec git --literal-pathspecs archive --format=tar --prefix=koku/ "$rev" -- "$@"
