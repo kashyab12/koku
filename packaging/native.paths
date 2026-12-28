@@ -43,6 +43,8 @@ graphics/metal_surface.mm
 graphics/vulkan/diff.comp
 graphics/vulkan/diff.cpp
 graphics/vulkan/diff.hpp
+graphics/vulkan/sessions.hpp
+graphics/vulkan/sessions.md
 graphics/vulkan/surface.comp
 graphics/vulkan/surface.cpp
 graphics/vulkan/surface.hpp
