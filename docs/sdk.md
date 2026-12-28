@@ -141,3 +141,9 @@ With simdjson 4.6.4 installed, configure `-DMAKO_CU_RESPONSES=ON`, link
 `Mako::responses` and include `<inference/responses.hpp>`. The
 [adapter](../components/inference/responses.md) parses a narrow subset of
 completed Responses calls. It does not connect to Skydive or send input.
+
+## Independent sessions
+
+Include `session.hpp` and link `Mako::client` to run [verified batches](../client/session.md).
+Use one worker and transport per binding. A cancelled batch ends that session's
+action eligibility even when completion wins the race.

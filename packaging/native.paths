@@ -1,7 +1,10 @@
 CMakeLists.txt
+client/README.md
 client/client.hpp
 client/observation.hpp
 client/pipes.hpp
+client/session.hpp
+client/session.md
 components/calc/CMakeLists.txt
 components/calc/README.md
 components/calc/calc.cpp
