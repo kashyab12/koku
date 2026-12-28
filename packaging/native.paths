@@ -13,6 +13,10 @@ components/browser/browser.cpp
 components/browser/browser.hpp
 components/calc/CMakeLists.txt
 components/calc/README.md
+components/calc/background/README.md
+components/calc/background/background.cpp
+components/calc/background/background.hpp
+components/calc/background/listener.hpp
 components/calc/calc.cpp
 components/calc/calc.hpp
 components/calc/gtk.cpp

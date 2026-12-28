@@ -36,7 +36,7 @@ y=$(pid "$b")
 echo "writers=$x,$y"
 grep -E "^Vm(HWM|RSS):" "/proc/$x/status" "/proc/$y/status"
 wc -c foreground
-env -u DISPLAY -u XAUTHORITY URE_BOOTSTRAP=vnd.sun.star.pathname:/usr/lib/libreoffice/program/fundamentalrc /work/test "$x" "$a" "$y" "$b"
+env -u DISPLAY -u XAUTHORITY URE_BOOTSTRAP=vnd.sun.star.pathname:/usr/lib/libreoffice/program/fundamentalrc /work/test "$x" "$a" "$y" "$b" "${LAYOUT:-0}"
 wc -c foreground
 if test "${DROP_POSTCONDITION+x}" = x; then
     touch done

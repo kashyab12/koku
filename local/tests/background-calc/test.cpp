@@ -13,6 +13,7 @@ using namespace mako::calc::background;
 using namespace mako::calc::detail;
 using namespace std::chrono;
 namespace fs=std::filesystem;
+#include "generated.hpp"
 
 string contents(const string& path) {
     std::ifstream f(path);
@@ -42,22 +43,35 @@ void rejects(auto fn) {
     throw std::runtime_error("unexpected acceptance");
 }
 int main(int argc,char** argv) try {
-    check(argc==5 && fs::exists("/.dockerenv") && fs::current_path()==getenv("HOME") &&
+    check(argc==6 && fs::exists("/.dockerenv") && fs::current_path()==getenv("HOME") &&
           !fs::exists("target.fods") && !fs::exists("sibling.fods"),"new guest home");
     auto path=fs::current_path().string()+"/target.fods";
     Instance first{Ownership::exclusiveGenerated,std::stoi(argv[1]),argv[2],path};
     Instance second{Ownership::exclusiveGenerated,std::stoi(argv[3]),argv[4],path};
-    std::ofstream(path)<<generated(7);
-    std::ofstream("sibling.fods")<<generated(83);
+    auto plan=generated(std::stoi(argv[5]));
+    auto other=generated((std::stoi(argv[5])+1)%3);
+    const auto edit=plan.edit;
+    Values initial{},final{};
+    int cached=0;
+    for(const auto& c:plan.cells) {
+        initial.numbers.push_back(c.before);
+        final.numbers.push_back(c.after);
+        if(!c.formula.empty()) cached=c.after;
+    }
+    std::ofstream(path)<<plan.original;
+    std::ofstream("sibling.fods")<<other.original;
     auto sibling=contents("sibling.fods");
     auto stamp=fs::last_write_time("sibling.fods");
     auto start=steady_clock::now();
     auto elapsed=[&] { return duration_cast<microseconds>(steady_clock::now()-start).count(); };
     bool loseVerification=getenv("DROP_POSTCONDITION")!=nullptr;
     bool dropped=false;
-    int stores=0;
+    int storeChecks=0;
+    bool revoked=false;
+    int denials=0;
     bool permitted=false;
     auto guard=[&](const Instance& i,Stage s) {
+        if(revoked) { ++denials; return false; }
         auto& expected=i.pid==first.pid?first:second;
         if(i.pid!=expected.pid || i.pipe!=expected.pipe || i.path!=path || contents("sibling.fods")!=sibling ||
            fs::last_write_time("sibling.fods")!=stamp ||
@@ -66,55 +80,107 @@ int main(int argc,char** argv) try {
             dropped=true;
             throw std::runtime_error("injected missing postcondition");
         }
-        if(s==Stage::beforeStore) ++stores;
+        if(s==Stage::beforeStore) ++storeChecks;
         return s!=Stage::beforeEdit || permitted;
     };
     auto bad=first;
     bad.ownership=Ownership::unsupported;
-    rejects([&]{ Job x(bad,7,guard); });
+    rejects([&]{ Job x(bad,plan,guard); });
     bad=first;
     bad.pid=second.pid;
-    rejects([&]{ Job x(bad,7,[](auto&,auto){return true;}); });
-    rejects([&]{ Job x(first,7,{}); });
-    rejects([&]{ Job x(first,8,guard); });
+    rejects([&]{ Job x(bad,plan,[](auto&,auto){return true;}); });
+    rejects([&]{ Job x(first,plan,{}); });
+    rejects([&]{ Job x(first,other,guard); });
     std::ofstream(path,std::ios::app)<<"<!-- shared -->";
-    rejects([&]{ Job x(first,7,guard); });
-    std::ofstream(path)<<generated(7);
+    rejects([&]{ Job x(first,plan,guard); });
+    std::ofstream(path)<<plan.original;
     std::ofstream(".~lock.target.fods#")<<"occupied";
-    rejects([&]{ Job x(first,7,[](auto&,auto){return true;}); });
+    rejects([&]{ Job x(first,plan,[](auto&,auto){return true;}); });
     fs::remove(".~lock.target.fods#");
+    auto wrong=plan;
+    wrong.edit.column=plan.region.columns;
+    rejects([&]{ Job x(first,wrong,guard); });
+    wrong=plan;
+    wrong.region={17,1};
+    rejects([&]{ Job x(first,wrong,guard); });
+    wrong=plan;
+    wrong.cells.front().after=1000000;
+    rejects([&]{ Job x(first,wrong,guard); });
+    if(getenv("BAD_MODEL")) {
+        auto mismatch=[&](const Instance& i,const char* reason) {
+            bool rejected=false;
+            try { Job x(i,wrong,guard); }
+            catch(const std::runtime_error& error) { rejected=string(error.what())==reason; }
+            check(rejected && contents(path)==plan.original,"unexpected model");
+            closeClean(i);
+        };
+        wrong=plan;
+        wrong.edit.sheet="Absent";
+        mismatch(first,"sheet");
+        wrong=plan;
+        for(auto& c:wrong.cells) if(!c.formula.empty()) c.formula+="+0";
+        mismatch(second,"formula");
+        std::cout<<"PASS incorrect sheet and equivalent but different formula refused before editing\n";
+        return 0;
+    }
     auto begin=elapsed();
-    Job job(first,7,guard);
+    Job job(first,plan,guard);
     auto loaded=elapsed();
-    check(job.read()==Values{7,14,false},"initial");
+    check(job.read()==initial,"initial");
     auto occupied=first;
     occupied.path=fs::current_path().string()+"/sibling.fods";
-    rejects([&]{ Job x(occupied,83,[](auto&,auto){return true;}); });
-    check(job.replaceOnce(19)==Receipt::refused && job.read()==Values{7,14,false},"guard");
+    rejects([&]{ Job x(occupied,other,[](auto&,auto){return true;}); });
+    check(job.replaceOnce(edit)==Receipt::refused && job.read()==initial,"guard");
     permitted=true;
-    check(job.replaceOnce(7)==Receipt::refused && job.replaceOnce(0)==Receipt::refused,"invalid");
+    revoked=true;
+    rejects([&]{ job.read(); });
+    check(job.replaceOnce(edit)==Receipt::refused && denials==2,"revoked");
+    revoked=false;
+    for(auto invalid:{Edit{"Absent",edit.column,edit.row,edit.before,edit.after},
+                      Edit{edit.sheet,edit.column^1,edit.row,edit.before,edit.after},
+                      Edit{edit.sheet,edit.column,edit.row^1,edit.before,edit.after},
+                      Edit{edit.sheet,edit.column,edit.row,edit.before+1,edit.after},
+                      Edit{edit.sheet,edit.column,edit.row,edit.before,edit.before},
+                      Edit{edit.sheet,edit.column,edit.row,edit.before,edit.after+1}})
+        check(job.replaceOnce(invalid)==Receipt::refused,"wrong target or value");
+    check(!job.outcome() && job.read()==initial && contents(path)==plan.original,"preflight");
     auto keys=fs::file_size("foreground");
     auto before=elapsed();
-    auto result=job.replaceOnce(19);
+    auto result=job.replaceOnce(edit);
     auto saved=elapsed();
     auto typed=fs::file_size("foreground")-keys;
     check(typed>0,"no concurrent typing");
     if(loseVerification) {
+        rejects([&]{ job.read(); });
+        rejects([&]{ job.reopen(second,guard); });
+        check(contents(path)!=plan.original && contents("sibling.fods")==sibling &&
+              fs::last_write_time("sibling.fods")==stamp,"unknown files");
         check(dropped && result==Receipt::unknown && job.outcome()==Receipt::unknown &&
-              job.replaceOnce(20)==Receipt::refused && job.outcome()==Receipt::unknown &&
-              stores==1,"terminal unknown");
+              job.replaceOnce(edit)==Receipt::refused && job.outcome()==Receipt::unknown &&
+              storeChecks==2,"terminal unknown");
         std::cout<<"PASS injected post-store verification failure retained unknown, no redispatch\n";
         return 0;
     }
-    check(result==Receipt::stored && job.read()==Values{19,38,false},"store");
-    check(job.replaceOnce(20)==Receipt::refused && job.outcome()==Receipt::stored && stores==1,"replay");
+    check(result==Receipt::stored && job.read()==final,"store");
+    check(job.replaceOnce(edit)==Receipt::refused && job.outcome()==Receipt::stored && storeChecks==2,"replay");
+    revoked=true;
+    rejects([&]{ job.read(); });
+    check(denials==3,"revoked after store");
+    revoked=false;
     rejects([&]{ job.reopen(first,guard); });
+    auto different=second;
+    different.path=occupied.path;
+    rejects([&]{ job.reopen(different,guard); });
     auto disk=contents(path);
-    check(disk.find("office:value=\"38\"")!=string::npos,"cache");
+    auto formula=disk.find("table:formula=");
+    check(formula!=string::npos &&
+          disk.substr(formula,disk.find('>',formula)-formula).find(
+              "office:value=\""+std::to_string(cached)+"\"")!=string::npos,"cache");
     closeClean(first);
     auto reopen=elapsed();
-    check(job.reopen(second,guard)==Values{19,38,false},"reopen");
+    check(job.reopen(second,guard)==final,"reopen");
     auto end=elapsed();
+    rejects([&]{ job.reopen(second,guard); });
     closeClean(second);
     check(contents(path)==disk && contents("sibling.fods")==sibling &&
           fs::last_write_time("sibling.fods")==stamp,"files");
@@ -127,7 +193,7 @@ int main(int argc,char** argv) try {
           unverified.run([]{return true;},[]{},[]{return true;})==Receipt::refused,"lost verification");
     rusage usage{};
     getrusage(RUSAGE_SELF,&usage);
-    std::cout<<"PASS 7/14 -> 19/38 clean same-path fresh reopen, sibling stable, stored once, synthetic lost reply terminal\n"
+    std::cout<<"PASS "<<edit.sheet<<" "<<char(65+edit.column)<<edit.row+1<<" "<<edit.before<<" -> "<<edit.after<<" cells="<<plan.cells.size()<<" dependent="<<cached<<" clean same-path fresh reopen, sibling stable, stored once, synthetic lost reply terminal\n"
              <<"load_us="<<loaded-begin<<" replace_store_us="<<saved-before<<" reopen_us="<<end-reopen
              <<" typed_during_replace="<<typed<<" client_maxrss_KiB="<<usage.ru_maxrss<<" client_cpu_us="
              <<(usage.ru_utime.tv_sec+usage.ru_stime.tv_sec)*1000000+usage.ru_utime.tv_usec+usage.ru_stime.tv_usec<<"\n";

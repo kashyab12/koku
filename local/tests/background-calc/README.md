@@ -8,7 +8,9 @@ Xfixes. Copy components/calc and this test directory into /work at
 their repository-relative paths. From /work run
 
     sh local/tests/background-calc/build.sh
-    sh local/tests/background-calc/run.sh
+    for n in 0 1 2; do LAYOUT=$n sh local/tests/background-calc/run.sh || exit 1; done
+    BAD_MODEL=1 LAYOUT=1 sh local/tests/background-calc/run.sh
+    DROP_POSTCONDITION=1 LAYOUT=1 sh local/tests/background-calc/run.sh
 
 Destroy the container on exit, including on failure. Never run on a
 real desktop. The script starts a private Xvfb without TCP and drops
@@ -20,12 +22,19 @@ checks pointer coordinates and a generated clipboard payload repeatedly.
 The editor owns and requests its own selection. Pointer checks can miss
 transient motion outside its window. This is a synthetic editor test.
 
-Two prestarted empty offices have distinct profiles and random pipes.
+The [component](../../../components/calc/background/README.md) takes
+a trusted plan. Only generated.hpp constructs workbook bytes and formula
+text. The layouts exercise A1 in a two-cell grid, C2 in a 4 by 3 grid
+and P16 in a 16 by 16 grid. BAD_MODEL checks an absent sheet and a
+different formula with the same result in separate offices.
+
+In each positive case two prestarted empty offices have distinct profiles and random pipes.
 Only the first edits. The second loads the stored path after the first
 document closes. A closed generated sibling is checked by bytes and
 mtime. Controls cover ownership, wrong PID, missing guard, unexpected
 bytes, preexisting lock, occupied instance, edit denial, invalid values,
-repeat dispatch and same-instance reopen. Synthetic exceptions and
+wrong sheet, coordinates and old or new values, revoked reads before
+and after storage, repeat dispatch and wrong-path or same-instance reopen. Synthetic exceptions and
 failed verification exercise the shared one-shot primitive without
 interrupting a real save. As a final disposable run only, set
 DROP_POSTCONDITION=1 to inject failure immediately after a real store

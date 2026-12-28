@@ -92,6 +92,14 @@ or reset these options to `AUTO` when upgrading.
 Run `sh local/tests/sdk-consumer.sh` from the checkout with a private
 `MAKO_THREAD_SCRATCH_DIR` to check the committed export against the example.
 
+## Private headless spreadsheets
+
+For trusted generated Linux FODS files, enable `KOKU_CALC_HEADLESS` and
+link `Koku::calc_headless`. Read the [ownership requirements](../components/calc/background/README.md)
+before use. The host provides isolated office processes and authorizes
+one integer replacement in a single sheet of up to 16 by 16 cells.
+The core worker and graphical Calc adapter remain independent.
+
 ## Cooperative spreadsheet access
 
 On Linux, set `-DMAKO_CU_CALC=ON` and link `Koku::calc` to use the
