@@ -26,6 +26,9 @@ engine/bridge.c
 engine/bridge.h
 engine/build.sh
 engine/worker.cpp
+graphics/automatic.cpp
+graphics/automatic.hpp
+graphics/automatic.md
 graphics/capture.hpp
 graphics/capture_metal.hpp
 graphics/capture_windows.hpp

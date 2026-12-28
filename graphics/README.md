@@ -1,5 +1,9 @@
 # Comparing two BGRA8 frames
 
+For packed frames, use [automatic comparison](automatic.md) to select a
+backend per stream without a user setting. For a CPU reference or padded
+frames, use the free function below.
+
 Build `diff.cpp` as C++20. It needs no platform libraries and allocates no
 memory. For each 32×32 tile in row-major order it writes a uint32_t equal to
 1 if any channel changed, including alpha, or 0 otherwise. It stops at the
