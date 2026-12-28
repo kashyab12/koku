@@ -1,0 +1,23 @@
+set -eu
+f=local/calc-clean-reopen
+d=$1
+mkdir "$d"
+sed '/^enum class Result/,$d; /^struct Request {/,/^};/d' local/calc-model-check/check.cc >"$d/base"
+g++ -std=c++20 -Wall -Wextra -Werror -pedantic "$f/exits.cc" -o "$d/exits"
+for i in first second; do
+    r="$f/results/$i"
+    case "$i" in
+        first) grid='s/N123ab/N76543/g;s/198/71/g;s/204/77/g' ;;
+        second) grid='s/N123ab/N98765/g;s/198/104/g;s/204/110/g' ;;
+    esac
+    sed "$grid" "$d/base" >"$d/records.hh"
+    sed "$grid" local/calc-save-reopen/gate.cc >"$d/gate.cc"
+    g++ -std=c++20 -Wall -Wextra -Werror -pedantic "$d/gate.cc" -o "$d/gate"
+    python3 local/calc-save-reopen/recheck.py "$d/gate" "$r/run.log"
+    a=$(shasum -a 256 "$r/order.ods" | cut -d' ' -f1)
+    b=$(shasum -a 256 "$r/sibling.ods" | cut -d' ' -f1)
+    "$d/exits" "$a" "$b" <"$r/run.log"
+    sed 's/"exit": 0/"exit": 1/' "$r/run.log" >"$d/bad"
+    if "$d/exits" "$a" "$b" <"$d/bad"; then exit 1; fi
+    echo 'refused nonzero exit control'
+done
