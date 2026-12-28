@@ -1,0 +1,19 @@
+idle Order A1 buffer=- Order=4,8=A1*2 checked
+editing Order A1 buffer=7 Order=4,8=A1*2 checked
+refused pending-as-commit
+refused pending-as-idle
+commit Order B1 buffer=- Order=7,14=A1*2 checked
+first Order C1 buffer=- Order=7,14=A1*2 checked
+second Order C2 buffer=- Order=7,14=A1*2 checked
+refused stale
+refused wrong-address
+refused range
+home Order A1 buffer=- Order=7,14=A1*2 checked
+other Other A1 buffer=- Order=7,14=A1*2 checked
+refused wrong-sheet
+refused old-cache
+refused formula
+refused sibling
+refused inactive-sheet
+refused editor-still-open
+PASS
