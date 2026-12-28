@@ -3,7 +3,8 @@
 This opt-in C++20 library is header-only. Keep client/ beside include/md_driver.h.
 No generated headers, adapter linkage, fixture or Python runtime is required.
 Include client.hpp for the codec or pipes.hpp for the macOS and Linux transport.
-Compile from the driver root with this command.
+For Windows, use [WindowsPipes](windows_pipes.md) with private overlapped
+byte pipes. The following example is for macOS and Linux.
 
 ```sh
 c++ -std=c++20 -pthread -Iclient -c example.cpp

@@ -49,7 +49,8 @@ From `consumer`, run `cmake -S . -B out && cmake --build out`. Run
 Exit zero means the CPU detected the changed alpha byte.
 
 - `Koku::client` exposes the header-only codec and, on macOS and Linux,
-  `pipes.hpp`. Own one private pipe pair per trusted worker. Keep diagnostics
+  `pipes.hpp`. On Windows use [WindowsPipes](../client/windows_pipes.md)
+  with overlapped host handles. Own one private pipe pair per trusted worker. Keep diagnostics
   separate, close unused descriptors and reap the process.
 - Use `$<TARGET_FILE:Koku::worker>` and `$<TARGET_FILE:Koku::adapter>`
   in CMake commands to locate the executable and shared library. Pass the
