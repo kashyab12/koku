@@ -1,0 +1,26 @@
+PASS plan boundaries
+PASS twice
+PASS refuse2
+PASS backwards
+PASS changed
+PASS rebound
+PASS ok
+PASS absent
+PASS truncated
+PASS extra
+PASS rebind
+PASS refuse
+PASS unknown
+PASS timeout
+PASS cancel
+PASS flat
+PASS data
+PASS cause
+PASS verified
+PASS base
+PASS expired
+PASS bad0
+PASS bad1
+PASS bad2
+PASS bad3
+PASS bad4
