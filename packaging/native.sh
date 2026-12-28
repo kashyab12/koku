@@ -6,7 +6,7 @@ rev=$(git rev-parse --verify HEAD)
 set --
 while IFS= read -r path; do
     case "$path" in
-        CMakeLists.txt|docs/sdk.md|graphics/*|client/*|engine/*|include/*|platform/*) ;;
+        CMakeLists.txt|components/calc/*|docs/sdk.md|graphics/*|client/*|engine/*|include/*|platform/*) ;;
         *) echo "Unexpected runtime path $path" >&2; exit 1 ;;
     esac
     test "$(git cat-file -t "$rev:$path")" = blob

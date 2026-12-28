@@ -1,6 +1,13 @@
 CMakeLists.txt
 client/client.hpp
 client/pipes.hpp
+components/calc/CMakeLists.txt
+components/calc/README.md
+components/calc/calc.cpp
+components/calc/calc.hpp
+components/calc/gtk.cpp
+components/calc/once.hpp
+components/calc/uno.hpp
 docs/sdk.md
 engine/bridge.c
 engine/bridge.h

@@ -81,3 +81,10 @@ Exit zero means the CPU detected the changed alpha byte.
 Run `sh local/tests/sdk-consumer.sh` from the checkout with a private
 `MAKO_THREAD_SCRATCH_DIR` to check the committed export against the example.
 Pass the platform options above to test a GPU build.
+
+## Cooperative spreadsheet access
+
+On Linux, set `-DMAKO_CU_CALC=ON` and link `Mako::calc` to use the
+[LibreOffice component](../components/calc/README.md) with a private UNO pipe.
+The worker does not link this component. The caller owns workbook selection,
+authorization and independent persistence checks.
