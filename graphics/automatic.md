@@ -24,8 +24,16 @@ Construction does no device work. Images below 1,048,576 pixels and the
 first three comparisons at each new size run on CPU. For larger streams the
 router samples CPU and hardware, including both uploads and map return.
 It learns separately for sparse and dense changes and periodically checks
-again. A first GPU sample may block on device setup and shader compilation.
-There is no latency guarantee. A CPU-only build uses the same API.
+again. A CPU-only build uses the same API.
+
+On Metal the fourth eligible call starts one shared setup job. It prepares
+a temporary 1×1 workspace to compile the pipeline without borrowing any
+frames. Comparisons continue on CPU until setup succeeds. A failed setup
+keeps all these streams on CPU. Cancelling or destroying a stream never
+waits for shared setup. Library shutdown joins the job, so short processes
+can still pay for compilation at exit. The first accelerated call still
+allocates its own buffers and waits for dispatch. Vulkan can still block
+on device setup and compilation. There is no latency guarantee.
 
 Streams share up to four GPU workspaces and 256 MiB of counted buffers
 per linked library instance. This excludes driver overhead and CPU storage.
