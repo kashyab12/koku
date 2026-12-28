@@ -1,0 +1,1 @@
+{"arm": "cold", "app": "chromium", "seed": "9342", "passed": false, "audits": [], "steps_us": [["startup", 138818], ["launch", 17262]], "tree_match": [], "tree_bytes": [], "stage": "launch", "failure": "PermissionError", "total_us": 228434, "case": "same", "stop": [], "pins": [], "guard": [], "spans": [], "counts": [0], "events": [], "exits": [], "details": [], "dispatch": []}

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/work/local/desktop-matrix/tasks.py", line 385, in <module>
+    execute(row)
+  File "/work/local/desktop-matrix/tasks.py", line 324, in execute
+    pid, title = measured(row, "launch", launch, stack, log, row)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/local/app-holdout/holdout.py", line 195, in measured
+    return fn(*args)
+           ^^^^^^^^^
+  File "/work/local/desktop-matrix/tasks.py", line 84, in launch
+    proc, channel = controller.launch(stack,cmd,log)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/controller.py", line 17, in launch
+    controller = subprocess.Popen([sys.executable, 'controller.py', 'watch',
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 1024, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.11/subprocess.py", line 1901, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 13] Permission denied: ''
