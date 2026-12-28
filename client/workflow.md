@@ -1,4 +1,7 @@
-# Host-authored workflows
+# Experimental workflows for known revisions
+
+Use this only when the target guarantees the possible revisions in advance.
+For dynamic tasks, [let the host decide after each observation](README.md#choose-how-to-run-actions).
 
 Include workflow.hpp for one synchronous C++20 invocation on a bound
 [pool lane](session_pool.md). Use SessionPool<workflow::Bounded<IO>, N>

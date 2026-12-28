@@ -64,9 +64,16 @@ private absolute TMPDIR. The test builds a disposable worker with only the v1
 fake adapter. It compares five exchanges with historical request and reply
 hashes and checks foreground bytes separately. No desktop access is needed.
 
-## Run a workflow in one host call
+## Choose how to run actions
 
-Use [host-authored workflows](workflow.md) to choose between preapproved
-batches after a verified probe. The caller owns authorization, serializes
-the lane and supervises the worker deadline. This header adds no runtime
-dependency. The MCP observer remains read-only.
+Keep decisions in the host when the next action depends on a result.
+For example, search first, inspect the returned rows, then choose a unique
+match. Use a fresh observation and the actual revision for the next step.
+Never predict how many revisions an action will cause. The raw client
+provides tree, frame and wait operations. The session pool exposes exact
+probes and cannot fetch those observations. Keep one owner per transport.
+
+Use a [verified batch](session.md) when every required revision and
+condition is known. The experimental [workflow helper](workflow.md)
+selects among fixed, preapproved revision tables. It adds a probe per
+stage and cannot discover new values or generate a plan from them.

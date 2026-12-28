@@ -2,7 +2,20 @@
 
 Koku is an experimental native desktop automation SDK for macOS, Windows and Linux. An agent harness can use its C++20 client to control a selected window through a dedicated worker. Koku runs independently of Mako.
 
-Use a persistent worker for repeated operations. Link only the components you need. The graphics module automatically chooses between CPU and available Metal or Vulkan acceleration for frame comparisons. Calc and the offline inference adapter are optional. The SDK does not yet include a public CLI or MCP server.
+Use a persistent worker for repeated operations. Link only the components you need. The graphics module automatically chooses between CPU and available Metal or Vulkan acceleration for frame comparisons. Calc and the offline inference adapter are optional. The SDK ships no standalone CLI or MCP server.
+
+## Integrating a harness
+
+A native host can use [Koku::client](client/README.md) directly. A host in another
+language needs a binding or a bridge to the worker. The host owns permissions,
+target selection, orchestration and the tools and instructions shown to agents.
+It can use its existing scripting environment or expose its own MCP tools.
+Neither the worker nor the graphics module requires MCP.
+
+The [reference adapter](harness/README.md) is disabled by default.
+It provides CLI and stdio MCP helpers for a host-supplied executable.
+Its only MCP tool, `observe_tree`, reads an already authorized window.
+It cannot send actions or change the target.
 
 **Status** — The [C interface](include/md_driver.h) is a draft. Platform support and performance are under development. There is no production release yet.
 
