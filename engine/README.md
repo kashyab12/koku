@@ -35,10 +35,10 @@ $env:WORKER = "$out/worker.exe"
 
 Only use the fake for these tests.
 
-- [test_worker.py](test_worker.py) checks the reference client over real pipes, including cancellation on EOF. It times calls from prepared body through decoded reply, including scheduling, verification and fake work. Wait, tree and verified sends each use 200 warmups and 5,000 samples. The 1080p case fills and transfers 8,294,400 bytes per call with five warmups and 100 samples. On macOS and Linux the first child’s CPU and peak resident bytes include startup, correctness checks and warmups alongside timed calls. Executable size excludes linked libraries. These measurements exclude UI work and inference.
-- [test_exact.py](test_exact.py) checks both the v1-only fake and the exact fake, including revocation before and after dispatch.
-- [test_bounds.py](test_bounds.py) truncates the last string of a 32-step batch, checks zero sends, then checks exactly 32 sends for the valid batch.
-- [test_parity.py](test_parity.py) encodes requests independently of the client. It checks all reply fields and bytes for 483 replies, pins the SHA-256 of the full request and response stream, and checks ten isolated process exits including two pipelined replies. Coverage includes ID exhaustion, malformed bodies, capacity limits, stale generations, cancellation, partial delivery and refusal to replay. Deadline tests use a 30 ms fake delay against shorter budgets. Severe scheduling stalls before dispatch can change the expected prefix.
+- [test_worker.py](../local/tests/worker/test_worker.py) checks the reference client over real pipes, including cancellation on EOF. It times calls from prepared body through decoded reply, including scheduling, verification and fake work. Wait, tree and verified sends each use 200 warmups and 5,000 samples. The 1080p case fills and transfers 8,294,400 bytes per call with five warmups and 100 samples. On macOS and Linux the first child’s CPU and peak resident bytes include startup, correctness checks and warmups alongside timed calls. Executable size excludes linked libraries. These measurements exclude UI work and inference.
+- [test_exact.py](../local/tests/worker/test_exact.py) checks both the v1-only fake and the exact fake, including revocation before and after dispatch.
+- [test_bounds.py](../local/tests/worker/test_bounds.py) truncates the last string of a 32-step batch, checks zero sends, then checks exactly 32 sends for the valid batch.
+- [test_parity.py](../local/tests/worker/test_parity.py) encodes requests independently of the client. It checks all reply fields and bytes for 483 replies, pins the SHA-256 of the full request and response stream, and checks ten isolated process exits including two pipelined replies. Coverage includes ID exhaustion, malformed bodies, capacity limits, stale generations, cancellation, partial delivery and refusal to replay. Deadline tests use a 30 ms fake delay against shorter budgets. Severe scheduling stalls before dispatch can change the expected prefix.
 
 ## Native adapters
 
@@ -135,14 +135,14 @@ With the macOS adapter and fixture sources present, build the release worker and
 
 ```sh
 clang -fobjc-arc -Wall -Werror -framework AppKit platform/macos/Fixture.m -o "$MAKO_THREAD_SCRATCH_DIR/lab"
-python3 -B engine/test_macos.py "$MAKO_THREAD_SCRATCH_DIR"
+env PYTHONPATH=engine python3 -B local/tests/worker/test_macos.py "$MAKO_THREAD_SCRATCH_DIR"
 ```
 
 The test alternates press and field entry for 20 measured rounds after one warmup. Each interval starts before the generation read and ends with the worker's verified reply. A separate pipe checks the application state after timing. The final duplicate button must leave the counter unchanged. This measures one small AppKit application and excludes model inference, picture capture and application startup.
 
 ## Frame memory after close
 
-On macOS, run `python3 -B engine/check_residency.py "$out"` after
+On macOS, run `env PYTHONPATH=engine python3 -B local/tests/worker/check_residency.py "$out"` after
 `sh engine/check.sh "$out"`. Use only a private test build with the fake
 adapter. The test samples worker RSS after binding, after a synthetic 1080p
 frame and after closing the binding while the worker is still running.
@@ -236,9 +236,9 @@ From the repository root run
 out=$(mktemp -d)
 CC=gcc CXX=g++ sh engine/build.sh "$out" release --with-fake
 sh engine/build_linux_exact.sh "$out" --fixture
-python3 -B engine/test_exact.py "$out/worker" "$out/md_fake.so" "$out/md_fake_exact.so"
+env PYTHONPATH=engine python3 -B local/tests/worker/test_exact.py "$out/worker" "$out/md_fake.so" "$out/md_fake_exact.so"
 NO_AT_BRIDGE=0 GTK_A11Y=always GDK_BACKEND=x11 timeout 30 xvfb-run -a \
-  dbus-run-session -- python3 -B engine/test_linux_exact.py "$out"
+  dbus-run-session -- env PYTHONPATH=engine python3 -B local/tests/worker/test_linux_exact.py "$out"
 ```
 
 The second command also builds the general v1-only adapter as

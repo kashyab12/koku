@@ -10,4 +10,4 @@ clang -std=gnu11 -Wall -Werror -fobjc-arc -mmacosx-version-min=14.2 -I../../incl
     -framework ScreenCaptureKit -framework CoreMedia -framework CoreVideo -framework Carbon \
     -o "$out/event-tests"
 "$out/event-tests"
-python3 -u test.py "$@"
+python3 -u ../../local/tests/macos/test.py "$@"

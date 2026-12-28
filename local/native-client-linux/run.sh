@@ -16,7 +16,7 @@ here=local/native-client-linux
 native=local/native-cu-client
 COPYFILE_DISABLE=1 tar --no-xattrs -cf - include/md_driver.h include/md_exact.h \
     engine/build.sh engine/bridge.c engine/bridge.h engine/worker.cpp engine/fake.c \
-    engine/client.py engine/test_worker.py engine/test_bounds.py \
+    engine/client.py local/tests/worker/test_worker.py local/tests/worker/test_bounds.py \
     "$native"/*.hpp "$native"/*.cpp "$native"/*.sh "$here/parity.cpp" |
 guest "$build" '
     {
@@ -35,8 +35,8 @@ guest "$build" '
             (
                 cd "$mode"
                 # Run the existing script through check(worker). Omit the benchmark.
-                grep -qx "        check(worker)" ../engine/test_worker.py
-                sed "/^        check(worker)$/q" ../engine/test_worker.py |
+                grep -qx "        check(worker)" ../local/tests/worker/test_worker.py
+                sed "/^        check(worker)$/q" ../local/tests/worker/test_worker.py |
                     PYTHONPATH=../engine NATIVE_CU_ORACLE=$PWD python3 -B - "$PWD/tests" "$PWD/md_fake.so"
                 ./parity
                 sha256sum py.in py.out

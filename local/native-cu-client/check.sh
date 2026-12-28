@@ -9,7 +9,7 @@ out=$(cd "$out" && pwd)
 if [ "${3:-}" = --oracle ]; then
     # Tee the unmodified Python client's actual exchange with a separate fake.
     cd "$out"
-    NATIVE_CU_ORACLE="$out" python3 -B "$here/../../engine/test_bounds.py" "$out/tests" "$out/md_fake.so"
+    PYTHONPATH="$here/../../engine" NATIVE_CU_ORACLE="$out" python3 -B "$here/../../local/tests/worker/test_bounds.py" "$out/tests" "$out/md_fake.so"
     cmp "$out/py.in" "$out/cpp.in"
     cmp "$out/py.out" "$out/cpp.out"
     echo "PASS identical requests and replies"

@@ -9,7 +9,7 @@ out=$(mktemp -d "$MAKO_THREAD_SCRATCH_DIR/delta.XXXXXX")
 export MAKO_THREAD_SCRATCH_DIR="$out" TMPDIR="$out" PYTHONPATH="$PWD/bench"
 unset MD_AX_TREE_ACTIONS MD_AX_INCREMENTAL
 sh platform/macos/test.sh --ax-only
-MD_AX_INCREMENTAL=1 python3 -B platform/macos/test.py --ax-only
+MD_AX_INCREMENTAL=1 python3 -B local/tests/macos/test.py --ax-only
 python3 -B local/mac-delta/negative.py
 if [ "${1:-}" = --test ]; then exit 0; fi
 [ "$(uname -sm)" = "Darwin arm64" ] || exit 2

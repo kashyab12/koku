@@ -8,7 +8,9 @@ worker="$out/worker"
 case "$(uname -s)" in
     MINGW*|MSYS*) worker="$out/worker.exe" ;;
 esac
+export PYTHONPATH="$here"
+tests="$here/../local/tests/worker"
 for test in test_worker test_bounds test_parity; do
-    python3 -B "$here/$test.py" "$worker" "$out/md_fake.so"
+    python3 -B "$tests/$test.py" "$worker" "$out/md_fake.so"
 done
-python3 -B "$here/test_exact.py" "$worker" "$out/md_fake.so" "$out/md_fake_exact.so"
+python3 -B "$tests/test_exact.py" "$worker" "$out/md_fake.so" "$out/md_fake_exact.so"
