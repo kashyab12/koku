@@ -1,0 +1,80 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 5421 ledger-10.txt (~) - Pluma buffer=order 43 disk=order 43 sibling intact
+stage startup
+stage bind
+stage observe e
+stage before e
+audit 5421 ledger-10.txt (~) - Pluma buffer=order 43 disk=order 43 sibling intact
+stage send e
+CUA e ok
+stage after e
+audit 5421 *ledger-10.txt (~) - Pluma buffer=eorder 43 disk=order 43 sibling intact
+stage observe s
+stage before s
+audit 5421 *ledger-10.txt (~) - Pluma buffer=eorder 43 disk=order 43 sibling intact
+stage send s
+CUA s ok
+stage after s
+audit 5421 *ledger-10.txt (~) - Pluma buffer=esorder 43 disk=order 43 sibling intact
+stage observe Control+s
+stage before Control+s
+audit 5421 *ledger-10.txt (~) - Pluma buffer=esorder 43 disk=order 43 sibling intact
+stage send Control+s
+CUA Control+s ok
+stage after Control+s
+audit 5421 ledger-10.txt (~) - Pluma buffer=esorder 43 disk=esorder 43 sibling intact
+stage observe l
+stage before l
+audit 5421 ledger-10.txt (~) - Pluma buffer=esorder 43 disk=esorder 43 sibling intact
+stage send l
+CUA l ok
+stage after l
+audit 5421 *ledger-10.txt (~) - Pluma buffer=eslorder 43 disk=esorder 43 sibling intact
+stage observe a
+stage before a
+audit 5421 *ledger-10.txt (~) - Pluma buffer=eslorder 43 disk=esorder 43 sibling intact
+stage send a
+CUA a ok
+stage after a
+audit 5421 *ledger-10.txt (~) - Pluma buffer=eslaorder 43 disk=esorder 43 sibling intact
+stage observe Control+s
+stage before Control+s
+audit 5421 *ledger-10.txt (~) - Pluma buffer=eslaorder 43 disk=esorder 43 sibling intact
+stage send Control+s
+CUA Control+s ok
+stage after Control+s
+audit 5421 ledger-10.txt (~) - Pluma buffer=eslaorder 43 disk=eslaorder 43 sibling intact
+task_us 1629206
+span bind 42 5089357
+span read 5108315 131516606
+span audit 131607024 133294448
+span run 133296740 148796394
+span audit 148821686 150229734
+span read 150232193 321811067
+span audit 321834026 323351616
+span run 323354491 331619404
+span audit 331642946 332938160
+span read 332940744 664737315
+span audit 664767190 666321364
+span run 666325614 675689824
+span audit 675742158 737076440
+span read 737080107 987434761
+span audit 987454970 1049242380
+span run 1049245213 1057997712
+span audit 1058021587 1059155134
+span read 1059157759 1327963207
+span audit 1327989373 1329525255
+span run 1329527714 1335776409
+span audit 1335802409 1337016290
+span read 1337018998 1571513788
+span audit 1571535621 1573415963
+span run 1573422338 1585682395
+span audit 1585700270 1629205887
+task_ns 1629206137
+stage close
+stage stop editor
+stage reopen
+audit 5512 ledger-10.txt (~) - Pluma buffer=eslaorder 43 disk=eslaorder 43 sibling intact
+stage screenshot
+PASS fresh reopen 43

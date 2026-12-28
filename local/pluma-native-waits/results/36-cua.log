@@ -1,0 +1,80 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 6053 ledger-10.txt (~) - Pluma buffer=order 36 disk=order 36 sibling intact
+stage startup
+stage bind
+stage observe w
+stage before w
+audit 6053 ledger-10.txt (~) - Pluma buffer=order 36 disk=order 36 sibling intact
+stage send w
+CUA w ok
+stage after w
+audit 6053 *ledger-10.txt (~) - Pluma buffer=worder 36 disk=order 36 sibling intact
+stage observe n
+stage before n
+audit 6053 *ledger-10.txt (~) - Pluma buffer=worder 36 disk=order 36 sibling intact
+stage send n
+CUA n ok
+stage after n
+audit 6053 *ledger-10.txt (~) - Pluma buffer=wnorder 36 disk=order 36 sibling intact
+stage observe Control+s
+stage before Control+s
+audit 6053 *ledger-10.txt (~) - Pluma buffer=wnorder 36 disk=order 36 sibling intact
+stage send Control+s
+CUA Control+s ok
+stage after Control+s
+audit 6053 ledger-10.txt (~) - Pluma buffer=wnorder 36 disk=wnorder 36 sibling intact
+stage observe l
+stage before l
+audit 6053 ledger-10.txt (~) - Pluma buffer=wnorder 36 disk=wnorder 36 sibling intact
+stage send l
+CUA l ok
+stage after l
+audit 6053 *ledger-10.txt (~) - Pluma buffer=wnlorder 36 disk=wnorder 36 sibling intact
+stage observe b
+stage before b
+audit 6053 *ledger-10.txt (~) - Pluma buffer=wnlorder 36 disk=wnorder 36 sibling intact
+stage send b
+CUA b ok
+stage after b
+audit 6053 *ledger-10.txt (~) - Pluma buffer=wnlborder 36 disk=wnorder 36 sibling intact
+stage observe Control+s
+stage before Control+s
+audit 6053 *ledger-10.txt (~) - Pluma buffer=wnlborder 36 disk=wnorder 36 sibling intact
+stage send Control+s
+CUA Control+s ok
+stage after Control+s
+audit 6053 ledger-10.txt (~) - Pluma buffer=wnlborder 36 disk=wnlborder 36 sibling intact
+task_us 1661414
+span bind 83 3687476
+span read 3702559 125685135
+span audit 125706260 129209069
+span run 129211694 155607402
+span audit 155630902 157352535
+span read 157355160 561815029
+span audit 561855862 563451537
+span run 563453703 572026952
+span audit 572060202 573717543
+span read 573721960 832901094
+span audit 832923427 833977766
+span run 833980349 844424065
+span audit 844442523 873534910
+span read 873539493 1143681051
+span audit 1143706135 1145194016
+span run 1145196392 1153308055
+span audit 1153332013 1155233314
+span read 1155236189 1371125242
+span audit 1371147867 1372038288
+span run 1372040580 1378190317
+span audit 1378210651 1379550824
+span read 1379553449 1627698945
+span audit 1627720529 1628559199
+span run 1628561533 1638618621
+span audit 1638641330 1661414269
+task_ns 1661414436
+stage close
+stage stop editor
+stage reopen
+audit 6143 ledger-10.txt (~) - Pluma buffer=wnlborder 36 disk=wnlborder 36 sibling intact
+stage screenshot
+PASS fresh reopen 36

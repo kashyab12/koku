@@ -1,0 +1,193 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 5564 ledger-10.txt (~) - Pluma buffer=order 43 disk=order 43 sibling intact
+stage startup
+stage bind e
+bind 1
+stage observe e
+coalesce remaining=0
+TREE -3 gen=151
+TREE 1 gen=151
+stage before e
+audit 5564 ledger-10.txt (~) - Pluma buffer=order 43 disk=order 43 sibling intact
+stage send e
+RUN e status=1 cause=0 verified=1
+stage after e
+audit 5564 *ledger-10.txt (~) - Pluma buffer=eorder 43 disk=order 43 sibling intact
+stage bind s
+bind 1
+stage observe s
+TREE 1 gen=1
+stage before s
+audit 5564 *ledger-10.txt (~) - Pluma buffer=eorder 43 disk=order 43 sibling intact
+stage send s
+RUN s status=1 cause=0 verified=1
+stage after s
+audit 5564 *ledger-10.txt (~) - Pluma buffer=esorder 43 disk=order 43 sibling intact
+stage bind Control+s
+stage observe Control+s
+TREE 1 gen=27
+stage before Control+s
+audit 5564 *ledger-10.txt (~) - Pluma buffer=esorder 43 disk=order 43 sibling intact
+stage send Control+s
+RUN Control+s status=1 cause=0 verified=1
+stage after Control+s
+audit 5564 ledger-10.txt (~) - Pluma buffer=esorder 43 disk=esorder 43 sibling intact
+stage bind l
+bind 1
+stage observe l
+coalesce remaining=0
+TREE -3 gen=21
+TREE 1 gen=21
+stage before l
+audit 5564 ledger-10.txt (~) - Pluma buffer=esorder 43 disk=esorder 43 sibling intact
+stage send l
+RUN l status=1 cause=0 verified=1
+stage after l
+audit 5564 *ledger-10.txt (~) - Pluma buffer=eslorder 43 disk=esorder 43 sibling intact
+stage bind a
+bind 1
+stage observe a
+TREE 1 gen=1
+stage before a
+audit 5564 *ledger-10.txt (~) - Pluma buffer=eslorder 43 disk=esorder 43 sibling intact
+stage send a
+RUN a status=1 cause=0 verified=1
+stage after a
+audit 5564 *ledger-10.txt (~) - Pluma buffer=eslaorder 43 disk=esorder 43 sibling intact
+stage bind Control+s
+stage observe Control+s
+TREE 1 gen=27
+stage before Control+s
+audit 5564 *ledger-10.txt (~) - Pluma buffer=eslaorder 43 disk=esorder 43 sibling intact
+stage send Control+s
+RUN Control+s status=1 cause=0 verified=1
+stage after Control+s
+audit 5564 ledger-10.txt (~) - Pluma buffer=eslaorder 43 disk=eslaorder 43 sibling intact
+task_us 2468683
+span bind 16458 8603498
+span initial 8635873 8691331
+span quiet 8691415 20947805
+span quiet 20948888 21196597
+span quiet 21196806 21326431
+span quiet 21326598 21368682
+span quiet 21368723 37627257
+span quiet 37628257 37645382
+span quiet 37645423 37741257
+span quiet 37741507 37754882
+span quiet 37754924 37848424
+span quiet 37848549 37869758
+span quiet 37869883 38448219
+span quiet 38448385 38715387
+span quiet 38715553 53758498
+span quiet 53758998 53947707
+span quiet 53947998 54400334
+span quiet 54400417 71252703
+span quiet 71253745 71293745
+span quiet 71293870 71420246
+span quiet 71420662 87383403
+span quiet 87384111 88708909
+span quiet 88709284 88771159
+span quiet 88771326 88804992
+span quiet 88805076 88845743
+span quiet 88845784 88882285
+span quiet 88882326 88922785
+span quiet 88922826 88957827
+span quiet 88957868 102920474
+span quiet 102921183 103071892
+span quiet 103072392 103103850
+span quiet 103103933 103161809
+span quiet 103161975 103239184
+span quiet 103239392 103288601
+span quiet 103288684 103380643
+span quiet 103380810 103405226
+span quiet 103405268 104326022
+span quiet 104326481 120328263
+span quiet 120328930 120362055
+span quiet 120362138 121583435
+span quiet 121583769 121733061
+span quiet 121733186 121771603
+span quiet 121771645 121963312
+span quiet 121963854 122001687
+span quiet 122001771 138875098
+span quiet 138875890 139138225
+span quiet 139138641 139178183
+span quiet 139178266 139205892
+span quiet 139206017 139290934
+span quiet 139291184 139417976
+span quiet 139418309 139432351
+span quiet 139432434 140320813
+span quiet 140320980 140332022
+span quiet 140332188 140556606
+span quiet 140556689 140568398
+span quiet 140568440 140578898
+span quiet 140578940 140737649
+span quiet 140737857 140894941
+span quiet 140895066 140907691
+span quiet 140907774 140919483
+span quiet 140919524 141035483
+span quiet 141036025 141186234
+span quiet 141186276 141211026
+span quiet 141211151 141232276
+span quiet 141232359 141263609
+span quiet 141263651 141284859
+span quiet 141284943 154905881
+span quiet 154906506 155514383
+span quiet 155514592 155561759
+span quiet 155561842 155580675
+span quiet 155580717 155590092
+span quiet 155590134 155612259
+span quiet 155612301 172592462
+span quiet 172593129 172722796
+span quiet 172722921 190610212
+span quiet 190611420 190741879
+span quiet 190741921 190789713
+span quiet 190789754 239354603
+span change 239355770 493257607
+span tree 493288066 559836831
+span refresh 559879540 607419842
+span audit 607556218 608550806
+span run 608552931 650683583
+span audit 650717500 653192012
+span close 653196012 653636805
+span bind 653636930 656798153
+span tree 656815945 698801472
+span audit 698976056 700309645
+span run 700313854 883903159
+span audit 883934075 884890330
+span tree 884896372 997148973
+span audit 997250765 998921106
+span run 998925147 1176177548
+span audit 1176270632 1180192900
+span close 1180198608 1181542823
+span bind 1181543156 1189532485
+span initial 1189554693 1189564776
+span change 1189564818 1406511735
+span quiet 1406512735 1406579777
+span quiet 1406579944 1406620861
+span quiet 1406620944 1406636069
+span quiet 1406636194 1407029987
+span quiet 1407030321 1455541003
+span change 1455542211 1728208635
+span tree 1728238385 1794179356
+span refresh 1794203189 1864906890
+span audit 1865001558 1866300439
+span run 1866302897 1944883759
+span audit 1944949926 1948454651
+span close 1948457942 1949186987
+span bind 1949187196 1957759944
+span tree 1957788194 2039532821
+span audit 2039806447 2042437834
+span run 2042440001 2306522635
+span audit 2306554052 2307311764
+span tree 2307317472 2373753153
+span audit 2373912987 2375014868
+span run 2375017493 2463854944
+span audit 2463885694 2468682174
+task_ns 2468683008
+stage close
+stage stop editor
+stage reopen
+audit 5610 ledger-10.txt (~) - Pluma buffer=eslaorder 43 disk=eslaorder 43 sibling intact
+stage screenshot
+PASS fresh reopen 43

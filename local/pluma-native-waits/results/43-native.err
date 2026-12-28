@@ -1,0 +1,6 @@
+dbus-daemon[5553]: [session uid=65534 pid=5553] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=5556 comm="/work/out/pair 43 native es!la!")
+dbus-daemon[5553]: [session uid=65534 pid=5553] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[5563]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=5556 comm="/work/out/pair 43 native es!la!")
+dbus-daemon[5563]: Successfully activated service 'org.a11y.atspi.Registry'
+dbus-daemon[5553]: [session uid=65534 pid=5553] Activating service name='ca.desrt.dconf' requested by ':1.3' (uid=65534 pid=5564 comm="/usr/bin/pluma /tmp/tmp.I0WBhQXr04/ledger-10.txt /")
+dbus-daemon[5553]: [session uid=65534 pid=5553] Successfully activated service 'ca.desrt.dconf'

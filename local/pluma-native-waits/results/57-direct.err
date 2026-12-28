@@ -1,0 +1,6 @@
+dbus-daemon[6974]: [session uid=65534 pid=6974] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=6977 comm="/work/out/pair 57 direct zq")
+dbus-daemon[6974]: [session uid=65534 pid=6974] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[6984]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=6977 comm="/work/out/pair 57 direct zq")
+dbus-daemon[6984]: Successfully activated service 'org.a11y.atspi.Registry'
+dbus-daemon[6974]: [session uid=65534 pid=6974] Activating service name='ca.desrt.dconf' requested by ':1.3' (uid=65534 pid=6985 comm="/usr/bin/pluma /tmp/tmp.OR7EXwmhMh/ledger-10.txt /")
+dbus-daemon[6974]: [session uid=65534 pid=6974] Successfully activated service 'ca.desrt.dconf'

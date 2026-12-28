@@ -1,0 +1,7 @@
+dbus-daemon[5651]: [session uid=65534 pid=5651] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=5654 comm="/work/out/pair 43 direct es!la!")
+dbus-daemon[5651]: [session uid=65534 pid=5651] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[5661]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=5654 comm="/work/out/pair 43 direct es!la!")
+dbus-daemon[5661]: Successfully activated service 'org.a11y.atspi.Registry'
+dbus-daemon[5651]: [session uid=65534 pid=5651] Activating service name='ca.desrt.dconf' requested by ':1.3' (uid=65534 pid=5662 comm="/usr/bin/pluma /tmp/tmp.0fxefj4rlE/ledger-10.txt /")
+dbus-daemon[5651]: [session uid=65534 pid=5651] Successfully activated service 'ca.desrt.dconf'
+STOP unexpected receipt

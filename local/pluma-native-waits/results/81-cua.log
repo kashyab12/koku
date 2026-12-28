@@ -1,0 +1,80 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 6549 ledger-10.txt (~) - Pluma buffer=order 81 disk=order 81 sibling intact
+stage startup
+stage bind
+stage observe e
+stage before e
+audit 6549 ledger-10.txt (~) - Pluma buffer=order 81 disk=order 81 sibling intact
+stage send e
+CUA e ok
+stage after e
+audit 6549 *ledger-10.txt (~) - Pluma buffer=eorder 81 disk=order 81 sibling intact
+stage observe s
+stage before s
+audit 6549 *ledger-10.txt (~) - Pluma buffer=eorder 81 disk=order 81 sibling intact
+stage send s
+CUA s ok
+stage after s
+audit 6549 *ledger-10.txt (~) - Pluma buffer=esorder 81 disk=order 81 sibling intact
+stage observe Control+s
+stage before Control+s
+audit 6549 *ledger-10.txt (~) - Pluma buffer=esorder 81 disk=order 81 sibling intact
+stage send Control+s
+CUA Control+s ok
+stage after Control+s
+audit 6549 ledger-10.txt (~) - Pluma buffer=esorder 81 disk=esorder 81 sibling intact
+stage observe h
+stage before h
+audit 6549 ledger-10.txt (~) - Pluma buffer=esorder 81 disk=esorder 81 sibling intact
+stage send h
+CUA h ok
+stage after h
+audit 6549 *ledger-10.txt (~) - Pluma buffer=eshorder 81 disk=esorder 81 sibling intact
+stage observe b
+stage before b
+audit 6549 *ledger-10.txt (~) - Pluma buffer=eshorder 81 disk=esorder 81 sibling intact
+stage send b
+CUA b ok
+stage after b
+audit 6549 *ledger-10.txt (~) - Pluma buffer=eshborder 81 disk=esorder 81 sibling intact
+stage observe Control+s
+stage before Control+s
+audit 6549 *ledger-10.txt (~) - Pluma buffer=eshborder 81 disk=esorder 81 sibling intact
+stage send Control+s
+CUA Control+s ok
+stage after Control+s
+audit 6549 ledger-10.txt (~) - Pluma buffer=eshborder 81 disk=eshborder 81 sibling intact
+task_us 1654922
+span bind 83 8346205
+span read 8493914 160901613
+span audit 161099406 163698584
+span run 163700793 207262284
+span audit 207287743 208656207
+span read 208658999 474754261
+span audit 474774886 476937230
+span run 476939563 490385750
+span audit 490407666 492359717
+span read 492362175 805170152
+span audit 805199694 806379824
+span run 806382491 814462569
+span audit 814569487 849796231
+span read 849801023 1049017520
+span audit 1049038895 1051369156
+span run 1051373489 1075772185
+span audit 1075792268 1091661466
+span read 1091664257 1421047393
+span audit 1421065435 1421833730
+span run 1421835980 1426056749
+span audit 1426071291 1426700877
+span read 1426703211 1600814509
+span audit 1600840592 1601886555
+span run 1601889347 1609914176
+span audit 1609934884 1654922174
+task_ns 1654922382
+stage close
+stage stop editor
+stage reopen
+audit 6639 ledger-10.txt (~) - Pluma buffer=eshborder 81 disk=eshborder 81 sibling intact
+stage screenshot
+PASS fresh reopen 81

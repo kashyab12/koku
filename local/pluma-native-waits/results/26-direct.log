@@ -1,0 +1,111 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 4863 ledger-10.txt (~) - Pluma buffer=order 26 disk=order 26 sibling intact
+stage startup
+stage bind e
+bind 1
+stage observe e
+TREE -3 gen=45
+TREE -3 gen=108
+TREE -3 gen=147
+TREE 1 gen=147
+stage before e
+audit 4863 ledger-10.txt (~) - Pluma buffer=order 26 disk=order 26 sibling intact
+stage send e
+RUN e status=1 cause=0 verified=1
+stage after e
+audit 4863 *ledger-10.txt (~) - Pluma buffer=eorder 26 disk=order 26 sibling intact
+stage bind n
+bind 1
+stage observe n
+TREE 1 gen=1
+stage before n
+audit 4863 *ledger-10.txt (~) - Pluma buffer=eorder 26 disk=order 26 sibling intact
+stage send n
+RUN n status=1 cause=0 verified=1
+stage after n
+audit 4863 *ledger-10.txt (~) - Pluma buffer=enorder 26 disk=order 26 sibling intact
+stage bind Control+s
+stage observe Control+s
+TREE 1 gen=43
+stage before Control+s
+audit 4863 *ledger-10.txt (~) - Pluma buffer=enorder 26 disk=order 26 sibling intact
+stage send Control+s
+RUN Control+s status=1 cause=0 verified=1
+stage after Control+s
+audit 4863 ledger-10.txt (~) - Pluma buffer=enorder 26 disk=enorder 26 sibling intact
+stage bind l
+bind 1
+stage observe l
+TREE 1 gen=1
+stage before l
+audit 4863 ledger-10.txt (~) - Pluma buffer=enorder 26 disk=enorder 26 sibling intact
+stage send l
+RUN l status=1 cause=0 verified=1
+stage after l
+audit 4863 *ledger-10.txt (~) - Pluma buffer=enlorder 26 disk=enorder 26 sibling intact
+stage bind a
+bind 1
+stage observe a
+TREE -3 gen=11
+TREE -3 gen=17
+TREE 1 gen=17
+stage before a
+audit 4863 *ledger-10.txt (~) - Pluma buffer=enlorder 26 disk=enorder 26 sibling intact
+stage send a
+RUN a status=1 cause=0 verified=1
+stage after a
+audit 4863 *ledger-10.txt (~) - Pluma buffer=enlaorder 26 disk=enorder 26 sibling intact
+stage bind Control+s
+stage observe Control+s
+TREE 1 gen=59
+stage before Control+s
+audit 4863 *ledger-10.txt (~) - Pluma buffer=enlaorder 26 disk=enorder 26 sibling intact
+stage send Control+s
+RUN Control+s status=1 cause=0 verified=1
+stage after Control+s
+audit 4863 ledger-10.txt (~) - Pluma buffer=enlaorder 26 disk=enlaorder 26 sibling intact
+task_us 1675353
+span bind 14500 7754410
+span tree 7788619 79422653
+span refresh 79457903 146216833
+span refresh 146246083 204058347
+span refresh 204102681 264847666
+span audit 265116918 266891467
+span run 266894426 319571333
+span audit 319640041 321912510
+span close 321918052 322474388
+span bind 322474763 325992195
+span tree 326012112 377403138
+span audit 377520222 378623644
+span run 378626561 616158853
+span audit 616192229 618212279
+span tree 618222363 684801458
+span audit 684972876 686095589
+span run 686098839 831969380
+span audit 832195923 834766935
+span close 834773185 835218520
+span bind 835218854 841161756
+span tree 841196297 905395549
+span audit 905573508 907346141
+span run 907350474 982505401
+span audit 982550068 983836907
+span close 983842699 984116325
+span bind 984116575 988990764
+span tree 989023264 1073988277
+span refresh 1074022110 1135629101
+span refresh 1135664517 1199327684
+span audit 1199511810 1200930233
+span run 1200933399 1498509095
+span audit 1498588678 1500130060
+span tree 1500170852 1570392215
+span audit 1570516424 1572591475
+span run 1572595934 1671232885
+span audit 1671463053 1675352904
+task_ns 1675353821
+stage close
+stage stop editor
+stage reopen
+audit 4909 ledger-10.txt (~) - Pluma buffer=enlaorder 26 disk=enlaorder 26 sibling intact
+stage screenshot
+PASS fresh reopen 26

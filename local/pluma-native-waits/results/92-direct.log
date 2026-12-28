@@ -1,0 +1,46 @@
+stage launch
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+audit 5978 ledger-10.txt (~) - Pluma buffer=order 92 disk=order 92 sibling intact
+stage startup
+stage bind w
+bind 1
+stage observe w
+TREE -3 gen=45
+TREE -3 gen=78
+TREE -3 gen=156
+TREE 1 gen=156
+stage before w
+audit 5978 ledger-10.txt (~) - Pluma buffer=order 92 disk=order 92 sibling intact
+stage send w
+RUN w status=1 cause=0 verified=1
+stage after w
+audit 5978 *ledger-10.txt (~) - Pluma buffer=worder 92 disk=order 92 sibling intact
+stage bind n
+bind 1
+stage observe n
+TREE 1 gen=1
+stage before n
+audit 5978 *ledger-10.txt (~) - Pluma buffer=worder 92 disk=order 92 sibling intact
+stage send n
+RUN n status=-3 cause=0 verified=0
+span bind 19458 7007367
+span tree 7029492 78747250
+span refresh 78778084 130956250
+span refresh 130981541 228249339
+span refresh 228274131 277997326
+span audit 278502787 280304587
+span run 280308587 337169233
+span audit 337215817 342904844
+span close 342910469 344006599
+span bind 344007099 352810183
+span tree 352837225 423068310
+span audit 423238227 424829485
+span run 424831985 565863825
+partial_ns 565942033
+failure snapshot title=*ledger-10.txt (~) - Pluma target=[worder 92
+price £27] disk=[order 92
+price £27
+] sibling=[guard
+price £72] disk=[guard
+price £72
+]
