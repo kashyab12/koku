@@ -88,3 +88,49 @@ On Linux, set `-DMAKO_CU_CALC=ON` and link `Mako::calc` to use the
 [LibreOffice component](../components/calc/README.md) with a private UNO pipe.
 The worker does not link this component. The caller owns workbook selection,
 authorization and independent persistence checks.
+
+## Incremental frame observations
+
+Include `observation.hpp` and link the same client and graphics targets.
+An `Observer` processes successful `Client::frame` replies in memory.
+It never requests frames or sends actions. Give it a nonzero caller-issued
+scope and a fresh nonzero identity for each opened target. Route only replies
+from that binding. The reply alone cannot authenticate either value. Destroy
+the observer on close, unknown delivery, rebind or loss of authorization.
+
+Keep one serialized owner. Pass the consumer's actual installed stamp, or
+an empty optional when the image is missing or uncertain. For example, with
+`using namespace native_cu::observation` and an application-owned sink,
+
+    Binding binding{scope, identity};
+    Observer observer(binding, 8 * 1024 * 1024);
+    // For each successful reply from this binding
+    auto outcome = observer.offer(binding, reply, sink.installed(), [&](const Update& u) {
+        sink.begin(u.current, u.base);
+        u.rows([&](unsigned x, unsigned y, auto bytes) { sink.write(x, y, bytes); });
+        return sink.commit(u.current);
+    });
+
+Stage writes atomically. Return true only after installation, including for
+an unchanged image with zero rows. On cancellation return false or throw.
+If a partial write escaped, clear the installed stamp. A missing or different
+stamp or a resize requires a full update. Skipped IDs are fine. Generations
+may repeat. A valid frame consumes its ID even on a drop, budget failure
+or map rejection. Continue with a newer reply. Failed client replies have
+no usable image and should be handled separately.
+
+The observer reserves the requested pixel bytes once (1 through 32 MiB).
+The graphics size limits also apply. CPU comparison temporarily uses one
+32-bit word per tile. The caller owns the reply, any external map and sink
+storage. Keep inputs immutable throughout the call. Never reenter the
+observer or retain borrowed spans. For asynchronous inference copy the
+needed rows into a bounded sink and acknowledge only durable installation.
+
+For same-size deltas an optional `ChangeMap` carries the installed and new
+stamps and exactly one binary word per tile in graphics order. Omit it for
+full updates. Default verification compares every word against CPU output.
+Use `Trust::trusted_exact` only for a trusted, completed GPU comparison of
+the exact accepted and incoming pixels. Discard results based on a skipped
+frame. Tags and binary checks cannot detect a lying producer or a missing
+change in this mode. A false negative can corrupt all subsequent consumer
+images until a full update.

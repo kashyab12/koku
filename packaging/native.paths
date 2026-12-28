@@ -1,5 +1,6 @@
 CMakeLists.txt
 client/client.hpp
+client/observation.hpp
 client/pipes.hpp
 components/calc/CMakeLists.txt
 components/calc/README.md
