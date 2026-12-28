@@ -3,9 +3,24 @@ project(Koku LANGUAGES C CXX)
 
 option(MAKO_CU_WORKER "Build the private pipe worker" ON)
 option(MAKO_CU_ADAPTER "Build the native platform adapter" ON)
-option(MAKO_CU_METAL "Build Metal comparison and window capture" OFF)
-option(MAKO_CU_VULKAN "Build Vulkan comparison" OFF)
-option(MAKO_CU_STREAM "Build X11 or Windows capture with Vulkan" OFF)
+# AUTO is a request, never cache the outcome of discovery.
+function(koku_backend name description)
+    if(NOT DEFINED ${name})
+        set(${name} AUTO CACHE STRING "${description} (AUTO, ON or OFF)")
+    endif()
+    string(TOUPPER "${${name}}" mode)
+    if(mode MATCHES "^(1|YES|TRUE|Y)$")
+        set(mode ON)
+    elseif(mode MATCHES "^(0|NO|FALSE|N)$")
+        set(mode OFF)
+    elseif(NOT mode MATCHES "^(AUTO|ON|OFF)$")
+        message(FATAL_ERROR "${name} must be AUTO, ON or OFF")
+    endif()
+    set(${name} "${mode}" PARENT_SCOPE)
+endfunction()
+koku_backend(MAKO_CU_METAL "Build Metal comparison and window capture")
+koku_backend(MAKO_CU_VULKAN "Build Vulkan comparison")
+koku_backend(MAKO_CU_STREAM "Build X11 or Windows capture with Vulkan")
 
 find_package(Threads REQUIRED)
 add_library(mako_client INTERFACE)
@@ -24,7 +39,7 @@ if(MAKO_CU_WORKER)
     target_link_libraries(mako_worker PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
 endif()
 
-if(APPLE AND (MAKO_CU_ADAPTER OR MAKO_CU_METAL))
+if(APPLE AND (MAKO_CU_ADAPTER OR NOT MAKO_CU_METAL STREQUAL OFF))
     # Keep the deployment floor local to this directory when embedded.
     if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
         set(CMAKE_OSX_DEPLOYMENT_TARGET 14.4)
@@ -73,61 +88,176 @@ add_library(Koku::graphics ALIAS mako_graphics)
 target_compile_features(mako_graphics PUBLIC cxx_std_20)
 target_include_directories(mako_graphics PUBLIC graphics)
 
-if(MAKO_CU_METAL)
-    if(NOT APPLE)
-        message(FATAL_ERROR "MAKO_CU_METAL requires macOS")
+# Compile and link for the target without running hardware or capture code.
+function(koku_probe result file source)
+    set(dir "${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/koku-${result}")
+    file(WRITE "${dir}/${file}" "${source}")
+    try_compile(koku_probe_ok "${dir}" "${dir}/${file}" ${ARGN} OUTPUT_VARIABLE log)
+    set(${result} "${koku_probe_ok}" PARENT_SCOPE)
+    if(NOT koku_probe_ok)
+        file(WRITE "${dir}/error.log" "${log}")
+        message(STATUS "Koku ${result} probe failed. See ${dir}/error.log")
     endif()
-    target_compile_definitions(mako_graphics PRIVATE KOKU_HAS_METAL=1)
-    enable_language(OBJCXX)
+    unset(koku_probe_ok CACHE)
+endfunction()
+
+set(metal OFF)
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND NOT MAKO_CU_METAL STREQUAL OFF
+        AND NOT CMAKE_OSX_DEPLOYMENT_TARGET VERSION_LESS 14.4)
+    include(CheckLanguage)
+    if(CMAKE_OBJCXX_COMPILER MATCHES "NOTFOUND$")
+        unset(CMAKE_OBJCXX_COMPILER CACHE)
+    endif()
+    check_language(OBJCXX)
+    if(EXISTS "${CMAKE_OBJCXX_COMPILER}")
+        enable_language(OBJCXX)
+        set(metal_frameworks "-framework Metal" "-framework AppKit"
+            "-framework CoreMedia" "-framework CoreVideo" "-framework CoreGraphics"
+            "-framework ScreenCaptureKit" "-framework QuartzCore")
+        koku_probe(metal main.mm [[
+            #import <Metal/Metal.h>
+            #import <ScreenCaptureKit/ScreenCaptureKit.h>
+            #include <span>
+            int main() {
+                auto config = [SCStreamConfiguration new];
+                config.includeChildWindows = NO;
+                return MTLCreateSystemDefaultDevice() == nil;
+            }
+        ]] OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED ON
+            COMPILE_DEFINITIONS -fobjc-arc LINK_LIBRARIES ${metal_frameworks})
+    endif()
+endif()
+if(metal)
+    target_compile_definitions(mako_graphics PUBLIC KOKU_HAS_METAL=1)
     target_sources(mako_graphics PRIVATE graphics/metal.mm graphics/metal_surface.mm
         graphics/window_stream.mm)
     set_target_properties(mako_graphics PROPERTIES OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED ON)
     target_compile_options(mako_graphics PRIVATE $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>)
-    target_link_libraries(mako_graphics PRIVATE "-framework Metal" "-framework AppKit"
-        "-framework CoreMedia" "-framework CoreVideo" "-framework CoreGraphics"
-        "-framework ScreenCaptureKit" "-framework QuartzCore")
+    target_link_libraries(mako_graphics PRIVATE ${metal_frameworks})
+elseif(MAKO_CU_METAL STREQUAL ON)
+    message(FATAL_ERROR "MAKO_CU_METAL requires macOS 14.4+, Objective-C++20 with ARC and a Metal/ScreenCaptureKit SDK")
 endif()
 
-if(MAKO_CU_STREAM AND NOT MAKO_CU_VULKAN)
-    message(FATAL_ERROR "MAKO_CU_STREAM requires MAKO_CU_VULKAN")
-endif()
-if(MAKO_CU_VULKAN)
-    if(NOT WIN32 AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
-        message(FATAL_ERROR "MAKO_CU_VULKAN requires Windows or Linux")
+function(koku_shader name file)
+    set(header "${CMAKE_CURRENT_BINARY_DIR}/${name}_spv.h")
+    set(shader "${CMAKE_CURRENT_SOURCE_DIR}/graphics/vulkan/${file}.comp")
+    # Check the actual compiler and flags, including when a cached SDK has moved.
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${shader}" "${MD_GLSLANG}")
+    file(REMOVE "${header}.tmp")
+    execute_process(COMMAND "${MD_GLSLANG}" -V --target-env vulkan1.0 --vn "${name}_spv"
+        -o "${header}.tmp" "${shader}" RESULT_VARIABLE status OUTPUT_VARIABLE output ERROR_VARIABLE error)
+    set(code "")
+    if(status STREQUAL "0" AND EXISTS "${header}.tmp")
+        file(READ "${header}.tmp" code)
     endif()
-    find_path(MD_VK_INCLUDE vulkan/vulkan_core.h HINTS "$ENV{VULKAN_SDK}/Include" REQUIRED)
-    find_program(MD_GLSLANG NAMES glslangValidator glslang HINTS "$ENV{VULKAN_SDK}/Bin" REQUIRED)
-    function(mako_shader name file)
-        set(header "${CMAKE_CURRENT_BINARY_DIR}/${name}_spv.h")
-        set(shader "${CMAKE_CURRENT_SOURCE_DIR}/graphics/vulkan/${file}.comp")
-        add_custom_command(OUTPUT "${header}"
-            COMMAND "${MD_GLSLANG}" -V --target-env vulkan1.0 --vn "${name}_spv"
-                    -o "${header}" "${shader}"
-            DEPENDS "${shader}" VERBATIM)
-        target_sources(mako_graphics PRIVATE "${header}")
-    endfunction()
+    if(code MATCHES "${name}_spv")
+        file(CONFIGURE OUTPUT "${header}" CONTENT "${code}" @ONLY)
+    else()
+        message(STATUS "Koku shader ${file} failed (${status}) ${output}${error}")
+        set(vulkan OFF PARENT_SCOPE)
+    endif()
+    file(REMOVE "${header}.tmp")
+endfunction()
+
+set(vulkan OFF)
+set(stream OFF)
+if((WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux") AND NOT MAKO_CU_VULKAN STREQUAL OFF)
+    if(NOT EXISTS "${MD_VK_INCLUDE}/vulkan/vulkan_core.h")
+        unset(MD_VK_INCLUDE CACHE)
+    endif()
+    if(NOT EXISTS "${MD_GLSLANG}")
+        unset(MD_GLSLANG CACHE)
+    endif()
+    find_path(MD_VK_INCLUDE vulkan/vulkan_core.h HINTS "$ENV{VULKAN_SDK}/Include" "$ENV{VULKAN_SDK}/include")
+    find_program(MD_GLSLANG NAMES glslangValidator glslang HINTS "$ENV{VULKAN_SDK}/Bin" "$ENV{VULKAN_SDK}/bin")
+    if(MD_VK_INCLUDE AND MD_GLSLANG)
+        if(WIN32)
+            set(vk_libs d3d11 dxgi)
+        else()
+            set(vk_libs ${CMAKE_DL_LIBS})
+        endif()
+        koku_probe(vulkan main.cpp [[
+            #ifdef _WIN32
+            #include <windows.h>
+            #include <d3d11.h>
+            #include <dxgi1_2.h>
+            #include <wrl/client.h>
+            #define VK_USE_PLATFORM_WIN32_KHR
+            #include <vulkan/vulkan.h>
+            constexpr auto texture = VK_EXTERNAL_MEMORY_HANDLE_TYPE_D3D11_TEXTURE_BIT;
+            #else
+            #include <vulkan/vulkan_core.h>
+            #endif
+            int main() { return VK_API_VERSION_1_0 == 0; }
+        ]] CXX_STANDARD 20 CMAKE_FLAGS "-DINCLUDE_DIRECTORIES:STRING=${MD_VK_INCLUDE}"
+            LINK_LIBRARIES ${vk_libs})
+        if(vulkan)
+            koku_shader(tiles diff)
+            if(WIN32)
+                koku_shader(surface surface)
+            endif()
+        endif()
+    endif()
+endif()
+if(vulkan)
+    target_compile_definitions(mako_graphics PUBLIC KOKU_HAS_VULKAN=1)
     target_include_directories(mako_graphics PRIVATE "${MD_VK_INCLUDE}" "${CMAKE_CURRENT_BINARY_DIR}")
     target_sources(mako_graphics PRIVATE graphics/vulkan/diff.cpp)
-    target_compile_definitions(mako_graphics PRIVATE KOKU_HAS_VULKAN=1)
-    mako_shader(tiles diff)
+    target_link_libraries(mako_graphics PRIVATE ${vk_libs})
     if(WIN32)
         target_sources(mako_graphics PRIVATE graphics/vulkan/surface.cpp)
-        mako_shader(surface surface)
-        target_link_libraries(mako_graphics PRIVATE d3d11 dxgi)
-        if(MAKO_CU_STREAM)
+    endif()
+elseif(MAKO_CU_VULKAN STREQUAL ON)
+    message(FATAL_ERROR "MAKO_CU_VULKAN requires Windows or Linux, Vulkan headers and a working glslangValidator or glslang (also D3D11 on Windows)")
+endif()
+
+if(vulkan AND NOT MAKO_CU_STREAM STREQUAL OFF)
+    if(WIN32)
+        set(wgc_libs windowsapp ole32 user32 gdi32 dwmapi)
+        koku_probe(stream main.cpp [[
+            #include <windows.h>
+            #include <d3d11.h>
+            #include <winrt/Windows.Foundation.h>
+            #include <winrt/Windows.Graphics.Capture.h>
+            #include <winrt/Windows.Graphics.DirectX.Direct3D11.h>
+            #include <windows.graphics.capture.interop.h>
+            #include <windows.graphics.directx.direct3d11.interop.h>
+            int main() {
+                winrt::Windows::Graphics::Capture::GraphicsCaptureSession session{nullptr};
+                session.IsCursorCaptureEnabled(false);
+            }
+        ]] CXX_STANDARD 20 LINK_LIBRARIES ${wgc_libs})
+        if(stream)
             target_sources(mako_graphics PRIVATE graphics/windows-stream/stream.cpp)
-            target_link_libraries(mako_graphics PRIVATE windowsapp ole32 user32 gdi32 dwmapi)
+            target_link_libraries(mako_graphics PRIVATE ${wgc_libs})
         endif()
     else()
-        target_link_libraries(mako_graphics PRIVATE ${CMAKE_DL_LIBS})
-        if(MAKO_CU_STREAM)
-            find_package(PkgConfig REQUIRED)
-            pkg_check_modules(MD_X11 REQUIRED IMPORTED_TARGET xcb xcb-composite xcb-damage)
-            target_sources(mako_graphics PRIVATE graphics/linux/window.cpp)
-            target_link_libraries(mako_graphics PUBLIC PkgConfig::MD_X11)
+        find_package(PkgConfig QUIET)
+        if(PkgConfig_FOUND)
+            # Recheck pkg-config even when the module names have not changed.
+            unset(MD_X11_FOUND CACHE)
+            pkg_check_modules(MD_X11 QUIET IMPORTED_TARGET xcb xcb-composite xcb-damage)
+            if(MD_X11_FOUND)
+                koku_probe(stream main.cpp [[
+                    #include <xcb/composite.h>
+                    #include <xcb/damage.h>
+                    int main() {
+                        xcb_damage_query_version(nullptr, 1, 1);
+                        xcb_composite_query_version(nullptr, 0, 4);
+                    }
+                ]] CXX_STANDARD 20 LINK_LIBRARIES PkgConfig::MD_X11)
+            endif()
+            if(stream)
+                target_sources(mako_graphics PRIVATE graphics/linux/window.cpp)
+                target_link_libraries(mako_graphics PUBLIC PkgConfig::MD_X11)
+            endif()
         endif()
     endif()
 endif()
+if(MAKO_CU_STREAM STREQUAL ON AND NOT stream)
+    message(FATAL_ERROR "MAKO_CU_STREAM requires MAKO_CU_VULKAN and XCB composite/damage or Windows Graphics Capture with C++/WinRT")
+endif()
+message(STATUS "Koku graphics: CPU, Metal=${metal}, Vulkan=${vulkan}, X11/WGC=${stream}")
 
 option(MAKO_CU_CALC "Build cooperative Linux LibreOffice access" OFF)
 if(MAKO_CU_CALC)

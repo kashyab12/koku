@@ -2,7 +2,7 @@
 
 Koku is an experimental native desktop automation SDK for macOS, Windows and Linux. An agent harness can use its C++20 client to control a selected window through a dedicated worker. Koku runs independently of Mako.
 
-Use a persistent worker for repeated operations. Link only the components you need. CPU frame comparison is available by default. Metal, Vulkan, Calc and the offline inference adapter are optional. The SDK does not yet include a public CLI or MCP server.
+Use a persistent worker for repeated operations. Link only the components you need. The graphics module automatically chooses between CPU and available Metal or Vulkan acceleration for frame comparisons. Calc and the offline inference adapter are optional. The SDK does not yet include a public CLI or MCP server.
 
 **Status** — The [C interface](include/md_driver.h) is a draft. Platform support and performance are under development. There is no production release yet.
 
@@ -12,7 +12,7 @@ For the worker, [C++20 client](client/README.md) and platform adapters, run the 
 from a committed checkout. The [manifest](packaging/native.paths) lists
 every included file. The archive contains no Python, fixtures, benchmark
 runners or captured evidence. See the [CMake SDK guide](docs/sdk.md) for
-CPU comparison, optional Metal and Vulkan, and window capture.
+automatic frame comparison and window capture.
 
 ```sh
 sh packaging/native.sh > koku.tar

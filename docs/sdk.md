@@ -55,32 +55,42 @@ Exit zero means the CPU detected the changed alpha byte.
   in CMake commands to locate the executable and shared library. Pass the
   absolute trusted adapter path in the child's `MD_ADAPTER` environment.
   Use commands 1–7 only. The bundled adapters have no exact binding.
-- `Koku::graphics` always provides CPU comparison. GPU builds add factories.
-  The caller requests a workspace explicitly, retains original frames and
-  uses CPU comparison if acceleration is unavailable. Linking does not start
-  capture, grant access or change worker routing.
+- Link `Koku::graphics` and include `<automatic.hpp>`. Keep one
+  `md::graphics::Automatic frames` per stream and call
+  `frames.compare(size, before, after, map)` for packed frames.
+  Small and one-off comparisons stay on CPU. For larger repeated work,
+  Koku measures comparison costs including transfers and adapts the route.
+  Capture streams also choose a backend when the caller omits one.
+  Linking never starts capture, grants access or changes worker routing.
 
 ## Platform options
 
-- macOS uses Apple Clang and the macOS SDK. Target macOS 14.4 or newer
-  for the complete build. Add `-DMAKO_CU_METAL=ON` for packed frames,
-  Core Video surfaces and ScreenCaptureKit streaming. Use Objective-C++20
-  and ARC when consuming the stream interface.
+CMake always includes CPU comparison and detects graphics support during
+configuration. The public definitions `KOKU_HAS_METAL=1` and
+`KOKU_HAS_VULKAN=1` indicate compiled support. If hardware is unavailable
+at runtime, automatic comparison falls back to CPU.
+
+- macOS 14.4+ uses Apple Clang, Objective-C++20 with ARC and the macOS SDK
+  for Metal, Core Video surfaces and ScreenCaptureKit streaming.
+  Metal shaders compile at runtime.
 - Linux adapter development packages must provide pkg-config modules
   `atspi-2 gio-2.0 json-glib-1.0 xcb xcb-res xcb-composite xcb-keysyms`.
 - Windows uses the existing adapter project with its test targets disabled.
   Use a Clang toolchain supporting GNU C extensions for the worker and a
   recent Windows SDK for UI Automation and Direct3D 11.
-- Linux and Windows accept `-DMAKO_CU_VULKAN=ON`. Supply Vulkan headers and
-  glslangValidator or glslang on PATH (or set VULKAN_SDK). CMake generates
-  SPIR-V headers in the build directory for packed frames and, on Windows,
-  D3D11 surfaces. The Vulkan loader is resolved at runtime.
-  Add `-DMAKO_CU_STREAM=ON` for X11 (also needs xcb-damage and xcb-composite)
-  or Windows Graphics Capture (needs C++/WinRT).
+- Linux and Windows need Vulkan headers and glslangValidator or glslang
+  on PATH (or set VULKAN_SDK). CMake generates SPIR-V headers during
+  configuration. Koku loads Vulkan at runtime. X11 capture needs XCB
+  composite and damage. Windows Graphics Capture needs C++/WinRT.
+
+Packagers can override `MAKO_CU_METAL`, `MAKO_CU_VULKAN` and `MAKO_CU_STREAM`.
+All default to `AUTO`. Use `ON` to require support or `OFF` to exclude it.
+The stream option covers X11 and Windows capture and requires Vulkan.
+Old CMake caches preserve previous `OFF` values. Use a fresh build directory
+or reset these options to `AUTO` when upgrading.
 
 Run `sh local/tests/sdk-consumer.sh` from the checkout with a private
 `MAKO_THREAD_SCRATCH_DIR` to check the committed export against the example.
-Pass the platform options above to test a GPU build.
 
 ## Cooperative spreadsheet access
 
