@@ -1,0 +1,189 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+at-spi2-core	2.46.0-5
+g++	4:12.2.0-3
+pluma	1.26.0-1+deb12u1
+xvfb	2:21.1.7-3+deb12u13
+attempt baseline 14
+dbus-daemon[4641]: [session uid=65534 pid=4641] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=4644 comm="/work/out/baseline 14")
+dbus-daemon[4641]: [session uid=65534 pid=4641] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[4651]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=4644 comm="/work/out/baseline 14")
+dbus-daemon[4651]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+dbus-daemon[4641]: [session uid=65534 pid=4641] Activating service name='ca.desrt.dconf' requested by ':1.3' (uid=65534 pid=4653 comm="/usr/bin/pluma /tmp/tmp.NfayRbAUrs/ledger-10.txt /")
+dbus-daemon[4641]: [session uid=65534 pid=4641] Successfully activated service 'ca.desrt.dconf'
+audit 4653 ledger-10.txt (~) - Pluma buffer=order 14 disk=order 14 sibling intact
+bind 1
+coalesce remaining=0
+TREE -3 gen=162
+TREE 1 gen=162
+audit 4653 ledger-10.txt (~) - Pluma buffer=order 14 disk=order 14 sibling intact
+RUN x status=-1 cause=0 verified=0
+audit 4653 ledger-10.txt (~) - Pluma buffer=order 14 disk=order 14 sibling intact
+audit 4698 ledger-10.txt (~) - Pluma buffer=order 14 disk=order 14 sibling intact
+PASS fresh reopen 14
+attempt guest 27
+dbus-daemon[4741]: [session uid=65534 pid=4741] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=4744 comm="/work/out/guest 27")
+dbus-daemon[4741]: [session uid=65534 pid=4741] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[4751]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=4744 comm="/work/out/guest 27")
+dbus-daemon[4751]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+dbus-daemon[4741]: [session uid=65534 pid=4741] Activating service name='ca.desrt.dconf' requested by ':1.3' (uid=65534 pid=4752 comm="/usr/bin/pluma /tmp/tmp.A6slrH2qZz/ledger-10.txt /")
+dbus-daemon[4741]: [session uid=65534 pid=4741] Successfully activated service 'ca.desrt.dconf'
+audit 4752 ledger-10.txt (~) - Pluma buffer=order 27 disk=order 27 sibling intact
+bind 1
+coalesce remaining=0
+TREE -3 gen=149
+TREE 1 gen=149
+audit 4752 ledger-10.txt (~) - Pluma buffer=order 27 disk=order 27 sibling intact
+RUN z status=-3 cause=0 verified=0
+audit 4752 ledger-10.txt (~) - Pluma buffer=order 27 disk=order 27 sibling intact
+TREE 1 gen=149
+audit 4752 ledger-10.txt (~) - Pluma buffer=order 27 disk=order 27 sibling intact
+RUN q status=0 cause=0 verified=0
+audit 4752 ledger-10.txt (~) - Pluma buffer=order 27 disk=order 27 sibling intact
+TREE 1 gen=149
+audit 4752 ledger-10.txt (~) - Pluma buffer=order 27 disk=order 27 sibling intact
+RUN e status=1 cause=0 verified=1
+audit 4752 *ledger-10.txt (~) - Pluma buffer=eorder 27 disk=order 27 sibling intact
+bind 1
+TREE 1 gen=1
+audit 4752 *ledger-10.txt (~) - Pluma buffer=eorder 27 disk=order 27 sibling intact
+RUN s status=1 cause=0 verified=1
+audit 4752 *ledger-10.txt (~) - Pluma buffer=esorder 27 disk=order 27 sibling intact
+TREE 1 gen=27
+audit 4752 *ledger-10.txt (~) - Pluma buffer=esorder 27 disk=order 27 sibling intact
+RUN Control+s status=1 cause=0 verified=1
+audit 4752 ledger-10.txt (~) - Pluma buffer=esorder 27 disk=esorder 27 sibling intact
+bind 1
+coalesce remaining=0
+TREE -3 gen=21
+TREE 1 gen=21
+audit 4752 ledger-10.txt (~) - Pluma buffer=esorder 27 disk=esorder 27 sibling intact
+RUN l status=1 cause=0 verified=1
+audit 4752 *ledger-10.txt (~) - Pluma buffer=eslorder 27 disk=esorder 27 sibling intact
+bind 1
+TREE 1 gen=1
+audit 4752 *ledger-10.txt (~) - Pluma buffer=eslorder 27 disk=esorder 27 sibling intact
+RUN b status=1 cause=0 verified=1
+audit 4752 *ledger-10.txt (~) - Pluma buffer=eslborder 27 disk=esorder 27 sibling intact
+TREE 1 gen=27
+audit 4752 *ledger-10.txt (~) - Pluma buffer=eslborder 27 disk=esorder 27 sibling intact
+RUN Control+s status=1 cause=0 verified=1
+audit 4752 ledger-10.txt (~) - Pluma buffer=eslborder 27 disk=eslborder 27 sibling intact
+audit 4798 ledger-10.txt (~) - Pluma buffer=eslborder 27 disk=eslborder 27 sibling intact
+PASS fresh reopen 27
+attempt guest 54
+dbus-daemon[4839]: [session uid=65534 pid=4839] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=4842 comm="/work/out/guest 54")
+dbus-daemon[4839]: [session uid=65534 pid=4839] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[4849]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=4842 comm="/work/out/guest 54")
+dbus-daemon[4849]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+dbus-daemon[4839]: [session uid=65534 pid=4839] Activating service name='ca.desrt.dconf' requested by ':1.3' (uid=65534 pid=4850 comm="/usr/bin/pluma /tmp/tmp.2XsYCESkJU/ledger-10.txt /")
+dbus-daemon[4839]: [session uid=65534 pid=4839] Successfully activated service 'ca.desrt.dconf'
+audit 4850 ledger-10.txt (~) - Pluma buffer=order 54 disk=order 54 sibling intact
+bind 1
+coalesce remaining=0
+TREE -3 gen=149
+TREE 1 gen=149
+audit 4850 ledger-10.txt (~) - Pluma buffer=order 54 disk=order 54 sibling intact
+RUN z status=-3 cause=0 verified=0
+audit 4850 ledger-10.txt (~) - Pluma buffer=order 54 disk=order 54 sibling intact
+TREE 1 gen=149
+audit 4850 ledger-10.txt (~) - Pluma buffer=order 54 disk=order 54 sibling intact
+RUN q status=0 cause=0 verified=0
+audit 4850 ledger-10.txt (~) - Pluma buffer=order 54 disk=order 54 sibling intact
+TREE 1 gen=149
+audit 4850 ledger-10.txt (~) - Pluma buffer=order 54 disk=order 54 sibling intact
+RUN w status=1 cause=0 verified=1
+audit 4850 *ledger-10.txt (~) - Pluma buffer=worder 54 disk=order 54 sibling intact
+bind 1
+TREE 1 gen=1
+audit 4850 *ledger-10.txt (~) - Pluma buffer=worder 54 disk=order 54 sibling intact
+RUN n status=1 cause=0 verified=1
+audit 4850 *ledger-10.txt (~) - Pluma buffer=wnorder 54 disk=order 54 sibling intact
+TREE 1 gen=27
+audit 4850 *ledger-10.txt (~) - Pluma buffer=wnorder 54 disk=order 54 sibling intact
+RUN Control+s status=1 cause=0 verified=1
+audit 4850 ledger-10.txt (~) - Pluma buffer=wnorder 54 disk=wnorder 54 sibling intact
+bind 1
+coalesce remaining=0
+TREE -3 gen=21
+TREE 1 gen=21
+audit 4850 ledger-10.txt (~) - Pluma buffer=wnorder 54 disk=wnorder 54 sibling intact
+RUN h status=1 cause=0 verified=1
+audit 4850 *ledger-10.txt (~) - Pluma buffer=wnhorder 54 disk=wnorder 54 sibling intact
+bind 1
+TREE 1 gen=1
+audit 4850 *ledger-10.txt (~) - Pluma buffer=wnhorder 54 disk=wnorder 54 sibling intact
+RUN b status=1 cause=0 verified=1
+audit 4850 *ledger-10.txt (~) - Pluma buffer=wnhborder 54 disk=wnorder 54 sibling intact
+TREE 1 gen=27
+audit 4850 *ledger-10.txt (~) - Pluma buffer=wnhborder 54 disk=wnorder 54 sibling intact
+RUN Control+s status=1 cause=0 verified=1
+audit 4850 ledger-10.txt (~) - Pluma buffer=wnhborder 54 disk=wnhborder 54 sibling intact
+audit 4897 ledger-10.txt (~) - Pluma buffer=wnhborder 54 disk=wnhborder 54 sibling intact
+PASS fresh reopen 54
+attempt guest 81
+dbus-daemon[4938]: [session uid=65534 pid=4938] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=4941 comm="/work/out/guest 81")
+dbus-daemon[4938]: [session uid=65534 pid=4938] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[4948]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=4941 comm="/work/out/guest 81")
+dbus-daemon[4948]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+dbus-daemon[4938]: [session uid=65534 pid=4938] Activating service name='ca.desrt.dconf' requested by ':1.3' (uid=65534 pid=4949 comm="/usr/bin/pluma /tmp/tmp.JqpujeZdvh/ledger-10.txt /")
+dbus-daemon[4938]: [session uid=65534 pid=4938] Successfully activated service 'ca.desrt.dconf'
+audit 4949 ledger-10.txt (~) - Pluma buffer=order 81 disk=order 81 sibling intact
+bind 1
+coalesce remaining=0
+TREE -3 gen=94
+TREE 1 gen=94
+audit 4949 ledger-10.txt (~) - Pluma buffer=order 81 disk=order 81 sibling intact
+RUN z status=-3 cause=0 verified=0
+audit 4949 ledger-10.txt (~) - Pluma buffer=order 81 disk=order 81 sibling intact
+TREE 1 gen=94
+audit 4949 ledger-10.txt (~) - Pluma buffer=order 81 disk=order 81 sibling intact
+RUN q status=0 cause=0 verified=0
+audit 4949 ledger-10.txt (~) - Pluma buffer=order 81 disk=order 81 sibling intact
+TREE 1 gen=94
+audit 4949 ledger-10.txt (~) - Pluma buffer=order 81 disk=order 81 sibling intact
+RUN e status=1 cause=0 verified=1
+audit 4949 *ledger-10.txt (~) - Pluma buffer=eorder 81 disk=order 81 sibling intact
+bind 1
+TREE 1 gen=1
+audit 4949 *ledger-10.txt (~) - Pluma buffer=eorder 81 disk=order 81 sibling intact
+RUN s status=1 cause=0 verified=1
+audit 4949 *ledger-10.txt (~) - Pluma buffer=esorder 81 disk=order 81 sibling intact
+TREE 1 gen=27
+audit 4949 *ledger-10.txt (~) - Pluma buffer=esorder 81 disk=order 81 sibling intact
+RUN Control+s status=1 cause=0 verified=1
+audit 4949 ledger-10.txt (~) - Pluma buffer=esorder 81 disk=esorder 81 sibling intact
+bind 1
+coalesce remaining=0
+TREE -3 gen=21
+TREE 1 gen=21
+audit 4949 ledger-10.txt (~) - Pluma buffer=esorder 81 disk=esorder 81 sibling intact
+RUN h status=1 cause=0 verified=1
+audit 4949 *ledger-10.txt (~) - Pluma buffer=eshorder 81 disk=esorder 81 sibling intact
+bind 1
+TREE 1 gen=1
+audit 4949 *ledger-10.txt (~) - Pluma buffer=eshorder 81 disk=esorder 81 sibling intact
+RUN b status=1 cause=0 verified=1
+audit 4949 *ledger-10.txt (~) - Pluma buffer=eshborder 81 disk=esorder 81 sibling intact
+TREE 1 gen=27
+audit 4949 *ledger-10.txt (~) - Pluma buffer=eshborder 81 disk=esorder 81 sibling intact
+RUN Control+s status=1 cause=0 verified=1
+audit 4949 ledger-10.txt (~) - Pluma buffer=eshborder 81 disk=eshborder 81 sibling intact
+audit 4995 ledger-10.txt (~) - Pluma buffer=eshborder 81 disk=eshborder 81 sibling intact
+PASS fresh reopen 81
