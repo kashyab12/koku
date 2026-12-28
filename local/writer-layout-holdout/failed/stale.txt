@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/work/local/writer-cooperative-save/experiment.py", line 94, in execute
+    approved = save.consume(target, "save",
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/local/writer-cooperative-save/audit.py", line 75, in consume
+    require(current[-1] == self.state[-1], "disk changed after save grant")
+  File "/work/local/writer-cooperative-save/audit.py", line 10, in require
+    raise ValueError(reason)
+ValueError: disk changed after save grant
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/work/local/writer-cooperative-save/experiment.py", line 134, in <module>
+    row["outcome"] = execute()
+                     ^^^^^^^^^
+  File "/work/local/writer-cooperative-save/experiment.py", line 99, in execute
+    require(sample("refused", target, [changed], [original], True) ==
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/local/writer-cooperative-save/experiment.py", line 55, in sample
+    require(offset == int(label in ("edited", "save", "saved")), "caret")
+  File "/work/local/writer-cooperative-save/audit.py", line 10, in require
+    raise ValueError(reason)
+ValueError: caret

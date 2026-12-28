@@ -1,0 +1,11 @@
+--- experiment.patch
++++ experiment.patch
+@@ -56,7 +56,7 @@
+ -        stamp = exact(a, changed) if stored == [changed] else disk(a, stored)
+ +        pages = focus[-1]
+ +        require(model == live and sizes == [str(font)]*len(parts), "live mismatch")
+-+        require(offset == int(live == [changed] and label != "reopened"), "caret")
+++        require(offset == int(label in ("edited", "save", "saved")), "caret")
+ +        if case in layouts:
+ +            require(pages == len(parts) >= 2, "page coverage")
+ +        saved = stored == [changed]
