@@ -154,3 +154,8 @@ if(KOKU_HARNESS)
     target_include_directories(koku_harness INTERFACE harness)
     target_link_libraries(koku_harness INTERFACE simdjson::simdjson)
 endif()
+
+option(KOKU_BROWSER "Enable cooperative WebDriver form checks" OFF)
+if(KOKU_BROWSER)
+    add_subdirectory(components/browser)
+endif()

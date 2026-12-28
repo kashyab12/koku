@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+project(koku_browser_tests LANGUAGES CXX)
+enable_testing()
+add_subdirectory(../../../components/browser browser)
+add_executable(browser_test test.cpp)
+target_link_libraries(browser_test PRIVATE Koku::browser)
+add_test(NAME browser COMMAND browser_test)

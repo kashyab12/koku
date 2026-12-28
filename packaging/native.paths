@@ -7,6 +7,10 @@ client/session.hpp
 client/session.md
 client/session_pool.hpp
 client/session_pool.md
+components/browser/CMakeLists.txt
+components/browser/README.md
+components/browser/browser.cpp
+components/browser/browser.hpp
 components/calc/CMakeLists.txt
 components/calc/README.md
 components/calc/calc.cpp
