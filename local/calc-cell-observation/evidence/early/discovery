@@ -1,0 +1,334 @@
+/tmp/tmp.pPi31SOqov
+dbus-daemon[6195]: [session uid=65534 pid=6195] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=6198 comm="python3 -u fixture.py")
+dbus-daemon[6195]: [session uid=65534 pid=6195] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[6207]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=6198 comm="python3 -u fixture.py")
+dbus-daemon[6207]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Warning: failed to launch javaldx - java may not function correctly
+PHASE ()
+/0/0 /org/a11y/atspi/accessible/622 frame order.ods - LibreOffice Calc active,enabled,resizable,sensitive,showing,visible 12 
+/0/0/0 /org/a11y/atspi/accessible/1 panel  enabled,horizontal,sensitive,showing,visible 2 
+/0/0/0/0 /org/a11y/atspi/accessible/2 panel  enabled,horizontal,sensitive,showing,visible 2 
+/0/0/0/1 /org/a11y/atspi/accessible/3 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0 /org/a11y/atspi/accessible/634 root pane order.ods - LibreOffice Calc enabled,focused,sensitive,showing,visible 7 
+/0/0/0/1/0/1 /org/a11y/atspi/accessible/636 panel  enabled,sensitive,showing,visible 4 
+/0/0/0/1/0/1/0/2 /org/a11y/atspi/accessible/946 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/4 /org/a11y/atspi/accessible/948 document spreadsheet file:///tmp/tmp.pPi31SOqov/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible 1 
+/0/0/0/1/0/1/0/4/0 /org/a11y/atspi/accessible/1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants 2147483647 
+0 1048576 16384
+/0/0/0/1/0/1/0/4/0@ /org/a11y/atspi/accessible/1909 table cell A1 editable,enabled,focusable,focused,multi-line,multiselectable,resizable,selectable,showing,transient,visible 0 4
+/0/0/0/1/0/1/0/4/0@ /org/a11y/atspi/accessible/1910 table cell B1 editable,enabled,focusable,multi-line,multiselectable,resizable,selectable,showing,transient,visible 0 8
+/0/0/0/1/0/1/0/5 /org/a11y/atspi/accessible/949 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/6 /org/a11y/atspi/accessible/950 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/9 /org/a11y/atspi/accessible/953 panel  enabled,focusable,sensitive,showing,visible 2 
+/0/0/0/1/0/1/0/9/0 /org/a11y/atspi/accessible/1499 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/0/0/0 /org/a11y/atspi/accessible/1865 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/0/0/0/0 /org/a11y/atspi/accessible/550 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/1/0 /org/a11y/atspi/accessible/1732 page tab Order enabled,selectable,selected,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/9/1/1 /org/a11y/atspi/accessible/1733 page tab Other enabled,selectable,sensitive,showing,visible 0 
+/0/0/0/1/0/1/1/0 /org/a11y/atspi/accessible/954 panel Properties enabled,sensitive,showing,visible 2 
+/0/0/0/1/0/1/1/0/0 /org/a11y/atspi/accessible/1501 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0 /org/a11y/atspi/accessible/1866 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0 /org/a11y/atspi/accessible/1873 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/0/0/1 /org/a11y/atspi/accessible/601 tool bar  enabled,focusable,sensitive,vertical 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/1 /org/a11y/atspi/accessible/1880 tool bar Properties enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/1/0 /org/a11y/atspi/accessible/574 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/2 /org/a11y/atspi/accessible/1881 tool bar Styles enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/2/0 /org/a11y/atspi/accessible/575 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/3 /org/a11y/atspi/accessible/1882 tool bar Gallery enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/3/0 /org/a11y/atspi/accessible/576 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/4 /org/a11y/atspi/accessible/1883 tool bar Navigator enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/4/0 /org/a11y/atspi/accessible/577 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/5 /org/a11y/atspi/accessible/1884 tool bar Functions enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/5/0 /org/a11y/atspi/accessible/578 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1 /org/a11y/atspi/accessible/1502 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1/0/0 /org/a11y/atspi/accessible/1867 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1/0/0/0 /org/a11y/atspi/accessible/1874 panel  enabled,horizontal,sensitive,visible 1 
+/0/0/0/1/0/1/2 /org/a11y/atspi/accessible/655 tool bar Formula Tool Bar enabled,focusable,horizontal,sensitive,showing,visible 8 
+/0/0/0/1/0/1/2/0 /org/a11y/atspi/accessible/955 panel  enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0 /org/a11y/atspi/accessible/1503 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0 /org/a11y/atspi/accessible/1868 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0/0 /org/a11y/atspi/accessible/551 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/579 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/1/2/5 /org/a11y/atspi/accessible/960 push button Cancel focusable 0 
+/0/0/0/1/0/1/2/6 /org/a11y/atspi/accessible/961 push button Accept focusable 0 
+/0/0/0/1/0/1/2/7 /org/a11y/atspi/accessible/962 panel  enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0 /org/a11y/atspi/accessible/1504 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0 /org/a11y/atspi/accessible/1869 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0/0 /org/a11y/atspi/accessible/552 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0/0/0 /org/a11y/atspi/accessible/560 panel  enabled,horizontal,sensitive,showing,visible 3 
+/0/0/0/1/0/1/2/7/0/0/0/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/1885 panel Input line defunct 1 
+/0/0/0/1/0/1/3 /org/a11y/atspi/accessible/656 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/2 /org/a11y/atspi/accessible/637 panel  enabled,sensitive,showing,visible 2 
+/0/0/0/1/0/2/0 /org/a11y/atspi/accessible/657 tool bar Standard enabled,focusable,horizontal,sensitive,showing,visible 76 
+/0/0/0/1/0/2/1 /org/a11y/atspi/accessible/658 tool bar Formatting enabled,focusable,horizontal,sensitive,showing,visible 62 
+/0/0/0/1/0/2/1/1 /org/a11y/atspi/accessible/1040 panel Apply Style enabled,focusable,sensitive 1 
+/0/0/0/1/0/2/1/3 /org/a11y/atspi/accessible/1042 panel Font Name enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0 /org/a11y/atspi/accessible/1506 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0 /org/a11y/atspi/accessible/1871 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0/0 /org/a11y/atspi/accessible/554 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/590 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/2/1/5 /org/a11y/atspi/accessible/1044 panel Font Size enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0 /org/a11y/atspi/accessible/1507 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0 /org/a11y/atspi/accessible/1872 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0/0 /org/a11y/atspi/accessible/555 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/595 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/3 /org/a11y/atspi/accessible/638 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/4 /org/a11y/atspi/accessible/639 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/5 /org/a11y/atspi/accessible/640 panel  enabled,sensitive,showing,visible 0 
+/0/0/1 /org/a11y/atspi/accessible/623 panel  enabled,modal,sensitive 0 
+/0/0/2 /org/a11y/atspi/accessible/624 panel  modal 0 
+/0/0/3 /org/a11y/atspi/accessible/625 panel  modal 0 
+/0/0/4 /org/a11y/atspi/accessible/626 panel  enabled,modal,sensitive 0 
+/0/0/5 /org/a11y/atspi/accessible/627 panel  modal 0 
+/0/0/6 /org/a11y/atspi/accessible/628 panel  modal 0 
+/0/0/7 /org/a11y/atspi/accessible/629 panel  enabled,modal,sensitive 0 
+/0/0/8 /org/a11y/atspi/accessible/630 panel  enabled,modal,sensitive 0 
+/0/0/9 /org/a11y/atspi/accessible/631 panel  modal 0 
+/0/0/10 /org/a11y/atspi/accessible/632 panel  enabled,modal,sensitive 0 
+/0/0/11 /org/a11y/atspi/accessible/633 panel  modal 0 
+PHASE ('7',)
+/0/0 /org/a11y/atspi/accessible/622 frame order.ods - LibreOffice Calc active,enabled,resizable,sensitive,showing,visible 12 
+/0/0/0 /org/a11y/atspi/accessible/1 panel  enabled,horizontal,sensitive,showing,visible 2 
+/0/0/0/0 /org/a11y/atspi/accessible/2 panel  enabled,horizontal,sensitive,showing,visible 2 
+/0/0/0/1 /org/a11y/atspi/accessible/3 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1 /org/a11y/atspi/accessible/636 panel  enabled,sensitive,showing,visible 4 
+/0/0/0/1/0/1/0/2 /org/a11y/atspi/accessible/946 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/4 /org/a11y/atspi/accessible/948 document spreadsheet file:///tmp/tmp.pPi31SOqov/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible 2 
+/0/0/0/1/0/1/0/4/0 /org/a11y/atspi/accessible/1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants 2147483647 
+0 1048576 16384
+/0/0/0/1/0/1/0/4/0@ /org/a11y/atspi/accessible/1909 table cell A1 editable,enabled,focusable,focused,multi-line,multiselectable,resizable,selectable,showing,transient,visible 0 4
+/0/0/0/1/0/1/0/4/0@ /org/a11y/atspi/accessible/2182 table cell B1 editable,enabled,focusable,multi-line,multiselectable,resizable,selectable,showing,transient,visible 0 8
+/0/0/0/1/0/1/0/4/1 /org/a11y/atspi/accessible/1911 panel Cell A1 editable,enabled,multi-line,multiselectable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/4/1/0 /org/a11y/atspi/accessible/2126 paragraph  active,editable,enabled,focusable,focused,multi-line,sensitive,showing,visible 0 7
+/0/0/0/1/0/1/0/5 /org/a11y/atspi/accessible/949 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/6 /org/a11y/atspi/accessible/950 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/9 /org/a11y/atspi/accessible/953 panel  enabled,focusable,sensitive,showing,visible 2 
+/0/0/0/1/0/1/0/9/0 /org/a11y/atspi/accessible/1499 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/0/0/0 /org/a11y/atspi/accessible/1865 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/0/0/0/0 /org/a11y/atspi/accessible/550 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/1/0 /org/a11y/atspi/accessible/1732 page tab Order enabled,selectable,selected,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/9/1/1 /org/a11y/atspi/accessible/1733 page tab Other enabled,selectable,sensitive,showing,visible 0 
+/0/0/0/1/0/1/1/0 /org/a11y/atspi/accessible/954 panel Properties enabled,sensitive,showing,visible 2 
+/0/0/0/1/0/1/1/0/0 /org/a11y/atspi/accessible/1501 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0 /org/a11y/atspi/accessible/1866 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0 /org/a11y/atspi/accessible/1873 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/0/0/1 /org/a11y/atspi/accessible/601 tool bar  enabled,focusable,sensitive,vertical 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/1 /org/a11y/atspi/accessible/1925 tool bar Properties enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/1/0 /org/a11y/atspi/accessible/1930 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/2 /org/a11y/atspi/accessible/1926 tool bar Styles enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/2/0 /org/a11y/atspi/accessible/1931 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/3 /org/a11y/atspi/accessible/1927 tool bar Gallery enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/3/0 /org/a11y/atspi/accessible/1932 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/4 /org/a11y/atspi/accessible/1928 tool bar Navigator enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/4/0 /org/a11y/atspi/accessible/1933 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/5 /org/a11y/atspi/accessible/1929 tool bar Functions enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/5/0 /org/a11y/atspi/accessible/1934 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1 /org/a11y/atspi/accessible/1502 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1/0/0 /org/a11y/atspi/accessible/1867 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1/0/0/0 /org/a11y/atspi/accessible/1874 panel  enabled,horizontal,sensitive,visible 1 
+/0/0/0/1/0/1/2 /org/a11y/atspi/accessible/655 tool bar Formula Tool Bar enabled,focusable,horizontal,sensitive,showing,visible 8 
+/0/0/0/1/0/1/2/0 /org/a11y/atspi/accessible/955 panel  enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0 /org/a11y/atspi/accessible/1503 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0 /org/a11y/atspi/accessible/1868 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0/0 /org/a11y/atspi/accessible/551 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/579 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/1/2/5 /org/a11y/atspi/accessible/960 push button Cancel enabled,focusable,sensitive,showing,visible 0 
+/0/0/0/1/0/1/2/6 /org/a11y/atspi/accessible/961 push button Accept enabled,focusable,sensitive,showing,visible 0 
+/0/0/0/1/0/1/2/7 /org/a11y/atspi/accessible/962 panel  enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0 /org/a11y/atspi/accessible/1504 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0 /org/a11y/atspi/accessible/1869 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0/0 /org/a11y/atspi/accessible/552 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0/0/0 /org/a11y/atspi/accessible/560 panel  enabled,horizontal,sensitive,showing,visible 3 
+/0/0/0/1/0/1/2/7/0/0/0/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/1885 panel Input line defunct 1 
+/0/0/0/1/0/1/3 /org/a11y/atspi/accessible/656 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/2 /org/a11y/atspi/accessible/637 panel  enabled,sensitive,showing,visible 2 
+/0/0/0/1/0/2/0 /org/a11y/atspi/accessible/657 tool bar Standard enabled,focusable,horizontal,sensitive,showing,visible 76 
+/0/0/0/1/0/2/1 /org/a11y/atspi/accessible/658 tool bar Formatting enabled,focusable,horizontal,sensitive,showing,visible 62 
+/0/0/0/1/0/2/1/1 /org/a11y/atspi/accessible/1040 panel Apply Style enabled,focusable,sensitive 1 
+/0/0/0/1/0/2/1/3 /org/a11y/atspi/accessible/1042 panel Font Name enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0 /org/a11y/atspi/accessible/1506 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0 /org/a11y/atspi/accessible/1871 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0/0 /org/a11y/atspi/accessible/554 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/590 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/2/1/5 /org/a11y/atspi/accessible/1044 panel Font Size enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0 /org/a11y/atspi/accessible/1507 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0 /org/a11y/atspi/accessible/1872 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0/0 /org/a11y/atspi/accessible/555 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/595 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/3 /org/a11y/atspi/accessible/638 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/4 /org/a11y/atspi/accessible/639 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/5 /org/a11y/atspi/accessible/640 panel  enabled,sensitive,showing,visible 0 
+/0/0/1 /org/a11y/atspi/accessible/623 panel  enabled,modal,sensitive 0 
+/0/0/2 /org/a11y/atspi/accessible/624 panel  modal 0 
+/0/0/3 /org/a11y/atspi/accessible/625 panel  modal 0 
+/0/0/4 /org/a11y/atspi/accessible/626 panel  enabled,modal,sensitive 0 
+/0/0/5 /org/a11y/atspi/accessible/627 panel  modal 0 
+/0/0/6 /org/a11y/atspi/accessible/628 panel  modal 0 
+/0/0/7 /org/a11y/atspi/accessible/629 panel  enabled,modal,sensitive 0 
+/0/0/8 /org/a11y/atspi/accessible/630 panel  enabled,modal,sensitive 0 
+/0/0/9 /org/a11y/atspi/accessible/631 panel  modal 0 
+/0/0/10 /org/a11y/atspi/accessible/632 panel  enabled,modal,sensitive 0 
+/0/0/11 /org/a11y/atspi/accessible/633 panel  modal 0 
+PHASE ('Tab',)
+/0/0 /org/a11y/atspi/accessible/622 frame order.ods - LibreOffice Calc active,enabled,resizable,sensitive,showing,visible 12 
+/0/0/0 /org/a11y/atspi/accessible/1 panel  enabled,horizontal,sensitive,showing,visible 2 
+/0/0/0/0 /org/a11y/atspi/accessible/2 panel  enabled,horizontal,sensitive,showing,visible 2 
+/0/0/0/1 /org/a11y/atspi/accessible/3 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1 /org/a11y/atspi/accessible/636 panel  enabled,sensitive,showing,visible 4 
+/0/0/0/1/0/1/0/2 /org/a11y/atspi/accessible/946 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/4 /org/a11y/atspi/accessible/948 document spreadsheet file:///tmp/tmp.pPi31SOqov/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible 1 
+/0/0/0/1/0/1/0/4/0 /org/a11y/atspi/accessible/1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants 2147483647 
+0 1048576 16384
+/0/0/0/1/0/1/0/4/0@ /org/a11y/atspi/accessible/2203 table cell A1 editable,enabled,focusable,multi-line,multiselectable,resizable,selectable,showing,transient,visible 0 7
+/0/0/0/1/0/1/0/4/0@ /org/a11y/atspi/accessible/2204 table cell B1 editable,enabled,focusable,focused,multi-line,multiselectable,resizable,selectable,showing,transient,visible 0 14
+/0/0/0/1/0/1/0/5 /org/a11y/atspi/accessible/949 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/6 /org/a11y/atspi/accessible/950 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/9 /org/a11y/atspi/accessible/953 panel  enabled,focusable,sensitive,showing,visible 2 
+/0/0/0/1/0/1/0/9/0 /org/a11y/atspi/accessible/1499 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/0/0/0 /org/a11y/atspi/accessible/1865 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/0/0/0/0 /org/a11y/atspi/accessible/550 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/1/0 /org/a11y/atspi/accessible/1732 page tab Order enabled,selectable,selected,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/9/1/1 /org/a11y/atspi/accessible/1733 page tab Other enabled,selectable,sensitive,showing,visible 0 
+/0/0/0/1/0/1/1/0 /org/a11y/atspi/accessible/954 panel Properties enabled,sensitive,showing,visible 2 
+/0/0/0/1/0/1/1/0/0 /org/a11y/atspi/accessible/1501 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0 /org/a11y/atspi/accessible/1866 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0 /org/a11y/atspi/accessible/1873 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/0/0/1 /org/a11y/atspi/accessible/601 tool bar  enabled,focusable,sensitive,vertical 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/1 /org/a11y/atspi/accessible/2188 tool bar Properties enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/1/0 /org/a11y/atspi/accessible/2193 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/2 /org/a11y/atspi/accessible/2189 tool bar Styles enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/2/0 /org/a11y/atspi/accessible/2194 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/3 /org/a11y/atspi/accessible/2190 tool bar Gallery enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/3/0 /org/a11y/atspi/accessible/2195 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/4 /org/a11y/atspi/accessible/2191 tool bar Navigator enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/4/0 /org/a11y/atspi/accessible/2196 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/5 /org/a11y/atspi/accessible/2192 tool bar Functions enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/5/0 /org/a11y/atspi/accessible/2197 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1 /org/a11y/atspi/accessible/1502 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1/0/0 /org/a11y/atspi/accessible/1867 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1/0/0/0 /org/a11y/atspi/accessible/1874 panel  enabled,horizontal,sensitive,visible 1 
+/0/0/0/1/0/1/2 /org/a11y/atspi/accessible/655 tool bar Formula Tool Bar enabled,focusable,horizontal,sensitive,showing,visible 8 
+/0/0/0/1/0/1/2/0 /org/a11y/atspi/accessible/955 panel  enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0 /org/a11y/atspi/accessible/1503 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0 /org/a11y/atspi/accessible/1868 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0/0 /org/a11y/atspi/accessible/551 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/579 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/1/2/5 /org/a11y/atspi/accessible/960 push button Cancel focusable 0 
+/0/0/0/1/0/1/2/6 /org/a11y/atspi/accessible/961 push button Accept focusable 0 
+/0/0/0/1/0/1/2/7 /org/a11y/atspi/accessible/962 panel  enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0 /org/a11y/atspi/accessible/1504 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0 /org/a11y/atspi/accessible/1869 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0/0 /org/a11y/atspi/accessible/552 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0/0/0 /org/a11y/atspi/accessible/560 panel  enabled,horizontal,sensitive,showing,visible 3 
+/0/0/0/1/0/1/2/7/0/0/0/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/1885 panel Input line defunct 1 
+/0/0/0/1/0/1/3 /org/a11y/atspi/accessible/656 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/2 /org/a11y/atspi/accessible/637 panel  enabled,sensitive,showing,visible 2 
+/0/0/0/1/0/2/0 /org/a11y/atspi/accessible/657 tool bar Standard enabled,focusable,horizontal,sensitive,showing,visible 76 
+/0/0/0/1/0/2/1 /org/a11y/atspi/accessible/658 tool bar Formatting enabled,focusable,horizontal,sensitive,showing,visible 62 
+/0/0/0/1/0/2/1/1 /org/a11y/atspi/accessible/1040 panel Apply Style enabled,focusable,sensitive 1 
+/0/0/0/1/0/2/1/3 /org/a11y/atspi/accessible/1042 panel Font Name enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0 /org/a11y/atspi/accessible/1506 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0 /org/a11y/atspi/accessible/1871 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0/0 /org/a11y/atspi/accessible/554 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/590 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/2/1/5 /org/a11y/atspi/accessible/1044 panel Font Size enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0 /org/a11y/atspi/accessible/1507 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0 /org/a11y/atspi/accessible/1872 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0/0 /org/a11y/atspi/accessible/555 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/595 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/3 /org/a11y/atspi/accessible/638 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/4 /org/a11y/atspi/accessible/639 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/5 /org/a11y/atspi/accessible/640 panel  enabled,sensitive,showing,visible 0 
+/0/0/1 /org/a11y/atspi/accessible/623 panel  enabled,modal,sensitive 0 
+/0/0/2 /org/a11y/atspi/accessible/624 panel  modal 0 
+/0/0/3 /org/a11y/atspi/accessible/625 panel  modal 0 
+/0/0/4 /org/a11y/atspi/accessible/626 panel  enabled,modal,sensitive 0 
+/0/0/5 /org/a11y/atspi/accessible/627 panel  modal 0 
+/0/0/6 /org/a11y/atspi/accessible/628 panel  modal 0 
+/0/0/7 /org/a11y/atspi/accessible/629 panel  enabled,modal,sensitive 0 
+/0/0/8 /org/a11y/atspi/accessible/630 panel  enabled,modal,sensitive 0 
+/0/0/9 /org/a11y/atspi/accessible/631 panel  modal 0 
+/0/0/10 /org/a11y/atspi/accessible/632 panel  enabled,modal,sensitive 0 
+/0/0/11 /org/a11y/atspi/accessible/633 panel  modal 0 
+PHASE ('Control_L', 'Next')
+/0/0 /org/a11y/atspi/accessible/622 frame order.ods - LibreOffice Calc active,enabled,resizable,sensitive,showing,visible 12 
+/0/0/0 /org/a11y/atspi/accessible/1 panel  enabled,horizontal,sensitive,showing,visible 2 
+/0/0/0/0 /org/a11y/atspi/accessible/2 panel  enabled,horizontal,sensitive,showing,visible 2 
+/0/0/0/1 /org/a11y/atspi/accessible/3 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1 /org/a11y/atspi/accessible/636 panel  enabled,sensitive,showing,visible 4 
+/0/0/0/1/0/1/0/2 /org/a11y/atspi/accessible/946 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/4 /org/a11y/atspi/accessible/948 document spreadsheet file:///tmp/tmp.pPi31SOqov/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible 1 
+/0/0/0/1/0/1/0/4/0 /org/a11y/atspi/accessible/2205 table Sheet Other editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants 2147483647 
+0 1048576 16384
+/0/0/0/1/0/1/0/4/0@ /org/a11y/atspi/accessible/2206 table cell A1 editable,enabled,focusable,focused,multi-line,multiselectable,resizable,selectable,showing,transient,visible 0 4
+/0/0/0/1/0/1/0/4/0@ /org/a11y/atspi/accessible/2207 table cell B1 editable,enabled,focusable,multi-line,multiselectable,resizable,selectable,showing,transient,visible 0 8
+/0/0/0/1/0/1/0/5 /org/a11y/atspi/accessible/949 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/6 /org/a11y/atspi/accessible/950 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/9 /org/a11y/atspi/accessible/953 panel  enabled,focusable,sensitive,showing,visible 2 
+/0/0/0/1/0/1/0/9/0 /org/a11y/atspi/accessible/1499 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/0/0/0 /org/a11y/atspi/accessible/1865 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/0/0/0/0 /org/a11y/atspi/accessible/550 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/0/9/1/0 /org/a11y/atspi/accessible/1732 page tab Order enabled,selectable,sensitive,showing,visible 0 
+/0/0/0/1/0/1/0/9/1/1 /org/a11y/atspi/accessible/1733 page tab Other enabled,selectable,selected,sensitive,showing,visible 0 
+/0/0/0/1/0/1/1/0 /org/a11y/atspi/accessible/954 panel Properties enabled,sensitive,showing,visible 2 
+/0/0/0/1/0/1/1/0/0 /org/a11y/atspi/accessible/1501 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0 /org/a11y/atspi/accessible/1866 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0 /org/a11y/atspi/accessible/1873 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/0/0/1 /org/a11y/atspi/accessible/601 tool bar  enabled,focusable,sensitive,vertical 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/1 /org/a11y/atspi/accessible/2188 tool bar Properties enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/1/0 /org/a11y/atspi/accessible/2193 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/2 /org/a11y/atspi/accessible/2189 tool bar Styles enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/2/0 /org/a11y/atspi/accessible/2194 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/3 /org/a11y/atspi/accessible/2190 tool bar Gallery enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/3/0 /org/a11y/atspi/accessible/2195 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/4 /org/a11y/atspi/accessible/2191 tool bar Navigator enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/4/0 /org/a11y/atspi/accessible/2196 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/5 /org/a11y/atspi/accessible/2192 tool bar Functions enabled,focusable,has-tooltip,sensitive,showing,vertical,visible 1 
+/0/0/0/1/0/1/1/0/0/0/0/0/0/5/0 /org/a11y/atspi/accessible/2197 panel  enabled,has-tooltip,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1 /org/a11y/atspi/accessible/1502 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1/0/0 /org/a11y/atspi/accessible/1867 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/1/0/1/0/0/0 /org/a11y/atspi/accessible/1874 panel  enabled,horizontal,sensitive,visible 1 
+/0/0/0/1/0/1/2 /org/a11y/atspi/accessible/655 tool bar Formula Tool Bar enabled,focusable,horizontal,sensitive,showing,visible 8 
+/0/0/0/1/0/1/2/0 /org/a11y/atspi/accessible/955 panel  enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0 /org/a11y/atspi/accessible/1503 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0 /org/a11y/atspi/accessible/1868 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0/0 /org/a11y/atspi/accessible/551 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/0/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/579 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/1/2/5 /org/a11y/atspi/accessible/960 push button Cancel focusable 0 
+/0/0/0/1/0/1/2/6 /org/a11y/atspi/accessible/961 push button Accept focusable 0 
+/0/0/0/1/0/1/2/7 /org/a11y/atspi/accessible/962 panel  enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0 /org/a11y/atspi/accessible/1504 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0 /org/a11y/atspi/accessible/1869 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0/0 /org/a11y/atspi/accessible/552 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/1/2/7/0/0/0/0/0 /org/a11y/atspi/accessible/560 panel  enabled,horizontal,sensitive,showing,visible 3 
+/0/0/0/1/0/1/2/7/0/0/0/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/1885 panel Input line defunct 1 
+/0/0/0/1/0/1/3 /org/a11y/atspi/accessible/656 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/2 /org/a11y/atspi/accessible/637 panel  enabled,sensitive,showing,visible 2 
+/0/0/0/1/0/2/0 /org/a11y/atspi/accessible/657 tool bar Standard enabled,focusable,horizontal,sensitive,showing,visible 76 
+/0/0/0/1/0/2/1 /org/a11y/atspi/accessible/658 tool bar Formatting enabled,focusable,horizontal,sensitive,showing,visible 62 
+/0/0/0/1/0/2/1/1 /org/a11y/atspi/accessible/1040 panel Apply Style enabled,focusable,sensitive 1 
+/0/0/0/1/0/2/1/3 /org/a11y/atspi/accessible/1042 panel Font Name enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0 /org/a11y/atspi/accessible/1506 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0 /org/a11y/atspi/accessible/1871 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0/0 /org/a11y/atspi/accessible/554 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/3/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/590 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/2/1/5 /org/a11y/atspi/accessible/1044 panel Font Size enabled,focusable,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0 /org/a11y/atspi/accessible/1507 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0 /org/a11y/atspi/accessible/1872 panel  enabled,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0/0 /org/a11y/atspi/accessible/555 panel  enabled,horizontal,sensitive,showing,visible 1 
+/0/0/0/1/0/2/1/5/0/0/0/0/0/0/0 /org/a11y/atspi/accessible/595 text  editable,enabled,focusable,sensitive,showing,single-line,visible 0 
+/0/0/0/1/0/3 /org/a11y/atspi/accessible/638 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/4 /org/a11y/atspi/accessible/639 panel  enabled,sensitive,showing,visible 0 
+/0/0/0/1/0/5 /org/a11y/atspi/accessible/640 panel  enabled,sensitive,showing,visible 0 
+/0/0/1 /org/a11y/atspi/accessible/623 panel  enabled,modal,sensitive 0 
+/0/0/2 /org/a11y/atspi/accessible/624 panel  modal 0 
+/0/0/3 /org/a11y/atspi/accessible/625 panel  modal 0 
+/0/0/4 /org/a11y/atspi/accessible/626 panel  enabled,modal,sensitive 0 
+/0/0/5 /org/a11y/atspi/accessible/627 panel  modal 0 
+/0/0/6 /org/a11y/atspi/accessible/628 panel  modal 0 
+/0/0/7 /org/a11y/atspi/accessible/629 panel  enabled,modal,sensitive 0 
+/0/0/8 /org/a11y/atspi/accessible/630 panel  enabled,modal,sensitive 0 
+/0/0/9 /org/a11y/atspi/accessible/631 panel  modal 0 
+/0/0/10 /org/a11y/atspi/accessible/632 panel  enabled,modal,sensitive 0 
+/0/0/11 /org/a11y/atspi/accessible/633 panel  modal 0 

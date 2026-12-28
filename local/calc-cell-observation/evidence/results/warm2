@@ -1,0 +1,88 @@
+/tmp/tmp.oQ5cAk3Agy
+dbus-daemon[8199]: [session uid=65534 pid=8199] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=8202 comm="python3 -u fixture.py")
+dbus-daemon[8199]: [session uid=65534 pid=8199] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[8211]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=8202 comm="python3 -u fixture.py")
+dbus-daemon[8211]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Warning: failed to launch javaldx - java may not function correctly
+BRIDGE /org/a11y/atspi/accessible/1892 frame 1 /org/a11y/atspi/accessible/634 /org/a11y/atspi/accessible/634
+BRIDGE /org/a11y/atspi/accessible/1903 viewport 1 /org/a11y/atspi/accessible/551 /org/a11y/atspi/accessible/551
+TEST idle 0 OK :1.3 /org/a11y/atspi/accessible/622 /org/a11y/atspi/accessible/948 /org/a11y/atspi/accessible/1498 Sheet Order selection=A1 explicit=0 |A1=4() |B1=8(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=A1 mode=idle 
+TRACE idle 948 document spreadsheet file:///tmp/tmp.oQ5cAk3Agy/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible -
+TRACE idle 1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants -
+TRACE idle 959 push button Formula enabled,focusable,sensitive,showing,visible -
+TRACE idle 960 push button Cancel focusable -
+TRACE idle 961 push button Accept focusable -
+TRACE idle 1885 panel Input line defunct -
+TRACE idle 1926 paragraph  enabled,focusable,multi-line,sensitive,showing,visible 4
+TEST invalid0 2 BLOCK invalid or unsupported address 
+TEST invalid1 2 BLOCK invalid or unsupported address 
+TEST invalid2 2 BLOCK invalid or unsupported address 
+TEST invalid3 2 BLOCK invalid or unsupported address 
+TEST invalid4 2 BLOCK invalid or unsupported address 
+TEST invalid5 2 BLOCK invalid or unsupported address 
+TEST invalid6 2 BLOCK invalid or unsupported address 
+TEST invalid7 2 BLOCK invalid or unsupported address 
+TEST invalid8 2 BLOCK invalid or unsupported address 
+TEST defunct 2 BLOCK injected defunct status=-1 
+TEST duplicate 2 BLOCK ambiguous focus 
+TEST stale 2 BLOCK generation status=-3 
+TEST missing 2 BLOCK MissingProperty 
+TEST wrong-uri 2 BLOCK document 
+TEST editing 0 OK :1.3 /org/a11y/atspi/accessible/622 /org/a11y/atspi/accessible/948 /org/a11y/atspi/accessible/1498 Sheet Order selection=A1 explicit=0 |A1=4() |B1=8(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=A1 mode=editing buffer=7 
+TRACE editing 948 document spreadsheet file:///tmp/tmp.oQ5cAk3Agy/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible -
+TRACE editing 1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants -
+TRACE editing 1951 panel Cell A1 editable,enabled,multi-line,multiselectable,sensitive,showing,visible -
+TRACE editing 2166 paragraph  active,editable,enabled,focusable,focused,multi-line,sensitive,showing,visible 7
+TRACE editing 959 push button Formula focusable -
+TRACE editing 960 push button Cancel enabled,focusable,sensitive,showing,visible -
+TRACE editing 961 push button Accept enabled,focusable,sensitive,showing,visible -
+TRACE editing 1885 panel Input line defunct -
+TRACE editing 1926 paragraph  active,editable,enabled,focusable,focused,multi-line,sensitive,showing,visible 7
+TEST commit 2 BLOCK generation status=-3 
+TRACE commit 948 document spreadsheet file:///tmp/tmp.oQ5cAk3Agy/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible -
+TRACE commit 1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants -
+TRACE commit 959 push button Formula enabled,focusable,sensitive,showing,visible -
+TRACE commit 960 push button Cancel focusable -
+TRACE commit 961 push button Accept focusable -
+TRACE commit 1885 panel Input line defunct -
+TRACE commit 1926 paragraph  active,editable,enabled,focusable,focused,multi-line,sensitive,showing,visible =A1*2
+TEST first 0 OK :1.3 /org/a11y/atspi/accessible/622 /org/a11y/atspi/accessible/948 /org/a11y/atspi/accessible/1498 Sheet Order selection=C1 explicit=0 |A1=7() |B1=14(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=C1 mode=idle 
+TRACE first 948 document spreadsheet file:///tmp/tmp.oQ5cAk3Agy/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible -
+TRACE first 1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants -
+TRACE first 959 push button Formula enabled,focusable,sensitive,showing,visible -
+TRACE first 960 push button Cancel focusable -
+TRACE first 961 push button Accept focusable -
+TRACE first 1885 panel Input line defunct -
+TRACE first 1926 paragraph  active,editable,enabled,focusable,focused,multi-line,sensitive,showing,visible Count
+TEST interleave 2 BLOCK interleaved generation status=-3
+TEST wrong-row 2 selection=C2 explicit=0 BLOCK selection 
+TEST second 0 OK :1.3 /org/a11y/atspi/accessible/622 /org/a11y/atspi/accessible/948 /org/a11y/atspi/accessible/1498 Sheet Order selection=C2 explicit=0 |A1=7() |B1=14(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=C2 mode=idle 
+TRACE second 948 document spreadsheet file:///tmp/tmp.oQ5cAk3Agy/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible -
+TRACE second 1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants -
+TRACE second 959 push button Formula enabled,focusable,sensitive,showing,visible -
+TRACE second 960 push button Cancel focusable -
+TRACE second 961 push button Accept focusable -
+TRACE second 1885 panel Input line defunct -
+TRACE second 1926 paragraph  active,editable,enabled,focusable,focused,multi-line,sensitive,showing,visible Count
+TEST range 2 selection=B2:C2 explicit=2 BLOCK selection 
+TEST home 0 OK :1.3 /org/a11y/atspi/accessible/622 /org/a11y/atspi/accessible/948 /org/a11y/atspi/accessible/1498 Sheet Order selection=A1 explicit=0 |A1=7() |B1=14(A1*2) |C1=Count() |A2=198() |B2=204(A2+6) |C2=Count() |A3=N123ab() |B3=Keep() |C3=Fixed() focus=A1 mode=idle 
+TRACE home 948 document spreadsheet file:///tmp/tmp.oQ5cAk3Agy/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible -
+TRACE home 1498 table Sheet Order editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants -
+TRACE home 959 push button Formula enabled,focusable,sensitive,showing,visible -
+TRACE home 960 push button Cancel focusable -
+TRACE home 961 push button Accept focusable -
+TRACE home 1885 panel Input line defunct -
+TRACE home 1926 paragraph  active,editable,enabled,focusable,focused,multi-line,sensitive,showing,visible 7
+TEST wrong-sheet 2 BLOCK sheet 
+TEST other 2 BLOCK generation status=-3 
+TRACE other 948 document spreadsheet file:///tmp/tmp.oQ5cAk3Agy/order.ods - LibreOffice Spreadsheets editable,enabled,opaque,showing,visible -
+TRACE other 2334 table Sheet Other editable,enabled,focusable,focused,multiselectable,opaque,selectable,showing,visible,manages-descendants -
+TRACE other 959 push button Formula enabled,focusable,sensitive,showing,visible -
+TRACE other 960 push button Cancel focusable -
+TRACE other 961 push button Accept focusable -
+TRACE other 1885 panel Input line defunct -
+TRACE other 1926 paragraph  active,editable,enabled,focusable,focused,multi-line,sensitive,showing,visible 4
+dbus-daemon[8199]: [session uid=65534 pid=8199] Activating service name='ca.desrt.dconf' requested by ':1.4' (uid=65534 pid=8255 comm="/usr/lib/libreoffice/program/soffice.bin -env:User")
+dbus-daemon[8199]: [session uid=65534 pid=8199] Successfully activated service 'ca.desrt.dconf'
+TEST dialog 2 BLOCK bind status=-1 

@@ -1,0 +1,10 @@
+--- a/platform/linux/driver.c
++++ b/platform/linux/driver.c
+@@ -542,6 +542,7 @@
+     if (!g_str_has_prefix(iface, SPI "Event."))
+         return;
+     ++s->generation;
++    g_printerr("EVENT %s %s %s\n",path,iface,signal);
+     if ((s->transitions || s->toggle_path) &&
+         !strcmp(iface, SPI "Event.Object") && !strcmp(signal, "StateChanged") &&
+         g_variant_is_of_type(params, G_VARIANT_TYPE("(siiva{sv})"))) {
