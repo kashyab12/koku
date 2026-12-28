@@ -1,5 +1,7 @@
 #import <Metal/Metal.h>
-#include "diff.hpp"
+#include "metal_sessions.hpp"
+#include <algorithm>
+#include <mutex>
 
 #include <cstring>
 #include <new>
@@ -31,6 +33,19 @@ kernel void changed(device const uint* a [[buffer(0)]],
     if (!lane) map[group.y * ((size.x + 31) / 32) + group.x] = dirty;
 }
 )";
+
+id<MTLComputePipelineState> compile_pipeline() noexcept {
+    auto device = MTLCreateSystemDefaultDevice();
+    if (!device || !device.hasUnifiedMemory) return nil;
+    auto library = [device newLibraryWithSource:[NSString stringWithUTF8String:source]
+                                        options:nil error:nil];
+    auto function = [library newFunctionWithName:@"changed"];
+    if (!function) return nil;
+    auto pipeline = [device newComputePipelineStateWithFunction:function error:nil];
+    if (pipeline.threadExecutionWidth != tile ||
+        pipeline.maxTotalThreadsPerThreadgroup < tile) return nil;
+    return pipeline;
+}
 
 class Metal final : public Workspace {
     id<MTLCommandQueue> queue_;
@@ -64,16 +79,9 @@ public:
     explicit Metal(Size size) noexcept
         : Workspace(size), dimensions_{size.width, size.height} {}
 
-    bool prepare(Size size) noexcept {
-        auto device = MTLCreateSystemDefaultDevice();
-        if (!device || !device.hasUnifiedMemory) return false;
-        auto library = [device newLibraryWithSource:[NSString stringWithUTF8String:source]
-                                            options:nil error:nil];
-        auto function = [library newFunctionWithName:@"changed"];
-        if (!function) return false;
-        pipeline_ = [device newComputePipelineStateWithFunction:function error:nil];
-        if (pipeline_.threadExecutionWidth != tile ||
-            pipeline_.maxTotalThreadsPerThreadgroup < tile) return false;
+    bool prepare(Size size, id<MTLComputePipelineState> pipeline) noexcept {
+        pipeline_ = pipeline;
+        auto device = pipeline.device;
         queue_ = [device newCommandQueueWithMaxCommandBufferCount:1];
         if (!queue_) return false;
         auto bytes = size.width * size.height * 4;
@@ -100,9 +108,128 @@ std::unique_ptr<Workspace> make_metal(Size size) noexcept {
     if (!size.tiles()) return {};
     @autoreleasepool {
         std::unique_ptr<Metal> workspace(new (std::nothrow) Metal(size));
-        if (!workspace || !workspace->prepare(size)) return {};
+        if (!workspace || !workspace->prepare(size, compile_pipeline())) return {};
         return workspace;
     }
+}
+
+struct MetalBudget::State {
+    const Usage limits;
+    std::mutex mutex;
+    Usage used;
+    bool initialized = false;
+    id<MTLComputePipelineState> pipeline = nil;
+
+    explicit State(Usage limits) : limits(limits) {}
+
+    // Serialize admission through measurement. Dispatch and waits never hold this lock.
+    std::unique_ptr<Workspace> acquire(Size size, bool& retired) {
+        std::lock_guard lock(mutex);
+        const auto room = limits.bytes - used.bytes;
+        const auto frame = size.width * size.height * 4;
+        const auto map = size.tiles() * 4;
+        if (used.workspaces >= limits.workspaces || room < 2 * frame + map) return {};
+        @autoreleasepool {
+            if (!initialized) {
+                pipeline = compile_pipeline();
+                initialized = true;
+            }
+            if (!pipeline) {
+                retired = true;
+                return {};
+            }
+            auto estimate = [&](NSUInteger bytes) {
+                return [pipeline.device heapBufferSizeAndAlignWithLength:bytes
+                    options:MTLResourceStorageModeShared].size;
+            };
+            const auto output = estimate(map);
+            if (output > room || estimate(frame) > (room - output) / 2) return {};
+            std::unique_ptr<Metal> pair(new (std::nothrow) Metal(size));
+            if (!pair || !pair->prepare(size, pipeline)) {
+                retired = true;
+                return {};
+            }
+            auto bytes = pair->buffer_bytes();
+            if (bytes > room) return {};
+            used.bytes += bytes;
+            ++used.workspaces;
+            return pair;
+        }
+    }
+};
+
+MetalBudget::MetalBudget(Usage limits) : state_(std::make_shared<State>(limits)) {}
+
+MetalBudget::Usage MetalBudget::usage() const {
+    std::lock_guard lock(state_->mutex);
+    return state_->used;
+}
+
+MetalSession::~MetalSession() { release(); }
+
+void MetalSession::release() noexcept {
+    if (!workspace_) return;
+    auto bytes = workspace_->buffer_bytes();
+    workspace_.reset();
+    std::lock_guard lock(state_->mutex);
+    state_->used.bytes -= bytes;
+    --state_->used.workspaces;
+}
+
+void MetalSession::cancel() noexcept {
+    cancelled_ = true;
+    release();
+    std::vector<std::uint32_t>().swap(scratch_);
+}
+
+bool MetalSession::prepare(Size size) {
+    if (cancelled_) return false;
+    if (size.width != size_.width || size.height != size_.height) {
+        release();
+        size_ = size;
+    }
+    if (!workspace_ && !retired_ && size.tiles()) workspace_ = state_->acquire(size, retired_);
+    return bool(workspace_);
+}
+
+bool MetalSession::stopped(std::stop_token stop) noexcept {
+    if (stop.stop_requested()) cancel();
+    return cancelled_;
+}
+
+Result MetalSession::compare(Size size, Pixels a, Pixels b, Map out, std::stop_token stop) {
+    if (stopped(stop)) return Result::invalid;
+    const auto count = size.tiles();
+    const auto stride = size.width * 4;
+    const auto bytes = stride * size.height;
+    if (!count || out.size() < count || a.size() != bytes || b.size() != bytes) {
+        release();
+        return Result::invalid;
+    }
+    prepare(size);
+    if (stopped(stop)) return Result::invalid;
+    scratch_.resize(count);
+    if (!workspace_)
+        return publish(graphics::compare(size, {a, stride}, {b, stride}, scratch_), out, stop);
+    std::memcpy(workspace_->before().data(), a.data(), bytes);
+    std::memcpy(workspace_->after().data(), b.data(), bytes);
+    return dispatch(out, stop);
+}
+
+Result MetalSession::dispatch(Map out, std::stop_token stop) {
+    if (stopped(stop)) return Result::invalid;
+    auto result = workspace_->compare(scratch_);
+    if (result != Result::accelerated) {
+        retired_ = true;
+        release();
+    }
+    return publish(result, out, stop);
+}
+
+Result MetalSession::publish(Result result, Map out, std::stop_token stop) {
+    if (stopped(stop) || result == Result::invalid) return Result::invalid;
+    std::copy(scratch_.begin(), scratch_.end(), out.begin());
+    return result;
 }
 
 } // namespace md::graphics
