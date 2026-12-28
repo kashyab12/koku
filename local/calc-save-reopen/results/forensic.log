@@ -1,0 +1,16 @@
+/tmp/tmp.XTiMf1hiTM
+dbus-daemon[7910]: [session uid=65534 pid=7910] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=65534 pid=7913 comm="python3 -u -")
+dbus-daemon[7910]: [session uid=65534 pid=7910] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[7934]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=65534 pid=7913 comm="python3 -u -")
+dbus-daemon[7934]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+PATH /tmp/tmp.Bf4e02QTBI/order.ods 2a21bd5f2732275e8f246b93eb11f50d71ed1d73f78957c7a07db5cb511313c5 9c104032f3a0a60b8589a2720f75f8d65371903307636f983bc903218bdb0f4d
+Warning: failed to launch javaldx - java may not function correctly
+Warning: failed to launch javaldx - java may not function correctly
+BOUND 8846 12583029 925905 8249 8388725 925790
+GATE reopen /org/a11y/atspi/accessible/565 pass
+READ	sample	0	Order	B1	B1	7	14=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	/org/a11y/atspi/accessible/565	/org/a11y/atspi/accessible/1238	Sheet Order	B1	0	B1	-	7	14=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	0	Order	A1	A1	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed
+READ	sample	0	Order	B1	B1	7	14=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	/org/a11y/atspi/accessible/565	/org/a11y/atspi/accessible/1238	Sheet Order	B1	0	B1	-	7	14=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	0	Order	A1	A1	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed
+XML	7	14=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed	4	8=A1*2	Count	198	204=A2+6	Count	N123ab	Keep	Fixed
+checked reopen B1
+VERIFIED
